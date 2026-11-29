@@ -73,3 +73,5 @@
 - GPT09 통합 준비 R01 da7b09e: 7 모듈 분리 컴파일·232 PASS·40 소스/13 로그 exact. [보고](../evidence/MID-AUDIT/GPT09-INTEGRATION-ENTRY/REPORT.md). 실제 통합 PARTIAL; 다음 GPT10 R01 독립 검증 준비.
 
 - GPT-10 R01 10f1ae4: 8 합성 테마·10240 조합, 28 신규 시험, Windows430×2 PASS/Linux host PASS, Bootstrap PENDING; 367 기존 blob 보존. [보고](../evidence/GPT-10/R01/REPORT.md). 다음 CI 확인/R02.
+
+- GPT-10 R02 ffbe719: 40960 합성 증거 키 설계·신규 16 시험 등록, R01 430×3 원본 확인·CI3/3 SUCCESS, 372 기존 blob/mode 동일. [보고](../evidence/GPT-10/R02/REPORT.md). R02 CI 대기, 제품/PR 변경 없음.
