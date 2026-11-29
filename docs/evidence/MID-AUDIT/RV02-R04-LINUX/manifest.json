@@ -1,0 +1,404 @@
+[
+  {
+    "path": "gradle/wrapper/gradle-wrapper.jar",
+    "mode": "100644",
+    "blob": "61285a659d17295f1de7c53e24fdf13ad755c379",
+    "sha256": "b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13"
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.properties",
+    "mode": "100644",
+    "blob": "176adb175413de78ecfac48f71ae22ebf4fd25a7",
+    "sha256": "126e842da7776c9d5c35fbcd6622d598f48d9425e652c7aada5bb78728a7da24"
+  },
+  {
+    "path": "gradlew",
+    "mode": "100755",
+    "blob": "61b77d7f371ff8d139d0a518d103a6492dc59696",
+    "sha256": "b2fe376b143a459ba5d0bd290dc89beed5399fc6d159cd1214bd642ea94bcf07"
+  },
+  {
+    "path": "gradlew.bat",
+    "mode": "100644",
+    "blob": "bd8a8c0556a94aa0c97aa4ddd44bd20756205bb1",
+    "sha256": "9386e790d58b9368ca8e034536a5baa688643d51cb37bfa462503d36fd0291a6"
+  },
+  {
+    "path": "modules/domain/build.gradle.kts",
+    "mode": "100644",
+    "blob": "6e1ce82327ce61d889b97d5aa7b67d1a0023e2de",
+    "sha256": "dfdc60ff2e57747e1a13e93666596e7a6e40e2d37dec4ba803d071692f07a5ea"
+  },
+  {
+    "path": "modules/domain/docs/ASSUMPTIONS.md",
+    "mode": "100644",
+    "blob": "2c2ae53483865b125f04c51b9f81932a5e629a22",
+    "sha256": "6b2818e8ff93c174ed17fe94ebf01a8cbf19557599c816a1ed1c01d930d3550b"
+  },
+  {
+    "path": "modules/domain/docs/BUILD.md",
+    "mode": "100644",
+    "blob": "b3aa176d5ff16c13ccbc58922733a6aa63cff12c",
+    "sha256": "d1a3a86803d5e6391028d65b6aab1e337caff0fbe8e3f67182a5744d3351fc6e"
+  },
+  {
+    "path": "modules/domain/docs/CI_PROPOSAL.md",
+    "mode": "100644",
+    "blob": "16599ab6274e1be0915129d6922be8e87e8f7d98",
+    "sha256": "c0ae2c03d5640a29acc2226a3ee244987ae4fd261ebc8892b31d2936dc9ffaca"
+  },
+  {
+    "path": "modules/domain/docs/INTERFACE_CONTRACT.md",
+    "mode": "100644",
+    "blob": "2e10a72094324b5400235d69d35d29938bd95139",
+    "sha256": "2f4d4783bb63521877d5359f6d6c0fab647e339e3662fb1f2e5583a9d97662fc"
+  },
+  {
+    "path": "modules/domain/gradle.properties",
+    "mode": "100644",
+    "blob": "5dce3fb83db1fb7741a28f2bcaa5d06dc1ea4dd8",
+    "sha256": "527ea8422fcef1793957880c724f5a4cea93a262fcb2668ad265eac3b989498c"
+  },
+  {
+    "path": "modules/domain/settings.gradle.kts",
+    "mode": "100644",
+    "blob": "23d5fac7661c8a731bc50de04fb8294fd31106e0",
+    "sha256": "b7372132be6d9a2f5621616d9568de89d445b3e47f0449c525c9433e3502559b"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt",
+    "mode": "100644",
+    "blob": "61df20ff389d67d02cd29a02b1b942ceadc8b311",
+    "sha256": "15f2b6d31143c6a18e946b6bfdfd553e9dcf487360428110145569ad107c5908"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Constraints.kt",
+    "mode": "100644",
+    "blob": "3e0cf27daa4450ee0014ddc2e04ee24e828ac7ac",
+    "sha256": "6b92c844c118f716fc3b45b84a74167d1db143472ec691adb9fd44a1ab08a12c"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/DomainParse.kt",
+    "mode": "100644",
+    "blob": "9f47f720a58787101403ade4dc1a907cc45d8c62",
+    "sha256": "27165e5285710bc8e49d8f7dc1d06a07792b0d390029dc1740329ab43246bd93"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Freshness.kt",
+    "mode": "100644",
+    "blob": "34e8de3e905116353926d1148c41c60f411038f7",
+    "sha256": "2708083d43997b172f151c6eaf4931f0c3a37ba4413536ee7afa7106b004b2b2"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Observation.kt",
+    "mode": "100644",
+    "blob": "ad61e197c700faf8a9dbeafda93a3071be0fd6f7",
+    "sha256": "fe65175328183da80e7f660eb0d28d13cff7d06573902e82bc1df67d4c2a03aa"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/RevisionGate.kt",
+    "mode": "100644",
+    "blob": "7af9a7f8ff0c256a1382bcefa6e8496d53dde48b",
+    "sha256": "fb4e3eb9644c66c45a7dc22ccced6c6fc352a2c9aa66a3a72851c3a1740fd6b8"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/SourceId.kt",
+    "mode": "100644",
+    "blob": "8b58e80d1b457d6d4f2c6ca56f02a6fb9077981c",
+    "sha256": "9dc0dd429ddfe6dd5cf864daa3a186153ecbbbbf93af1780824a313798806e5c"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Validation.kt",
+    "mode": "100644",
+    "blob": "d604cdd9ca01e26bdbc53f87e7cb679c21a11fca",
+    "sha256": "e6267284d77324c6c7cdda550c0bf8932cd69c4d4611cad045ba49581d8692d0"
+  },
+  {
+    "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/draft/SnapshotDrafts.kt",
+    "mode": "100644",
+    "blob": "a7b00885c87e205272f43fbc1e29a79bd72afb9e",
+    "sha256": "d9ab62fb561dc5e07d769eb5ee3cd6b49aab0ba8c042c3fd8b2bd0300b6bd2f7"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/AuthorityAcquisitionFenceTest.kt",
+    "mode": "100644",
+    "blob": "101499c51cc28ee7a61bad37cdd3e980af2da2ec",
+    "sha256": "c3010df48db04bbb90f88d42014a4a3b399baa5a8b73949a8abc8f8801a1850c"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/AuthorityContractTest.kt",
+    "mode": "100644",
+    "blob": "04c4d674dcb8047d875291449b8a44c6b330ecef",
+    "sha256": "25ea622ef38be02a29b2feb71cbfe08c9e0ea030a87579661ebe901bcae9118a"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/DraftContractTest.kt",
+    "mode": "100644",
+    "blob": "3318c79cb9d2f3e728f02f4bcdaac30744928ce5",
+    "sha256": "9d7ef559a887470ea2a355f1f787b9907ac81c5b9d8872bb5a9ba5382cf5b5b9"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/Fixtures.kt",
+    "mode": "100644",
+    "blob": "3ef71db17a3e6a9cf4d36f1a020c1e789b42ce77",
+    "sha256": "4e8743b4280525efe484618feb46e996758a02da05944f79847021b3c3dd14d7"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/FreshnessTest.kt",
+    "mode": "100644",
+    "blob": "4bb8597844e6a9d25fa3b0bf765afdb8df578e4a",
+    "sha256": "d7fc6f3205566b5aa916e724a4ec575c7156bbb350054440100d49ecddbfa4ce"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/IdentityTest.kt",
+    "mode": "100644",
+    "blob": "bbf9bb91a93c3df0060df7adb3a481542f98f0ef",
+    "sha256": "be98725ed96ea23b702e347d37a52058bf917ebbfa28fc831930806b09caf004"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/PayloadIntegrityTest.kt",
+    "mode": "100644",
+    "blob": "7bfa680dcaf7db0420728ee87c03765940f913b6",
+    "sha256": "e6079b48faefd540bf3bbc2c6500cd833137e570682b93ea0fbc27c54b369426"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/PipelineTest.kt",
+    "mode": "100644",
+    "blob": "14f48f7fff6361522eec7072856ad69758006cbd",
+    "sha256": "c64e0d62057c34e5422495c8c7edff767075b15ce3cfd789232fc502e1167443"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/RevisionGateTest.kt",
+    "mode": "100644",
+    "blob": "c544c23664669901ec658178d98d6158e5b7d72e",
+    "sha256": "b747d5a91ae90b79c661fa133ec25e01e3b8801bb37f3563b75d5ef409be80bb"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/SourceScanTest.kt",
+    "mode": "100644",
+    "blob": "6428a52da5fc2bea1d6428109d6162c1205baaa4",
+    "sha256": "4fcca9da750a2d96d202e4d6caefd26cd6585f092a1e866ef63f91462e021598"
+  },
+  {
+    "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/ValidationTest.kt",
+    "mode": "100644",
+    "blob": "b7f191d121512130a0b6c471733c039e2bfe099a",
+    "sha256": "fbe7efe2ca0d1ef491efcb3bb72cc4382351b0db22564122460bbe2433d9bb67"
+  },
+  {
+    "path": "modules/intelligence/build.gradle.kts",
+    "mode": "100644",
+    "blob": "324cb8439c9372b500b0fd3e79a458f146394d68",
+    "sha256": "c32632468ef28ccb0e18e7c7d5ee258605eeb04a5b55d20e327b1d3a69bc5fb3"
+  },
+  {
+    "path": "modules/intelligence/docs/ASSUMPTIONS.md",
+    "mode": "100644",
+    "blob": "c64c8054fe0cce9cda4fb80865eabc9155d390fa",
+    "sha256": "4d7088475d66578cbb30daeaf8e9afb2565b21531206c7e68cc0b837947a943d"
+  },
+  {
+    "path": "modules/intelligence/docs/BUILD.md",
+    "mode": "100644",
+    "blob": "395777bdcaf603df84682e4e5dca9b302a29c298",
+    "sha256": "68e7fc7ac39e52d825b39b7b599e42c32fea210da61ca03d6e14e986bf5b59ea"
+  },
+  {
+    "path": "modules/intelligence/docs/CI_PROPOSAL.md",
+    "mode": "100644",
+    "blob": "72e83a23424dafd7de3f4fc35af5ac180a758477",
+    "sha256": "4521ddd1f26edfae2f5c01d173078e86bca1faa583f0b06698d749b971a7dac6"
+  },
+  {
+    "path": "modules/intelligence/docs/INTERFACE_CONTRACT.md",
+    "mode": "100644",
+    "blob": "ae9ed7d260568bc2f76c7d728acd4d4839197150",
+    "sha256": "2301fdb37fabf94817616252f0a35c4d9ed474e0966dc5ed1d4ef534f42c25b6"
+  },
+  {
+    "path": "modules/intelligence/docs/PROTECTION_DELIVERY_CONTRACT.md",
+    "mode": "100644",
+    "blob": "21ca944de0f7a3b74bb6d63fc6cb0ce1b9fe44dd",
+    "sha256": "6e8b343a1aca27420bff25d0ee6863dbdf255cfabbeb570a17d1dfd32c0c31c0"
+  },
+  {
+    "path": "modules/intelligence/gradle.properties",
+    "mode": "100644",
+    "blob": "9528c545ddc07eadaf3d73ce1aead1da15ca20e3",
+    "sha256": "b269e095580c91ac96967e8ae4c33a5d398e587c6955d57188191d90e45c36b7"
+  },
+  {
+    "path": "modules/intelligence/settings.gradle.kts",
+    "mode": "100644",
+    "blob": "85b7cd380a2afc72d513bf1ec4e5af41e30adc56",
+    "sha256": "4249f1da2a488ded92a5af3bb364538c17620d32269a55e8553147e2ddbe8ea1"
+  },
+  {
+    "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Axes.kt",
+    "mode": "100644",
+    "blob": "b77e2a755ec41742984081dcfc83275de6f75961",
+    "sha256": "158916f80eb2faf4842fbea0aa7218503d44f1470f8bfa9f77976a54cc55d775"
+  },
+  {
+    "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Gate.kt",
+    "mode": "100644",
+    "blob": "b06fa07360c2937c9d1f3365fa291cc6edd5281e",
+    "sha256": "f94ef5957cca42586c70e9d62f4306a226c513b256214e66b608c6dd75999971"
+  },
+  {
+    "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Machine.kt",
+    "mode": "100644",
+    "blob": "4eb0819aeea1f71a83b0596ef473817b91d4702b",
+    "sha256": "4feb10d1d03fb80b39c64d156ea592a7aee6f592b2ce6ceee64228cb66bb649f"
+  },
+  {
+    "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Policy.kt",
+    "mode": "100644",
+    "blob": "6da2ac69ee3a4eb719e67d2afe20034a0f4d940c",
+    "sha256": "ed4b1fcee667b6f00bb2d5531720aef0539d4d8cd39ae1ef71be61c73f6ad4fc"
+  },
+  {
+    "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt",
+    "mode": "100644",
+    "blob": "0b7da435fa9bf8bbb7456f1da29bd02d9c0747cf",
+    "sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/audit/Probe.kt",
+    "mode": "100644",
+    "blob": "7ab26013ff65506eef53f2689cb78e101c764357",
+    "sha256": "0a9af48588e4ef7a2b533ed75ff9a7a06d2a4ac07dfc5c72628fdce79727a918"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryCompletionSemanticsTest.kt",
+    "mode": "100644",
+    "blob": "2aa3a5c7ab3fae765bc554e8bb7fc1c30e96293d",
+    "sha256": "d1fc8b44b5190157779a9eb514dbb5ec193070cf5ac5ff5805e18381e273f023"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryDirectRegrantTest.kt",
+    "mode": "100644",
+    "blob": "b0dca4fbc5a2e6eb22216ed6ec27dc7ea2fa499c",
+    "sha256": "feb7552c9947d821ac2c4901544abfd61017cb593684f2fb687254a4a8b81621"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryFinalTimeGapTest.kt",
+    "mode": "100644",
+    "blob": "fcb31234e810b83094853e79d0bc1c70f8b2e376",
+    "sha256": "79eb95e32f4db5dc9bece49b4b3bd2bdcb08f26e2d85465e242894abddbc1027"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Fixtures.kt",
+    "mode": "100644",
+    "blob": "5395359752b85dd2dd82ab2e35601b8328f8e09e",
+    "sha256": "8a3af1f5d08a111039dde7568a54d63ff6ca394b71cf9abe4ecd8c182742ede0"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/GateTest.kt",
+    "mode": "100644",
+    "blob": "b13a473fe0c444d7b046d033ba8698e0cc4f9335",
+    "sha256": "210d8b0cafad9908982c8285ca7a00da401fe9c622de745a63d7e2ab5d25b36d"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/JunitXmlCheckTest.kt",
+    "mode": "100644",
+    "blob": "e5c142fca1d616e2ed561bb63bbd026f499e81a5",
+    "sha256": "204207092628f52b14c2ebebd2088b0978a301a0fb91a64a44bc727bcb8843af"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/MachineTest.kt",
+    "mode": "100644",
+    "blob": "00b3cbe57115b31d485218ff73948144408776a3",
+    "sha256": "4d160e38b4b1d7dd5da27e8ca2bc65d34753436f78f004c3b3881b69867a1ee6"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/PolicyTest.kt",
+    "mode": "100644",
+    "blob": "a497b23517d245bdefbded19a04127e8ab5228a2",
+    "sha256": "fce89e79f7fcda3bc9a4596e540e1bfb4fb6faf1f178274d5a161397855d3305"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt",
+    "mode": "100644",
+    "blob": "63187b1865d74d86acd7837a5baddc94ce1ed19b",
+    "sha256": "45005fbc41b7f60788ceebf1ccd83b6474b4aaa2f7cccbfa0a27f227d529c3ed"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round02Test.kt",
+    "mode": "100644",
+    "blob": "97cae6c5b425d1937f86735b6646a5676b20a6ea",
+    "sha256": "e8f5b1f8399067823bbc6ca1f7077cafecc2a6e35c5ded64850e74d04f4db38c"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round03Test.kt",
+    "mode": "100644",
+    "blob": "87ab166b10a4f444f302b52f5d4b6a6e32900dd4",
+    "sha256": "c41a3de53d8c5d60ea9bc1e1749b4ff11f9a460e772eea030cdc09fdff40c107"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round04Test.kt",
+    "mode": "100644",
+    "blob": "e73b976d4e9d97ebbed5fa0b079a315f12556866",
+    "sha256": "27ca67dad3ab9c5fd6f6223e40046902aceaf873c6aae8ce8d7d827504cfedf5"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round05Test.kt",
+    "mode": "100644",
+    "blob": "fd67cc4b345fcc92620b6a4240d0fd5a28a91039",
+    "sha256": "e80d056823d3eef525a46341b3f7dd540946b87ea6068a3e13279fac24b559d6"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round06Test.kt",
+    "mode": "100644",
+    "blob": "7cb69bc67aff72f68b2b62fc3fdd3db9bca307d6",
+    "sha256": "19a26fb8456f08994d5232585cd97aef11d3030610cdfa7ae54e0a97785296d4"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round07Test.kt",
+    "mode": "100644",
+    "blob": "7b2a6f6caae0b6e83b7dc664d3bdc7438f775ea8",
+    "sha256": "0a5a4d6cadee98a27bb201a7fadd5411b9002649c4cea07cc36ab744a2d1cb25"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round08CloseoutTest.kt",
+    "mode": "100644",
+    "blob": "dd6c65c7bd6832811644a0154e19f3d44f87bc63",
+    "sha256": "6effac051d79b38af56b3d757ef6321a2030e9cc1da69687def15b1d42013133"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round08Test.kt",
+    "mode": "100644",
+    "blob": "57c58b482e42bd811b23221b86deb7fa955b7106",
+    "sha256": "7137eb16c4b5921a9ef5cbb5a6bb1c9c522c64adeff6fa2e73404a1744b48661"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02FixtureBridge.kt",
+    "mode": "100644",
+    "blob": "cb44e3d1098a7677064e8ad7e37ca059b3fbc0ca",
+    "sha256": "adc418b44b5984268f04232dc17f5c2dfe2ecd5798dc52a2e92c546979301f36"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02ReceiptBoundaryTest.kt",
+    "mode": "100644",
+    "blob": "a1f74c154a2a32e470df3f133990cedf7c78b5e3",
+    "sha256": "23724aab5cf101a9a69f4a6f8a7a00600c5f1a94ebf58b3178091168b8f05968"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv04FaultOrderTest.kt",
+    "mode": "100644",
+    "blob": "f9a1183adf3f95f2c70eebd110467a63cf1a6e66",
+    "sha256": "05905c424948b9f05d7ae447971862dcf106d7115156752426fe5bbafd0497e4"
+  },
+  {
+    "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/SourceScanTest.kt",
+    "mode": "100644",
+    "blob": "4e779b9e9e6bbee32cc91a441e77aaee64e47b16",
+    "sha256": "41222dcd90f5a6c980f8b03bc05fd11630ef071d94ed62f64f484ba696277aab"
+  },
+  {
+    "path": "modules/intelligence/tools/check_junit_xml.py",
+    "mode": "100644",
+    "blob": "191e1883bb5c006d4e24cd26e4169dbe3ebc282d",
+    "sha256": "0cc18f105ea253ec4f12d5d4daa04dfd5256c6a4a97e349ea8b66fa79c111ce1"
+  }
+]

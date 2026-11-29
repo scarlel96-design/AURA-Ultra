@@ -1,0 +1,54 @@
+name: RV02 R04 isolated Linux composite
+on:
+  push:
+    branches: ['audit/rv02-r04-linux']
+permissions:
+  contents: read
+jobs:
+  composite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6964bd7d0111180242447addba378f480b2049eb'
+          path: pinned-domain
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify exact source and prepare isolated composite
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:modules/intelligence)" = 644d3725452df27c54cb534656616b0659054cd0
+          test "$(git -C pinned-domain rev-parse HEAD)" = 6964bd7d0111180242447addba378f480b2049eb
+          test "$(git -C pinned-domain rev-parse HEAD:modules/domain)" = 4b151ff2e29d54086e316c15e42f1e91d188c716
+          test "$(git rev-parse HEAD:modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/audit/Probe.kt)" = 7ab26013ff65506eef53f2689cb78e101c764357
+          mkdir "$RUNNER_TEMP/rv04-composite"
+          git archive HEAD modules/intelligence gradle/wrapper gradlew gradlew.bat | tar -x -C "$RUNNER_TEMP/rv04-composite"
+          git -C pinned-domain archive HEAD modules/domain | tar -x -C "$RUNNER_TEMP/rv04-composite"
+          python 'docs/evidence/MID-AUDIT/RV02-R04-LINUX/verify.py' sources "$RUNNER_TEMP/rv04-composite"
+      - name: Clean Domain and Intelligence tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/rv04-composite"
+          java -version
+          ./gradlew -p modules/domain clean test --rerun-tasks --no-build-cache --no-daemon
+          ./gradlew -p modules/intelligence clean test --rerun-tasks --no-build-cache --no-daemon
+      - name: Verify exact passing JUnit identities
+        run: python 'docs/evidence/MID-AUDIT/RV02-R04-LINUX/verify.py' junit "$RUNNER_TEMP/rv04-composite"
+      - name: Upload XML
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rv04-composite-junit
+          path: |
+            ${{ runner.temp }}/rv04-composite/modules/domain/build/test-results/test/*.xml
+            ${{ runner.temp }}/rv04-composite/modules/intelligence/build/test-results/test/*.xml
+          if-no-files-found: error
