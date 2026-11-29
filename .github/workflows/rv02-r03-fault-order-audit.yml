@@ -1,0 +1,72 @@
+name: R03 independent fault order audit
+on:
+  push:
+    branches: [audit/rv02-r03-fault-order]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Exact source verification and independent probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse 6964bd7d0111180242447addba378f480b2049eb:modules/domain)" = 4b151ff2e29d54086e316c15e42f1e91d188c716
+          test "$(git rev-parse b4fc387d4202af06b1e429e3b5b91ca05bfb1719:modules/intelligence)" = 30470a3c91081cab7440a699760eaf2ae330ada7
+          scratch="$(mktemp -d)"
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt')"
+          git cat-file blob 61df20ff389d67d02cd29a02b1b942ceadc8b311 > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt")" = 61df20ff389d67d02cd29a02b1b942ceadc8b311
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Constraints.kt')"
+          git cat-file blob 3e0cf27daa4450ee0014ddc2e04ee24e828ac7ac > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Constraints.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Constraints.kt")" = 3e0cf27daa4450ee0014ddc2e04ee24e828ac7ac
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/DomainParse.kt')"
+          git cat-file blob 9f47f720a58787101403ade4dc1a907cc45d8c62 > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/DomainParse.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/DomainParse.kt")" = 9f47f720a58787101403ade4dc1a907cc45d8c62
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Freshness.kt')"
+          git cat-file blob 34e8de3e905116353926d1148c41c60f411038f7 > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Freshness.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Freshness.kt")" = 34e8de3e905116353926d1148c41c60f411038f7
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Observation.kt')"
+          git cat-file blob ad61e197c700faf8a9dbeafda93a3071be0fd6f7 > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Observation.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Observation.kt")" = ad61e197c700faf8a9dbeafda93a3071be0fd6f7
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/RevisionGate.kt')"
+          git cat-file blob 7af9a7f8ff0c256a1382bcefa6e8496d53dde48b > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/RevisionGate.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/RevisionGate.kt")" = 7af9a7f8ff0c256a1382bcefa6e8496d53dde48b
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/SourceId.kt')"
+          git cat-file blob 8b58e80d1b457d6d4f2c6ca56f02a6fb9077981c > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/SourceId.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/SourceId.kt")" = 8b58e80d1b457d6d4f2c6ca56f02a6fb9077981c
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Validation.kt')"
+          git cat-file blob d604cdd9ca01e26bdbc53f87e7cb679c21a11fca > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Validation.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Validation.kt")" = d604cdd9ca01e26bdbc53f87e7cb679c21a11fca
+          mkdir -p "$scratch/$(dirname 'modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/draft/SnapshotDrafts.kt')"
+          git cat-file blob a7b00885c87e205272f43fbc1e29a79bd72afb9e > "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/draft/SnapshotDrafts.kt"
+          test "$(git hash-object "$scratch/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/draft/SnapshotDrafts.kt")" = a7b00885c87e205272f43fbc1e29a79bd72afb9e
+          mkdir -p "$scratch/$(dirname 'modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt')"
+          git cat-file blob cd74e5f9fb9da400ef13866c923b41dd284a4c4d > "$scratch/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt"
+          test "$(git hash-object "$scratch/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt")" = cd74e5f9fb9da400ef13866c923b41dd284a4c4d
+          echo "SOURCE_BLOBS_OK 10"
+          cp docs/evidence/MID-AUDIT/RV02-R03-FAULT-ORDER/Probe.kt "$scratch/Probe.kt"
+          java -version
+          kotlinc -version
+          mapfile -d '' src < <(find "$scratch/modules" -name '*.kt' -print0)
+          kotlinc "${src[@]}" "$scratch/Probe.kt" -jvm-target 17 -include-runtime -d "$scratch/probe.jar"
+          java -cp "$scratch/probe.jar" io.github.scarlel96.aura.audit.ProbeKt control
+          failed=0
+          for name in late-context event-fence; do
+            rc=0
+            java -cp "$scratch/probe.jar" io.github.scarlel96.aura.audit.ProbeKt "$name" || rc=$?
+            echo "PROBE_EXIT $name $rc"
+            if [ "$rc" -ne 0 ]; then failed=1; fi
+          done
+          exit "$failed"
