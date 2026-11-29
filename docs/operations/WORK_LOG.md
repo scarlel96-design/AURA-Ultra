@@ -5,3 +5,5 @@
 - GPT10 R02 ffbe719: Linux/Windows446×3·CI3/3 SUCCESS. [마감](../evidence/GPT-10/R02/REPORT-CLOSEOUT.md). 독립 종료/PARTIAL.
 - GPT11 R01 7359f59: Kotlin16 PASS·384 조합·2/2 결함 검출, CI3/3 SUCCESS. [보고](../evidence/GPT-11/R01/REPORT.md).
 - GPT11 R02 3f4e7cd: Kotlin39 PASS(신규23)·동시 변경500회·3/3 결함 검출·376 blob/mode 동일. [보고](../evidence/GPT-11/R02/REPORT.md). CI 대기. 실제 동기화 미연결, 제품 NO-GO/PR HOLD.
+
+- GPT11 R03 45b26d1: Kotlin57 PASS(신규18)·표시768 조합·3/3 결함 검출·380 blob/mode 동일. R02 CI3/3 SUCCESS. [보고](../evidence/GPT-11/R03/REPORT.md). R03 CI 대기, 실제 UI 미연결.
