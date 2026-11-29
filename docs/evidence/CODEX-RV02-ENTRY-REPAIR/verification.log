@@ -1,0 +1,56 @@
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair\tools\prepare_rv02_composite.py --repo C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair --output C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\baseline --verify-only
+RV02_DOMAIN commit=558e18804d08ebd4d79be620962c256e0af07f96 tree=c51dfeb3fe4e87201f123cd89aceb48b373a0aaf files=26
+RV02_INTELLIGENCE commit=7501dcfe990c7f16123b8fdc44a90baf7354533b tree=dcd75fb4809140dfe806c8f504da08cd565630eb files=29
+EXIT:0
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair\tools\prepare_rv02_composite.py --repo C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair --output C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\red --verify-only
+RV02_DOMAIN commit=558e18804d08ebd4d79be620962c256e0af07f96 tree=c51dfeb3fe4e87201f123cd89aceb48b373a0aaf files=26
+RV02_INTELLIGENCE commit=7501dcfe990c7f16123b8fdc44a90baf7354533b tree=dcd75fb4809140dfe806c8f504da08cd565630eb files=29
+EXIT:0
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair\tools\check_domain_results.py C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\baseline\modules\domain\build\test-results\test --profile rv01
+DOMAIN_INVENTORY rv01
+DOMAIN_RESULT 102 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+EXIT:0
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair\tools\check_intelligence_results.py C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\baseline\modules\intelligence\build\test-results\test --profile rv02
+INTELLIGENCE_INVENTORY rv02
+INTELLIGENCE_RESULT 124 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+EXIT:0
+baseline-domain historical exact identities matched 102
+baseline-domain XML=9 PASS=102 FAIL=0 ERROR=0 SKIP=0
+baseline-intelligence historical exact identities matched 124
+baseline-intelligence XML=14 PASS=124 FAIL=0 ERROR=0 SKIP=0
+preFaultCapabilityFirstBeginAfterFaultFailsClosed() org.opentest4j.AssertionFailedError: pre-fault capability first begun after the fault must fail closed; actual=ACCEPTED issue=null generation=1 ==> expected: <REJECTED> but was: <ACCEPTED>
+freshBeginAfterDirectRegrantWithOldOpenReceipt() org.opentest4j.AssertionFailedError: fresh begin must not stay blocked by the old open receipt; actual=REJECTED issue=DUPLICATE_ACQUISITION steps=PUBLISHED/9.0/null ==> expected: <ACCEPTED> but was: <REJECTED>
+oldPublishedSiblingCheckKeepsFreshGeneration() org.opentest4j.AssertionFailedError: old published sibling check must not clear the fresh generation; stale=WITHDRAWN issue=null reason=NOT_PERMITTED gait=WITHDRAWN/NOT_PERMITTED/null pulse=WITHDRAWN/NOT_PERMITTED/null steps=PUBLISHED/9.0 generation=3 was=3 ==> expected: <PUBLISHED> but was: <WITHDRAWN>
+laterFinalReadThenEarlierTickAtOrAfterAcceptedAt() org.opentest4j.AssertionFailedError: expected fail-closed monotonic final time; acceptedAt=2026-11-28T00:10:00Z later=2026-11-28T01:00:00Z earlier=2026-11-28T00:30:00Z actual=PUBLISHED issue=null reason=null value=12.0 generation=1 acceptedGeneration=1 ==> expected: <WITHDRAWN> but was: <PUBLISHED>
+red-intelligence XML=3 PASS=3 FAIL=4 ERROR=0 SKIP=0
+XML_CHECK_EXIT:1
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair\tools\prepare_rv02_composite.py --repo C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair --output C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\baseline --verify-only
+RV02_DOMAIN commit=558e18804d08ebd4d79be620962c256e0af07f96 tree=c51dfeb3fe4e87201f123cd89aceb48b373a0aaf files=26
+RV02_INTELLIGENCE commit=7501dcfe990c7f16123b8fdc44a90baf7354533b tree=dcd75fb4809140dfe806c8f504da08cd565630eb files=29
+EXIT:0
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair\tools\prepare_rv02_composite.py --repo C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair --output C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\red --verify-only
+RV02_DOMAIN commit=558e18804d08ebd4d79be620962c256e0af07f96 tree=c51dfeb3fe4e87201f123cd89aceb48b373a0aaf files=26
+RV02_INTELLIGENCE commit=7501dcfe990c7f16123b8fdc44a90baf7354533b tree=dcd75fb4809140dfe806c8f504da08cd565630eb files=29
+EXIT:0
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair\tools\check_domain_results.py C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\baseline\modules\domain\build\test-results\test --profile rv01
+DOMAIN_INVENTORY rv01
+DOMAIN_RESULT 102 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+EXIT:0
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair\tools\check_intelligence_results.py C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\baseline\modules\intelligence\build\test-results\test --profile rv02
+INTELLIGENCE_INVENTORY rv02
+INTELLIGENCE_RESULT 124 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+EXIT:0
+baseline-domain historical exact identities matched 102
+baseline-domain XML=9 PASS=102 FAIL=0 ERROR=0 SKIP=0
+baseline-intelligence historical exact identities matched 124
+baseline-intelligence XML=14 PASS=124 FAIL=0 ERROR=0 SKIP=0
+preFaultCapabilityFirstBeginAfterFaultFailsClosed() org.opentest4j.AssertionFailedError: pre-fault capability first begun after the fault must fail closed; actual=ACCEPTED issue=null generation=1 ==> expected: <REJECTED> but was: <ACCEPTED>
+freshBeginAfterDirectRegrantWithOldOpenReceipt() org.opentest4j.AssertionFailedError: fresh begin must not stay blocked by the old open receipt; actual=REJECTED issue=DUPLICATE_ACQUISITION steps=PUBLISHED/9.0/null ==> expected: <ACCEPTED> but was: <REJECTED>
+oldPublishedSiblingCheckKeepsFreshGeneration() org.opentest4j.AssertionFailedError: old published sibling check must not clear the fresh generation; stale=WITHDRAWN issue=null reason=NOT_PERMITTED gait=WITHDRAWN/NOT_PERMITTED/null pulse=WITHDRAWN/NOT_PERMITTED/null steps=PUBLISHED/9.0 generation=3 was=3 ==> expected: <PUBLISHED> but was: <WITHDRAWN>
+laterFinalReadThenEarlierTickAtOrAfterAcceptedAt() org.opentest4j.AssertionFailedError: expected fail-closed monotonic final time; acceptedAt=2026-11-28T00:10:00Z later=2026-11-28T01:00:00Z earlier=2026-11-28T00:30:00Z actual=PUBLISHED issue=null reason=null value=12.0 generation=1 acceptedGeneration=1 ==> expected: <WITHDRAWN> but was: <PUBLISHED>
+red-intelligence XML=3 PASS=3 FAIL=4 ERROR=0 SKIP=0
+domain-baseline.log JUnit runs on Java 17; GRADLE_EXIT:0
+intelligence-baseline.log JUnit runs on Java 17; GRADLE_EXIT:0
+intelligence-red.log JUnit runs on Java 17; GRADLE_EXIT:1
+XML_AND_BASELINE_IDENTITY_CHECK=PASS
+XML_CHECK_EXIT:0

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.EntryDirectRegrantTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2026-11-29T05:39:28.670Z" hostname="서브컴퓨터" time="0.056">
+  <properties/>
+  <testcase name="freshBeginAfterDirectRegrantWithOldOpenReceipt()" classname="io.github.scarlel96.aura.intelligence.EntryDirectRegrantTest" time="0.035">
+    <failure message="org.opentest4j.AssertionFailedError: fresh begin must not stay blocked by the old open receipt; actual=REJECTED issue=DUPLICATE_ACQUISITION steps=PUBLISHED/9.0/null ==&gt; expected: &lt;ACCEPTED&gt; but was: &lt;REJECTED&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: fresh begin must not stay blocked by the old open receipt; actual=REJECTED issue=DUPLICATE_ACQUISITION steps=PUBLISHED/9.0/null ==&gt; expected: &lt;ACCEPTED&gt; but was: &lt;REJECTED&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at io.github.scarlel96.aura.intelligence.EntryDirectRegrantTest.freshBeginAfterDirectRegrantWithOldOpenReceipt(EntryDirectRegrantTest.kt:55)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="oldPublishedSiblingCheckKeepsFreshGeneration()" classname="io.github.scarlel96.aura.intelligence.EntryDirectRegrantTest" time="0.019">
+    <failure message="org.opentest4j.AssertionFailedError: old published sibling check must not clear the fresh generation; stale=WITHDRAWN issue=null reason=NOT_PERMITTED gait=WITHDRAWN/NOT_PERMITTED/null pulse=WITHDRAWN/NOT_PERMITTED/null steps=PUBLISHED/9.0 generation=3 was=3 ==&gt; expected: &lt;PUBLISHED&gt; but was: &lt;WITHDRAWN&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: old published sibling check must not clear the fresh generation; stale=WITHDRAWN issue=null reason=NOT_PERMITTED gait=WITHDRAWN/NOT_PERMITTED/null pulse=WITHDRAWN/NOT_PERMITTED/null steps=PUBLISHED/9.0 generation=3 was=3 ==&gt; expected: &lt;PUBLISHED&gt; but was: &lt;WITHDRAWN&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at io.github.scarlel96.aura.intelligence.EntryDirectRegrantTest.oldPublishedSiblingCheckKeepsFreshGeneration(EntryDirectRegrantTest.kt:101)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
