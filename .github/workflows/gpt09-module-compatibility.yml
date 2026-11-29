@@ -1,0 +1,40 @@
+name: GPT09 isolated module compatibility
+on:
+  push:
+    branches: ['audit/gpt09-module-compatibility']
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6964bd7d0111180242447addba378f480b2049eb'
+          path: pinned/domain
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '35df27efe26540cd9b81a65fa6bde2962fe5ceac'
+          path: pinned/intel
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '2815254a60c1cb1cf5e27298fc4bce55b4552365'
+          path: pinned/weather
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11'
+          path: pinned/health
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile pinned modules and verify exact logs
+        run: python 'docs/evidence/MID-AUDIT/GPT09-INTEGRATION-ENTRY/verify.py' "$GITHUB_WORKSPACE" "$RUNNER_TEMP/gpt09-module-check"

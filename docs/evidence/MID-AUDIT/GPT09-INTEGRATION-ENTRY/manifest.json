@@ -1,0 +1,456 @@
+{
+  "sources": [
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt",
+      "mode": "100644",
+      "blob": "61df20ff389d67d02cd29a02b1b942ceadc8b311"
+    },
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Constraints.kt",
+      "mode": "100644",
+      "blob": "3e0cf27daa4450ee0014ddc2e04ee24e828ac7ac"
+    },
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/DomainParse.kt",
+      "mode": "100644",
+      "blob": "9f47f720a58787101403ade4dc1a907cc45d8c62"
+    },
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Freshness.kt",
+      "mode": "100644",
+      "blob": "34e8de3e905116353926d1148c41c60f411038f7"
+    },
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Observation.kt",
+      "mode": "100644",
+      "blob": "ad61e197c700faf8a9dbeafda93a3071be0fd6f7"
+    },
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/RevisionGate.kt",
+      "mode": "100644",
+      "blob": "7af9a7f8ff0c256a1382bcefa6e8496d53dde48b"
+    },
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/SourceId.kt",
+      "mode": "100644",
+      "blob": "8b58e80d1b457d6d4f2c6ca56f02a6fb9077981c"
+    },
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Validation.kt",
+      "mode": "100644",
+      "blob": "d604cdd9ca01e26bdbc53f87e7cb679c21a11fca"
+    },
+    {
+      "module": "domain",
+      "checkout": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/draft/SnapshotDrafts.kt",
+      "mode": "100644",
+      "blob": "a7b00885c87e205272f43fbc1e29a79bd72afb9e"
+    },
+    {
+      "module": "intelligence",
+      "checkout": "intel",
+      "ref": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Axes.kt",
+      "mode": "100644",
+      "blob": "b77e2a755ec41742984081dcfc83275de6f75961"
+    },
+    {
+      "module": "intelligence",
+      "checkout": "intel",
+      "ref": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Gate.kt",
+      "mode": "100644",
+      "blob": "b06fa07360c2937c9d1f3365fa291cc6edd5281e"
+    },
+    {
+      "module": "intelligence",
+      "checkout": "intel",
+      "ref": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Machine.kt",
+      "mode": "100644",
+      "blob": "4eb0819aeea1f71a83b0596ef473817b91d4702b"
+    },
+    {
+      "module": "intelligence",
+      "checkout": "intel",
+      "ref": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Policy.kt",
+      "mode": "100644",
+      "blob": "6da2ac69ee3a4eb719e67d2afe20034a0f4d940c"
+    },
+    {
+      "module": "intelligence",
+      "checkout": "intel",
+      "ref": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt",
+      "mode": "100644",
+      "blob": "0b7da435fa9bf8bbb7456f1da29bd02d9c0747cf"
+    },
+    {
+      "module": "cache",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/OfflineFallback.kt",
+      "mode": "100644",
+      "blob": "04669afc2cf35acc4f85da2153a77048b3b16f12"
+    },
+    {
+      "module": "cache",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/ProviderFailure.kt",
+      "mode": "100644",
+      "blob": "55737750d7aee9de15a08ea8c0015363c927641b"
+    },
+    {
+      "module": "cache",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/RecoveryEpisode.kt",
+      "mode": "100644",
+      "blob": "be2f6270eaa93a489fc56f62de65d0e521775e5b"
+    },
+    {
+      "module": "cache",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/RetryPlanner.kt",
+      "mode": "100644",
+      "blob": "76b324086c7aeb628449e840269af212567fa199"
+    },
+    {
+      "module": "cache",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/OfflineFallbackTest.kt",
+      "mode": "100644",
+      "blob": "90a3b54bcaa22a893b852bec2ad2ef33a8054ae2"
+    },
+    {
+      "module": "cache",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/ProviderFailureTest.kt",
+      "mode": "100644",
+      "blob": "c8dc91b6ef7f7e1f867090f46154c5cbbe45aa50"
+    },
+    {
+      "module": "cache",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/RecoveryEpisodeTest.kt",
+      "mode": "100644",
+      "blob": "bc940b91589fbd7dd976659481eaae6cbace1315"
+    },
+    {
+      "module": "cache",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/RetryPlannerTest.kt",
+      "mode": "100644",
+      "blob": "300c1e59208cc17f4abb9fe06ccbf2a185f45025"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/ForecastInput.kt",
+      "mode": "100644",
+      "blob": "8355a5217f5eb05e30ae461ea2d38a57a566a561"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/KmaPages.kt",
+      "mode": "100644",
+      "blob": "921ed36c7c42923f237c4f1304c72d3e0f308e6f"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/RainTimeline.kt",
+      "mode": "100644",
+      "blob": "d2d872e2287dc064fea9235dd9c0c8bbfb320a05"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/WeatherQuantity.kt",
+      "mode": "100644",
+      "blob": "c5e441709c9a5412fe02b2e817b9047fdffdf74c"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/WeatherRecovery.kt",
+      "mode": "100644",
+      "blob": "59a53f0df79ef08f42228f2cbb102564b69ec75a"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/ForecastInputTest.kt",
+      "mode": "100644",
+      "blob": "62c8dee6ed2ea0b7f877647c27d1bf1187bf01aa"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/KmaPagesTest.kt",
+      "mode": "100644",
+      "blob": "be9d74890616a2ec0e4f8be9c11d8b0a0ea98df5"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/RainTimelineTest.kt",
+      "mode": "100644",
+      "blob": "382322fb503205da45ca7954fed78fe60412257e"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/WeatherQuantityTest.kt",
+      "mode": "100644",
+      "blob": "a0726fe34e201823f84a08470c31e986351b46e8"
+    },
+    {
+      "module": "weather",
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/WeatherRecoveryTest.kt",
+      "mode": "100644",
+      "blob": "a1b06ed88f98e43c754d3a9618a8f116d84204d5"
+    },
+    {
+      "module": "health",
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "modules/health/src/main/kotlin/io/github/scarlel96/aura/health/HealthInput.kt",
+      "mode": "100644",
+      "blob": "e8e699bacd63f96e5b439cb416999c12a7f9df1e"
+    },
+    {
+      "module": "health",
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "modules/health/src/main/kotlin/io/github/scarlel96/aura/health/SleepHistory.kt",
+      "mode": "100644",
+      "blob": "267d6df2aa3705f6d905d1e1ecd543934835568d"
+    },
+    {
+      "module": "health",
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "modules/health/src/test/kotlin/io/github/scarlel96/aura/health/HealthInputTest.kt",
+      "mode": "100644",
+      "blob": "fc247c178a4dfe193687aab75a8c3ae7a3ad38dd"
+    },
+    {
+      "module": "health",
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "modules/health/src/test/kotlin/io/github/scarlel96/aura/health/SleepHistoryTest.kt",
+      "mode": "100644",
+      "blob": "f684d7d3cdc3d28f54f05cd39ac4468775d2ad90"
+    },
+    {
+      "module": "sensors",
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "modules/sensors/src/main/kotlin/io/github/scarlel96/aura/sensors/BatteryInput.kt",
+      "mode": "100644",
+      "blob": "705e875784fba7fd52a1231db268a642d3dbabfa"
+    },
+    {
+      "module": "sensors",
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "modules/sensors/src/test/kotlin/io/github/scarlel96/aura/sensors/BatteryInputTest.kt",
+      "mode": "100644",
+      "blob": "d10de1846140f0eb9fae191d6e52d04a9d296e88"
+    },
+    {
+      "module": "complications",
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "modules/complications/src/main/kotlin/io/github/scarlel96/aura/complications/ComplicationProjection.kt",
+      "mode": "100644",
+      "blob": "7ba529f30c227313fd74a935b23ce5dfa7714aba"
+    },
+    {
+      "module": "complications",
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "modules/complications/src/test/kotlin/io/github/scarlel96/aura/complications/ComplicationProjectionTest.kt",
+      "mode": "100644",
+      "blob": "a8864f75e1e6ad9d8c1007ba9ec376bf4d77f421"
+    }
+  ],
+  "suites": [
+    {
+      "module": "cache",
+      "entry": "io.github.scarlel96.aura.cache.RetryPlannerTestKt",
+      "count": 21,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-07/R01/retry-test.log",
+      "blob": "8498bd3eccbbb9215dbbc429b3121acc72bb71f9",
+      "mode": "100644"
+    },
+    {
+      "module": "cache",
+      "entry": "io.github.scarlel96.aura.cache.RecoveryEpisodeTestKt",
+      "count": 22,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-07/R02/recovery.log",
+      "blob": "736110fc42b61c279ef05602a6c5130555d40f1b",
+      "mode": "100644"
+    },
+    {
+      "module": "weather",
+      "entry": "io.github.scarlel96.aura.weather.WeatherQuantityTestKt",
+      "count": 20,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-07/R03/quantity.log",
+      "blob": "b6c5f349e6d02c851892aef38029698d7b9d5d7b",
+      "mode": "100644"
+    },
+    {
+      "module": "weather",
+      "entry": "io.github.scarlel96.aura.weather.RainTimelineTestKt",
+      "count": 20,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-07/R04/timeline.log",
+      "blob": "1f3d56825ff25d29ad8d555852656f6a97b9003a",
+      "mode": "100644"
+    },
+    {
+      "module": "cache",
+      "entry": "io.github.scarlel96.aura.cache.OfflineFallbackTestKt",
+      "count": 9,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-07/R05-R06/fallback.log",
+      "blob": "1166278af235b5fc5d14784e5e9c463df2f46947",
+      "mode": "100644"
+    },
+    {
+      "module": "cache",
+      "entry": "io.github.scarlel96.aura.cache.ProviderFailureTestKt",
+      "count": 13,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-07/R05-R06/provider.log",
+      "blob": "0a9de5f264b0b14c4e60ad002506dbf1dcf71fd6",
+      "mode": "100644"
+    },
+    {
+      "module": "weather",
+      "entry": "io.github.scarlel96.aura.weather.ForecastInputTestKt",
+      "count": 15,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-08/R01/forecast.log",
+      "blob": "c11346de4555e539b38915767da1cd57b4db9e2f",
+      "mode": "100644"
+    },
+    {
+      "module": "weather",
+      "entry": "io.github.scarlel96.aura.weather.KmaPagesTestKt",
+      "count": 18,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-08/R02/kma-pages.log",
+      "blob": "c0b00482f083062e24daa39089bc90e27f958f73",
+      "mode": "100644"
+    },
+    {
+      "module": "weather",
+      "entry": "io.github.scarlel96.aura.weather.WeatherRecoveryTestKt",
+      "count": 18,
+      "checkout": "weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "path": "docs/evidence/GPT-08/R03/weather-recovery.log",
+      "blob": "e6ca726f5aa80669d9e1d5a1dca1a1cf434bb8cf",
+      "mode": "100644"
+    },
+    {
+      "module": "health",
+      "entry": "io.github.scarlel96.aura.health.HealthInputTestKt",
+      "count": 17,
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "docs/evidence/GPT-09/R01/health-input.log",
+      "blob": "6a9eeabab46786ee0decf09b2779b233ae1a77ad",
+      "mode": "100644"
+    },
+    {
+      "module": "health",
+      "entry": "io.github.scarlel96.aura.health.SleepHistoryTestKt",
+      "count": 18,
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "docs/evidence/GPT-09/R02/sleep-history.log",
+      "blob": "83f6e00c1096837ff13b9561635586f20e3c97b2",
+      "mode": "100644"
+    },
+    {
+      "module": "sensors",
+      "entry": "io.github.scarlel96.aura.sensors.BatteryInputTestKt",
+      "count": 23,
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "docs/evidence/GPT-09/R03/battery-input.log",
+      "blob": "71e6404387eeb98d968aaae2e4752781d3de0e5b",
+      "mode": "100644"
+    },
+    {
+      "module": "complications",
+      "entry": "io.github.scarlel96.aura.complications.ComplicationProjectionTestKt",
+      "count": 18,
+      "checkout": "health",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "path": "docs/evidence/GPT-09/R04/complication-projection.log",
+      "blob": "7a33f02c01d65ee6a6df0f6a72702dfb63451766",
+      "mode": "100644"
+    }
+  ]
+}
