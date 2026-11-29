@@ -1,0 +1,11 @@
+Independent audit: e3e9f2d3b24d4ca368f0fd80b05058041ab2b190
+Source: https://github.com/scarlel96-design/AURA-Ultra/actions/runs/46245709954/job/141292253012
+Original R03 source tree, extracted job lines only. ANSI formatting removed.
+2026-11-29T09:06:04.9262842Z info: kotlinc-jvm 2.4.21 (JRE 17.0.21.1+2)
+2026-11-29T09:06:13.4087660Z CONTROL PASS immediate fault, pre-fault rejection, post-fault publication
+2026-11-29T09:06:13.5449947Z ACTUAL late-context fault=WITHDRAWN/null withdrawal=STREAM_ERROR current=null sibling=9.0 generation=1
+2026-11-29T09:06:13.5470790Z ##[error]Exception in thread "main" java.lang.IllegalStateException: R03-FAULT-ORDER-01: old same-generation fault must not erase newer publication
+2026-11-29T09:06:13.5620767Z PROBE_EXIT late-context 1
+2026-11-29T09:06:13.6532780Z ACTUAL event-fence pre=REJECTED/FAULT_FENCE post=REJECTED/FAULT_FENCE generation=1
+2026-11-29T09:06:13.6535588Z ##[error]Exception in thread "main" java.lang.IllegalStateException: R03-FAULT-ORDER-02: snapshot must identify acquisitions after fault capture
+2026-11-29T09:06:13.6594713Z PROBE_EXIT event-fence 1

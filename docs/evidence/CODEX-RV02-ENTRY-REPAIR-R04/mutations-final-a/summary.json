@@ -1,0 +1,102 @@
+[
+  {
+    "mutation": "resample-at-note",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.newestContextIsOneShotAndInvalidInputCannotReplaceFence"
+    ],
+    "tests": 1,
+    "failures": 1,
+    "exit": 1,
+    "expected": "newestContextIsOneShotAndInvalidInputCannotReplaceFence",
+    "type": "org.opentest4j.AssertionFailedError",
+    "message": "org.opentest4j.AssertionFailedError: FAULT_FENCE ==> expected: <ACCEPTED> but was: <REJECTED>",
+    "mutant_sha256": "eb0d1033ada7d3196aa0b6055ad735917a72a5847bda5280c4316230af907f36",
+    "restored_sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+  },
+  {
+    "mutation": "withdraw-recovered-publication",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.independentLateContextDoesNotWithdrawFreshPublication"
+    ],
+    "tests": 1,
+    "failures": 1,
+    "exit": 1,
+    "expected": "independentLateContextDoesNotWithdrawFreshPublication",
+    "type": "java.lang.IllegalStateException",
+    "message": "java.lang.IllegalStateException: R03-FAULT-ORDER-01: old same-generation fault must not erase newer publication",
+    "mutant_sha256": "a23da6bf42fe581f5e6e9098fcb24d7c61f912d30b67d26c22917afa90da59a5",
+    "restored_sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+  },
+  {
+    "mutation": "mistake-late-old-completion-for-recovery",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.oldCapabilityThatPublishesAfterCaptureIsWithdrawn"
+    ],
+    "tests": 1,
+    "failures": 1,
+    "exit": 1,
+    "expected": "oldCapabilityThatPublishesAfterCaptureIsWithdrawn",
+    "type": "org.opentest4j.AssertionFailedError",
+    "message": "org.opentest4j.AssertionFailedError: expected: <STREAM_ERROR> but was: <null>",
+    "mutant_sha256": "47e618337043cfd76ad7987905c88da2c0333673107985999497e7cb38552376",
+    "restored_sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+  },
+  {
+    "mutation": "drop-post-event-open",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.mixedOldPublicationAndFreshOpenWithdrawsOnlyOldOrder"
+    ],
+    "tests": 1,
+    "failures": 1,
+    "exit": 1,
+    "expected": "mixedOldPublicationAndFreshOpenWithdrawsOnlyOldOrder",
+    "type": "org.opentest4j.AssertionFailedError",
+    "message": "org.opentest4j.AssertionFailedError: expected: <1> but was: <2>",
+    "mutant_sha256": "4ce05060483bb539f88916a7fdb1121a24b09f52a11d721eba1dcc78731b92d2",
+    "restored_sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "mutation": "advance-tombstone-to-new-receipt",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-b\\gradlew.bat",
+    "-p",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-b\\modules\\intelligence",
+    "test",
+    "--offline",
+    "--no-daemon",
+    "--no-build-cache",
+    "--tests",
+    "io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.mixedStateAtMaximumStreamOrderDoesNotWithdrawNewOrder"
+  ],
+  "tests": 1,
+  "failures": 1,
+  "exit": 1,
+  "expected": "mixedStateAtMaximumStreamOrderDoesNotWithdrawNewOrder",
+  "type": "org.opentest4j.AssertionFailedError",
+  "message": "org.opentest4j.AssertionFailedError: expected: <1> but was: <9223372036854775807>",
+  "mutant_sha256": "e5512bd771e3766d725ca066734f2d9e630a4f3d20a899cc1b65331a834a1e41",
+  "restored_sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+}

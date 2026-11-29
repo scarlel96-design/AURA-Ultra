@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-11-29T12:27:52.346Z" hostname="서브컴퓨터" time="0.244">
+  <properties/>
+  <testcase name="newestContextIsOneShotAndInvalidInputCannotReplaceFence()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.195">
+    <failure message="org.opentest4j.AssertionFailedError: FAULT_FENCE ==&gt; expected: &lt;ACCEPTED&gt; but was: &lt;REJECTED&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: FAULT_FENCE ==&gt; expected: &lt;ACCEPTED&gt; but was: &lt;REJECTED&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest$Harness.open(Rv04FaultOrderTest.kt:279)
+	at io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest$Harness.publish(Rv04FaultOrderTest.kt:300)
+	at io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest$Harness.publish$default(Rv04FaultOrderTest.kt:294)
+	at io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.newestContextIsOneShotAndInvalidInputCannotReplaceFence(Rv04FaultOrderTest.kt:190)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

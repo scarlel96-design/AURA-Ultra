@@ -1,0 +1,7 @@
+      0 [main] sh (72472) C:\Program Files\Git\usr\bin\sh.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+POSIX_SCRIPT_EXIT:-1073741502
+NATIVE_CHECK_EXIT:0
+NATIVE_REVERSE_EXIT:0
+verified 65 tracked files
+MANIFEST_EXIT:0
+RESTORED_INTELLIGENCE_FILES=34

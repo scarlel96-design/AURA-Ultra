@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" tests="17" skipped="0" failures="1" errors="0" timestamp="2026-11-29T09:21:24.647Z" hostname="서브컴퓨터" time="0.19">
+  <properties/>
+  <testcase name="pendingWithoutOldPublicationSurvivesWithEarlierTombstone()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.087">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;0&gt; but was: &lt;null&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;0&gt; but was: &lt;null&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+	at kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+	at io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.pendingWithoutOldPublicationSurvivesWithEarlierTombstone(Rv04FaultOrderTest.kt:107)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="maximumInboundIssueIsFencedWithoutCounterMutation()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="delayedFaultCannotOverwriteNewerTerminalTombstone()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.003"/>
+  <testcase name="mixedOpenRetainsWallTimeAndIndependentObservationTtl()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.003"/>
+  <testcase name="oldCapabilityThatPublishesAfterCaptureIsWithdrawn()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="mixedOldPublicationAndFreshPendingPreserveNewCursorAndFinalTime()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <testcase name="staleGenerationAndOwnStreamFaultPreserveSiblingAndOtherScope()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.003"/>
+  <testcase name="delayedFaultDoesNotExtendFreshPendingDeadlineOrRestoreOldValue()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <testcase name="independentLateContextDoesNotWithdrawFreshPublication()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.03"/>
+  <testcase name="faultDoesNotResetNewOpenRetryBudget()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.004"/>
+  <testcase name="newestContextIsOneShotAndInvalidInputCannotReplaceFence()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.005"/>
+  <testcase name="mixedStateAtMaximumStreamOrderDoesNotWithdrawNewOrder()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <testcase name="independentImmediateControl()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <testcase name="independentEventFenceAllowsAcquisitionBetweenCaptureAndNote()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.021"/>
+  <testcase name="mixedOldPublicationAndFreshOpenWithdrawsOnlyOldOrder()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="preEventOpenAndPendingDoNotSurviveDelayedFault()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.003"/>
+  <testcase name="faultBeforeGrantHasNoFenceAndCannotAffectNextGeneration()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <system-out><![CDATA[ACTUAL late-context fault=REJECTED/STALE_FAULT withdrawal=null current=7.0 sibling=9.0 generation=1
+CONTROL PASS immediate fault, pre-fault rejection, post-fault publication
+ACTUAL event-fence pre=REJECTED/FAULT_FENCE post=ACCEPTED/null generation=1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

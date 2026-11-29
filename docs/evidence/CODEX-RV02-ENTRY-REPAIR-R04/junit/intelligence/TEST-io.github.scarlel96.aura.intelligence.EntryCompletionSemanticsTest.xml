@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.EntryCompletionSemanticsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-29T12:27:56.029Z" hostname="서브컴퓨터" time="0.685">
+  <properties/>
+  <testcase name="historicalProvenanceConsumesReceipt()" classname="io.github.scarlel96.aura.intelligence.EntryCompletionSemanticsTest" time="0.468"/>
+  <testcase name="invalidRejectionLeavesReceiptForSecondAccept()" classname="io.github.scarlel96.aura.intelligence.EntryCompletionSemanticsTest" time="0.052"/>
+  <testcase name="preFaultCapabilityFirstBeginAfterFaultFailsClosed()" classname="io.github.scarlel96.aura.intelligence.EntryCompletionSemanticsTest" time="0.041"/>
+  <testcase name="capabilityAcquiredAfterFaultCanBegin()" classname="io.github.scarlel96.aura.intelligence.EntryCompletionSemanticsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

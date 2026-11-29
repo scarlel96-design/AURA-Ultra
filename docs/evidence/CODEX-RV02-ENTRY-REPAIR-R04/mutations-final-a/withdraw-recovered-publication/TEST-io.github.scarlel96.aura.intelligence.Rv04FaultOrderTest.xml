@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-11-29T12:28:39.703Z" hostname="서브컴퓨터" time="0.199">
+  <properties/>
+  <testcase name="independentLateContextDoesNotWithdrawFreshPublication()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.164">
+    <failure message="java.lang.IllegalStateException: R03-FAULT-ORDER-01: old same-generation fault must not erase newer publication" type="java.lang.IllegalStateException">java.lang.IllegalStateException: R03-FAULT-ORDER-01: old same-generation fault must not erase newer publication
+	at io.github.scarlel96.aura.audit.ProbeKt.main(Probe.kt:55)
+	at io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.independentLateContextDoesNotWithdrawFreshPublication(Rv04FaultOrderTest.kt:29)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <system-out><![CDATA[ACTUAL late-context fault=WITHDRAWN/null withdrawal=STREAM_ERROR current=null sibling=9.0 generation=1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,25 @@
+{
+  "mutation": "drop-new-pending-revision",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-b\\gradlew.bat",
+    "-p",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-b\\modules\\intelligence",
+    "test",
+    "--offline",
+    "--no-daemon",
+    "--no-build-cache",
+    "--tests",
+    "io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.mixedOldPublicationAndFreshPendingPreserveNewCursorAndFinalTime"
+  ],
+  "tests": 1,
+  "failures": 1,
+  "exit": 1,
+  "expected": "mixedOldPublicationAndFreshPendingPreserveNewCursorAndFinalTime",
+  "type": "org.opentest4j.AssertionFailedError",
+  "message": "org.opentest4j.AssertionFailedError: expected: <SUPERSEDED> but was: <null>",
+  "mutant_sha256": "c736bf823c8bcb2a421acf47b1d31a21cbe05f2f7c4767d439a135de2eb09a6d",
+  "restored_sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+}

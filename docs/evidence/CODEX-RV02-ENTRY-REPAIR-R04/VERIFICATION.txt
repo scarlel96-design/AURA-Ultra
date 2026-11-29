@@ -1,0 +1,79 @@
+CODEX-RV02-ENTRY-REPAIR R04 — fault occurrence ordering
+BRANCH: codex/rv02-entry-repair-r04
+CHANGED: captureStreamFaultContext / noteStreamFault; preserve captured fence, current record and mixed healthy receipts.
+ROOT: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com
+EVIDENCE: ROOT\rv02-entry-repair-r04\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R04
+MODIFIED_FILE: ROOT\rv02-entry-repair-r04\modules\intelligence\src\main\kotlin\io\github\scarlel96\aura\intelligence\ProtectedBoundary.kt
+DIFF_FILE: EVIDENCE\fault-order.diff
+VERIFICATION: EVIDENCE\VERIFICATION.txt
+ROLLBACK: EVIDENCE\ROLLBACK.sh
+
+BASELINE (reused actual evidence)
+INPUT: parent b4fc387d4202af06b1e429e3b5b91ca05bfb1719, Intelligence tree 30470a3c91081cab7440a699760eaf2ae330ada7 and approved Domain tree 4b151ff2e29d54086e316c15e42f1e91d188c716.
+Historical Windows: gradlew.bat -p <R03 composite>\modules\domain clean test --offline --no-daemon --no-build-cache
+Historical Windows: gradlew.bat -p <R03 composite>\modules\intelligence clean test --offline --no-daemon --no-build-cache
+Raw R03 result: DOMAIN 113 PASS / INTELLIGENCE 147 PASS / 124 legacy / 7 focused / 16 R03. Gradle exits 0, 0.
+Independent Linux: audit e3e9f2d3b24d4ca368f0fd80b05058041ab2b190, run 46245709954 job 141292253012, Kotlin 2.4.21 / JRE 17.0.21.1+2 / JVM17. Original Probe.kt blob 7ab26013ff65506eef53f2689cb78e101c764357.
+Independent Linux commands:
+  kotlinc "${src[@]}" "$scratch/Probe.kt" -jvm-target 17 -include-runtime -d "$scratch/probe.jar"
+  java -cp "$scratch/probe.jar" io.github.scarlel96.aura.audit.ProbeKt control
+  java -cp "$scratch/probe.jar" io.github.scarlel96.aura.audit.ProbeKt late-context
+  java -cp "$scratch/probe.jar" io.github.scarlel96.aura.audit.ProbeKt event-fence
+Linux probe outputs and exits:
+  CONTROL PASS immediate fault, pre-fault rejection, post-fault publication — 0
+  ACTUAL late-context fault=WITHDRAWN/null withdrawal=STREAM_ERROR current=null sibling=9.0 generation=1 — 1
+  ACTUAL event-fence pre=REJECTED/FAULT_FENCE post=REJECTED/FAULT_FENCE generation=1 — 1
+ProtectedBoundary.kt baseline SHA-256: f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78
+
+MODIFIED
+INPUT: local 601748b49df6b68aafab3920cce0997aa48434b2, remote 174dcf56f6a598a343e836b6974543b88cf27fac.
+ROOT TREE: b695903ea7309fe858342e23daf4aaade4e0fb7e
+INTELLIGENCE TREE: 644d3725452df27c54cb534656616b0659054cd0
+COMPOSITE DOMAIN: 4b151ff2e29d54086e316c15e42f1e91d188c716 (approved source 6964bd7d0111180242447addba378f480b2049eb)
+ProtectedBoundary.kt candidate SHA-256: 64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b
+fault-order.diff SHA-256: 609ff33456240372946fbdecbc74303e7b3dfb0ad6f130b658e3b5d7da0d349b
+ENV: Microsoft Windows NT 10.0.26300.0, Temurin 17.0.20.1+1, Gradle Wrapper 9.3.1, Python 3.14.7, Git 2.49.0.windows.1.
+JAVA_HOME=C:\Users\scarl\.jdks\temurin-17
+GRADLE_USER_HOME=C:\Users\scarl\Documents\Codex\rv2e-g17
+COMMANDS (ROOT):
+  python -B rv02-entry-repair-r04/docs/evidence/CODEX-RV02-ENTRY-REPAIR-R03/materialize.py rv02-entry-repair-r04 b695903ea7309fe858342e23daf4aaade4e0fb7e 3c842354b197a5f074c419c262d0f1140b28fd67 rv02-validation/r04-final rv02-validation/r04-final.json
+  ROOT\rv02-validation\r04-final\gradlew.bat -p ROOT\rv02-validation\r04-final\modules\intelligence clean test --offline --no-daemon --no-build-cache
+  ROOT\rv02-validation\r04-final\gradlew.bat -p ROOT\rv02-validation\r04-final\modules\domain clean test --offline --no-daemon --no-build-cache
+  python -B rv02-entry-repair-r04/docs/evidence/CODEX-RV02-ENTRY-REPAIR-R03/materialize.py verify rv02-validation/r04-final rv02-validation/r04-final.json
+  python -B EVIDENCE\verify_r04_junit.py EVIDENCE\junit EVIDENCE\exact-junit-identities.tsv
+LITERAL RESULTS, each exit 0:
+  verified 67 tracked files
+  BUILD SUCCESSFUL in 1m 51s
+  BUILD SUCCESSFUL in 1m 3s
+  CONTROL PASS immediate fault, pre-fault rejection, post-fault publication
+  ACTUAL late-context fault=REJECTED/STALE_FAULT withdrawal=null current=7.0 sibling=9.0 generation=1
+  ACTUAL event-fence pre=REJECTED/FAULT_FENCE post=ACCEPTED/null generation=1
+  DOMAIN 113 PASS / INTELLIGENCE 164 PASS (147 R03 + 17 R04) / FAIL=0 ERROR=0 SKIP=0
+
+MUTATIONS
+  python -B EVIDENCE\mutate.py rv02-validation/r04-final-mutants-a EVIDENCE\mutations-final-a resample-at-note withdraw-recovered-publication mistake-late-old-completion-for-recovery drop-post-event-open
+  python -B EVIDENCE\mutate.py rv02-validation/r04-final-mutants-b EVIDENCE\mutations-final-b drop-post-event-pending drop-new-pending-revision advance-tombstone-to-new-receipt overwrite-newer-tombstone
+Lane Gradle homes: C:\Users\scarl\Documents\Codex\r3a-g17 and C:\Users\scarl\Documents\Codex\r4b-g17. Inputs use the same final composite tree. Each case uses test --offline --no-daemon --no-build-cache --tests <exact method>. See result.json for command, selected identity, SHA and literal failure message.
+Eight expected failures, Gradle exits 1. Seven JUnit assertions and one exact independent audit check. Both harness exits 0. The original 67 files match their manifests after each lane.
+
+ROLLBACK
+INPUT: separate copy of the candidate composite.
+  "C:\Program Files\Git\usr\bin\sh.exe" EVIDENCE\ROLLBACK.sh ROOT\rv02-validation\r04-rollback
+Shell result: NtCreateDirectoryObject access error, exit -1073741502.
+Equivalent native commands:
+  git -C ROOT\rv02-validation\r04-rollback -c core.autocrlf=false apply --check --reverse EVIDENCE\fault-order.diff
+  git -C ROOT\rv02-validation\r04-rollback -c core.autocrlf=false apply --reverse EVIDENCE\fault-order.diff
+  python -B rv02-entry-repair-r04/docs/evidence/CODEX-RV02-ENTRY-REPAIR-R03/materialize.py verify ROOT\rv02-validation\r04-rollback EVIDENCE\rollback-manifest.json
+  ROOT\rv02-validation\r04-rollback\gradlew.bat -p ROOT\rv02-validation\r04-rollback\modules\intelligence clean test --offline --no-daemon --no-build-cache
+LITERAL RESULTS:
+  NATIVE_CHECK_EXIT:0
+  NATIVE_REVERSE_EXIT:0
+  verified 65 tracked files
+  MANIFEST_EXIT:0
+  RESTORED_INTELLIGENCE_FILES=34
+  BUILD SUCCESSFUL in 1m
+  ROLLBACK_GRADLE_EXIT=0
+  ROLLBACK INTELLIGENCE 147 PASS / FAIL=0 ERROR=0 SKIP=0
+Candidate source was not reverted.
+
+LINUX: R04 full composite NOT RUN. The R03 Linux results above are the unchanged independent baseline, not an R04 pass.

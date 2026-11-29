@@ -1,0 +1,362 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :clean UP-TO-DATE
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:compileKotlin
+> Task :domain:compileJava NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar
+
+> Task :compileKotlin
+w: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r04-final/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt:479:22 Condition is always 'true'.
+
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+
+> Task :compileTestKotlin
+w: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r04-final/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round08Test.kt:166:60 Unnecessary safe call on a non-null receiver of type 'IntelligenceIntent'.
+
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17
+
+EntryCompletionSemanticsTest > historicalProvenanceConsumesReceipt() PASSED
+
+EntryCompletionSemanticsTest > invalidRejectionLeavesReceiptForSecondAccept() PASSED
+
+EntryCompletionSemanticsTest > preFaultCapabilityFirstBeginAfterFaultFailsClosed() PASSED
+
+EntryCompletionSemanticsTest > capabilityAcquiredAfterFaultCanBegin() PASSED
+
+EntryDirectRegrantTest > freshBeginAfterDirectRegrantWithOldOpenReceipt() PASSED
+
+EntryDirectRegrantTest > oldPublishedSiblingCheckKeepsFreshGeneration() PASSED
+
+EntryFinalTimeGapTest > laterFinalReadThenEarlierTickAtOrAfterAcceptedAt() PASSED
+
+GateTest > scaleBoundsAreInclusiveAndAreNotConverted() PASSED
+
+GateTest > expiryBoundaryAndBadStatusStayUnusable() PASSED
+
+GateTest > absentIsNotZero() PASSED
+
+GateTest > uncheckedTokenIsNotExercise() PASSED
+
+JunitXmlCheckTest > rejectsMissingDirectory() PASSED
+
+JunitXmlCheckTest > rejectsCountMismatch() PASSED
+
+JunitXmlCheckTest > acceptsMatchingFreshResults() PASSED
+
+JunitXmlCheckTest > rejectsCorruptXml() PASSED
+
+JunitXmlCheckTest > rejectsHeaderCaseMismatch() PASSED
+
+JunitXmlCheckTest > rejectsEmptyMethod() PASSED
+
+JunitXmlCheckTest > rejectsMissingCounters() PASSED
+
+JunitXmlCheckTest > rejectsMissingClassname() PASSED
+
+JunitXmlCheckTest > rejectsEmptyFile() PASSED
+
+JunitXmlCheckTest > rejectsDuplicateSuiteAndTestcase() PASSED
+
+JunitXmlCheckTest > rejectsUnrelatedClassname() PASSED
+
+JunitXmlCheckTest > rejectsHiddenFailure() PASSED
+
+JunitXmlCheckTest > rejectsZeroTests() PASSED
+
+JunitXmlCheckTest > rejectsMissingResultFile() PASSED
+
+JunitXmlCheckTest > rejectsHiddenError() PASSED
+
+JunitXmlCheckTest > rejectsHiddenSkip() PASSED
+
+JunitXmlCheckTest > rejectsSuiteFilenameMismatch() PASSED
+
+JunitXmlCheckTest > rejectsNestedTestcase() PASSED
+
+JunitXmlCheckTest > rejectsStaleTimestamp() PASSED
+
+JunitXmlCheckTest > rejectsFutureTimestamp() PASSED
+
+MachineTest > firstStepStartsAtRevisionOneAndDoesNotInferActivity() PASSED
+
+MachineTest > lowPowerKeepsFreshWeatherNumbersWhileRemovingParticles() PASSED
+
+MachineTest > urgentAlertBypassesHoldAndCommitsTheCurrentDesiredSensors() PASSED
+
+MachineTest > freshAlertSurvivesABadPrecipitationSample() PASSED
+
+MachineTest > chargingIsNotLowPowerAndBypassesHold() PASSED
+
+MachineTest > powerHysteresisUsesTheCandidateBand() PASSED
+
+MachineTest > callerScaleIsNotTheDocumentedPercentScale() PASSED
+
+MachineTest > omittedChannelsKeepStateAndUnusableSettingsDoNotWipeIt() PASSED
+
+MachineTest > repeatedSamplesAndReturningDesiredDoNotBumpRevision() PASSED
+
+MachineTest > precipitationHysteresisDoesNotTreatAlertAsPrecip() PASSED
+
+MachineTest > immediateAxesDoNotResetTheSensorHold() PASSED
+
+MachineTest > badObservationsAreNotPromotedAndDoNotBecomeZero() PASSED
+
+MachineTest > clockInversionPublishesNoNumbersAndKeepsTheMachineState() PASSED
+
+MachineTest > presentationChangesBumpRevisionWhenAxesStay() PASSED
+
+MachineTest > priorityPrefersCriticalThenPowerThenExerciseThenWeatherThenContext() PASSED
+
+MachineTest > documentedHoldAndSeparateDebounceKeepThePreviousSensorAxis() PASSED
+
+MachineTest > suppliedFreshChannelsStayFreshAndObservationsAreUnchanged() PASSED
+
+PolicyTest > durationsAndScalesAndUnitsMustBeUsable() PASSED
+
+PolicyTest > powerBandMustRise() PASSED
+
+PolicyTest > precipitationBandMustFall() PASSED
+
+PolicyTest > documentedCandidatesRemainConfigurable() PASSED
+
+PolicyTest > rejectedPolicyDoesNotAdvance() PASSED
+
+ProtectedBoundaryTest > revocationRejectsQueuedHigherRevision() PASSED
+
+ProtectedBoundaryTest > finalReadRechecksPermitAndDropsQueuedMessage() PASSED
+
+ProtectedBoundaryTest > orderSaturationFailsClosedWithoutWrapping() PASSED
+
+ProtectedBoundaryTest > historyStaysUnpublishedByDefault() PASSED
+
+ProtectedBoundaryTest > ordinaryErrorWithdrawsOnlyThatStream() PASSED
+
+ProtectedBoundaryTest > unknownMappingRejectsProtectedData() PASSED
+
+ProtectedBoundaryTest > currentCapabilityPublishesOnlyItsScopeAndRequest() PASSED
+
+ProtectedBoundaryTest > staleReplayAfterWithdrawalCannotResurrect() PASSED
+
+ProtectedBoundaryTest > regrantRejectsOldResultAndAcceptsFreshAcquisition() PASSED
+
+ProtectedBoundaryTest > missingInvalidForecastAndTtlStaySeparateFromAuthority() PASSED
+
+ProtectedBoundaryTest > genericRevisionStillAcceptsHigherRevisionOutsideTheBoundary() PASSED
+
+ProtectedBoundaryTest > independentStreamsStayIsolated() PASSED
+
+ProtectedBoundaryTest > unavailableWithdrawsStreamWithoutChangingAuthority() PASSED
+
+ProtectedBoundaryTest > foreignScopeAndRequestCannotPublish() PASSED
+
+ProtectedBoundaryTest > forgedRecordAndMutablePayloadCannotReplaceEnvelope() PASSED
+
+ProtectedBoundaryTest > unprotectedObservationAndOtherScopeStayUntouched() PASSED
+
+Round02Test > freshChargingFalseUsesHysteresisAndDoesNotInventZero() PASSED
+
+Round02Test > olderSampleCannotClearChargingOrRaiseAlert() PASSED
+
+Round02Test > thresholdsOutsideTheConfiguredScaleAreRejected() PASSED
+
+Round02Test > unchangedInputStillRejectsAnOlderSample() PASSED
+
+Round02Test > staleReadingDuringUrgentDoesNotLeaveLowOrPublishANumber() PASSED
+
+Round02Test > extremeInstantAndDurationDoNotEscapeStep() PASSED
+
+Round02Test > scaleEdgesRemainAccepted() PASSED
+
+Round02Test > revisionDoesNotWrapAndStopsAtTheLimit() PASSED
+
+Round02Test > inBandBatteryWithDeniedActivityStaysNormalAndDegraded() PASSED
+
+Round02Test > equalProcessedTimeIsNotInversion() PASSED
+
+Round02Test > hysteresisDebounceUrgentAndLowPowerInteract() PASSED
+
+Round02Test > missingOrInvalidChargingDoesNotClearCharging() PASSED
+
+Round03Test > chargingExceptionDoesNotBypassUnrelatedWeatherOrActivity() PASSED
+
+Round03Test > missingExpiryDenialInversionAndRapidRepeatsStayDistinct() PASSED
+
+Round03Test > olderSampleCannotClearLatestAodAndMotionReduction() PASSED
+
+Round03Test > missingChargingAndLowBatteryDoNotAddAPowerAxis() PASSED
+
+Round03Test > revisionCeilingAppliesProtectionWithoutWrapping() PASSED
+
+Round03Test > sameInstantReplacesSettingsBecauseItIsNotAnOlderObservation() PASSED
+
+Round03Test > urgentAlertDoesNotBypassAnUnrelatedActivityDebounce() PASSED
+
+Round04Test > ceilingProtectionIsDeliveredWhenRevisionStaysAtTheLimit() PASSED
+
+Round04Test > lowPowerGraphicsDoNotWaitForDebounceOrHold() PASSED
+
+Round04Test > freshLowBatteryLimitsDecorationWithoutChangingTheChargingAxis() PASSED
+
+Round04Test > ceilingWithdrawsExpiredAndDeniedPublications() PASSED
+
+Round04Test > anotherAxisDoesNotRestartDebounceOrHold() PASSED
+
+Round05Test > continuousChangesDoNotResetOtherAxisClocks() PASSED
+
+Round05Test > revisionOnlyConsumerMissesSameRevisionProtection() PASSED
+
+Round05Test > sameInstantAndOlderSamplesKeepProtection() PASSED
+
+Round05Test > timeAndPolicyBoundariesStayInsideStep() PASSED
+
+Round05Test > compositeConflictsKeepCanonicalPriority() PASSED
+
+Round05Test > longRunKeepsInvariants() PASSED
+
+Round05Test > reorderedIntentCanOverwriteNewerProtection() PASSED
+
+Round06Test > permissionStatusStaysDistinctFromTtl() PASSED
+
+Round06Test > nonFiniteAndInvertedBoundsAreRejected() PASSED
+
+Round06Test > abnormalUnitTokensAreRejected() PASSED
+
+Round07Test > newerSourceCanReplaceAnOlderSource() PASSED
+
+Round07Test > sameObservationTimeWithoutRevisionFollowsCallOrder() PASSED
+
+Round07Test > forecastDoesNotReplaceAnAcceptedObservation() PASSED
+
+Round07Test > equalRevisionConflictKeepsTheFirstBattery() PASSED
+
+Round07Test > ceilingDropsOmittedBatteryAfterStoredTtlAndResyncCanReplaceIt() PASSED
+
+Round07Test > deniedBatteryIsNotRedisplayedByAnOlderSample() PASSED
+
+Round07Test > badPolicyKeepsProtectionWithoutPretendingThePolicyIsValid() PASSED
+
+Round07Test > chargingAndLowWaitKeepGraphicsInsideTheCandidateBand() PASSED
+
+Round07Test > olderObservationDoesNotReplaceNewerBattery() PASSED
+
+Round07Test > deliverySequenceKeepsLateReleaseFromClearingNewerProtection() PASSED
+
+Round07Test > futureObservedValueIsRejectedWithoutAProductSkew() PASSED
+
+Round08CloseoutTest > olderSampleDoesNotRepublishANumberWithdrawnByARejectedPolicy() PASSED
+
+Round08CloseoutTest > missingAndFutureRevocationTimesKeepALaterValueReachable() PASSED
+
+Round08CloseoutTest > protectionArrivingBeforeTheSessionOpenerDoesNotClearAndMustBeResent() PASSED
+
+Round08CloseoutTest > lateRevocationDoesNotRestoreOlderPrecipitation() PASSED
+
+Round08CloseoutTest > ceilingNoOpDoesNotLetAnEarlierResyncBypassClockOrder() PASSED
+
+Round08CloseoutTest > lateRevocationDoesNotRestoreOlderAxes() PASSED
+
+Round08CloseoutTest > lateRevocationDoesNotRestoreOlderBattery() PASSED
+
+Round08CloseoutTest > olderReleaseDoesNotClearProtectionRaisedByARejectedPolicy() PASSED
+
+Round08CloseoutTest > higherRevisionCanStillPassAnOlderTimeAfterRevocation() PASSED
+
+Round08Test > ceilingResyncDoesNotBypassValidation() PASSED
+
+Round08Test > ceilingRaiseSurvivesSaturatedUnprotectAndOldSessionRelease() PASSED
+
+Round08Test > duplicateReverseNegativeAndSameTickStayOrdered() PASSED
+
+Round08Test > rejectedPolicyWithdrawsExpiredAndRevokedNumbers() PASSED
+
+Round08Test > denialThenMidpointAndOtherStreamsDoNotRepublish() PASSED
+
+Round08Test > forecastAndOlderAxesDoNotRewriteState() PASSED
+
+Rv02ReceiptBoundaryTest > pendingAtDeadlineWithdrawsWithoutFallingBackToOldPublication() PASSED
+
+Rv02ReceiptBoundaryTest > exactOldGaitReadAt0010WithdrawsAfter0200WithoutTouchingPulse() PASSED
+
+Rv02ReceiptBoundaryTest > maximumDomainIssueIsStillFencedAndNeverReused() PASSED
+
+Rv02ReceiptBoundaryTest > monotonicRegressionAndClockFailureCloseTheAffectedReceipt() PASSED
+
+Rv02ReceiptBoundaryTest > fiveInvalidAttemptsAllowSixthSuccessWithoutRaisingWallTime() PASSED
+
+Rv02ReceiptBoundaryTest > sixthFailureIsTerminalAndDoesNotClearExistingPublication() PASSED
+
+Rv02ReceiptBoundaryTest > cancelledOpenPreservesPublicationAndCancelledPendingWithdraws() PASSED
+
+Rv02ReceiptBoundaryTest > invalidAndReplayedFaultContextsDoNotAlterLatestFence() PASSED
+
+Rv02ReceiptBoundaryTest > deadlineOverflowDoesNotConsumeOrderOrCapability() PASSED
+
+Rv02ReceiptBoundaryTest > staleFaultReceiptAndContextCannotClearNewGeneration() PASSED
+
+Rv02ReceiptBoundaryTest > missingUnknownAndForeignProvenanceFailClosed() PASSED
+
+Rv02ReceiptBoundaryTest > openDeadlineIsFixedAndExpiresAtEqualityDespiteRetries() PASSED
+
+Rv02ReceiptBoundaryTest > abandonedOpenCanBeReplacedAtDeadlineOnlyByFreshCapability() PASSED
+
+Rv02ReceiptBoundaryTest > revisionSupersededIsTerminalWithoutChangingCurrentRecord() PASSED
+
+Rv02ReceiptBoundaryTest > repeatedFaultReplacesFenceAndRejectsPreviouslyEqualAcquisitionOnlyInItsStream() PASSED
+
+Rv02ReceiptBoundaryTest > publicationAtLastTickSurvivesReceiptDeadlineUntilObservationTtl() PASSED
+
+Rv04FaultOrderTest > pendingWithoutOldPublicationSurvivesWithEarlierTombstone() PASSED
+
+Rv04FaultOrderTest > maximumInboundIssueIsFencedWithoutCounterMutation() PASSED
+
+Rv04FaultOrderTest > delayedFaultCannotOverwriteNewerTerminalTombstone() PASSED
+
+Rv04FaultOrderTest > mixedOpenRetainsWallTimeAndIndependentObservationTtl() PASSED
+
+Rv04FaultOrderTest > oldCapabilityThatPublishesAfterCaptureIsWithdrawn() PASSED
+
+Rv04FaultOrderTest > mixedOldPublicationAndFreshPendingPreserveNewCursorAndFinalTime() PASSED
+
+Rv04FaultOrderTest > staleGenerationAndOwnStreamFaultPreserveSiblingAndOtherScope() PASSED
+
+Rv04FaultOrderTest > delayedFaultDoesNotExtendFreshPendingDeadlineOrRestoreOldValue() PASSED
+
+Rv04FaultOrderTest > independentLateContextDoesNotWithdrawFreshPublication() PASSED
+
+Rv04FaultOrderTest > faultDoesNotResetNewOpenRetryBudget() PASSED
+
+Rv04FaultOrderTest > newestContextIsOneShotAndInvalidInputCannotReplaceFence() PASSED
+
+Rv04FaultOrderTest > mixedStateAtMaximumStreamOrderDoesNotWithdrawNewOrder() PASSED
+
+Rv04FaultOrderTest > independentImmediateControl() PASSED
+
+Rv04FaultOrderTest > independentEventFenceAllowsAcquisitionBetweenCaptureAndNote() PASSED
+
+Rv04FaultOrderTest > mixedOldPublicationAndFreshOpenWithdrawsOnlyOldOrder() PASSED
+
+Rv04FaultOrderTest > preEventOpenAndPendingDoNotSurviveDelayedFault() PASSED
+
+Rv04FaultOrderTest > faultBeforeGrantHasNoFenceAndCannotAffectNextGeneration() PASSED
+
+SourceScanTest > plantedClockAndNetworkTokensAreDetected() PASSED
+
+SourceScanTest > mainSourcesStayFreeOfPlatformClockAndNetwork() PASSED
+
+[Incubating] Problems report is available at: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r04-final/modules/intelligence/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 51s
+7 actionable tasks: 6 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html

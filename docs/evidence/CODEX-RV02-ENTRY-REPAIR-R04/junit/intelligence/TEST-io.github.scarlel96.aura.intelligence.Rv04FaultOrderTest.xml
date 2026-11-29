@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-11-29T12:28:07.243Z" hostname="서브컴퓨터" time="0.135">
+  <properties/>
+  <testcase name="pendingWithoutOldPublicationSurvivesWithEarlierTombstone()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.006"/>
+  <testcase name="maximumInboundIssueIsFencedWithoutCounterMutation()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <testcase name="delayedFaultCannotOverwriteNewerTerminalTombstone()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="mixedOpenRetainsWallTimeAndIndependentObservationTtl()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="oldCapabilityThatPublishesAfterCaptureIsWithdrawn()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <testcase name="mixedOldPublicationAndFreshPendingPreserveNewCursorAndFinalTime()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="staleGenerationAndOwnStreamFaultPreserveSiblingAndOtherScope()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="delayedFaultDoesNotExtendFreshPendingDeadlineOrRestoreOldValue()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="independentLateContextDoesNotWithdrawFreshPublication()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.075"/>
+  <testcase name="faultDoesNotResetNewOpenRetryBudget()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="newestContextIsOneShotAndInvalidInputCannotReplaceFence()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.005"/>
+  <testcase name="mixedStateAtMaximumStreamOrderDoesNotWithdrawNewOrder()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="independentImmediateControl()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="independentEventFenceAllowsAcquisitionBetweenCaptureAndNote()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.012"/>
+  <testcase name="mixedOldPublicationAndFreshOpenWithdrawsOnlyOldOrder()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <testcase name="preEventOpenAndPendingDoNotSurviveDelayedFault()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.002"/>
+  <testcase name="faultBeforeGrantHasNoFenceAndCannotAffectNextGeneration()" classname="io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest" time="0.001"/>
+  <system-out><![CDATA[ACTUAL late-context fault=REJECTED/STALE_FAULT withdrawal=null current=7.0 sibling=9.0 generation=1
+CONTROL PASS immediate fault, pre-fault rejection, post-fault publication
+ACTUAL event-fence pre=REJECTED/FAULT_FENCE post=ACCEPTED/null generation=1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

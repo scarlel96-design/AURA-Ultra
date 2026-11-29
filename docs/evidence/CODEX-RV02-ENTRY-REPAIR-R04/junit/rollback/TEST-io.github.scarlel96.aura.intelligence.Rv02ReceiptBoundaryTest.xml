@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-29T12:30:39.432Z" hostname="서브컴퓨터" time="0.035">
+  <properties/>
+  <testcase name="pendingAtDeadlineWithdrawsWithoutFallingBackToOldPublication()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.003"/>
+  <testcase name="exactOldGaitReadAt0010WithdrawsAfter0200WithoutTouchingPulse()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <testcase name="maximumDomainIssueIsStillFencedAndNeverReused()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.005"/>
+  <testcase name="monotonicRegressionAndClockFailureCloseTheAffectedReceipt()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="fiveInvalidAttemptsAllowSixthSuccessWithoutRaisingWallTime()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="sixthFailureIsTerminalAndDoesNotClearExistingPublication()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="cancelledOpenPreservesPublicationAndCancelledPendingWithdraws()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <testcase name="invalidAndReplayedFaultContextsDoNotAlterLatestFence()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.0"/>
+  <testcase name="deadlineOverflowDoesNotConsumeOrderOrCapability()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <testcase name="staleFaultReceiptAndContextCannotClearNewGeneration()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.003"/>
+  <testcase name="missingUnknownAndForeignProvenanceFailClosed()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <testcase name="openDeadlineIsFixedAndExpiresAtEqualityDespiteRetries()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="abandonedOpenCanBeReplacedAtDeadlineOnlyByFreshCapability()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <testcase name="revisionSupersededIsTerminalWithoutChangingCurrentRecord()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="repeatedFaultReplacesFenceAndRejectsPreviouslyEqualAcquisitionOnlyInItsStream()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="publicationAtLastTickSurvivesReceiptDeadlineUntilObservationTtl()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

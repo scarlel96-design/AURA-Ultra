@@ -1,0 +1,25 @@
+{
+  "mutation": "withdraw-recovered-publication",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\gradlew.bat",
+    "-p",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\modules\\intelligence",
+    "test",
+    "--offline",
+    "--no-daemon",
+    "--no-build-cache",
+    "--tests",
+    "io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.independentLateContextDoesNotWithdrawFreshPublication"
+  ],
+  "tests": 1,
+  "failures": 1,
+  "exit": 1,
+  "expected": "independentLateContextDoesNotWithdrawFreshPublication",
+  "type": "java.lang.IllegalStateException",
+  "message": "java.lang.IllegalStateException: R03-FAULT-ORDER-01: old same-generation fault must not erase newer publication",
+  "mutant_sha256": "a23da6bf42fe581f5e6e9098fcb24d7c61f912d30b67d26c22917afa90da59a5",
+  "restored_sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+}

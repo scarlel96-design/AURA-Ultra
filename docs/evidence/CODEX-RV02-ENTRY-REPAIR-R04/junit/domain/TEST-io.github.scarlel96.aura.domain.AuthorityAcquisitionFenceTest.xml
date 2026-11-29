@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-29T12:29:11.235Z" hostname="서브컴퓨터" time="0.395">
+  <properties/>
+  <testcase name="aFenceFromAnotherScopeCannotBlessAnAuthenticCapability()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.131"/>
+  <testcase name="twoRequestsShareScopeOrderButCannotBeRetagged()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.007"/>
+  <testcase name="rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.003"/>
+  <testcase name="firstIssueIsAfterAnEmptyFence()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="comparesBeforeEqualAndAfterByIssuanceOrder()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.002"/>
+  <testcase name="regrantRejectsTheOldFenceWithoutResettingTheCounter()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="repeatedReadsPreserveScopeTicketsPermissionsAndNextId()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.002"/>
+  <testcase name="exhaustedCounterDoesNotResetOnRegrant()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

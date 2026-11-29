@@ -1,0 +1,103 @@
+{
+  "startRefs": [
+    [
+      "audit/rv02-domain-fence-ci",
+      "e718ea6539b97a84f97bf9603cadffacc4f3b53f"
+    ],
+    [
+      "audit/rv02-r03-fault-order",
+      "e3e9f2d3b24d4ca368f0fd80b05058041ab2b190"
+    ],
+    [
+      "codex/rv02-domain-fence",
+      "6964bd7d0111180242447addba378f480b2049eb"
+    ],
+    [
+      "codex/rv02-entry-repair",
+      "718ffdbc1a61a6978254156d7d45f0780bcf0fc0"
+    ],
+    [
+      "codex/rv02-entry-repair-r03",
+      "b4fc387d4202af06b1e429e3b5b91ca05bfb1719"
+    ],
+    [
+      "main",
+      "ef6b9cc1dbf6c8e6a44ad2c26b895e71a27944a3"
+    ]
+  ],
+  "resumedRefs": [
+    [
+      "audit/rv02-domain-fence-ci",
+      "e718ea6539b97a84f97bf9603cadffacc4f3b53f"
+    ],
+    [
+      "audit/rv02-r03-fault-order",
+      "e3e9f2d3b24d4ca368f0fd80b05058041ab2b190"
+    ],
+    [
+      "codex/rv02-domain-fence",
+      "6964bd7d0111180242447addba378f480b2049eb"
+    ],
+    [
+      "codex/rv02-entry-repair",
+      "718ffdbc1a61a6978254156d7d45f0780bcf0fc0"
+    ],
+    [
+      "codex/rv02-entry-repair-r03",
+      "b4fc387d4202af06b1e429e3b5b91ca05bfb1719"
+    ],
+    [
+      "main",
+      "ef6b9cc1dbf6c8e6a44ad2c26b895e71a27944a3"
+    ]
+  ],
+  "pullRequests": {
+    "2": [
+      "fc98c3ad5993e131f733a9444b5849e737a49086",
+      "open",
+      false
+    ],
+    "3": [
+      "0c4890ea7f69c6145791d17d51b98c97fed45c1d",
+      "open",
+      false
+    ],
+    "5": [
+      "d847028dc914ebb0acfbf47ff6b83a179d9bf486",
+      "open",
+      false
+    ],
+    "6": [
+      "68f52ebd1914c7045e34f093fd91516c73af116b",
+      "open",
+      false
+    ],
+    "7": [
+      "7501dcfe990c7f16123b8fdc44a90baf7354533b",
+      "open",
+      false
+    ]
+  },
+  "mainCI": [
+    [
+      "AURA Bootstrap",
+      46246176828,
+      null
+    ],
+    [
+      "Active documentation budget",
+      46246176844,
+      "success"
+    ],
+    [
+      "Windows host reproducibility",
+      46246176835,
+      "success"
+    ]
+  ],
+  "independentProbe": {
+    "run": 46245709954,
+    "job": 141292253012,
+    "exactBlob": "7ab26013ff65506eef53f2689cb78e101c764357"
+  }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-11-29T12:27:56.983Z" hostname="서브컴퓨터" time="8.271">
+  <properties/>
+  <testcase name="rejectsMissingDirectory()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.463"/>
+  <testcase name="rejectsCountMismatch()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.385"/>
+  <testcase name="acceptsMatchingFreshResults()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.387"/>
+  <testcase name="rejectsCorruptXml()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.432"/>
+  <testcase name="rejectsHeaderCaseMismatch()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.349"/>
+  <testcase name="rejectsEmptyMethod()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.366"/>
+  <testcase name="rejectsMissingCounters()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.376"/>
+  <testcase name="rejectsMissingClassname()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.392"/>
+  <testcase name="rejectsEmptyFile()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.366"/>
+  <testcase name="rejectsDuplicateSuiteAndTestcase()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.352"/>
+  <testcase name="rejectsUnrelatedClassname()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.343"/>
+  <testcase name="rejectsHiddenFailure()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.378"/>
+  <testcase name="rejectsZeroTests()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.392"/>
+  <testcase name="rejectsMissingResultFile()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.381"/>
+  <testcase name="rejectsHiddenError()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.387"/>
+  <testcase name="rejectsHiddenSkip()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.552"/>
+  <testcase name="rejectsSuiteFilenameMismatch()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.553"/>
+  <testcase name="rejectsNestedTestcase()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.517"/>
+  <testcase name="rejectsStaleTimestamp()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.485"/>
+  <testcase name="rejectsFutureTimestamp()" classname="io.github.scarlel96.aura.intelligence.JunitXmlCheckTest" time="0.4"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

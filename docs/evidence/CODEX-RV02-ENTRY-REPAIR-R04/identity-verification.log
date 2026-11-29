@@ -1,0 +1,5 @@
+CONTROL PASS immediate fault, pre-fault rejection, post-fault publication
+ACTUAL late-context fault=REJECTED/STALE_FAULT withdrawal=null current=7.0 sibling=9.0 generation=1
+ACTUAL event-fence pre=REJECTED/FAULT_FENCE post=ACCEPTED/null generation=1
+DOMAIN 113 PASS / INTELLIGENCE 164 PASS (147 R03 + 17 R04) / FAIL=0 ERROR=0 SKIP=0
+ROLLBACK INTELLIGENCE 147 PASS / FAIL=0 ERROR=0 SKIP=0

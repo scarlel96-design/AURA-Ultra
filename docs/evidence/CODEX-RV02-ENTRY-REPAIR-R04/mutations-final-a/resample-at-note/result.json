@@ -1,0 +1,25 @@
+{
+  "mutation": "resample-at-note",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\gradlew.bat",
+    "-p",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r04-final-mutants-a\\modules\\intelligence",
+    "test",
+    "--offline",
+    "--no-daemon",
+    "--no-build-cache",
+    "--tests",
+    "io.github.scarlel96.aura.intelligence.Rv04FaultOrderTest.newestContextIsOneShotAndInvalidInputCannotReplaceFence"
+  ],
+  "tests": 1,
+  "failures": 1,
+  "exit": 1,
+  "expected": "newestContextIsOneShotAndInvalidInputCannotReplaceFence",
+  "type": "org.opentest4j.AssertionFailedError",
+  "message": "org.opentest4j.AssertionFailedError: FAULT_FENCE ==> expected: <ACCEPTED> but was: <REJECTED>",
+  "mutant_sha256": "eb0d1033ada7d3196aa0b6055ad735917a72a5847bda5280c4316230af907f36",
+  "restored_sha256": "64dd47c26c03d0be48af477f40cfd7e6d18c965865f911267c6df16d6a96559b"
+}
