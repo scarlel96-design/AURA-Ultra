@@ -1,0 +1,554 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+
+
+[2A[1B[1m> Starting Daemon[m[17D[1B[1A[1m> Starting Daemon > Connecting to Daemon[m[40D[1B[1A> IDLE[0K[6D[1B[2ADaemon will be stopped at the end of the build 
+[1B[0K
+[2A[0K[1B> IDLE[6D[1B[2A[1m<[0;1m-------------> 0% INITIALIZING [112ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [207ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [315ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [409ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [502ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [611ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [705ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [813ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [908ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [1s][m[0K[36D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [2s][m[36D[2B[1A[1m> Evaluating settings[m[21D[1B[2A[1m<[0;1m-------------> 0% INITIALIZING [3s][m[36D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [4s][m[36D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [5s][m[36D[2B[1A[1m> Evaluating settings > Resolve dependencies of detachedConfiguration1[m[70D[1B[2A[1m<[0;1m-------------> 0% INITIALIZING [6s][m[36D[2B[1A[1m> Evaluating settings[m[0K[21D[1B[1A[1m> Evaluating settings > Resolve files of configuration 'classpath'[m[66D[1B[1A[1m> Evaluating settings > Resolve files of configuration 'classpath' > Resolve fi[m[79D[1B[1A[1m> Evaluating settings > Resolve files of configuration 'classpath'[m[0K[66D[1B[1A[1m> Evaluating settings[m[0K[21D[1B[2A[1m<[0;1m-------------> 0% INITIALIZING [7s][m[36D[2B[2A[1m<[0;1m-------------> 0% CONFIGURING [7s][m[0K[35D[1B[1m> Loading projects[m[0K[18D[1B[2A[1m<[0;1m-------------> 0% CONFIGURING [8s][m[35D[2B[1A[1m> root project[m[0K[14D[1B[1A[1m> root project > Resolve dependencies of classpath[m[50D[1B[1A[1m> root project > Resolve files of configuration 'classpath'[m[59D[1B[1A[1m> root project > Resolve files of configuration 'classpath' > Resolve files of [m[79D[1B[2A[1m<[0;1m-------------> 0% CONFIGURING [9s][m[35D[1B[1m> root project > Resolve files of configuration 'classpath'[m[0K[59D[1B[1A[1m> root project[m[0K[14D[1B[2A[1m<[0;1m-------------> 0% CONFIGURING [10s][m[36D[2B[2A[1m<[0;1m-------------> 0% CONFIGURING [11s][m[36D[2B[2A[1m<[0;1m-------------> 0% CONFIGURING [12s][m[36D[2B[2A[1m<[0;1m-------------> 0% CONFIGURING [13s][m[36D[2B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [13s][m[38D[1B> IDLE[0K[6D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [14s][m[38D[2B[1A[1m> Discovering toolchains > Detecting local java toolchains[m[58D[1B[1A[1m> Extracting toolchain metadata from 'C:\Program Files\Java\jdk-22' (Windows Re[m[79D[1B[1A[1m> Extracting toolchain metadata from 'C:\Program Files\Eclipse Adoptium\jdk-21.[m[79D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [15s][m[38D[1B[1m> Extracting toolchain metadata from 'C:\Program Files\Java\jre1.8.0_513' (Wind[m[79D[1B[1A> IDLE[0K[6D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [16s][m[38D[2B[2A[1m<[0;1m-------------> 0% EXECUTING [16s][m[0K[34D[2B[2A[1m<[0;1m-------------> 0% EXECUTING [17s][m[34D[1B[1m> :clean[m[8D[1B[2A[1m<[0;32;1m==[0;39;1m-----------> 16% EXECUTING [17s][m[35D[1B[1m> :compileKotlin[m[16D[1B[1A[1m> :compileKotlin > Resolve files of configuration ':detachedConfiguration1' > R[m[79D[1B[1A[1m> :compileKotlin > Resolve files of configuration ':detachedConfiguration1'[m[0K[75D[1B[1A[1m> :compileKotlin > Resolve dependencies of :kotlinCompilerPluginClasspathMain[m[77D[1B[1A[1m> :compileKotlin[m[0K[16D[1B[2A[1m<[0;32;1m==[0;39;1m-----------> 16% EXECUTING [18s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [18s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [19s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [20s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [21s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [22s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [23s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [24s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [25s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [26s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [27s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [28s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [29s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [30s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [31s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [32s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [33s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [34s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [35s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [36s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [37s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [38s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [39s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [40s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [41s][m[35D[2B[2A[1m<[0;32;1m====[0;39;1m---------> 33% EXECUTING [42s][m[35D[2B[2A[1m<[0;32;1m=======[0;39;1m------> 58% EXECUTING [42s][m[35D[1B[1m> :jar[m[0K[6D[1B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [42s][m[35D[1B[1m> :compileTestKotlin[m[20D[1B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [43s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [44s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [45s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [46s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [47s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [48s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [49s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [50s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [51s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [52s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [53s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [54s][m[35D[2B[2A[1m<[0;32;1m========[0;39;1m-----> 66% EXECUTING [55s][m[35D[2B[2A[1m<[0;32;1m===========[0;39;1m--> 91% EXECUTING [55s][m[35D[1B[1m> :test[m[0K[7D[1B[1A[1m> :test > 0 tests completed[m[27D[1B[2A[1m<[0;32;1m===========[0;39;1m--> 91% EXECUTING [56s][m[35D[2B
+[1A[1m> :test > Executing test io.github.scarlel96.aura.domain.AuthorityContractTest[m[78D[1B[3A[1m<[0;32;1m===========[0;39;1m--> 91% EXECUTING [57s][m[35D[3B[2A[1m> :test > 30 tests completed[m[28D[1B[1m> :test > Executing test io.github.scarlel96.aura.domain.FreshnessTest[m[0K[70D[1B[2A[1m> :test > 69 tests completed[m[28D[1B[1m> :test > Executing test io.github.scarlel96.aura.domain.SourceScanTest[m[71D[1B[2A[1m> :test > 102 tests completed[m[29D[1B> IDLE[0K[6D[1B[3A[0K
+[1m> Task :test[m[0K
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17[0K
+
+AuthorityContractTest > currentIssuedCheckCanGrant() [32mPASSED[39m
+
+AuthorityContractTest > trustedFailureAndUntrustedInputAreDistinct() [32mPASSED[39m
+
+AuthorityContractTest > ordinaryDataStatusDoesNotGrantOrRevokeAuthority() [32mPASSED[39m
+
+AuthorityContractTest > unissuedForeignAndStaleTicketsCannotGrant() [32mPASSED[39m
+
+AuthorityContractTest > ticketAndGenerationCeilingsFailClosed() [32mPASSED[39m
+
+AuthorityContractTest > capabilityConstructionAndCopyCannotForgeAcceptance() [32mPASSED[39m
+
+AuthorityContractTest > genericRevisionAndScalarContractRemainIndependent() [32mPASSED[39m
+
+AuthorityContractTest > foreignScopeSessionAndRequestAreRejected() [32mPASSED[39m
+
+AuthorityContractTest > invalidateWhileUnknownFencesPendingCheck() [32mPASSED[39m
+
+AuthorityContractTest > regrantRejectsPriorGeneration() [32mPASSED[39m
+
+AuthorityContractTest > restartRequiresFreshAuthority() [32mPASSED[39m
+
+AuthorityContractTest > duplicateAndConflictingCompletionAreHandled() [32mPASSED[39m
+
+AuthorityContractTest > sameStateCheckDoesNotResurrectInvalidatedGrant() [32mPASSED[39m
+
+AuthorityContractTest > unknownAndDeniedCannotAcquire() [32mPASSED[39m
+
+DraftContractTest > contextBlankTokenIsRejectedAndZeroCharacterStaysOpaque() [32mPASSED[39m
+
+DraftContractTest > probabilityKindIsNotRewritten() [32mPASSED[39m
+
+DraftContractTest > blankLocationIsRejected() [32mPASSED[39m
+
+DraftContractTest > wrongRainKindIsReportedAndNotCoerced() [32mPASSED[39m
+
+DraftContractTest > forecastWindowIsSeparateFromObservedAt() [32mPASSED[39m
+
+DraftContractTest > missingRainStaysNull() [32mPASSED[39m
+
+DraftContractTest > contextDraftDoesNotDefaultMissingAxes() [32mPASSED[39m
+
+DraftContractTest > blankReasonCodeIsRejected() [32mPASSED[39m
+
+DraftContractTest > observedAndForecastRainStayDistinctIncludingZero() [32mPASSED[39m
+
+DraftContractTest > invertedAndEmptyValidityWindowsFail() [32mPASSED[39m
+
+DraftContractTest > presentationRevisionZeroIsDistinctFromNull() [32mPASSED[39m
+
+DraftContractTest > nestedInvalidObservationFailsTheDraft() [32mPASSED[39m
+
+FreshnessTest > structurallyInvalidInputIsNotDegraded() [32mPASSED[39m
+
+FreshnessTest > lateArrivalBeforeObservedExpiryRemainsValid() [32mPASSED[39m
+
+FreshnessTest > boundaryIsExpiredAtOrAfter() [32mPASSED[39m
+
+FreshnessTest > expiredValidBecomesStaleCopyAndKeepsPayload() [32mPASSED[39m
+
+FreshnessTest > sameInstantFromDifferentZonesHasOneFreshness() [32mPASSED[39m
+
+FreshnessTest > errorDeniedAndUnavailableAreNotRewrittenWhenExpired() [32mPASSED[39m
+
+FreshnessTest > undeclaredExpiryDoesNotBecomeStaleOrImmortalClaim() [32mPASSED[39m
+
+FreshnessTest > instantMaxBoundary() [32mPASSED[39m
+
+FreshnessTest > staleIsNotPromotedWhenStillInsideWindow() [32mPASSED[39m
+
+FreshnessTest > callerReferenceTimeDecidesFreshnessWithoutAClock() [32mPASSED[39m
+
+FreshnessTest > freshDeniedDoesNotBecomeValid() [32mPASSED[39m
+
+IdentityTest > subjectRejectsBlankAndPaddedToken() [32mPASSED[39m
+
+IdentityTest > sourceIdKeepsCanonicalToken() [32mPASSED[39m
+
+IdentityTest > sourceIdRejectsBlankWhitespaceAndControl() [32mPASSED[39m
+
+IdentityTest > sourceIdIsCaseSensitiveAndDoesNotTrim() [32mPASSED[39m
+
+IdentityTest > subjectAcceptsUnnormalizedKoreanToken() [32mPASSED[39m
+
+PayloadIntegrityTest > classifiedValueDoesNotPublishAMutablePayload() [32mPASSED[39m
+
+PayloadIntegrityTest > cyclicCustomObjectIsRejectedWithoutBeingWalked() [32mPASSED[39m
+
+PayloadIntegrityTest > scalarZeroNullAndDeniedStayAccepted() [32mPASSED[39m
+
+PayloadIntegrityTest > higherRevisionStillReplacesEarlierDenial() [32mPASSED[39m
+
+PayloadIntegrityTest > mutableListDoesNotReplaceStoredScalarOrChangeDuplicateVerdict() [32mPASSED[39m
+
+PayloadIntegrityTest > mapSetNestedArrayAndCustomPayloadsAreRejected() [32mPASSED[39m
+
+PayloadIntegrityTest > directCursorConstructionRejectsMutablePayload() [32mPASSED[39m
+
+PipelineTest > deniedStreamRejectsALaterZeroForgery() [32mPASSED[39m
+
+PipelineTest > zeroReadingExpiresWithoutBecomingMissing() [32mPASSED[39m
+
+PipelineTest > deniedErrorAndStaleAreNotPresentedAsFreshValidReadings() [32mPASSED[39m
+
+PipelineTest > undeclaredTtlStaysDistinctFromFresh() [32mPASSED[39m
+
+PipelineTest > corruptUnitDoesNotReplaceStoredReading() [32mPASSED[39m
+
+RevisionGateTest > invalidIncomingDoesNotCreateOrReplaceCursor() [32mPASSED[39m
+
+RevisionGateTest > negativeRevisionsCompareNumerically() [32mPASSED[39m
+
+RevisionGateTest > keyMismatchKeepsTheCurrentStream() [32mPASSED[39m
+
+RevisionGateTest > equalRevisionWithOnlyReceiveTimeChangedIsDuplicate() [32mPASSED[39m
+
+RevisionGateTest > higherRevisionReplacesAndGapIsAllowed() [32mPASSED[39m
+
+RevisionGateTest > newerRevisionWithEarlierReceiveTimeIsAcceptedAndFlagged() [32mPASSED[39m
+
+RevisionGateTest > wrongUnitDoesNotPassTheGate() [32mPASSED[39m
+
+RevisionGateTest > negativeZeroIsNotTreatedAsTheSamePayload() [32mPASSED[39m
+
+RevisionGateTest > maxLongRevisionDuplicateAndPredecessor() [32mPASSED[39m
+
+RevisionGateTest > olderRevisionDoesNotReplaceCurrent() [32mPASSED[39m
+
+RevisionGateTest > equalRevisionWithDifferentPayloadDoesNotOverwrite() [32mPASSED[39m
+
+RevisionGateTest > sourceInsideObservationMustMatchKey() [32mPASSED[39m
+
+RevisionGateTest > outOfOrderSequenceKeepsTheNewestRevision() [32mPASSED[39m
+
+RevisionGateTest > blankSubjectKeyIsRejected() [32mPASSED[39m
+
+RevisionGateTest > firstValidRevisionIsAccepted() [32mPASSED[39m
+
+SourceScanTest > mainSourcesStayFreeOfPlatformClockAndNetwork() [32mPASSED[39m
+
+ValidationTest > malformedRangesAreRejected() [32mPASSED[39m
+
+ValidationTest > exclusiveLongEndpointAndMaxValue() [32mPASSED[39m
+
+ValidationTest > absentValueSkipsExpectedUnit() [32mPASSED[39m
+
+ValidationTest > futureTimestampsStayUncheckedUnlessCallerSelectsPolicy() [32mPASSED[39m
+
+ValidationTest > expiryBeforeObservedAtIsStructural() [32mPASSED[39m
+
+ValidationTest > absentValueStillSkipsUnitCharacterChecks() [32mPASSED[39m
+
+ValidationTest > internalWhitespaceInUnitIsRejectedEvenWhenExpectedMatches() [32mPASSED[39m
+
+ValidationTest > deniedAndErrorWithoutValueStayDistinct() [32mPASSED[39m
+
+ValidationTest > longRangeAcceptsIntExactlyAndRejectsDouble() [32mPASSED[39m
+
+ValidationTest > internalWhitespaceThatIsAlsoAControlCharacterIsRejected() [32mPASSED[39m
+
+ValidationTest > allKindsRemainUnchangedByValidation() [32mPASSED[39m
+
+ValidationTest > exclusiveAdjacentLongRangeIsEmpty() [32mPASSED[39m
+
+ValidationTest > unitMatchIsExactAndDoesNotConvert() [32mPASSED[39m
+
+ValidationTest > plainUnitTokensStayAccepted() [32mPASSED[39m
+
+ValidationTest > staleZeroRemainsAStaleReading() [32mPASSED[39m
+
+ValidationTest > exclusiveDoubleBoundsRejectEndpoints() [32mPASSED[39m
+
+ValidationTest > textualZeroIsNotTreatedAsMissing() [32mPASSED[39m
+
+ValidationTest > nonWhitespaceControlCharacterInUnitIsRejected() [32mPASSED[39m
+
+ValidationTest > injectedDeniedAndUnavailableNumbersAreRejected() [32mPASSED[39m
+
+ValidationTest > injectedErrorZeroIsNotAcceptedOrCoerced() [32mPASSED[39m
+
+ValidationTest > singlePointRangeAcceptsOnlyThatPoint() [32mPASSED[39m
+
+ValidationTest > validOrStaleWithoutValueIsRejectedAndNotRewritten() [32mPASSED[39m
+
+ValidationTest > negativeZeroIsAnActualReadingAndIsNotCanonicalized() [32mPASSED[39m
+
+ValidationTest > actualZeroStaysAReading() [32mPASSED[39m
+
+ValidationTest > missingValueIsUnavailableAndNotZero() [32mPASSED[39m
+
+ValidationTest > exclusiveNeighborAndExtremeInclusivePointsStayValid() [32mPASSED[39m
+
+ValidationTest > blankOrPaddedUnitIsRejectedWhenValueExists() [32mPASSED[39m
+
+ValidationTest > conflictingRangesAreRejectedBeforeComparison() [32mPASSED[39m
+
+ValidationTest > equalReferenceTimeIsNotFuture() [32mPASSED[39m
+
+ValidationTest > exclusiveExtremeWithNoRepresentableLongIsEmpty() [32mPASSED[39m
+
+ValidationTest > nonFiniteFloatsAreRejectedWithoutBecomingZero() [32mPASSED[39m
+
+ValidationTest > doubleRangeBoundaries() [32mPASSED[39m
+[0K
+[0K
+[0K
+[3A[1m<[0;32;1m===========[0;39;1m--> 91% EXECUTING [57s][m[35D[1B[1m> :test[m[7D[1B> IDLE[6D[1B[3A[1m<[0;32;1m=============[0;39;1m> 100% EXECUTING [57s][m[36D[1B> IDLE[0K[6D[2B[3A[1m<[0;32;1m=============[0;39;1m> 100% EXECUTING [58s][m[36D[3B[3A[1m<[0;32;1m=============[0;39;1m> 100% EXECUTING [59s][m[36D[3B[3A[0K
+[32;1mBUILD SUCCESSFUL[0;39m in 1m 5s[0K
+5 actionable tasks: 4 executed, 1 up-to-date[0K
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
+[0K
+[0K
+[0K
+[3A[1m<[0;1m-------------> 0% WAITING[m[26D[1B> IDLE[6D[1B> IDLE[6D[1B[3A[2K[1B[2K[1B[2K[1B[2K[3ATo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+
+
+[2A[1B[1m> Starting Daemon[m[17D[1B[1A[1m> Starting Daemon > Connecting to Daemon[m[40D[1B[1A> IDLE[0K[6D[1B[2ADaemon will be stopped at the end of the build 
+[1B[0K
+[2A[0K[1B> IDLE[6D[1B[2A[1m<[0;1m-------------> 0% INITIALIZING [42ms][m[38D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [151ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [246ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [353ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [447ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [545ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [653ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [744ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [854ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [946ms][m[39D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [1s][m[0K[36D[2B[1A[1m> Evaluating settings[m[21D[1B[2A[1m<[0;1m-------------> 0% INITIALIZING [2s][m[36D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [3s][m[36D[2B[2A[1m<[0;1m-------------> 0% INITIALIZING [4s][m[36D[2B[1A[1m> Evaluating settings > Resolve dependencies of detachedConfiguration1[m[70D[1B[1A[1m> Evaluating settings > Resolve dependencies of classpath[m[0K[57D[1B[1A[1m> Evaluating settings > Resolve files of configuration 'classpath'[m[66D[1B[1A[1m> Evaluating settings[m[0K[21D[1B[2A[1m<[0;1m-------------> 0% INITIALIZING [5s][m[36D[2B[1A> IDLE[0K[6D[1B[1A[1m> Evaluating settings[m[21D[1B[1A> IDLE[0K[6D[1B[2A[1m<[0;1m-------------> 0% CONFIGURING [5s][m[0K[35D[1B[1m> Loading projects[m[18D[1B[2A[1m<[0;1m-------------> 0% CONFIGURING [6s][m[35D[1B[1m> root project[m[0K[14D[1B[1A[1m> root project > Resolve dependencies of classpath[m[50D[1B[1A[1m> root project > Resolve files of configuration 'classpath'[m[59D[1B[1A[1m> root project[m[0K[14D[1B[2A[1m<[0;1m-------------> 0% CONFIGURING [7s][m[35D[2B[2A[1m<[0;1m-------------> 0% CONFIGURING [8s][m[35D[2B[2A[1m<[0;1m-------------> 0% CONFIGURING [9s][m[35D[2B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [9s][m[37D[1B> IDLE[0K[6D[1B[1A[1m> Extracting toolchain metadata from 'C:\Program Files\Eclipse Adoptium\jdk-21.[m[79D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [10s][m[38D[1B[1m> Extracting toolchain metadata from 'C:\Program Files\Java\jre1.8.0_513' (Wind[m[79D[1B[1A[1m> Extracting toolchain metadata from 'C:\Program Files\Java\jdk-22' (Windows Re[m[79D[1B[1A[1m> Extracting toolchain metadata from 'C:\Program Files\Java\jdk-23' (Windows Re[m[79D[1B[1A[1m> Resolve dependencies of :testRuntimeClasspath[m[0K[47D[1B[2A[1m<[0;32;1m======[0;39;1m-------> 50% CONFIGURING [10s][m[0K[37D[1B[1m> Resolve dependencies of :testRuntimeClasspath > :domain > Resolve dependencie[m[79D[1B[1A[1m> Resolve dependencies of :testRuntimeClasspath > :domain[m[0K[57D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [10s][m[38D[1B[1m> Resolve dependencies of :testRuntimeClasspath[m[0K[47D[1B[2A[1m<[0;32;1m=============[0;39;1m> 100% CONFIGURING [11s][m[38D[1B> IDLE[0K[6D[1B[1A[1m> Resolve dependencies of :compileClasspath[m[43D[1B[1A> IDLE[0K[6D[1B[2A[1m<[0;1m-------------> 0% EXECUTING [12s][m[0K[34D[2B
+[3A[1m<[0;1m-------------> 5% EXECUTING [12s][m[34D[1B[1m> :clean[m[8D[1B[1m> :domain:compileKotlin[m[23D[1B[3A[1m<[0;32;1m==[0;39;1m-----------> 16% EXECUTING [12s][m[35D[1B[1m> :processResources[m[19D[2B[3A[1m<[0;32;1m===[0;39;1m----------> 27% EXECUTING [12s][m[35D[1B> IDLE[0K[6D[2B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [12s][m[35D[2B[1m> :compileKotlin[m[0K[16D[1B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [13s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [14s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [15s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [16s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [17s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [18s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [19s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [20s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [21s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [22s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [23s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [24s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [25s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [26s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [27s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [28s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [29s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [30s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [31s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [32s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [33s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [34s][m[35D[3B[3A[1m<[0;32;1m=======[0;39;1m------> 55% EXECUTING [35s][m[35D[3B[3A[1m<[0;32;1m=========[0;39;1m----> 72% EXECUTING [35s][m[35D[2B[1m> :jar[m[0K[6D[1B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [35s][m[35D[2B[1m> :compileTestKotlin > Resolve files of configuration ':detachedConfiguration2'[m[79D[1B[1A[1m> :compileTestKotlin[m[0K[20D[1B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [36s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [37s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [38s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [39s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [40s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [41s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [42s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [43s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [44s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [45s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [46s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [47s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [48s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [49s][m[35D[3B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [50s][m[35D[3B[3A[0K
+[1m> Task :compileTestKotlin[m[0K
+w: file:///C:/Users/scarl/AppData/Local/Temp/rv02-entry-baseline-ff0d421/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round08Test.kt:166:60 Unnecessary safe call on a non-null receiver of type 'IntelligenceIntent'.[0K
+[0K
+[0K
+[0K
+[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [50s][m[35D[1B> IDLE[6D[1B[1m> :compileTestKotlin[m[20D[1B[3A[1m<[0;32;1m==========[0;39;1m---> 77% EXECUTING [51s][m[35D[3B[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [51s][m[35D[2B[1m> :test[m[0K[7D[1B[1A[1m> :test > 0 tests completed[m[27D[1B[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [52s][m[35D[3B[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [53s][m[35D[3B[2A[1m> :test > Executing test io.github.scarlel96.aura.intelligence.GateTest[m[71D[2B[2A[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 4 tests completed[m[27D[1B[3A[0K
+[1m> Task :test[m[0K
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17[0K
+
+GateTest > scaleBoundsAreInclusiveAndAreNotConverted() [32mPASSED[39m
+
+GateTest > expiryBoundaryAndBadStatusStayUnusable() [32mPASSED[39m
+
+GateTest > absentIsNotZero() [32mPASSED[39m
+
+GateTest > uncheckedTokenIsNotExercise() [32mPASSED[39m
+
+JunitXmlCheckTest > rejectsMissingDirectory() [32mPASSED[39m
+[0K
+[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [53s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 5 tests completed[m[27D[1B[3A[0K
+JunitXmlCheckTest > rejectsCountMismatch() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [54s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 6 tests completed[m[27D[1B[3A[0K
+JunitXmlCheckTest > acceptsMatchingFreshResults() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [54s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 7 tests completed[m[27D[1B[3A[0K
+JunitXmlCheckTest > rejectsCorruptXml() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [54s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 8 tests completed[m[27D[1B[3A[0K
+JunitXmlCheckTest > rejectsHeaderCaseMismatch() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [54s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 9 tests completed[m[27D[1B[3A[0K
+JunitXmlCheckTest > rejectsEmptyMethod() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [54s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 10 tests completed[m[28D[1B[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [55s][m[35D[3B[3A[0K
+JunitXmlCheckTest > rejectsMissingCounters() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [55s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 11 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsMissingClassname() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [55s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 12 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsEmptyFile() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [55s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 13 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsDuplicateSuiteAndTestcase() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [55s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 14 tests completed[m[28D[1B[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [56s][m[35D[3B[3A[0K
+JunitXmlCheckTest > rejectsUnrelatedClassname() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [56s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 15 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsHiddenFailure() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [56s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 16 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsZeroTests() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [56s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 17 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsMissingResultFile() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [56s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 18 tests completed[m[28D[1B[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [57s][m[35D[3B[3A[0K
+JunitXmlCheckTest > rejectsHiddenError() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [57s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 19 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsHiddenSkip() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [57s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 20 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsSuiteFilenameMismatch() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [57s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 21 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsNestedTestcase() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [57s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 22 tests completed[m[28D[1B[3A[0K
+JunitXmlCheckTest > rejectsStaleTimestamp() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [57s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.JunitXmlCheckTes[m[79D[1B[1m> :test > 23 tests completed[m[28D[1B[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [58s][m[35D[3B[3A[0K
+JunitXmlCheckTest > rejectsFutureTimestamp() [32mPASSED[39m[0K
+[0K
+MachineTest > firstStepStartsAtRevisionOneAndDoesNotInferActivity() [32mPASSED[39m
+
+MachineTest > lowPowerKeepsFreshWeatherNumbersWhileRemovingParticles() [32mPASSED[39m
+
+MachineTest > urgentAlertBypassesHoldAndCommitsTheCurrentDesiredSensors() [32mPASSED[39m
+
+MachineTest > freshAlertSurvivesABadPrecipitationSample() [32mPASSED[39m
+
+MachineTest > chargingIsNotLowPowerAndBypassesHold() [32mPASSED[39m
+
+MachineTest > powerHysteresisUsesTheCandidateBand() [32mPASSED[39m
+
+MachineTest > callerScaleIsNotTheDocumentedPercentScale() [32mPASSED[39m
+
+MachineTest > omittedChannelsKeepStateAndUnusableSettingsDoNotWipeIt() [32mPASSED[39m
+[0K
+[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [58s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.MachineTest[m[74D[1B[1m> :test > 32 tests completed[m[28D[1B[3A[0K
+MachineTest > repeatedSamplesAndReturningDesiredDoNotBumpRevision() [32mPASSED[39m[0K
+[0K
+MachineTest > precipitationHysteresisDoesNotTreatAlertAsPrecip() [32mPASSED[39m
+
+MachineTest > immediateAxesDoNotResetTheSensorHold() [32mPASSED[39m
+
+MachineTest > badObservationsAreNotPromotedAndDoNotBecomeZero() [32mPASSED[39m
+
+MachineTest > clockInversionPublishesNoNumbersAndKeepsTheMachineState() [32mPASSED[39m
+
+MachineTest > presentationChangesBumpRevisionWhenAxesStay() [32mPASSED[39m
+
+MachineTest > priorityPrefersCriticalThenPowerThenExerciseThenWeatherThenContext() [32mPASSED[39m
+
+MachineTest > documentedHoldAndSeparateDebounceKeepThePreviousSensorAxis() [32mPASSED[39m
+
+MachineTest > suppliedFreshChannelsStayFreshAndObservationsAreUnchanged() [32mPASSED[39m
+
+PolicyTest > durationsAndScalesAndUnitsMustBeUsable() [32mPASSED[39m
+
+PolicyTest > powerBandMustRise() [32mPASSED[39m
+
+PolicyTest > precipitationBandMustFall() [32mPASSED[39m
+
+PolicyTest > documentedCandidatesRemainConfigurable() [32mPASSED[39m
+
+PolicyTest > rejectedPolicyDoesNotAdvance() [32mPASSED[39m
+
+ProtectedBoundaryTest > revocationRejectsQueuedHigherRevision() [32mPASSED[39m
+
+ProtectedBoundaryTest > finalReadRechecksPermitAndDropsQueuedMessage() [32mPASSED[39m
+
+ProtectedBoundaryTest > orderSaturationFailsClosedWithoutWrapping() [32mPASSED[39m
+
+ProtectedBoundaryTest > historyStaysUnpublishedByDefault() [32mPASSED[39m
+
+ProtectedBoundaryTest > ordinaryErrorWithdrawsOnlyThatStream() [32mPASSED[39m
+
+ProtectedBoundaryTest > unknownMappingRejectsProtectedData() [32mPASSED[39m
+
+ProtectedBoundaryTest > currentCapabilityPublishesOnlyItsScopeAndRequest() [32mPASSED[39m
+
+ProtectedBoundaryTest > staleReplayAfterWithdrawalCannotResurrect() [32mPASSED[39m
+
+ProtectedBoundaryTest > regrantRejectsOldResultAndAcceptsFreshAcquisition() [32mPASSED[39m
+[0K
+[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [58s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.ProtectedBoundar[m[79D[1B[1m> :test > 55 tests completed[m[28D[1B[3A[0K
+ProtectedBoundaryTest > missingInvalidForecastAndTtlStaySeparateFromAuthority() [32mPASSED[39m[0K
+[0K
+ProtectedBoundaryTest > genericRevisionStillAcceptsHigherRevisionOutsideTheBoundary() [32mPASSED[39m
+
+ProtectedBoundaryTest > independentStreamsStayIsolated() [32mPASSED[39m
+
+ProtectedBoundaryTest > unavailableWithdrawsStreamWithoutChangingAuthority() [32mPASSED[39m
+
+ProtectedBoundaryTest > foreignScopeAndRequestCannotPublish() [32mPASSED[39m
+
+ProtectedBoundaryTest > forgedRecordAndMutablePayloadCannotReplaceEnvelope() [32mPASSED[39m
+
+ProtectedBoundaryTest > unprotectedObservationAndOtherScopeStayUntouched() [32mPASSED[39m
+
+Round02Test > freshChargingFalseUsesHysteresisAndDoesNotInventZero() [32mPASSED[39m
+
+Round02Test > olderSampleCannotClearChargingOrRaiseAlert() [32mPASSED[39m
+
+Round02Test > thresholdsOutsideTheConfiguredScaleAreRejected() [32mPASSED[39m
+
+Round02Test > unchangedInputStillRejectsAnOlderSample() [32mPASSED[39m
+
+Round02Test > staleReadingDuringUrgentDoesNotLeaveLowOrPublishANumber() [32mPASSED[39m
+
+Round02Test > extremeInstantAndDurationDoNotEscapeStep() [32mPASSED[39m
+
+Round02Test > scaleEdgesRemainAccepted() [32mPASSED[39m
+
+Round02Test > revisionDoesNotWrapAndStopsAtTheLimit() [32mPASSED[39m
+
+Round02Test > inBandBatteryWithDeniedActivityStaysNormalAndDegraded() [32mPASSED[39m
+
+Round02Test > equalProcessedTimeIsNotInversion() [32mPASSED[39m
+
+Round02Test > hysteresisDebounceUrgentAndLowPowerInteract() [32mPASSED[39m
+
+Round02Test > missingOrInvalidChargingDoesNotClearCharging() [32mPASSED[39m
+
+Round03Test > chargingExceptionDoesNotBypassUnrelatedWeatherOrActivity() [32mPASSED[39m
+
+Round03Test > missingExpiryDenialInversionAndRapidRepeatsStayDistinct() [32mPASSED[39m
+
+Round03Test > olderSampleCannotClearLatestAodAndMotionReduction() [32mPASSED[39m
+
+Round03Test > missingChargingAndLowBatteryDoNotAddAPowerAxis() [32mPASSED[39m
+
+Round03Test > revisionCeilingAppliesProtectionWithoutWrapping() [32mPASSED[39m
+
+Round03Test > sameInstantReplacesSettingsBecauseItIsNotAnOlderObservation() [32mPASSED[39m
+
+Round03Test > urgentAlertDoesNotBypassAnUnrelatedActivityDebounce() [32mPASSED[39m
+
+Round04Test > ceilingProtectionIsDeliveredWhenRevisionStaysAtTheLimit() [32mPASSED[39m
+
+Round04Test > lowPowerGraphicsDoNotWaitForDebounceOrHold() [32mPASSED[39m
+
+Round04Test > freshLowBatteryLimitsDecorationWithoutChangingTheChargingAxis() [32mPASSED[39m
+
+Round04Test > ceilingWithdrawsExpiredAndDeniedPublications() [32mPASSED[39m
+
+Round04Test > anotherAxisDoesNotRestartDebounceOrHold() [32mPASSED[39m
+
+Round05Test > continuousChangesDoNotResetOtherAxisClocks() [32mPASSED[39m
+
+Round05Test > revisionOnlyConsumerMissesSameRevisionProtection() [32mPASSED[39m
+
+Round05Test > sameInstantAndOlderSamplesKeepProtection() [32mPASSED[39m
+
+Round05Test > timeAndPolicyBoundariesStayInsideStep() [32mPASSED[39m
+[0K
+[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [58s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.Round05Test[m[74D[1B[1m> :test > 90 tests completed[m[28D[1B[3A[0K
+Round05Test > compositeConflictsKeepCanonicalPriority() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [58s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.Round05Test[m[74D[1B[1m> :test > 91 tests completed[m[28D[1B[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [59s][m[35D[3B[3A[0K
+Round05Test > longRunKeepsInvariants() [32mPASSED[39m[0K
+[0K
+Round05Test > reorderedIntentCanOverwriteNewerProtection() [32mPASSED[39m
+[0K
+[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [59s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.Round06Test[m[74D[1B[1m> :test > 93 tests completed[m[28D[1B[3A[0K
+Round06Test > permissionStatusStaysDistinctFromTtl() [32mPASSED[39m[0K
+[0K
+Round06Test > nonFiniteAndInvertedBoundsAreRejected() [32mPASSED[39m
+
+Round06Test > abnormalUnitTokensAreRejected() [32mPASSED[39m
+
+Round07Test > newerSourceCanReplaceAnOlderSource() [32mPASSED[39m
+
+Round07Test > sameObservationTimeWithoutRevisionFollowsCallOrder() [32mPASSED[39m
+
+Round07Test > forecastDoesNotReplaceAnAcceptedObservation() [32mPASSED[39m
+
+Round07Test > equalRevisionConflictKeepsTheFirstBattery() [32mPASSED[39m
+
+Round07Test > ceilingDropsOmittedBatteryAfterStoredTtlAndResyncCanReplaceIt() [32mPASSED[39m
+
+Round07Test > deniedBatteryIsNotRedisplayedByAnOlderSample() [32mPASSED[39m
+
+Round07Test > badPolicyKeepsProtectionWithoutPretendingThePolicyIsValid() [32mPASSED[39m
+
+Round07Test > chargingAndLowWaitKeepGraphicsInsideTheCandidateBand() [32mPASSED[39m
+
+Round07Test > olderObservationDoesNotReplaceNewerBattery() [32mPASSED[39m
+
+Round07Test > deliverySequenceKeepsLateReleaseFromClearingNewerProtection() [32mPASSED[39m
+
+Round07Test > futureObservedValueIsRejectedWithoutAProductSkew() [32mPASSED[39m
+
+Round08CloseoutTest > olderSampleDoesNotRepublishANumberWithdrawnByARejectedPolicy() [32mPASSED[39m
+
+Round08CloseoutTest > missingAndFutureRevocationTimesKeepALaterValueReachable() [32mPASSED[39m
+
+Round08CloseoutTest > protectionArrivingBeforeTheSessionOpenerDoesNotClearAndMustBeResent() [32mPASSED[39m
+
+Round08CloseoutTest > lateRevocationDoesNotRestoreOlderPrecipitation() [32mPASSED[39m
+
+Round08CloseoutTest > ceilingNoOpDoesNotLetAnEarlierResyncBypassClockOrder() [32mPASSED[39m
+
+Round08CloseoutTest > lateRevocationDoesNotRestoreOlderAxes() [32mPASSED[39m
+
+Round08CloseoutTest > lateRevocationDoesNotRestoreOlderBattery() [32mPASSED[39m
+
+Round08CloseoutTest > olderReleaseDoesNotClearProtectionRaisedByARejectedPolicy() [32mPASSED[39m
+
+Round08CloseoutTest > higherRevisionCanStillPassAnOlderTimeAfterRevocation() [32mPASSED[39m
+
+Round08Test > ceilingResyncDoesNotBypassValidation() [32mPASSED[39m
+
+Round08Test > ceilingRaiseSurvivesSaturatedUnprotectAndOldSessionRelease() [32mPASSED[39m
+
+Round08Test > duplicateReverseNegativeAndSameTickStayOrdered() [32mPASSED[39m
+
+Round08Test > rejectedPolicyWithdrawsExpiredAndRevokedNumbers() [32mPASSED[39m
+
+Round08Test > denialThenMidpointAndOtherStreamsDoNotRepublish() [32mPASSED[39m
+
+Round08Test > forecastAndOlderAxesDoNotRewriteState() [32mPASSED[39m
+
+SourceScanTest > plantedClockAndNetworkTokensAreDetected() [32mPASSED[39m
+[0K
+[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [59s][m[35D[1B[1m> :test > Executing test io.github.scarlel96.aura.intelligence.SourceScanTest[m[77D[1B[1m> :test > 123 tests completed[m[29D[1B[3A[0K
+SourceScanTest > mainSourcesStayFreeOfPlatformClockAndNetwork() [32mPASSED[39m[0K
+[1B[0K
+[0K
+[3A[1m<[0;32;1m============[0;39;1m-> 94% EXECUTING [1m][m[34D[1B> IDLE[6D[1B[1m> :test > 124 tests completed[m[29D[1B[1A[1m> :test[m[0K[7D[1B[3A[1m<[0;32;1m=============[0;39;1m> 100% EXECUTING [1m][m[35D[2B> IDLE[0K[6D[1B[3A[1m<[0;32;1m=============[0;39;1m> 100% EXECUTING [1m 1s][m[38D[3B[3A[1m<[0;32;1m=============[0;39;1m> 100% EXECUTING [1m 2s][m[38D[3B[3A[1m<[0;32;1m=============[0;39;1m> 100% EXECUTING [1m 3s][m[38D[3B[3A[0K
+[Incubating] Problems report is available at: file:///C:/Users/scarl/AppData/Local/Temp/rv02-entry-baseline-ff0d421/modules/intelligence/build/reports/problems/problems-report.html[0K
+[0K
+[32;1mBUILD SUCCESSFUL[0;39m in 1m 8s
+7 actionable tasks: 4 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
+[0K
+[0K
+[0K
+[3A[1m<[0;1m-------------> 0% WAITING[m[26D[1B> IDLE[6D[1B> IDLE[6D[1B[3A[2K[1B[2K[1B[2K[1B[2K[3AINTELLIGENCE_GRADLE_EXIT:0
