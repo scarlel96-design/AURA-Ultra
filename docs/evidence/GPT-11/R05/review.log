@@ -1,0 +1,19 @@
+PASS prepare_no_apply
+PASS confirm_exact
+PASS mutated_input
+PASS substituted_input
+PASS one_shot
+PASS cancel
+PASS clear
+PASS replacement
+PASS invalid_replacement
+PASS foreign
+PASS forged
+PASS stale_revision
+PASS remote_conflict
+PASS noop_consumed
+PASS ceiling_consumed
+PASS restart
+PASS competing_confirm
+PASS competing_cancel
+REVIEW_RESULT 18 PASS

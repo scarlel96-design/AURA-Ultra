@@ -1,0 +1,24 @@
+MUTANT identity
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.denied(PresetReviewTest.kt:16)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.access$denied(PresetReviewTest.kt:1)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt$main$tests$8.invoke(PresetReviewTest.kt:27)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt$main$tests$8.invoke(PresetReviewTest.kt:27)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.main(PresetReviewTest.kt:39)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.main(PresetReviewTest.kt)
+MUTANT consumption
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.denied(PresetReviewTest.kt:16)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.access$denied(PresetReviewTest.kt:1)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt$main$tests$5.invoke(PresetReviewTest.kt:24)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt$main$tests$5.invoke(PresetReviewTest.kt:24)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.main(PresetReviewTest.kt:39)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.main(PresetReviewTest.kt)
+MUTANT revision
+PASS foreign
+PASS forged
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt$main$tests$12.invoke(PresetReviewTest.kt:31)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt$main$tests$12.invoke(PresetReviewTest.kt:31)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.main(PresetReviewTest.kt:39)
+	at io.github.scarlel96.aura.configuration.PresetReviewTestKt.main(PresetReviewTest.kt)
