@@ -75,3 +75,5 @@
 - GPT-10 R01 10f1ae4: 8 합성 테마·10240 조합, 28 신규 시험, Windows430×2 PASS/Linux host PASS, Bootstrap PENDING; 367 기존 blob 보존. [보고](../evidence/GPT-10/R01/REPORT.md). 다음 CI 확인/R02.
 
 - GPT-10 R02 ffbe719: 40960 합성 증거 키 설계·신규 16 시험 등록, R01 430×3 원본 확인·CI3/3 SUCCESS, 372 기존 blob/mode 동일. [보고](../evidence/GPT-10/R02/REPORT.md). R02 CI 대기, 제품/PR 변경 없음.
+
+- GPT-10 R02 마감: Linux/Windows446×3·신규16 원본 확인, CI3/3 SUCCESS. [마감](../evidence/GPT-10/R02/REPORT-CLOSEOUT.md). 독립 종료/PARTIAL; GPT11 R01 설정 계약 계획.
