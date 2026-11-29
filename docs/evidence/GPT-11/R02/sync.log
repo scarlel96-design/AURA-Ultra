@@ -1,0 +1,24 @@
+PASS initial
+PASS invalid_snapshot
+PASS local_update
+PASS remote_update
+PASS negative_base
+PASS stale_base
+PASS future_base
+PASS same_payload
+PASS remote_duplicate
+PASS local_remote_conflict
+PASS remote_local_conflict
+PASS invalid_input
+PASS invalid_remote
+PASS invalid_without_baseline
+PASS disconnect
+PASS reconnect
+PASS late_disconnect
+PASS foreign_session
+PASS forged_session
+PASS restart
+PASS revision_ceiling
+PASS mutable_input
+PASS competing_updates
+SYNC_RESULT 23 PASS
