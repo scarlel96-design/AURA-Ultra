@@ -20,3 +20,5 @@
 - 2026-11-30 사용자 지시: GPT12 후반 실제 스마트폰·워치 연동 개발·테스트, Codex 로컬 실행 고려. [준비 명세](agent-orders/CODEX-GPT12-DEVICE-PREP.md). 외부 분석 대조: main 앱 watchface만, configuration 미반영, WO0/38, GPT3/12, 출시 NO-GO. 이전 기준 기록 CI3/3 SUCCESS(메타데이터). 실제 착수/기기 변경 없음.
 
 - GPT12 R02: 후보126 exact, Gradle9.3.1/9.6.1 보안권고7 영향범위 확인; [보고](../evidence/GPT-12/R02/REPORT.md), [Codex 지시](agent-orders/CODEX-GPT12-R02-F03.md). 로컬 환경 차단, 실행 미착수. 제품 NO-GO.
+
+- GPT12 R02 독립 검수: Codex9c2eba5 기존387 exact·신규17·guard10 PASS/결함1 검출·CI3/3 SUCCESS. [검수](../evidence/GPT-12/R02/REPORT-INDEPENDENT.md). audit c9e6dea run46316265846 공식 ZIP SHA256/PGP SUCCESS, 실행 없음. R03 격리 후보 빌드; F03 OPEN.
