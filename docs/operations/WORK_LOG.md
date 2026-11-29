@@ -46,15 +46,7 @@
 
 - 사용자 승인(2026-11-28): F03/F04/RV02와 독립 기능 개발 분리, 게이트 유지. GPT-07 R01 WO-23 RetryPlanner 후보 0253347: Kotlin 21 PASS·50,000 산술 대조·3 결함 검출, 원격 blob 일치, 정식 Gradle/JDK17 NOT RUN. [계획 및 증거](GPT-07.md). 제품/main 코드 변경 없음.
 
-- GPT-07 R02 24edfc5: RecoveryEpisode 구현, R01 21+R02 22=43 PASS, 10,000 복구 회차·3/3 결함 검출. R01/main 공통 CI 각 3 SUCCESS. 후보 blob 일치; [계획/증거](GPT-07.md). 정식 통합 NOT RUN; F03/F04/RV02 유지.
-
-- GPT-07 R03 7f2a197: 기상 7개 metric·10개 unit 정규화, 21+22+20=63 PASS, 60,000 환산 비교·3/3 결함 검출. R02/main CI 각 3 SUCCESS. 신규 blob 및 기존 로그 일치. [계획/증거](GPT-07.md). 실제 provider/통합 NOT RUN.
-
-- GPT-07 R04 200ea2f: RainTimeline, 누락/공백/양수 구간·종료 근거 분리. 누적 83 PASS, 10,000 합성 예보·3/3 결함 검출. R03/main 공통 CI 각 3 SUCCESS. 원격 blob 일치; [계획/증거](GPT-07.md). 정식 통합 NOT RUN; 차단 유지.
-
-- GPT-07 R05/R06 942b92b: 캐시 메타데이터 판정·공급원 오류 처리, 신규 22+기존 83=105 PASS, 캐시 300 조합·결함 주입 3/3. 원격 blob 일치, R04/main CI 각 3 SUCCESS. [마감](GPT-07.md) 대기. 실제 저장·정식 통합 NOT RUN.
-
-- GPT-07 R07 최종 후보 942b92b: clean Kotlin 105 PASS·12 source/test blob 및 6 log 원격 일치, 6 CI/8 jobs SUCCESS. [마감/인계](../evidence/GPT-07/R07/REPORT-FINAL.md). 독립 종료/PARTIAL; 다음 GPT-08 격리 준비, 실제 통합 차단 유지.
+- GPT-07 R02~07 상세 이력 및 직전 운영 원본: [보관](../archive/2026-11-29-gpt09-r03/WORK_LOG.md) (기준 caa07c2799615aa55b19851f8f023a57064ac13b). [GPT-07 계획/증거](GPT-07.md), 독립 종료/PARTIAL, 105 PASS·통합 차단 유지.
 
 - GPT-08 R01 96f936d: 공식 공급원 문서 대조, KMA 시각/격자 검사·Open-Meteo hourly decoded 입력/강수 구간. 105+15=120 PASS, 3/3 결함 검출, 기존 blob·로그 일치. [계획](GPT-08.md). 실제 API/JSON/KMA 코드표 및 통합 미검증.
 
@@ -71,3 +63,5 @@
 - RV02 ENTRY 09c0641 원격 증거 검수: 14개 증거 파일만 추가, 7 XML 시험 3 PASS/4 FAIL, 기존 로그 102/124 PASS. [검수](../evidence/MID-AUDIT/RV02-ENTRY-REVIEW.md). Grok 종료, C1~3 OPEN, GPT-09 R02 유지. 재실행·병합 없음.
 
 - GPT-09 R02 8392f55: 수면 세션/단계·누락/가용성 검사, R01 17+R02 18=35 PASS, 11000 합성 구간·3/3 결함 검출. 기존 350 blob 보존, 신규 4 blob exact. [보고](../evidence/GPT-09/R02/REPORT.md). 다음 R03, 통합 NOT RUN.
+
+- GPT-09 R03 2000d9c: 배터리 입력/폰 응답 검사·선형 방전 추정, 58 PASS(신규23), 10000 산술 대조·3/3 결함 검출, 기존 355 blob 보존. [보고](../evidence/GPT-09/R03/REPORT.md). 실제 연결·추정 보정 NOT RUN; 다음 R04.
