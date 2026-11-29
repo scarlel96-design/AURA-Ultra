@@ -1,0 +1,19 @@
+PASS completePagesPreserveIdentity
+PASS emptyIsNotZero
+PASS providerErrorRejectsEntireBatch
+PASS missingOrExtraPageRejected
+PASS wrongPageIndexOrSize
+PASS countsAndLimits
+PASS duplicateAcrossPagesRejected
+PASS sameFieldDifferentTimeAllowed
+PASS wrongGridIssueAndHorizon
+PASS receiptOrderAndFutureIssue
+PASS specialValuesNotReadings
+PASS categoriesNeverInventQuantity
+PASS malformedAndRangeRejected
+PASS underflowCannotBecomeZero
+PASS boundedAndInvalidRequest
+PASS invalidCategoryAndLateInvalidRow
+PASS outputDoesNotRetainInputList
+PASS completePaginationMatrix
+KMA_PAGE_RESULT 18 PASS / 0 FAIL; paginationCases=264
