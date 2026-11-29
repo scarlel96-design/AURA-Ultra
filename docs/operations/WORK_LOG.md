@@ -72,4 +72,4 @@
 
 - CODEX-RV02 718ffdb: 원시 XML 26개·기존 226 식별자 exact·4 단언 FAIL 재현, 595 blob 보존. [검수](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-REVIEW.md). Domain fence 설계 조건부 수용; 소유권 승인 대기.
 
-- CODEX-RV02 R02 6964bd7: 113 PASS Windows/Linux·102 exact·9/9 mutants, 원시 XML 37개 검수. [보고](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R02-REVIEW.md). e718ea6 격리 CI 등록, strict PENDING; R03 승인 대기.
+- CODEX-RV02 R02 6964bd7: 113 PASS Windows/Linux·102 exact·9/9 mutants, 원시 XML 37개 검수. [보고](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R02-REVIEW.md). e718ea6 CI 113/30 PASS; R03 승인 대기.
