@@ -1,0 +1,18 @@
+PASS allFieldsPreserveIdentity
+PASS missingDistinctFromZero
+PASS providerFieldMismatch
+PASS activeTotalNotInterchangeable
+PASS unitMismatch
+PASS periodMismatch
+PASS invalidWindow
+PASS sampleHalfOpenWindow
+PASS sampleRejectsIntervalStart
+PASS intervalExactBounds
+PASS missingDoesNotBypassMetadata
+PASS nonFiniteRejected
+PASS healthConnectHeartRateBounds
+PASS healthServicesHeartRatePositive
+PASS oxygenPercentageBounds
+PASS negativeTotalsRejected
+PASS extremeInstantBoundsNoArithmetic
+HEALTH_INPUT_RESULT 17 PASS / 0 FAIL
