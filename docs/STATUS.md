@@ -13,11 +13,11 @@
 | GPT-09 | 독립 종료 / PARTIAL ([마감](operations/GPT-09.md)) |
 | GPT-10 | 독립 준비 종료 / PARTIAL ([명세](operations/GPT-10.md)) |
 | GPT-11 | 독립 준비 종료 / PARTIAL ([명세](operations/GPT-11.md)) |
-| GPT-12 | R03 서명 기반 격리 후보 실행 / PARTIAL ([명세](operations/GPT-12.md)) |
+| GPT-12 | R03 실제 빌드 검수·KGP 개선 후보 / PARTIAL ([명세](operations/GPT-12.md)) |
 | 정식 WO GO | 0/38 |
 | GPT 묶음 GO | 3/12 (PARTIAL 독립 준비 종료는 GO에 포함하지 않음) |
 | 출시 | NO-GO |
-| 다음 행동 | GPT12 R03 [보고](evidence/GPT-12/R03/REPORT.md): 후보4ac7d9c, 보안 정책·SDK·서명 ZIP 재검증 SUCCESS, [실행46317063681](https://github.com/scarlel96-design/AURA-Ultra/actions/runs/46317063681). 실제 빌드·graph·OSV 원본 검수 후 판정. F03/F04/C01·PR HOLD 유지. 후반 폰/워치·별도 최종 감사 필수. |
+| 다음 행동 | GPT12 R03 [결과](evidence/GPT-12/R03/REPORT-RESULT.md): 16 tasks/8 APK PASS, 원본 ZIP exact, 보안9 ID FAIL. KGP2.4.21·WFF enableKotlin=false [후보 CI](https://github.com/scarlel96-design/AURA-Ultra/actions/runs/46317756475) 검수. F03/F04/C01·PR HOLD. 후반 폰/워치·별도 최종 감사 필수. |
 
 ## 근거 및 이관
 - [GPT-06 전체 종료 보고](evidence/GPT-06/REPORT-FINAL-CLOSURE.md). R01~R06 및 OPS-07 독립 준비 산출물 통합·자동 검증 완료. 결합 후보와 main 코드·시험·자산·CI 102개, 보호 경로 38개 blob 동일. 원본 아카이브 8개 SHA 동일. 활성 8개 문서 500021→24609 B(검증 코드 기준).

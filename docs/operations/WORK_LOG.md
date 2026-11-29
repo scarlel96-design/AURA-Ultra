@@ -24,3 +24,5 @@
 - GPT12 R02 독립 검수: Codex9c2eba5 기존387 exact·신규17·guard10 PASS/결함1 검출·CI3/3 SUCCESS. [검수](../evidence/GPT-12/R02/REPORT-INDEPENDENT.md). audit c9e6dea run46316265846 공식 ZIP SHA256/PGP SUCCESS, 실행 없음. R03 격리 후보 빌드; F03 OPEN.
 
 - GPT12 R03 4ac7d9c: R12 도구5 exact, 기존388 중387 동일/정책 목록1 등록·신규10. 첫 Action SHA 오류 FAIL 보존·수정. 보안정책/SDK/서명 재검증 SUCCESS, 실행 in_progress. [보고](../evidence/GPT-12/R03/REPORT.md). F03 OPEN.
+
+- GPT12 R03 4ac7d9c: 원본 ZIP15332556074 SHA/CRC exact·16 tasks/8 APK PASS·197 coords/9 IDs FAIL. [결과](../evidence/GPT-12/R03/REPORT-RESULT.md). KGP2.4.21·WFF enableKotlin=false scratch e96ea60, run46317756475 failure. F03 OPEN.
