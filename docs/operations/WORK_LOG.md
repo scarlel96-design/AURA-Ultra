@@ -26,3 +26,5 @@
 - GPT12 R03 4ac7d9c: R12 도구5 exact, 기존388 중387 동일/정책 목록1 등록·신규10. 첫 Action SHA 오류 FAIL 보존·수정. 보안정책/SDK/서명 재검증 SUCCESS, 실행 in_progress. [보고](../evidence/GPT-12/R03/REPORT.md). F03 OPEN.
 
 - GPT12 R03 4ac7d9c: 원본 ZIP15332556074 SHA/CRC exact·16 tasks/8 APK PASS·197 coords/9 IDs FAIL. [결과](../evidence/GPT-12/R03/REPORT-RESULT.md). KGP2.4.21·WFF enableKotlin=false scratch e96ea60, run46317756475 failure. F03 OPEN.
+
+- GPT12 R03 e96ea60: 실제16 tasks/8 APK PASS·원본 ZIP15332457590 exact·KGP 권고1 제거/잔여8 FAIL, 리소스24 exact. [개선 검수](../evidence/GPT-12/R03/REPORT-KGP-RESULT.md). R04 잔여7 좌표·신규64 출처; F03 OPEN.
