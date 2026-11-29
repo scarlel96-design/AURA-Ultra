@@ -30,3 +30,5 @@
 - GPT12 R03 e96ea60: 실제16 tasks/8 APK PASS·원본 ZIP15332457590 exact·KGP 권고1 제거/잔여8 FAIL, 리소스24 exact. [개선 검수](../evidence/GPT-12/R03/REPORT-KGP-RESULT.md). R04 잔여7 좌표·신규64 출처; F03 OPEN.
 
 - GPT12 R04 c460b8b: delta64 중61 기존 exact, 공식 compiler2 실바이트 PASS·신규JAR3 HTTP 실패/PGP NOT RUN, 정책9+검사3 PASS. [보고](../evidence/GPT-12/R04/REPORT.md). 잔여8·F03 OPEN, [제약 시험 제안](../evidence/GPT-12/R04/DECISION-NEXT.md).
+
+- GPT12 R05 f51612c: 사용자 계속 지시로 격리 정상 제약 시험, R03 도구8 exact, 기존393 중392 동일, 정책1·신규13. [보고](../evidence/GPT-12/R05/REPORT.md). CI46321072876 success; F03 OPEN.
