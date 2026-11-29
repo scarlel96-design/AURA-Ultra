@@ -1,0 +1,3 @@
+MUTANT scope EXIT 1 FAIL scopeBlocked
+MUTANT expiry EXIT 1 FAIL expiryBoundary
+MUTANT type EXIT 1 FAIL requestedTypeOnly

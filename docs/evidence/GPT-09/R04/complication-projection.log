@@ -1,0 +1,19 @@
+PASS batteryTextAndRange
+PASS forecastDistinct
+PASS scopeBlocked
+PASS metricAllowlist
+PASS metricMismatch
+PASS requestedTypeOnly
+PASS statusClearsEvenWithPayload
+PASS missingIsNotZero
+PASS rangeNotClamped
+PASS kindMismatch
+PASS invalidChronology
+PASS expiryBoundary
+PASS forecastWindowRequired
+PASS forecastWindowBoundaries
+PASS invalidForecastMetadata
+PASS expiryNeverExtended
+PASS extremeInstantSafe
+PASS exhaustivePercentLanguageType
+COMPLICATION_PROJECTION_RESULT 18 PASS / 0 FAIL; exhaustive projections 808
