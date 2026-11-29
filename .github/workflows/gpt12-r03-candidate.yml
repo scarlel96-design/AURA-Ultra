@@ -1,4 +1,4 @@
-name: GPT12 R06 frozen strict trial
+name: GPT12 R06 frozen official and gap evidence
 on:
   push:
     branches: [audit/gpt12-r06-strict]
@@ -40,39 +40,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/aura-r06-frozen"
           gh api "repos/${{ github.repository }}/actions/artifacts/15333169694/zip" > "$RUNNER_TEMP/aura-r06-frozen/r05.zip"
           gh api "repos/${{ github.repository }}/actions/artifacts/15332457590/zip" > "$RUNNER_TEMP/aura-r06-frozen/r03.zip"
-      - name: Verify official distribution before extraction
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          export EVIDENCE="$RUNNER_TEMP/aura-r03-evidence"
-          export SIGNED_INPUT="$RUNNER_TEMP/aura-r03-signed"
-          mkdir -p "$EVIDENCE"
-          python docs/evidence/GPT-12/R03/tools/acquire.py
-      - name: Execute candidate in disposable checkout
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          export EVIDENCE="$RUNNER_TEMP/aura-r03-evidence"
-          export SIGNED_INPUT="$RUNNER_TEMP/aura-r03-signed"
-          export FROZEN_INPUT="$RUNNER_TEMP/aura-r06-frozen"
-          python docs/evidence/GPT-12/R03/tools/run_strict.py
-      - name: Verify changed-only provenance
-        if: always()
+      - name: Verify frozen APKs and missing metadata evidence without Gradle
         shell: bash
         run: |
           set -euo pipefail
           umask 077
           export EVIDENCE="$RUNNER_TEMP/aura-r03-evidence"
           export FROZEN_INPUT="$RUNNER_TEMP/aura-r06-frozen"
-          mkdir -p "$EVIDENCE"
-          python docs/evidence/GPT-12/R03/tools/delta_provenance.py
+          python docs/evidence/GPT-12/R03/tools/verify_r05_official.py
       - name: Preserve candidate evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: gpt12-r06-strict-evidence
+          name: gpt12-r06-official-gap-evidence
           path: ${{ runner.temp }}/aura-r03-evidence/
           if-no-files-found: error
           retention-days: 30
