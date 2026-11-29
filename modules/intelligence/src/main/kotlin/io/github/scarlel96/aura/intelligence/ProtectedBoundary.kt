@@ -222,12 +222,17 @@ class ProtectedBoundary(
         return withdrawn(slot)
     }
 
-    /** Bind a fault to the generation known by the trusted serial caller. */
+    /** Capture the issuance fence when the trusted serial caller observes the fault. */
     fun captureStreamFaultContext(scope: AuthorityScope, request: AuthorityRequest): StreamFaultContext {
         val key = StreamKey(scope, request)
         val view = coordinator.view(scope)
-        val context = IssuedFaultContext(seal, key, view.generation, view.state, view.locked)
-        slots[key]?.faultContext = context
+        val slot = slots[key]
+        val context = IssuedFaultContext(
+            seal, key, view.generation, view.state, view.locked,
+            if (slot != null) coordinator.snapshotAcquisitionFence(scope) else null,
+            slot?.let(::lastIssuedOrder) ?: 0L,
+        )
+        slot?.faultContext = context
         return context
     }
 
@@ -249,9 +254,43 @@ class ProtectedBoundary(
         }
         reconcile(slot, key, view)
         slot.faultContext = null
-        slot.fault = FaultFence(view.generation, coordinator.snapshotAcquisitionFence(key.scope))
-        clearSlot(slot, reason, key, view.generation)
+        return applyStreamFault(slot, issued, reason)
+    }
+
+    private fun applyStreamFault(slot: Slot, fault: IssuedFaultContext, reason: WithdrawalReason): ProtectionDecision {
+        val published = slot.published
+        if (published != null && wasAcquiredAfter(fault, published.capability)) {
+            return reject(ProtectionIssue.STALE_FAULT)
+        }
+        val open = slot.open
+        val pending = slot.pending
+        val keepOpen = open?.takeIf { wasAcquiredAfter(fault, it.capability) }
+        val keepPending = pending?.takeIf { wasAcquiredAfter(fault, it.capability) }
+        val order = maxOf(
+            fault.order,
+            published?.order ?: 0L,
+            open?.takeIf { it !== keepOpen }?.order ?: 0L,
+            pending?.takeIf { it !== keepPending }?.order ?: 0L,
+        )
+        if (slot.fence > order) return reject(ProtectionIssue.STALE_FAULT)
+
+        // The tombstone covers old state only. Keep the newer receipt and its lifecycle intact.
+        slot.fault = FaultFence(fault.generation, fault.fence)
+        slot.open = keepOpen
+        slot.pending = keepPending
+        slot.published = null
+        slot.generation = (keepOpen ?: keepPending)?.generation
+        if (keepPending == null) slot.cursor = null
+        markWithdrawal(slot, reason, fault.key, fault.generation, order)
         return withdrawn(slot)
+    }
+
+    private fun wasAcquiredAfter(
+        context: IssuedFaultContext,
+        capability: AuthorityCoordinator.AcquisitionCapability,
+    ): Boolean {
+        val fence = context.fence ?: return false
+        return coordinator.wasAcquiredAfter(capability, fence, context.key.scope, context.key.request)
     }
 
     /** 카운터만 상한으로 옮긴다. capability를 만들거나 권한을 허가하지 않는다. */
@@ -447,16 +486,20 @@ class ProtectedBoundary(
         return stale
     }
 
+    private fun lastIssuedOrder(slot: Slot): Long =
+        if (slot.orderLocked) slot.nextOrder else slot.nextOrder - 1
+
     private fun clearSlot(slot: Slot, reason: WithdrawalReason, key: StreamKey, generation: Long) {
-        val issued = if (slot.orderLocked) slot.nextOrder else slot.nextOrder - 1
-        if (issued > slot.fence) {
-            slot.fence = issued
-        }
         slot.open = null
         slot.pending = null
         slot.published = null
         slot.generation = null
         slot.cursor = null
+        markWithdrawal(slot, reason, key, generation, lastIssuedOrder(slot))
+    }
+
+    private fun markWithdrawal(slot: Slot, reason: WithdrawalReason, key: StreamKey, generation: Long, order: Long) {
+        slot.fence = maxOf(slot.fence, order)
         slot.withdrawal = StreamWithdrawal(key.scope, key.request, slot.fence, reason, generation)
     }
 
@@ -476,6 +519,8 @@ class ProtectedBoundary(
         val generation: Long,
         val state: AuthorityState,
         val locked: Boolean,
+        val fence: AuthorityCoordinator.AcquisitionFence?,
+        val order: Long,
     ) : StreamFaultContext
 
     private class FaultFence(val generation: Long, val fence: AuthorityCoordinator.AcquisitionFence?)
