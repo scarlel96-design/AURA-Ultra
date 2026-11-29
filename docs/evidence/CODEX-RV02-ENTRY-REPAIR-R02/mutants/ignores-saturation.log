@@ -1,0 +1,67 @@
+COMMAND: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-mutants\gradlew.bat -p C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-mutants\modules\domain test --offline --no-daemon --no-build-cache --tests io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :compileKotlin
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+> Task :compileTestKotlin UP-TO-DATE
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test FAILED
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17
+
+AuthorityAcquisitionFenceTest > aFenceFromAnotherScopeCannotBlessAnAuthenticCapability() PASSED
+
+AuthorityAcquisitionFenceTest > twoRequestsShareScopeOrderButCannotBeRetagged() PASSED
+
+AuthorityAcquisitionFenceTest > lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt() FAILED
+    org.opentest4j.AssertionFailedError: Expected value to be false.
+        at app//org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+        at app//org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+        at app//kotlin.test.junit5.JUnit5Asserter.fail(JUnitSupport.kt:56)
+        at app//kotlin.test.Asserter.assertTrue(Assertions.kt:1545)
+        at app//kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+        at app//kotlin.test.Asserter.assertTrue(Assertions.kt:1555)
+        at app//kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertFalse(Assertions.kt:68)
+        at app//kotlin.test.AssertionsKt.assertFalse(Unknown Source)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertFalse$default(Assertions.kt:66)
+        at app//kotlin.test.AssertionsKt.assertFalse$default(Unknown Source)
+        at app//io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest.lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt(AuthorityAcquisitionFenceTest.kt:194)
+
+AuthorityAcquisitionFenceTest > rejectsForgedCapabilityAndFenceWithoutExposingFenceValues() PASSED
+
+AuthorityAcquisitionFenceTest > firstIssueIsAfterAnEmptyFence() PASSED
+
+AuthorityAcquisitionFenceTest > missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords() PASSED
+
+AuthorityAcquisitionFenceTest > comparesBeforeEqualAndAfterByIssuanceOrder() PASSED
+
+AuthorityAcquisitionFenceTest > regrantRejectsTheOldFenceWithoutResettingTheCounter() PASSED
+
+AuthorityAcquisitionFenceTest > repeatedReadsPreserveScopeTicketsPermissionsAndNextId() PASSED
+
+AuthorityAcquisitionFenceTest > exhaustedCounterDoesNotResetOnRegrant() PASSED
+
+AuthorityAcquisitionFenceTest > aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken() PASSED
+
+11 tests completed, 1 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r02-mutants/modules/domain/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 26s
+4 actionable tasks: 3 executed, 1 up-to-date
+
+GRADLE_EXIT:1

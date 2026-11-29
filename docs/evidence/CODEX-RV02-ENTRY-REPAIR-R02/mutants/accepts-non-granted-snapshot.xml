@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" tests="11" skipped="0" failures="2" errors="0" timestamp="2026-11-29T07:58:30.712Z" hostname="서브컴퓨터" time="0.118">
+  <properties/>
+  <testcase name="aFenceFromAnotherScopeCannotBlessAnAuthenticCapability()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.047"/>
+  <testcase name="twoRequestsShareScopeOrderButCannotBeRetagged()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.003"/>
+  <testcase name="rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.002"/>
+  <testcase name="firstIssueIsAfterAnEmptyFence()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.01">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;io.github.scarlel96.aura.domain.AuthorityCoordinator$IssuedAcquisitionFence@39ac0c0a&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;io.github.scarlel96.aura.domain.AuthorityCoordinator$IssuedAcquisitionFence@39ac0c0a&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest.missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords(AuthorityAcquisitionFenceTest.kt:173)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="comparesBeforeEqualAndAfterByIssuanceOrder()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="regrantRejectsTheOldFenceWithoutResettingTheCounter()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;io.github.scarlel96.aura.domain.AuthorityCoordinator$IssuedAcquisitionFence@2c78d320&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;io.github.scarlel96.aura.domain.AuthorityCoordinator$IssuedAcquisitionFence@2c78d320&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest.regrantRejectsTheOldFenceWithoutResettingTheCounter(AuthorityAcquisitionFenceTest.kt:148)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="repeatedReadsPreserveScopeTicketsPermissionsAndNextId()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="exhaustedCounterDoesNotResetOnRegrant()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

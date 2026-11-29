@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" tests="11" skipped="0" failures="3" errors="0" timestamp="2026-11-29T07:57:21.513Z" hostname="서브컴퓨터" time="0.111">
+  <properties/>
+  <testcase name="aFenceFromAnotherScopeCannotBlessAnAuthenticCapability()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.051">
+    <failure message="org.opentest4j.AssertionFailedError: Expected value to be false." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected value to be false.
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+	at kotlin.test.junit5.JUnit5Asserter.fail(JUnitSupport.kt:56)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1545)
+	at kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1555)
+	at kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertFalse(Assertions.kt:68)
+	at kotlin.test.AssertionsKt.assertFalse(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertFalse$default(Assertions.kt:66)
+	at kotlin.test.AssertionsKt.assertFalse$default(Unknown Source)
+	at io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest.aFenceFromAnotherScopeCannotBlessAnAuthenticCapability(AuthorityAcquisitionFenceTest.kt:92)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="twoRequestsShareScopeOrderButCannotBeRetagged()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.003"/>
+  <testcase name="rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.003"/>
+  <testcase name="firstIssueIsAfterAnEmptyFence()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="comparesBeforeEqualAndAfterByIssuanceOrder()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.001"/>
+  <testcase name="regrantRejectsTheOldFenceWithoutResettingTheCounter()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: Expected value to be false." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected value to be false.
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+	at kotlin.test.junit5.JUnit5Asserter.fail(JUnitSupport.kt:56)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1545)
+	at kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1555)
+	at kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertFalse(Assertions.kt:68)
+	at kotlin.test.AssertionsKt.assertFalse(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertFalse$default(Assertions.kt:66)
+	at kotlin.test.AssertionsKt.assertFalse$default(Unknown Source)
+	at io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest.regrantRejectsTheOldFenceWithoutResettingTheCounter(AuthorityAcquisitionFenceTest.kt:156)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="repeatedReadsPreserveScopeTicketsPermissionsAndNextId()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.0"/>
+  <testcase name="exhaustedCounterDoesNotResetOnRegrant()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.0"/>
+  <testcase name="aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken()" classname="io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: Expected value to be false." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected value to be false.
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+	at kotlin.test.junit5.JUnit5Asserter.fail(JUnitSupport.kt:56)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1545)
+	at kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1555)
+	at kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertFalse(Assertions.kt:68)
+	at kotlin.test.AssertionsKt.assertFalse(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertFalse$default(Assertions.kt:66)
+	at kotlin.test.AssertionsKt.assertFalse$default(Unknown Source)
+	at io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest.aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken(AuthorityAcquisitionFenceTest.kt:110)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

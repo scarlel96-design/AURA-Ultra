@@ -1,0 +1,51 @@
+CODEX-RV02-ENTRY-REPAIR R02 / Windows JDK 17 / Gradle 9.3.1
+BRANCH: codex/rv02-domain-fence
+CHANGED API: snapshotAcquisitionFence and wasAcquiredAfter (read-only issuance boundary)
+MODIFIED_FILE: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\modules\domain\src\main\kotlin\io\github\scarlel96\aura\domain\Authority.kt
+DIFF_FILE: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R02\authority-fence.diff
+VERIFICATION: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R02\VERIFICATION.txt
+ROLLBACK: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R02\ROLLBACK.sh
+BASELINE SOURCE: 558e18804d08ebd4d79be620962c256e0af07f96 Authority.kt sha256=caba64e157efa9b2a15a08fc85b8883a4bc00a4739be5d2f19bfb788026c166b
+MODIFIED SOURCE: ca37da5072e288bbc738bc8fecf07b6193949afc Authority.kt sha256=15f2b6d31143c6a18e946b6bfdfd553e9dcf487360428110145569ad107c5908
+DIFF sha256=231b1593c2484bd3b8ea4d2ae3f817f23e73c4007b3b512b3748aa808bdb3f6e
+
+BASELINE
+INPUT: 558e18804d08ebd4d79be620962c256e0af07f96
+COMMAND: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-baseline\gradlew.bat -p C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-baseline\modules\domain clean test --offline --no-daemon --no-build-cache
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17
+BUILD SUCCESSFUL in 47s
+GRADLE_EXIT:0
+JUnit: 102 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+
+MODIFIED
+INPUT: ca37da5072e288bbc738bc8fecf07b6193949afc
+COMMAND: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\gradlew.bat -p C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\modules\domain clean test --offline --no-daemon --no-build-cache
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17
+BUILD SUCCESSFUL in 37s
+GRADLE_EXIT:0
+JUnit: 113 PASS / 0 FAIL / 0 ERROR / 0 SKIP; original 102 exact; new 11 exact
+
+ROLLBACK
+INPUT: ca37da5072e288bbc738bc8fecf07b6193949afc in separate worktree
+COMMAND: sh.exe C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R02\ROLLBACK.sh C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-rollback
+      0 [main] sh (57072) C:\Program Files\Git\usr\bin\sh.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+SHELL_EXIT:-1073741502
+COMMAND: git -C C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-rollback apply --check --reverse --index C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R02\authority-fence.diff
+GIT_APPLY_CHECK_EXIT:0
+COMMAND: git -C C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-rollback apply --reverse --index C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R02\authority-fence.diff
+GIT_APPLY_EXIT:0
+ROLLBACK_TREE_EXACT 0ec7630a1ea0a078c84611daec9544fc0fdd17d5
+COMMAND: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-rollback\gradlew.bat -p C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-rollback\modules\domain clean test --offline --no-daemon --no-build-cache
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17
+BUILD SUCCESSFUL in 39s
+GRADLE_EXIT:0
+COMMAND: python C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-domain-fence\tools\check_domain_results.py C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-validation\r02-rollback\modules\domain\build\test-results\test --profile rv01
+DOMAIN_RESULT 102 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+CHECKER_EXIT:0
+JUnit: restored 102 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+
+ROLLBACK: native Git reverse apply ran after POSIX shell startup failed.
+ROLLBACK_TREE_EXACT 0ec7630a1ea0a078c84611daec9544fc0fdd17d5
+MUTATION_GATE: 9/9 killed; source restored
+GROK_BEFORE_AFTER_EXACT: 9 paths, SHA-256 and status unchanged
+LINUX: NOT RUN; WSL access denied.

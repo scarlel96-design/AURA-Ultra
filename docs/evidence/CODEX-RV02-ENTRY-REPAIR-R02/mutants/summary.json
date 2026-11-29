@@ -1,0 +1,142 @@
+{
+  "source_sha": "ca37da5072e288bbc738bc8fecf07b6193949afc",
+  "mutations": [
+    {
+      "mutant": "equal-is-newer",
+      "expected": [
+        "comparesBeforeEqualAndAfterByIssuanceOrder()"
+      ],
+      "failed": [
+        "comparesBeforeEqualAndAfterByIssuanceOrder()",
+        "lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()",
+        "repeatedReadsPreserveScopeTicketsPermissionsAndNextId()",
+        "twoRequestsShareScopeOrderButCannotBeRetagged()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "bdbbef4ce70608b8c4391d9831d70c7f3a938e6992c298a02d7f1e296820ed4f",
+      "junit_sha256": "b8eece68ed924e9061910d2ff84f65f96a451f4f8808ef11fd02476ee6523ee4"
+    },
+    {
+      "mutant": "uses-next-id",
+      "expected": [
+        "firstIssueIsAfterAnEmptyFence()"
+      ],
+      "failed": [
+        "aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken()",
+        "aFenceFromAnotherScopeCannotBlessAnAuthenticCapability()",
+        "comparesBeforeEqualAndAfterByIssuanceOrder()",
+        "exhaustedCounterDoesNotResetOnRegrant()",
+        "firstIssueIsAfterAnEmptyFence()",
+        "lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()",
+        "missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()",
+        "regrantRejectsTheOldFenceWithoutResettingTheCounter()",
+        "rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()",
+        "repeatedReadsPreserveScopeTicketsPermissionsAndNextId()",
+        "twoRequestsShareScopeOrderButCannotBeRetagged()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "1442254b2a18e1b3a3113feaf7322f5909ab7058d50837c8a29b47c798869a92",
+      "junit_sha256": "4ee9ec86d6f95b29f247f0dab4ece8c476cbc3628e64abd8f7b6c971c40c549f"
+    },
+    {
+      "mutant": "ignores-saturation",
+      "expected": [
+        "lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()"
+      ],
+      "failed": [
+        "lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "8027da40566a844c949ae5fa26d648bd217c1b2992607af38cafad4fb41d7d2a",
+      "junit_sha256": "7d53529f6845fb62d62250e6059edbe75568477a2ab57ad152f16122235f9fa4"
+    },
+    {
+      "mutant": "drops-fence-context",
+      "expected": [
+        "aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken()",
+        "aFenceFromAnotherScopeCannotBlessAnAuthenticCapability()",
+        "regrantRejectsTheOldFenceWithoutResettingTheCounter()"
+      ],
+      "failed": [
+        "aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken()",
+        "aFenceFromAnotherScopeCannotBlessAnAuthenticCapability()",
+        "regrantRejectsTheOldFenceWithoutResettingTheCounter()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "ffe9b9ab6d7413d85139a352a2e15fa60c4482022203f954410c9de82cf781cb",
+      "junit_sha256": "8b470500345f9702da2d8d183ad1493f0942be245c405dd1573c49421642a70a"
+    },
+    {
+      "mutant": "bypasses-permits",
+      "expected": [
+        "rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()",
+        "twoRequestsShareScopeOrderButCannotBeRetagged()"
+      ],
+      "failed": [
+        "aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken()",
+        "aFenceFromAnotherScopeCannotBlessAnAuthenticCapability()",
+        "rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()",
+        "twoRequestsShareScopeOrderButCannotBeRetagged()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "2c08884f9f8c6c97016cd9c45f04b483d1d4af80fc269d78cea7140732b61678",
+      "junit_sha256": "29a5ff95cb97b255a77c105dfbf22434a24e1296c6a1684b7546a19563f2d480"
+    },
+    {
+      "mutant": "accepts-forged-fence",
+      "expected": [
+        "rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()"
+      ],
+      "failed": [
+        "rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "03c28ec233df9c5ed956b33aa7a647ab47a20fd6cca86398fb9b0fe3a8ff7f80",
+      "junit_sha256": "4e96df44c82c090ca5697c847a669d001f29f9d9cb8c46e5e718b6eb64211ac4"
+    },
+    {
+      "mutant": "accepts-non-granted-snapshot",
+      "expected": [
+        "missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()"
+      ],
+      "failed": [
+        "missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()",
+        "regrantRejectsTheOldFenceWithoutResettingTheCounter()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "9886f3c596603bd5d667a9d49cff4cfa7f666ba46162c6d0979d667932588936",
+      "junit_sha256": "b44cfbae904332b7de4d8ec793ebff306c2ac3dc6c7db4cee7361aef6823b715"
+    },
+    {
+      "mutant": "consumes-acquisition-id",
+      "expected": [
+        "repeatedReadsPreserveScopeTicketsPermissionsAndNextId()"
+      ],
+      "failed": [
+        "comparesBeforeEqualAndAfterByIssuanceOrder()",
+        "exhaustedCounterDoesNotResetOnRegrant()",
+        "firstIssueIsAfterAnEmptyFence()",
+        "lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()",
+        "regrantRejectsTheOldFenceWithoutResettingTheCounter()",
+        "repeatedReadsPreserveScopeTicketsPermissionsAndNextId()",
+        "twoRequestsShareScopeOrderButCannotBeRetagged()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "989391ba96854765cc707bd20cffe0556870d85b5bc746c97614c23bcd4e9720",
+      "junit_sha256": "8fdf1a9f5b87f34982307abd1c464116dfa256a102a81cac1ca3ce8c6a04012c"
+    },
+    {
+      "mutant": "creates-missing-record",
+      "expected": [
+        "missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()"
+      ],
+      "failed": [
+        "missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()"
+      ],
+      "gradle_exit": 1,
+      "mutant_sha256": "0b9d69b6ea9acc6962d34feebdd1f2a3c8cb9ef044754ffe46e74cf3e8236869",
+      "junit_sha256": "3547c43d5d5ee6773ebd3d63b1e5a858b2209c2fa896b4f64220aa5278a866db"
+    }
+  ],
+  "restored_source_sha256": "ef2587f3a20d538412279f365b26fddf5e0c3362b4573da1b8dfea108eab6c0f"
+}

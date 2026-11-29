@@ -1,0 +1,391 @@
+diff --git a/modules/domain/docs/INTERFACE_CONTRACT.md b/modules/domain/docs/INTERFACE_CONTRACT.md
+index fddffd8a2d60fb4ec2017f45bcbed96ed4b33e48..2e10a72094324b5400235d69d35d29938bd95139 100644
+--- a/modules/domain/docs/INTERFACE_CONTRACT.md
++++ b/modules/domain/docs/INTERFACE_CONTRACT.md
+@@ -101,6 +101,12 @@ scope는 `authority`, `principal`, `category` 불투명 토큰이다. `SourceId`
+ 
+ 재시작은 새 coordinator다. 이전 coordinator는 호출자가 버리기 전까지 남아 있다. 세션 문자열을 재시작마다 새로 고르는 일은 어댑터의 책임이다.
+ 
++발급 경계는 데이터 장애 등 호출자가 직렬화한 사건 이전의 획득을 구분한다. `snapshotAcquisitionFence(scope)`는 현재 `GRANTED`이고 잠기지 않은 scope에서만 불투명 `AcquisitionFence`를 돌려준다. 권한 레코드가 없거나 권한이 `UNKNOWN` 또는 `DENIED`이면 `null`이다. `null`은 사용 허가가 아니다.
++
++`wasAcquiredAfter(capability, fence, scope, request)`는 현재 `permits`를 충족한 capability만 비교한다. 경계는 발급자 인스턴스, session, scope, generation과 비공개 발급 표식에 묶인다. 마지막 발급과 같거나 더 이른 획득은 거절한다. 다른 scope, 이전 generation, 외부 발급자와 위조 타입을 거절한다. 한 scope의 두 요청은 같은 발급 순서를 쓰지만, capability의 실제 요청은 일치해야 한다.
++
++두 연산은 레코드, 티켓, 카운터 및 권한을 바꾸지 않는다. 첫 발급 전 내부 경계는 0이다. 가장 큰 번호를 발급한 뒤에는 그 번호가 경계다. 가장 큰 번호의 capability는 기존 잠금 전까지 유효하지만, 그 번호와 같은 경계 뒤에 발급된 것으로 인정하지 않는다. 기존 획득 카운터는 generation이 바뀌어도 재설정하지 않는다.
++
+ 이 타입은 SDK 권한, 동시성, 저장, 소비자 화면 삭제를 증명하지 않는다. 같은 프로세스의 리플렉션을 막지 않는다. `openNearCeiling`은 모듈 내부에서 카운터만 옮기며 `GRANTED`를 만들지 않는다.
+ 
+ ## 이 계약에 없는 것
+diff --git a/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt b/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt
+index 2a5918dd202f387893b22d58765fa74dac3b0a54..61df20ff389d67d02cd29a02b1b942ceadc8b311 100644
+--- a/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt
++++ b/modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt
+@@ -252,6 +252,45 @@ class AuthorityCoordinator private constructor(
+         )
+     }
+ 
++    /** 현재 scope에 이미 발급한 획득의 경계를 기록한다. 상태를 바꾸지 않는다. */
++    fun snapshotAcquisitionFence(scope: AuthorityScope): AcquisitionFence? {
++        val record = records[scope] ?: return null
++        if (record.locked || record.state != AuthorityState.GRANTED) {
++            return null
++        }
++        val lastAcquisition = if (record.acquisitionsExhausted) Long.MAX_VALUE else record.nextAcquisition - 1
++        return IssuedAcquisitionFence(
++            seal,
++            record.issuance,
++            session.token,
++            scope,
++            record.generation,
++            lastAcquisition,
++        )
++    }
++
++    /** 현재 권한과 요청을 확인한다. 발급 경계 바로 뒤의 획득부터 인정한다. */
++    fun wasAcquiredAfter(
++        capability: AcquisitionCapability,
++        fence: AcquisitionFence,
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++    ): Boolean {
++        val issuedFence = fence as? IssuedAcquisitionFence ?: return false
++        val record = records[scope] ?: return false
++        if (!permits(capability, scope, request)) {
++            return false
++        }
++        return issuedFence.admits(
++            seal,
++            record.issuance,
++            session.token,
++            scope,
++            record.generation,
++            capability.acquisitionId,
++        )
++    }
++
+     private fun apply(record: ScopeRecord, result: TrustedCheckResult): Boolean {
+         when (result) {
+             TrustedCheckResult.FAILED -> {
+@@ -352,6 +391,34 @@ class AuthorityCoordinator private constructor(
+         val acquisitionId: Long
+     }
+ 
++    /** 발급 경계의 값이나 발급 표식을 노출하지 않는 불투명 타입이다. */
++    interface AcquisitionFence
++
++    private class IssuedAcquisitionFence(
++        private val seal: Any,
++        private val issuance: Issuance,
++        private val sessionToken: String,
++        private val scope: AuthorityScope,
++        private val generation: Long,
++        private val lastAcquisition: Long,
++    ) : AcquisitionFence {
++        fun admits(
++            seal: Any,
++            issuance: Issuance,
++            sessionToken: String,
++            scope: AuthorityScope,
++            generation: Long,
++            acquisitionId: Long,
++        ): Boolean {
++            return this.seal === seal &&
++                this.issuance === issuance &&
++                this.sessionToken == sessionToken &&
++                this.scope == scope &&
++                this.generation == generation &&
++                acquisitionId > lastAcquisition
++        }
++    }
++
+     private class IssuedCapability(
+         private val issuance: Issuance,
+         override val scope: AuthorityScope,
+diff --git a/modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/AuthorityAcquisitionFenceTest.kt b/modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/AuthorityAcquisitionFenceTest.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..101499c51cc28ee7a61bad37cdd3e980af2da2ec
+--- /dev/null
++++ b/modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/AuthorityAcquisitionFenceTest.kt
+@@ -0,0 +1,283 @@
++package io.github.scarlel96.aura.domain
++
++import java.lang.reflect.Modifier
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertFalse
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
++import kotlin.test.assertTrue
++
++class AuthorityAcquisitionFenceTest {
++    @Test
++    fun firstIssueIsAfterAnEmptyFence() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        val empty = fence(coordinator)
++        val first = acquire(coordinator)
++        assertEquals(1L, first.acquisitionId)
++        assertTrue(after(coordinator, first, empty))
++    }
++
++    @Test
++    fun comparesBeforeEqualAndAfterByIssuanceOrder() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        val earlier = acquire(coordinator)
++        val equal = acquire(coordinator)
++        val edge = fence(coordinator)
++        assertFalse(after(coordinator, earlier, edge))
++        assertFalse(after(coordinator, equal, edge))
++        val later = acquire(coordinator)
++        assertEquals(3L, later.acquisitionId)
++        assertTrue(after(coordinator, later, edge))
++        assertFalse(after(coordinator, later, fence(coordinator)))
++    }
++
++    @Test
++    fun repeatedReadsPreserveScopeTicketsPermissionsAndNextId() {
++        val coordinator = coordinator()
++        val consumed = grant(coordinator, health)
++        val marker = fence(coordinator)
++        val first = acquire(coordinator)
++        val sameView = coordinator.view(health)
++        repeat(3) {
++            assertTrue(after(coordinator, first, marker))
++            assertFalse(after(coordinator, first, fence(coordinator)))
++        }
++        assertEquals(AuthorityOutcome.UNCHANGED, coordinator.complete(consumed, TrustedCheckResult.GRANTED).outcome)
++        val pending = assertNotNull(coordinator.issueCheck(health).value)
++        repeat(3) {
++            assertTrue(after(coordinator, first, marker))
++            assertTrue(coordinator.permits(first, health, pulse))
++            assertNotNull(coordinator.snapshotAcquisitionFence(health))
++        }
++        val view = coordinator.view(health)
++        assertEquals(sameView.scope, view.scope)
++        assertEquals(sameView.state, view.state)
++        assertEquals(sameView.generation, view.generation)
++        assertEquals(sameView.locked, view.locked)
++        assertEquals(2L, pending.number)
++        assertEquals(AuthorityOutcome.ACCEPTED, coordinator.complete(pending, TrustedCheckResult.GRANTED).outcome)
++        assertTrue(after(coordinator, first, marker))
++        assertEquals(3L, assertNotNull(coordinator.issueCheck(health).value).number)
++        assertEquals(2L, acquire(coordinator).acquisitionId)
++    }
++
++    @Test
++    fun twoRequestsShareScopeOrderButCannotBeRetagged() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        val first = acquire(coordinator)
++        val marker = fence(coordinator)
++        val second = acquire(coordinator, request = gait)
++        assertEquals(first.acquisitionId + 1, second.acquisitionId)
++        assertFalse(after(coordinator, first, marker))
++        assertTrue(after(coordinator, second, marker, request = gait))
++        assertFalse(after(coordinator, second, marker, request = pulse))
++    }
++
++    @Test
++    fun aFenceFromAnotherScopeCannotBlessAnAuthenticCapability() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        grant(coordinator, steps)
++        val healthFence = fence(coordinator)
++        val stepsFence = fence(coordinator, steps)
++        val localHealth = acquire(coordinator)
++        val localSteps = acquire(coordinator, steps)
++        assertEquals(localHealth.acquisitionId, localSteps.acquisitionId)
++        assertTrue(after(coordinator, localHealth, healthFence))
++        assertTrue(after(coordinator, localSteps, stepsFence, steps))
++        assertFalse(after(coordinator, localHealth, stepsFence))
++        assertFalse(after(coordinator, localSteps, healthFence, steps))
++        assertFalse(after(coordinator, localSteps, healthFence))
++    }
++
++    @Test
++    fun aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken() {
++        val coordinator = coordinator()
++        val foreign = coordinator()
++        grant(coordinator, health)
++        grant(foreign, health)
++        val marker = fence(coordinator)
++        val foreignFence = fence(foreign)
++        val localCapability = acquire(coordinator)
++        val foreignCapability = acquire(foreign)
++        assertEquals(localCapability.acquisitionId, foreignCapability.acquisitionId)
++        assertEquals(localCapability.generation, foreignCapability.generation)
++        assertTrue(after(coordinator, localCapability, marker))
++        assertFalse(after(coordinator, localCapability, foreignFence))
++        assertFalse(after(coordinator, foreignCapability, marker))
++        assertFalse(after(coordinator, foreignCapability, foreignFence))
++    }
++
++    @Test
++    fun rejectsForgedCapabilityAndFenceWithoutExposingFenceValues() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        val marker = fence(coordinator)
++        val real = acquire(coordinator)
++        val counterfeitCapability = object : AuthorityCoordinator.AcquisitionCapability {
++            override val scope = real.scope
++            override val generation = real.generation
++            override val request = real.request
++            override val acquisitionId = real.acquisitionId
++        }
++        val counterfeitFence = object : AuthorityCoordinator.AcquisitionFence {}
++        assertTrue(after(coordinator, real, marker))
++        assertFalse(after(coordinator, counterfeitCapability, marker))
++        assertFalse(after(coordinator, real, counterfeitFence))
++        val api = AuthorityCoordinator.AcquisitionFence::class.java
++        assertTrue(api.isInterface)
++        assertTrue(api.declaredConstructors.isEmpty())
++        assertTrue(api.declaredMethods.isEmpty())
++        assertTrue(Modifier.isPrivate(marker.javaClass.modifiers))
++        assertTrue(marker.javaClass.declaredFields.all { Modifier.isPrivate(it.modifiers) && Modifier.isFinal(it.modifiers) })
++        assertTrue(marker.javaClass.declaredMethods.none { it.name == "copy" })
++    }
++
++    @Test
++    fun regrantRejectsTheOldFenceWithoutResettingTheCounter() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        val oldFence = fence(coordinator)
++        val original = acquire(coordinator)
++        assertTrue(after(coordinator, original, oldFence))
++        assertEquals(AuthorityOutcome.ACCEPTED, coordinator.invalidate(health).outcome)
++        assertNull(coordinator.snapshotAcquisitionFence(health))
++        assertFalse(after(coordinator, original, oldFence))
++        grant(coordinator, health)
++        val currentFence = fence(coordinator)
++        val fresh = acquire(coordinator)
++        assertEquals(2L, fresh.acquisitionId)
++        assertTrue(fresh.generation > original.generation)
++        assertTrue(after(coordinator, fresh, currentFence))
++        assertFalse(after(coordinator, fresh, oldFence))
++        assertFalse(after(coordinator, original, currentFence))
++    }
++
++    @Test
++    fun missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        val marker = fence(coordinator)
++        val issued = acquire(coordinator)
++        assertEquals(1, records(coordinator).size)
++        assertNull(coordinator.snapshotAcquisitionFence(steps))
++        assertFalse(after(coordinator, issued, marker, steps))
++        assertEquals(1, records(coordinator).size)
++        val check = assertNotNull(coordinator.issueCheck(steps).value)
++        assertEquals(1L, check.number)
++        assertEquals(AuthorityState.UNKNOWN, coordinator.view(steps).state)
++        assertNull(coordinator.snapshotAcquisitionFence(steps))
++        assertEquals(AuthorityOutcome.ACCEPTED, coordinator.complete(check, TrustedCheckResult.DENIED).outcome)
++        assertEquals(AuthorityState.DENIED, coordinator.view(steps).state)
++        assertNull(coordinator.snapshotAcquisitionFence(steps))
++        assertFalse(after(coordinator, issued, marker, steps))
++        assertTrue(after(coordinator, issued, marker))
++    }
++
++    @Test
++    fun lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        grant(coordinator, steps)
++        val otherFence = fence(coordinator, steps)
++        seedAcquisitionCounterAtLastId(coordinator)
++        val before = fence(coordinator)
++        val last = acquire(coordinator)
++        assertEquals(Long.MAX_VALUE, last.acquisitionId)
++        val atMax = fence(coordinator)
++        assertTrue(coordinator.permits(last, health, pulse))
++        assertTrue(after(coordinator, last, before))
++        assertFalse(after(coordinator, last, atMax))
++        assertFalse(after(coordinator, last, fence(coordinator)))
++        assertFalse(coordinator.view(health).locked)
++        val generation = coordinator.view(health).generation
++        assertEquals(AuthorityIssue.LOCKED, coordinator.acquire(health, pulse).issue)
++        assertTrue(coordinator.view(health).locked)
++        assertEquals(generation, coordinator.view(health).generation)
++        assertEquals(AuthorityState.UNKNOWN, coordinator.view(health).state)
++        assertNull(coordinator.snapshotAcquisitionFence(health))
++        assertFalse(after(coordinator, last, before))
++        assertEquals(AuthorityIssue.NOT_GRANTED, coordinator.acquire(health, pulse).issue)
++        assertTrue(after(coordinator, acquire(coordinator, steps), otherFence, steps))
++    }
++
++    @Test
++    fun exhaustedCounterDoesNotResetOnRegrant() {
++        val coordinator = coordinator()
++        grant(coordinator, health)
++        seedAcquisitionCounterAtLastId(coordinator)
++        val oldFence = fence(coordinator)
++        val last = acquire(coordinator)
++        assertTrue(after(coordinator, last, oldFence))
++        coordinator.invalidate(health)
++        grant(coordinator, health)
++        val currentFence = fence(coordinator)
++        assertFalse(after(coordinator, last, currentFence))
++        assertFalse(coordinator.view(health).locked)
++        assertEquals(AuthorityIssue.LOCKED, coordinator.acquire(health, pulse).issue)
++        assertTrue(coordinator.view(health).locked)
++        assertNull(coordinator.snapshotAcquisitionFence(health))
++    }
++
++    private val health = scope("health")
++    private val steps = scope("steps")
++    private val pulse = request("pulse")
++    private val gait = request("gait")
++
++    private fun coordinator(): AuthorityCoordinator =
++        AuthorityCoordinator.open((AuthoritySession.parse("fence-session") as DomainParse.Accepted).value)
++
++    private fun grant(coordinator: AuthorityCoordinator, scope: AuthorityScope): AuthorityCoordinator.CheckTicket {
++        val ticket = assertNotNull(coordinator.issueCheck(scope).value)
++        assertEquals(AuthorityOutcome.ACCEPTED, coordinator.complete(ticket, TrustedCheckResult.GRANTED).outcome)
++        return ticket
++    }
++
++    private fun fence(coordinator: AuthorityCoordinator, scope: AuthorityScope = health) =
++        assertNotNull(coordinator.snapshotAcquisitionFence(scope))
++
++    private fun acquire(
++        coordinator: AuthorityCoordinator,
++        scope: AuthorityScope = health,
++        request: AuthorityRequest = pulse,
++    ): AuthorityCoordinator.AcquisitionCapability {
++        val result = coordinator.acquire(scope, request)
++        assertEquals(AuthorityOutcome.ACCEPTED, result.outcome)
++        return assertNotNull(result.value)
++    }
++
++    private fun after(
++        coordinator: AuthorityCoordinator,
++        capability: AuthorityCoordinator.AcquisitionCapability,
++        fence: AuthorityCoordinator.AcquisitionFence,
++        scope: AuthorityScope = health,
++        request: AuthorityRequest = pulse,
++    ) = coordinator.wasAcquiredAfter(capability, fence, scope, request)
++
++    private fun records(coordinator: AuthorityCoordinator): Map<*, *> =
++        AuthorityCoordinator::class.java.getDeclaredField("records").run {
++            isAccessible = true
++            get(coordinator) as Map<*, *>
++        }
++
++    /** Seed only the next acquisition ID. Use a real grant and the public acquisition path. */
++    private fun seedAcquisitionCounterAtLastId(coordinator: AuthorityCoordinator) {
++        assertEquals(AuthorityState.GRANTED, coordinator.view(health).state)
++        val record = assertNotNull(records(coordinator)[health])
++        record.javaClass.getDeclaredField("nextAcquisition").run {
++            isAccessible = true
++            assertEquals(1L, getLong(record))
++            setLong(record, Long.MAX_VALUE)
++        }
++    }
++
++    private fun scope(category: String): AuthorityScope =
++        (AuthorityScope.parse("authority", "principal", category) as DomainParse.Accepted).value
++
++    private fun request(stream: String): AuthorityRequest =
++        (AuthorityRequest.parse(stream) as DomainParse.Accepted).value
++}

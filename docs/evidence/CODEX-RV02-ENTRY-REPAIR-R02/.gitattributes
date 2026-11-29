@@ -1,0 +1,9 @@
+*.xml -text whitespace=cr-at-eol,-blank-at-eol
+*.log -text whitespace=cr-at-eol,-blank-at-eol
+*.json -text whitespace=cr-at-eol
+*.diff -text -diff
+*.md text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+.gitattributes text eol=lf
