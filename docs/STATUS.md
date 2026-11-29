@@ -17,7 +17,7 @@
 | 정식 WO GO | 0/38 |
 | GPT 묶음 GO | 3/12 (PARTIAL 독립 준비 종료는 GO에 포함하지 않음) |
 | 출시 | NO-GO |
-| 다음 행동 | GPT11 R05 b906790: Kotlin100 기록 대조, 공통 CI3/3 SUCCESS·402×3. [마감](evidence/GPT-11/R05/REPORT-CLOSEOUT.md). GPT12 R01 [인벤토리](evidence/GPT-12/R01/REPORT.md) 126 경로; R02 Codex 한정 인계·F03/F04/C01 진입 검토. 실제 병합/기기 별도 승인. |
+| 다음 행동 | GPT11 R05 b906790: Kotlin100 기록 대조, 공통 CI3/3 SUCCESS·402×3. [마감](evidence/GPT-11/R05/REPORT-CLOSEOUT.md). GPT12 R01 [인벤토리](evidence/GPT-12/R01/REPORT.md) 126 경로; R02 Codex 한정 인계·F03/F04/C01 진입 검토. GPT12 종료=출시 가능 후보 완성; 이후 별도 심층 전면 감사 필수. 실제 병합/기기 별도 승인. |
 
 ## 근거 및 이관
 - [GPT-06 전체 종료 보고](evidence/GPT-06/REPORT-FINAL-CLOSURE.md). R01~R06 및 OPS-07 독립 준비 산출물 통합·자동 검증 완료. 결합 후보와 main 코드·시험·자산·CI 102개, 보호 경로 38개 blob 동일. 원본 아카이브 8개 SHA 동일. 활성 8개 문서 500021→24609 B(검증 코드 기준).

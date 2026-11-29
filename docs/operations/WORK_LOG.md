@@ -14,3 +14,5 @@
 
 - GPT11 R05 b906790 마감: 공통CI3/3 SUCCESS·402×3 원본·100 PASS 저장 로그 대조. [마감](../evidence/GPT-11/R05/REPORT-CLOSEOUT.md). 독립 종료/PARTIAL.
 - GPT12 R01: 126 후보 경로 exact tree 비교, 17 동일/6 차이/103 없음, 후보 간 경로 중복0. [보고](../evidence/GPT-12/R01/REPORT.md). 실제 통합 차단, Codex 미착수.
+
+- 2026-11-30 사용자 기준 명확화: GPT12 종료 시 실제 출시 가능 품질·완성도의 통합 후보 필수. 종료 후 별도 심층 전면 감사. [기준](GPT-12.md). R01 기록 커밋 d924ea0 공통 CI3/3 SUCCESS(메타데이터). 새 구현/감사/출시 착수 아님.
