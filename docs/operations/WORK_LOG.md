@@ -67,3 +67,5 @@
 - GPT-09 R03 2000d9c: 배터리 입력/폰 응답 검사·선형 방전 추정, 58 PASS(신규23), 10000 산술 대조·3/3 결함 검출, 기존 355 blob 보존. [보고](../evidence/GPT-09/R03/REPORT.md). 실제 연결·추정 보정 NOT RUN; 다음 R04.
 
 - GPT-09 R04 4f4e7d3: 합성 컴플리케이션 입력/타입/TTL/보호 범위 검사, 76 PASS(신규18)·808 조합·3/3 결함 검출, 360 blob 보존. [보고](../evidence/GPT-09/R04/REPORT.md). 실제 SDK/표시 NOT RUN; 다음 R05.
+
+- GPT-09 R05 4f4e7d3: 76 PASS 재실행·8 Kotlin/4 로그 exact·후보 3 CI/4 jobs SUCCESS, 232 독립 명명 시험(이전156 재사용, composite 아님). [마감](../evidence/GPT-09/R05/REPORT.md). 독립 종료/PARTIAL; Codex RV02 인계 승인 대기.

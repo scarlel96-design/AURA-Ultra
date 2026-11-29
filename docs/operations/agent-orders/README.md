@@ -3,7 +3,7 @@
 
 | 담당 | ID | 상태 | 브랜치 | 소유 경로 |
 |---|---|---|---|---|
-| ChatGPT | [GPT-09](../GPT-09.md) | GPT-07/08 독립 종료/PARTIAL; 감사 14/16. GPT-09 R04 PARTIAL | main (운영 문서), candidate/gpt-09-r04 | 공통 도구/CI·문서; 신규 modules/health/**·sensors/**·complications/** 격리 후보만, 타 소유 경로 제외 |
+| ChatGPT | [GPT-09](../GPT-09.md) | GPT-07/08 독립 종료/PARTIAL; 감사 14/16. GPT-09 독립 종료/PARTIAL | main (운영 문서), candidate/gpt-09-r04 | 공통 도구/CI·문서; 신규 modules/health/**·sensors/**·complications/** 격리 후보만, 타 소유 경로 제외 |
 | Grok Build | [GB-01 D01](GB-01-D01-CLOSEOUT.md) | PR #5 HOLD; D01 불변성 GO·독립 종료, 88/108·10 jobs 확인; 권한 계약 별도 | agent/grok/GB-01-D01 | modules/domain/**, docs/evidence/GB-01/** |
 | Grok Build | [GB-02](GB-02.md) | G01 R08-CLOSEOUT 108/81 XML·8 jobs 대조; 최종 XML 108/81·8 jobs/PR 대조, 독립 개발 종료, HOLD | agent/grok/GB-02 | modules/intelligence/**, docs/evidence/GB-02/** |
 | Antigravity | [AG-01](AG-01.md) | R07 격리 재시험 38 PASS, 감사 결함 OPEN, A01 후속 지시/사용량 회복 대기, runtime NOT RUN, HOLD | agent/antigravity/AG-01 | tests/compatibility/ag-01/**, docs/evidence/AG-01/** |
@@ -28,3 +28,5 @@ GB/AG는 가용 시 배정(소진 시 약 1주 불가 가능). 인수는 사용�
 [GB-02 RV02](GB-02-RV02.md): PR #7 7501dcf HOLD; 재현 5건 수정 검수 완료, 독립 개발 중지/PARTIAL. [잔여 계약 검증](../../evidence/MID-AUDIT/RV02-REVIEW.md) 승인 후 인계. F04/C01 및 실제 step 연동 금지.
 
 [GB-02 RV02 integration-entry evidence](GB-02-RV02-ENTRY-EVIDENCE.md): user-authorized quota-tail read-only reproduction, separate evidence branch, priority C2/C3/C1; submitted 09c0641; [central review](../../evidence/MID-AUDIT/RV02-ENTRY-REVIEW.md): four reproduced failures, completion policy open. Grok stopped, PR #7 HOLD; no integration or source edits.
+
+[Codex RV02 진입 개선 제안](CODEX-RV02-ENTRY-REPAIR.md): GPT-09 R05 종료 후 사용자 승인 대기. 기존 소유권 유지; 착수/병합 아님.
