@@ -60,6 +60,7 @@ def verify_resource_only(names):
         raise ValueError("Unexpected code or Kotlin runtime resource in WFF")
 
 from frozen_inputs import read_bundle, METADATA_SHA
+from extend_metadata import prepare, GAPS
 from audit_gradle_lock_pilot import compare_graphs, lock_index, graph_index as lock_graph_index, read_graph_parts, fixture
 import sys
 
@@ -76,6 +77,9 @@ def main():
         provisional, rows, baseline, osv, expected=read_bundle(Path(os.environ["FROZEN_INPUT"])/"r05.zip")
         result["frozenCoordinates"]=len(osv)
         result["frozenArtifacts"]=len(expected)
+        extended=prepare(provisional,rows,osv,Path(os.environ["FROZEN_INPUT"])/"r06.zip",out)
+        result["extendedArtifacts"]=len(expected)+len(GAPS)
+        extended_sha=hashlib.sha256(extended).hexdigest()
         with tempfile.TemporaryDirectory(prefix="aura-r05-") as folder:
             temp = Path(folder)
             # The ZIP is authenticated above, then unpacked only in private scratch.
@@ -98,6 +102,10 @@ def main():
                 rc = run_logged(cmd + ["-p",str(cwd)] + args,cwd,env,out/(label+".log"))
                 result["commands"][label] = rc
                 if rc:
+                    for report in work.rglob("dependency-verification-report.html"):
+                        if report.is_file():
+                            dest=out/"failure-reports"/report.parent.name
+                            if not dest.exists():shutil.copytree(report.parent,dest)
                     raise ValueError(label+" failed")
             run("wrapper",["wrapper","--gradle-version","9.9.3","--distribution-type","bin","--gradle-distribution-sha256-sum",ZIP_SHA,"--offline"],stub)
             jar = stub/"gradle/wrapper/gradle-wrapper.jar"
@@ -126,15 +134,23 @@ def main():
                 shutil.copy2(stub/name,work/name)
                 result["scratchChanges"][name]=sha(work/name)
             write_json(out/"scratch-changes.json",result["scratchChanges"])
+            with zipfile.ZipFile(Path(os.environ["FROZEN_INPUT"])/"r05.zip") as archive:
+                if result["scratchChanges"]!=json.loads(archive.read("candidate-summary.json"))["scratchChanges"]:
+                    raise ValueError("Candidate scratch inputs drift")
             metadata=work/"gradle/verification-metadata.xml"
             if metadata.exists() or list(work.rglob("*.lockfile")):
                 raise ValueError("Existing baseline")
-            metadata.write_bytes(provisional)
-            if summarize_metadata(metadata)!=rows:
-                raise ValueError("Frozen metadata rows differ")
+            metadata.write_bytes(extended)
+            from frozen_inputs import artifact_map
+            if artifact_map(summarize_metadata(metadata))!=expected|GAPS:
+                raise ValueError("Extended metadata rows differ")
             result["metadataSha256"]=sha(metadata)
-            if result["metadataSha256"]!=METADATA_SHA:
-                raise ValueError("Frozen metadata hash drift")
+            if result["metadataSha256"]!=extended_sha:
+                raise ValueError("Extended metadata hash drift")
+            result["fixture"]=fixture(exe,temp,env,out)
+            f=result["fixture"]
+            if not (f.get("knownBytesInMetadata") and f.get("positive")==0 and f.get("tamperRejected") and f.get("restored")==0 and f.get("missingLockRejected")):
+                raise ValueError("Actual Gradle negative fixture failed")
             locks_init=TOOLS/"gradle_lock_pilot.init.gradle"
             graph_init=TOOLS/"gradle_inventory.init.gradle"
             graph_tasks=[":auraAuditDependencyGraph",":apps:auraAuditDependencyGraph",":apps:watchface:auraAuditDependencyGraph"]
@@ -159,14 +175,10 @@ def main():
             strict=read_graph_parts(strict_parts,(":",":apps",":apps:watchface"))
             if lock_graph_index(strict)!=lock_graph_index(locked):
                 raise ValueError("Strict graph drift")
-            if {p.relative_to(work).as_posix():sha(p) for p in sorted(work.rglob("*.lockfile"))}!=result["locks"] or sha(metadata)!=METADATA_SHA:
+            if {p.relative_to(work).as_posix():sha(p) for p in sorted(work.rglob("*.lockfile"))}!=result["locks"] or sha(metadata)!=extended_sha:
                 raise ValueError("Strict replay changed frozen inputs")
             result["strictGraphExact"]=True
             result["lockBytesUnchanged"]=True
-            result["fixture"]=fixture(exe,temp,env,out)
-            f=result["fixture"]
-            if not (f.get("knownBytesInMetadata") and f.get("positive")==0 and f.get("tamperRejected") and f.get("restored")==0 and f.get("missingLockRejected")):
-                raise ValueError("Actual Gradle negative fixture failed")
             # Existing official tools run against actual scratch artifacts, not main.
             for name,extra in [("verify_wff.py",[]),("check_apk.py",[]),("verify_memory.py",[]),("build_profiles.py",["signatures"])]:
                 rc=run_logged([sys.executable,str(work/"tools"/name),*extra],work,env,out/(name+".log"))
@@ -189,6 +201,6 @@ def main():
         result["error"]=type(exc).__name__+": "+str(exc)
     finally:
         write_json(out/"strict-summary.json",result)
-        print("GPT12_R06_STRICT",json.dumps(result,sort_keys=True),flush=True)
+        print("GPT12_R07_STRICT",json.dumps(result,sort_keys=True),flush=True)
     if result.get("error"):raise SystemExit(1)
 if __name__=="__main__":main()
