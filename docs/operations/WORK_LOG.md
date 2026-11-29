@@ -57,3 +57,7 @@
 - GPT-07 R07 최종 후보 942b92b: clean Kotlin 105 PASS·12 source/test blob 및 6 log 원격 일치, 6 CI/8 jobs SUCCESS. [마감/인계](../evidence/GPT-07/R07/REPORT-FINAL.md). 독립 종료/PARTIAL; 다음 GPT-08 격리 준비, 실제 통합 차단 유지.
 
 - GPT-08 R01 96f936d: 공식 공급원 문서 대조, KMA 시각/격자 검사·Open-Meteo hourly decoded 입력/강수 구간. 105+15=120 PASS, 3/3 결함 검출, 기존 blob·로그 일치. [계획](GPT-08.md). 실제 API/JSON/KMA 코드표 및 통합 미검증.
+
+- GPT-08 R02 674c12f: KMA 페이지 조립/잠정 수치 후보. 신규 18+R01 15=33 재실행 PASS·264 조합·3/3 결함 검출. 원격 blob 일치; [계획](GPT-08.md). 최신 가이드/실제 API 미확인; 다음 R03.
+
+- 2026-11-29: GPT-08 R02 candidate 674c12f common CI 3/3 SUCCESS by run metadata. [Grok RV02 entry evidence order](agent-orders/GB-02-RV02-ENTRY-EVIDENCE.md) user-authorized bounded parallel assignment, execution not observed. R03 remains active; no source change or merge. Codex limited local/high-complexity entry, full integration after GPT-09.
