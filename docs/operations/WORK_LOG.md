@@ -34,3 +34,5 @@
 - GPT12 R05 f51612c: 사용자 계속 지시로 격리 정상 제약 시험, R03 도구8 exact, 기존393 중392 동일, 정책1·신규13. [보고](../evidence/GPT-12/R05/REPORT.md). CI46321072876 success; F03 OPEN.
 
 - GPT12 R05 f51612c: 실제16 tasks/8 APK PASS, OSV202 NO_KNOWN_MATCH·잔여8→0·원본 ZIP15333169694 exact·공통CI3/3 SUCCESS. [결과](../evidence/GPT-12/R05/REPORT-RESULT.md). R06 신규30·strict/공식 검증, F03 OPEN.
+
+- GPT12 R06 eeb8bab: strict 누락6 FAIL, 신규30 exact·서명9 VALID/21 미검증; 54700b0 공식 R05 WFF/APK/메모리/Debug서명 PASS·누락6 실바이트. [결과](../evidence/GPT-12/R06/REPORT.md). R07 한정 strict 재검증, F03 OPEN.
