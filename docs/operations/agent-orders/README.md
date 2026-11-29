@@ -3,7 +3,7 @@
 
 | 담당 | ID | 상태 | 브랜치 | 소유 경로 |
 |---|---|---|---|---|
-| ChatGPT | [GPT-12](../GPT-12.md) | GPT-07~09 독립 종료/PARTIAL; 감사 14/16. GPT10 독립 종료/PARTIAL; GPT11 독립 종료; GPT12 R03 결과 검수·KGP 후보 | main (운영 문서), candidate/gpt-11-r05 | 공통 도구/CI·문서, 통합 검수·증거·문서; 기존 소유 경로 제외 |
+| ChatGPT | [GPT-12](../GPT-12.md) | GPT-07~09 독립 종료/PARTIAL; 감사 14/16. GPT10 독립 종료/PARTIAL; GPT11 독립 종료; GPT12 R04 출처·잔여권고 | main (운영 문서), candidate/gpt-11-r05 | 공통 도구/CI·문서, 통합 검수·증거·문서; 기존 소유 경로 제외 |
 | Grok Build | [GB-01 D01](GB-01-D01-CLOSEOUT.md) | PR #5 HOLD; D01 불변성 GO·독립 종료, 88/108·10 jobs 확인; 권한 계약 별도 | agent/grok/GB-01-D01 | modules/domain/**, docs/evidence/GB-01/** |
 | Grok Build | [GB-02](GB-02.md) | G01 R08-CLOSEOUT 108/81 XML·8 jobs 대조; 최종 XML 108/81·8 jobs/PR 대조, 독립 개발 종료, HOLD | agent/grok/GB-02 | modules/intelligence/**, docs/evidence/GB-02/** |
 | Antigravity | [AG-01](AG-01.md) | R07 격리 재시험 38 PASS, 감사 결함 OPEN, A01 후속 지시/사용량 회복 대기, runtime NOT RUN, HOLD | agent/antigravity/AG-01 | tests/compatibility/ag-01/**, docs/evidence/AG-01/** |
