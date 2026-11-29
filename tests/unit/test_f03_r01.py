@@ -23,6 +23,9 @@ WORKFLOWS = {
     "intelligence-rv02.yml": ["actions/checkout", "actions/setup-java", "actions/setup-python",
                               "actions/upload-artifact"],
     "windows-repro.yml": ["actions/checkout", "actions/setup-python"],
+    "gpt12-r03-candidate.yml": ["actions/checkout", "actions/setup-java",
+                                "actions/setup-python", "android-actions/setup-android",
+                                "actions/upload-artifact"],
 }
 
 
