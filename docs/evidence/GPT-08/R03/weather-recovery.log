@@ -1,0 +1,19 @@
+PASS initialPrimarySuccess
+PASS transientSwitchOneWay
+PASS alternateDisabled
+PASS serverDelaySurvivesSwitch
+PASS rateLimitedSameProvider
+PASS sharedBudgetAcrossSwitch
+PASS deadlineAndDelayLimit
+PASS offlineReadinessAndBudget
+PASS scopeBlockedTerminal
+PASS forbiddenFailuresNoFallback
+PASS malformedHintsNoFallback
+PASS cacheExactLocationStreamProvider
+PASS staleRequiresExplicitOptIn
+PASS invalidCacheNeverEligible
+PASS duplicateForeignCompletionIgnored
+PASS clockRollbackAndDeadlineNoCache
+PASS cancelRejectsLateCompletion
+PASS negativeJitterFailsClosed
+WEATHER_RECOVERY_RESULT 18 PASS / 0 FAIL
