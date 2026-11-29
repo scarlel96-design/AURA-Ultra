@@ -1,0 +1,19 @@
+PASS allStageCodes
+PASS mixedStagesAndSessionDuration
+PASS missingStagesNotZero
+PASS unknownDistinctFromGap
+PASS unknownOnlyNeverClassified
+PASS sortAndTouchingIntervals
+PASS overlapRejected
+PASS duplicateRejected
+PASS stageBoundsRejected
+PASS unknownFutureCodeRejected
+PASS windowBoundsRejected
+PASS exactWindowAndReferenceEquality
+PASS futureSessionRejected
+PASS noValueStatesDistinct
+PASS stageLimit
+PASS nanosecondPrecision
+PASS immutableSummary
+PASS randomPartitionOracle
+SLEEP_HISTORY_RESULT 18 PASS / 0 FAIL; random partitions 11000

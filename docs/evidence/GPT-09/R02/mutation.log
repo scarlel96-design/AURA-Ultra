@@ -1,0 +1,3 @@
+MUTANT overlap EXIT 1 FAIL overlapRejected
+MUTANT future EXIT 1 FAIL futureSessionRejected
+MUTANT unknown EXIT 1 FAIL allStageCodes
