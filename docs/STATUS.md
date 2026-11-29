@@ -12,11 +12,11 @@
 | GPT-08 | 독립 종료 / PARTIAL ([마감](operations/GPT-08.md)) |
 | GPT-09 | 독립 종료 / PARTIAL ([마감](operations/GPT-09.md)) |
 | GPT-10 | 독립 준비 종료 / PARTIAL ([명세](operations/GPT-10.md)) |
-| GPT-11 | R01 독립 설정 계약 구현 / PARTIAL ([명세](operations/GPT-11.md)) |
+| GPT-11 | R02 독립 설정 동기화 계약 구현 / PARTIAL ([명세](operations/GPT-11.md)) |
 | 정식 WO GO | 0/38 |
 | GPT 묶음 GO | 3/12 (PARTIAL 독립 준비 종료는 GO에 포함하지 않음) |
 | 출시 | NO-GO |
-| 다음 행동 | GPT-11 R01 7359f59: 설정 계약 Kotlin16 PASS·384 조합·결함2/2·373 기존 blob 동일. [보고](evidence/GPT-11/R01/REPORT.md). 후보 공통 CI 확인→기존 revision/session 계약 대조 후 R02 설정 충돌·재연결 검토. Signature/F03/F04/C01 차단 유지. |
+| 다음 행동 | GPT-11 R02 3f4e7cd: Kotlin39 PASS(신규23)·동시 변경500회·결함3/3·376 기존 blob 동일. [보고](evidence/GPT-11/R02/REPORT.md). 공통 CI 확인→기존 표시 계약 대조 후 R03 독립 작업 선정. 실제 동기화/Signature/F03/F04/C01 차단 유지. |
 
 ## 근거 및 이관
 - [GPT-06 전체 종료 보고](evidence/GPT-06/REPORT-FINAL-CLOSURE.md). R01~R06 및 OPS-07 독립 준비 산출물 통합·자동 검증 완료. 결합 후보와 main 코드·시험·자산·CI 102개, 보호 경로 38개 blob 동일. 원본 아카이브 8개 SHA 동일. 활성 8개 문서 500021→24609 B(검증 코드 기준).
