@@ -1,5 +1,5 @@
 # 프로젝트 상태 — 단일 재개 체크포인트
-2026-11-28 KST. [AGENTS.md](../AGENTS.md) PRE-FLIGHT를 적용한다. 최신 HEAD와 실제 CI를 확인한다. [archive](archive/README.md).
+2026-11-29 KST. [AGENTS.md](../AGENTS.md) PRE-FLIGHT를 적용한다. 최신 HEAD와 실제 CI를 확인한다. [archive](archive/README.md).
 
 | 항목 | 현재 값 |
 |---|---|
@@ -13,7 +13,7 @@
 | 정식 WO GO | 0/38 |
 | GPT 묶음 GO | 3/12 (PARTIAL 독립 준비 종료는 GO에 포함하지 않음) |
 | 출시 | NO-GO |
-| 다음 행동 | GPT-08 R02 674c12f·33 재검증 PASS. [계획](operations/GPT-08.md). 다음 공급원 전환/복구; 통합 차단 유지. |
+| 다음 행동 | GPT-08 R03 c273ff1·18 PASS·3/3 결함 검출. [계획/증거](operations/GPT-08.md). 다음 R04 회귀·GPT-09 인계. Grok 별도 증거 작업 실행 미확인. 통합 차단 유지. |
 
 ## 근거 및 이관
 - [GPT-06 전체 종료 보고](evidence/GPT-06/REPORT-FINAL-CLOSURE.md). R01~R06 및 OPS-07 독립 준비 산출물 통합·자동 검증 완료. 결합 후보와 main 코드·시험·자산·CI 102개, 보호 경로 38개 blob 동일. 원본 아카이브 8개 SHA 동일. 활성 8개 문서 500021→24609 B(검증 코드 기준).

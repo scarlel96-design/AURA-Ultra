@@ -61,3 +61,5 @@
 - GPT-08 R02 674c12f: KMA 페이지 조립/잠정 수치 후보. 신규 18+R01 15=33 재실행 PASS·264 조합·3/3 결함 검출. 원격 blob 일치; [계획](GPT-08.md). 최신 가이드/실제 API 미확인; 다음 R03.
 
 - 2026-11-29: GPT-08 R02 candidate 674c12f common CI 3/3 SUCCESS by run metadata. [Grok RV02 entry evidence order](agent-orders/GB-02-RV02-ENTRY-EVIDENCE.md) user-authorized bounded parallel assignment, execution not observed. R03 remains active; no source change or merge. Codex limited local/high-complexity entry, full integration after GPT-09.
+
+- GPT-08 R03 c273ff1: WeatherRecovery 공유 예산·단방향 전환·동일 키 캐시, 신규 18 PASS·3/3 결함 검출. 기존 37 blob 보존, 신규 3 blob 일치. [보고](GPT-08.md). R04 전체 회귀 대기; 실제 통합 NOT RUN. Grok 별도 증거 배정 실행 미확인.
