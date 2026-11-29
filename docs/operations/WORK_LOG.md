@@ -69,3 +69,5 @@
 - GPT-09 R01 bfcc851: Health Services/Health Connect decoded 입력 8종·단위/기간/필드/수치 검사. 신규 17 PASS·3/3 결함 검출, 신규 3 blob exact. [계획/보고](GPT-09.md). 실제 SDK/권한/통합 NOT RUN; 다음 R02.
 
 - RV02 ENTRY 09c0641 원격 증거 검수: 14개 증거 파일만 추가, 7 XML 시험 3 PASS/4 FAIL, 기존 로그 102/124 PASS. [검수](../evidence/MID-AUDIT/RV02-ENTRY-REVIEW.md). Grok 종료, C1~3 OPEN, GPT-09 R02 유지. 재실행·병합 없음.
+
+- GPT-09 R02 8392f55: 수면 세션/단계·누락/가용성 검사, R01 17+R02 18=35 PASS, 11000 합성 구간·3/3 결함 검출. 기존 350 blob 보존, 신규 4 blob exact. [보고](../evidence/GPT-09/R02/REPORT.md). 다음 R03, 통합 NOT RUN.
