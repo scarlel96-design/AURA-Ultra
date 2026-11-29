@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "purpose": "synthetic-only",
+  "layout": {
+    "schemaVersion": 2,
+    "logicalSize": 450,
+    "safeInset": 12,
+    "minGap": 8,
+    "diameters": [
+      432,
+      438,
+      480,
+      498
+    ],
+    "regions": {
+      "brand": [
+        145,
+        42,
+        160,
+        24
+      ],
+      "date": [
+        90,
+        78,
+        174,
+        32
+      ],
+      "battery": [
+        274,
+        78,
+        86,
+        32
+      ],
+      "time": [
+        44,
+        124,
+        362,
+        110
+      ],
+      "weather": [
+        62,
+        268,
+        158,
+        52
+      ],
+      "heart": [
+        230,
+        268,
+        158,
+        52
+      ],
+      "steps": [
+        98,
+        328,
+        254,
+        35
+      ],
+      "rain": [
+        127,
+        371,
+        196,
+        29
+      ],
+      "ampm": [
+        180,
+        242,
+        90,
+        18
+      ]
+    },
+    "fontSizes": {
+      "brand": 15,
+      "date": 23,
+      "battery": 23,
+      "time": 96,
+      "weather": 25,
+      "heart": 25,
+      "steps": 23,
+      "rain": 23,
+      "ampm": 16
+    },
+    "ambient": [
+      "date",
+      "time",
+      "ampm"
+    ]
+  },
+  "locales": [
+    "ko-KR",
+    "en-US"
+  ],
+  "hourFormats": [
+    12,
+    24
+  ],
+  "themes": [
+    {
+      "id": "signature",
+      "material": "metal_glass",
+      "composition": "layered",
+      "typography": "precision",
+      "motion": "continuity",
+      "layers": [
+        "atmosphere",
+        "material",
+        "depth",
+        "ring",
+        "data",
+        "glass",
+        "core",
+        "optical",
+        "motion"
+      ],
+      "palette": {
+        "background": "#FF000000",
+        "primary": "#FFF3F7FA"
+      },
+      "profiles": {
+        "2": [
+          "static"
+        ],
+        "3": [
+          "static",
+          "part_blend"
+        ],
+        "4": [
+          "static",
+          "part_blend",
+          "reference"
+        ],
+        "5": [
+          "static",
+          "part_blend",
+          "reference",
+          "group_blend"
+        ]
+      },
+      "budgetBytes": {
+        "active": 73400320,
+        "ambient": 7340032
+      }
+    },
+    {
+      "id": "titanium",
+      "material": "brushed_metal",
+      "composition": "instrument",
+      "typography": "precision",
+      "motion": "sweep",
+      "layers": [
+        "material",
+        "ring",
+        "data",
+        "core",
+        "optical",
+        "motion"
+      ],
+      "palette": {
+        "background": "#FF000000",
+        "primary": "#FFCBD4DC"
+      },
+      "profiles": {
+        "2": [
+          "static"
+        ],
+        "3": [
+          "static",
+          "part_blend"
+        ],
+        "4": [
+          "static",
+          "part_blend",
+          "reference"
+        ],
+        "5": [
+          "static",
+          "part_blend",
+          "reference",
+          "group_blend"
+        ]
+      },
+      "budgetBytes": {
+        "active": 73400320,
+        "ambient": 7340032
+      }
+    },
+    {
+      "id": "crystal",
+      "material": "glass",
+      "composition": "lens",
+      "typography": "light",
+      "motion": "formation",
+      "layers": [
+        "material",
+        "depth",
+        "data",
+        "glass",
+        "core",
+        "optical",
+        "motion"
+      ],
+      "palette": {
+        "background": "#FF000000",
+        "primary": "#FFD5F5FF"
+      },
+      "profiles": {
+        "2": [
+          "static"
+        ],
+        "3": [
+          "static",
+          "part_blend"
+        ],
+        "4": [
+          "static",
+          "part_blend",
+          "reference"
+        ],
+        "5": [
+          "static",
+          "part_blend",
+          "reference",
+          "group_blend"
+        ]
+      },
+      "budgetBytes": {
+        "active": 73400320,
+        "ambient": 7340032
+      }
+    },
+    {
+      "id": "ultra",
+      "material": "technical",
+      "composition": "dense_ring",
+      "typography": "compact",
+      "motion": "orbital",
+      "layers": [
+        "material",
+        "ring",
+        "data",
+        "core",
+        "motion"
+      ],
+      "palette": {
+        "background": "#FF000000",
+        "primary": "#FF79D4F2"
+      },
+      "profiles": {
+        "2": [
+          "static"
+        ],
+        "3": [
+          "static",
+          "part_blend"
+        ],
+        "4": [
+          "static",
+          "part_blend",
+          "reference"
+        ],
+        "5": [
+          "static",
+          "part_blend",
+          "reference",
+          "group_blend"
+        ]
+      },
+      "budgetBytes": {
+        "active": 73400320,
+        "ambient": 7340032
+      }
+    },
+    {
+      "id": "obsidian",
+      "material": "black",
+      "composition": "minimal",
+      "typography": "light",
+      "motion": "none",
+      "layers": [
+        "ring",
+        "data",
+        "core"
+      ],
+      "palette": {
+        "background": "#FF000000",
+        "primary": "#FFE8E8E8"
+      },
+      "profiles": {
+        "2": [
+          "static"
+        ],
+        "3": [
+          "static",
+          "part_blend"
+        ],
+        "4": [
+          "static",
+          "part_blend",
+          "reference"
+        ],
+        "5": [
+          "static",
+          "part_blend",
+          "reference",
+          "group_blend"
+        ]
+      },
+      "budgetBytes": {
+        "active": 73400320,
+        "ambient": 7340032
+      }
+    },
+    {
+      "id": "chronograph",
+      "material": "brushed_metal",
+      "composition": "hybrid",
+      "typography": "precision",
+      "motion": "sweep",
+      "layers": [
+        "material",
+        "ring",
+        "data",
+        "core",
+        "motion"
+      ],
+      "palette": {
+        "background": "#FF000000",
+        "primary": "#FFE0D5C1"
+      },
+      "profiles": {
+        "2": [
+          "static"
+        ],
+        "3": [
+          "static",
+          "part_blend"
+        ],
+        "4": [
+          "static",
+          "part_blend",
+          "reference"
+        ],
+        "5": [
+          "static",
+          "part_blend",
+          "reference",
+          "group_blend"
+        ]
+      },
+      "budgetBytes": {
+        "active": 73400320,
+        "ambient": 7340032
+      }
+    },
+    {
+      "id": "aurora",
+      "material": "environment",
+      "composition": "atmospheric",
+      "typography": "light",
+      "motion": "atmospheric",
+      "layers": [
+        "atmosphere",
+        "depth",
+        "data",
+        "core",
+        "optical",
+        "motion"
+      ],
+      "palette": {
+        "background": "#FF000000",
+        "primary": "#FF81D7AF"
+      },
+      "profiles": {
+        "2": [
+          "static"
+        ],
+        "3": [
+          "static",
+          "part_blend"
+        ],
+        "4": [
+          "static",
+          "part_blend",
+          "reference"
+        ],
+        "5": [
+          "static",
+          "part_blend",
+          "reference",
+          "group_blend"
+        ]
+      },
+      "budgetBytes": {
+        "active": 73400320,
+        "ambient": 7340032
+      }
+    },
+    {
+      "id": "night_vision",
+      "material": "black",
+      "composition": "low_light",
+      "typography": "compact",
+      "motion": "none",
+      "layers": [
+        "data",
+        "core"
+      ],
+      "palette": {
+        "background": "#FF000000",
+        "primary": "#FFFF5050"
+      },
+      "profiles": {
+        "2": [
+          "static"
+        ],
+        "3": [
+          "static",
+          "part_blend"
+        ],
+        "4": [
+          "static",
+          "part_blend",
+          "reference"
+        ],
+        "5": [
+          "static",
+          "part_blend",
+          "reference",
+          "group_blend"
+        ]
+      },
+      "budgetBytes": {
+        "active": 73400320,
+        "ambient": 7340032
+      }
+    }
+  ]
+}
