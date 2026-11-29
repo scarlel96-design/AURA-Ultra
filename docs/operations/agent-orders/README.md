@@ -27,4 +27,4 @@ GB/AG는 가용 시 배정(소진 시 약 1주 불가 가능). 인수는 사용�
 
 [GB-02 RV02](GB-02-RV02.md): PR #7 7501dcf HOLD; 재현 5건 수정 검수 완료, 독립 개발 중지/PARTIAL. [잔여 계약 검증](../../evidence/MID-AUDIT/RV02-REVIEW.md) 승인 후 인계. F04/C01 및 실제 step 연동 금지.
 
-[GB-02 RV02 integration-entry evidence](GB-02-RV02-ENTRY-EVIDENCE.md): user-authorized quota-tail read-only reproduction, separate evidence branch, priority C2/C3/C1; ready for user delivery, execution not observed. PR #7 HOLD; no integration or source edits.
+[GB-02 RV02 integration-entry evidence](GB-02-RV02-ENTRY-EVIDENCE.md): user-authorized quota-tail read-only reproduction, separate evidence branch, priority C2/C3/C1; submitted 09c0641; [central review](../../evidence/MID-AUDIT/RV02-ENTRY-REVIEW.md): four reproduced failures, completion policy open. Grok stopped, PR #7 HOLD; no integration or source edits.

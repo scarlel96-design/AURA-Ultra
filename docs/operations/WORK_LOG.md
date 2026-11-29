@@ -67,3 +67,5 @@
 - GPT-08 R04: 156/156 실제 재실행·18 소스/9 로그 exact, 후보 CI 3/3 SUCCESS(HTTP429 재시도). 감사 전용 workflow inventory guard FAIL, 병합 금지. [마감](../evidence/GPT-08/R04/REPORT.md). 독립 종료/PARTIAL, 다음 GPT-09. 기존 통합 차단 유지.
 
 - GPT-09 R01 bfcc851: Health Services/Health Connect decoded 입력 8종·단위/기간/필드/수치 검사. 신규 17 PASS·3/3 결함 검출, 신규 3 blob exact. [계획/보고](GPT-09.md). 실제 SDK/권한/통합 NOT RUN; 다음 R02.
+
+- RV02 ENTRY 09c0641 원격 증거 검수: 14개 증거 파일만 추가, 7 XML 시험 3 PASS/4 FAIL, 기존 로그 102/124 PASS. [검수](../evidence/MID-AUDIT/RV02-ENTRY-REVIEW.md). Grok 종료, C1~3 OPEN, GPT-09 R02 유지. 재실행·병합 없음.
