@@ -1,0 +1,3 @@
+MUTANT peer EXIT 1 FAIL phonePeerMismatch
+MUTANT ttl EXIT 1 FAIL phoneStaleFromRequest
+MUTANT charge EXIT 1 FAIL estimateChargeRejected

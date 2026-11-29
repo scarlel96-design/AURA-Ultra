@@ -1,0 +1,24 @@
+PASS batteryScaleAndZero
+PASS batteryMissingAndInvalid
+PASS chargeAndPlugIndependent
+PASS phoneValid
+PASS phoneLinkStates
+PASS phoneMissingAndBadBattery
+PASS phonePeerMismatch
+PASS phoneSessionAndRequestMismatch
+PASS phoneTokenBounds
+PASS phoneClockOrder
+PASS phoneTimeoutBoundary
+PASS phoneStaleFromRequest
+PASS phoneExtremeMonotonic
+PASS estimateLinear
+PASS estimateCount
+PASS estimateChargeRejected
+PASS estimateIdentity
+PASS estimateTimeAndGap
+PASS estimateFreshness
+PASS estimateRangeAndRise
+PASS estimateSpanAndDrop
+PASS estimateHorizonAndZero
+PASS estimateRandomOracle
+BATTERY_INPUT_RESULT 23 PASS / 0 FAIL; random estimates 10000
