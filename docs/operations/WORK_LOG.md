@@ -69,3 +69,5 @@
 - CODEX-RV02 R02 6964bd7: 113 PASS Windows/Linux·102 exact·9/9 mutants, 원시 XML 37개 검수. [보고](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R02-REVIEW.md). e718ea6 CI 113/30 PASS; R03 승인 대기.
 
 - CODEX-RV02 R03 b4fc387: Windows 260 PASS·10/10 mutants, 52 XML·65 blob 검수; 독립 Linux e3e9f2d control PASS/2 FAIL. [검수](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R03-REVIEW.md). R04 fault 순서 개선; PARTIAL.
+
+- CODEX-RV02 R04 35df27e: Windows/Linux 각277 PASS·8/8 mutants·67 exact·기존260 식별자 보존. [독립 마감](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R04-REVIEW.md). Linux 6a9f28c strict SUCCESS, 검사기10/10. 순수 복합 범위 GO; F03/F04/C01·실제 소비자 OPEN.
