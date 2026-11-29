@@ -1,0 +1,93 @@
+name: GPT-08 R04 isolated regression
+on:
+  push:
+    branches:
+      - audit/gpt-08-r04
+    paths:
+      - '.github/workflows/gpt08-r04-audit.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2815254a60c1cb1cf5e27298fc4bce55b4552365
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify pinned source, logs and available compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 2815254a60c1cb1cf5e27298fc4bce55b4552365
+          cat > "$RUNNER_TEMP/aura-r04-manifest" <<'EOF'
+          04669afc2cf35acc4f85da2153a77048b3b16f12  modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/OfflineFallback.kt
+          55737750d7aee9de15a08ea8c0015363c927641b  modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/ProviderFailure.kt
+          be2f6270eaa93a489fc56f62de65d0e521775e5b  modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/RecoveryEpisode.kt
+          76b324086c7aeb628449e840269af212567fa199  modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/RetryPlanner.kt
+          90a3b54bcaa22a893b852bec2ad2ef33a8054ae2  modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/OfflineFallbackTest.kt
+          c8dc91b6ef7f7e1f867090f46154c5cbbe45aa50  modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/ProviderFailureTest.kt
+          bc940b91589fbd7dd976659481eaae6cbace1315  modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/RecoveryEpisodeTest.kt
+          300c1e59208cc17f4abb9fe06ccbf2a185f45025  modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/RetryPlannerTest.kt
+          8355a5217f5eb05e30ae461ea2d38a57a566a561  modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/ForecastInput.kt
+          921ed36c7c42923f237c4f1304c72d3e0f308e6f  modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/KmaPages.kt
+          d2d872e2287dc064fea9235dd9c0c8bbfb320a05  modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/RainTimeline.kt
+          c5e441709c9a5412fe02b2e817b9047fdffdf74c  modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/WeatherQuantity.kt
+          59a53f0df79ef08f42228f2cbb102564b69ec75a  modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/WeatherRecovery.kt
+          62c8dee6ed2ea0b7f877647c27d1bf1187bf01aa  modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/ForecastInputTest.kt
+          be9d74890616a2ec0e4f8be9c11d8b0a0ea98df5  modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/KmaPagesTest.kt
+          382322fb503205da45ca7954fed78fe60412257e  modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/RainTimelineTest.kt
+          a0726fe34e201823f84a08470c31e986351b46e8  modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/WeatherQuantityTest.kt
+          a1b06ed88f98e43c754d3a9618a8f116d84204d5  modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/WeatherRecoveryTest.kt
+          8498bd3eccbbb9215dbbc429b3121acc72bb71f9  docs/evidence/GPT-07/R01/retry-test.log
+          736110fc42b61c279ef05602a6c5130555d40f1b  docs/evidence/GPT-07/R02/recovery.log
+          b6c5f349e6d02c851892aef38029698d7b9d5d7b  docs/evidence/GPT-07/R03/quantity.log
+          1f3d56825ff25d29ad8d555852656f6a97b9003a  docs/evidence/GPT-07/R04/timeline.log
+          1166278af235b5fc5d14784e5e9c463df2f46947  docs/evidence/GPT-07/R05-R06/fallback.log
+          0a9de5f264b0b14c4e60ad002506dbf1dcf71fd6  docs/evidence/GPT-07/R05-R06/provider.log
+          c11346de4555e539b38915767da1cd57b4db9e2f  docs/evidence/GPT-08/R01/forecast.log
+          c0b00482f083062e24daa39089bc90e27f958f73  docs/evidence/GPT-08/R02/kma-pages.log
+          e6ca726f5aa80669d9e1d5a1dca1a1cf434bb8cf  docs/evidence/GPT-08/R03/weather-recovery.log
+          EOF
+          while read -r expected path; do
+            test "$(git hash-object "$path")" = "$expected"
+            echo "BLOB_OK $expected $path"
+          done < "$RUNNER_TEMP/aura-r04-manifest"
+          command -v kotlinc
+          kotlinc -version
+          java -version
+      - name: Compile exact sources and run all nine suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d)"
+          mapfile -t src < <(awk '$2 ~ /\.kt$/ {print $2}' "$RUNNER_TEMP/aura-r04-manifest")
+          test "${#src[@]}" -eq 18
+          kotlinc "${src[@]}" -jvm-target 17 -include-runtime -d "$scratch/tests.jar"
+          total=0
+          run_suite() {
+            local module="$1" suite="$2" expected="$3" count="$4"
+            local log="$scratch/$suite.log"
+            java -cp "$scratch/tests.jar" "io.github.scarlel96.aura.$module.${suite}Kt" | tee "$log"
+            test "$(grep -c '^PASS ' "$log")" -eq "$count"
+            test "$(grep '^PASS ' "$log" | sort -u | wc -l)" -eq "$count"
+            cmp "$expected" "$log"
+            echo "SUITE_VERIFIED $suite $count $(git hash-object "$log")"
+            total=$((total+count))
+          }
+          run_suite cache RetryPlannerTest docs/evidence/GPT-07/R01/retry-test.log 21
+          run_suite cache RecoveryEpisodeTest docs/evidence/GPT-07/R02/recovery.log 22
+          run_suite weather WeatherQuantityTest docs/evidence/GPT-07/R03/quantity.log 20
+          run_suite weather RainTimelineTest docs/evidence/GPT-07/R04/timeline.log 20
+          run_suite cache OfflineFallbackTest docs/evidence/GPT-07/R05-R06/fallback.log 9
+          run_suite cache ProviderFailureTest docs/evidence/GPT-07/R05-R06/provider.log 13
+          run_suite weather ForecastInputTest docs/evidence/GPT-08/R01/forecast.log 15
+          run_suite weather KmaPagesTest docs/evidence/GPT-08/R02/kma-pages.log 18
+          run_suite weather WeatherRecoveryTest docs/evidence/GPT-08/R03/weather-recovery.log 18
+          test "$total" -eq 156
+          echo "R04_RESULT 156 PASS / 0 FAIL; 9 exact logs; 18 exact Kotlin blobs"
