@@ -65,3 +65,5 @@
 - GPT-09 R02 8392f55: 수면 세션/단계·누락/가용성 검사, R01 17+R02 18=35 PASS, 11000 합성 구간·3/3 결함 검출. 기존 350 blob 보존, 신규 4 blob exact. [보고](../evidence/GPT-09/R02/REPORT.md). 다음 R03, 통합 NOT RUN.
 
 - GPT-09 R03 2000d9c: 배터리 입력/폰 응답 검사·선형 방전 추정, 58 PASS(신규23), 10000 산술 대조·3/3 결함 검출, 기존 355 blob 보존. [보고](../evidence/GPT-09/R03/REPORT.md). 실제 연결·추정 보정 NOT RUN; 다음 R04.
+
+- GPT-09 R04 4f4e7d3: 합성 컴플리케이션 입력/타입/TTL/보호 범위 검사, 76 PASS(신규18)·808 조합·3/3 결함 검출, 360 blob 보존. [보고](../evidence/GPT-09/R04/REPORT.md). 실제 SDK/표시 NOT RUN; 다음 R05.
