@@ -1,0 +1,26 @@
+PASS golden
+PASS matrix
+PASS deterministic
+PASS size
+PASS encoding
+PASS truncation
+PASS checksum
+PASS bit_flips
+PASS header
+PASS format_version
+PASS schema_version
+PASS duplicate
+PASS extra
+PASS missing
+PASS reordered
+PASS invalid_values
+PASS checksum_shape
+PASS trailing
+PASS restore
+PASS restore_noop
+PASS restore_stale
+PASS restore_ahead
+PASS restore_invalid
+PASS restore_ceiling
+PASS no_authority
+PRESET_RESULT 25 PASS

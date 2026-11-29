@@ -1,0 +1,18 @@
+MUTANT checksum detected exit=1
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt.access$reject(PresetCodecTest.kt:1)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt$main$tests$7.invoke(PresetCodecTest.kt:29)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt$main$tests$7.invoke(PresetCodecTest.kt:29)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt.main(PresetCodecTest.kt:49)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt.main(PresetCodecTest.kt)
+MUTANT version detected exit=1
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt.access$reject(PresetCodecTest.kt:1)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt$main$tests$11.invoke(PresetCodecTest.kt:33)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt$main$tests$11.invoke(PresetCodecTest.kt:33)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt.main(PresetCodecTest.kt:49)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt.main(PresetCodecTest.kt)
+MUTANT revision detected exit=1
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt$main$tests$21.invoke(PresetCodecTest.kt:43)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt$main$tests$21.invoke(PresetCodecTest.kt:43)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt.main(PresetCodecTest.kt:49)
+	at io.github.scarlel96.aura.configuration.PresetCodecTestKt.main(PresetCodecTest.kt)
