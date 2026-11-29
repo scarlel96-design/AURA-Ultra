@@ -63,3 +63,5 @@
 - 2026-11-29: GPT-08 R02 candidate 674c12f common CI 3/3 SUCCESS by run metadata. [Grok RV02 entry evidence order](agent-orders/GB-02-RV02-ENTRY-EVIDENCE.md) user-authorized bounded parallel assignment, execution not observed. R03 remains active; no source change or merge. Codex limited local/high-complexity entry, full integration after GPT-09.
 
 - GPT-08 R03 c273ff1: WeatherRecovery 공유 예산·단방향 전환·동일 키 캐시, 신규 18 PASS·3/3 결함 검출. 기존 37 blob 보존, 신규 3 blob 일치. [보고](GPT-08.md). R04 전체 회귀 대기; 실제 통합 NOT RUN. Grok 별도 증거 배정 실행 미확인.
+
+- GPT-08 R04: 156/156 실제 재실행·18 소스/9 로그 exact, 후보 CI 3/3 SUCCESS(HTTP429 재시도). 감사 전용 workflow inventory guard FAIL, 병합 금지. [마감](../evidence/GPT-08/R04/REPORT.md). 독립 종료/PARTIAL, 다음 GPT-09. 기존 통합 차단 유지.
