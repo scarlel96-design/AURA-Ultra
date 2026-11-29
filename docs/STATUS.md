@@ -11,10 +11,11 @@
 | GPT-07 | 독립 종료 / PARTIAL ([마감](operations/GPT-07.md)) |
 | GPT-08 | 독립 종료 / PARTIAL ([마감](operations/GPT-08.md)) |
 | GPT-09 | 독립 종료 / PARTIAL ([마감](operations/GPT-09.md)) |
+| GPT-10 | R01 합성 검증 기반 / PARTIAL ([명세](operations/GPT-10.md)) |
 | 정식 WO GO | 0/38 |
 | GPT 묶음 GO | 3/12 (PARTIAL 독립 준비 종료는 GO에 포함하지 않음) |
 | 출시 | NO-GO |
-| 다음 행동 | RV02 R04 35df27e 순수 복합 GO(Windows/Linux 각277). [검수](evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R04-REVIEW.md). GPT09 통합 준비 da7b09e 7 모듈 컴파일·232 PASS·13 로그 exact. [보고](evidence/MID-AUDIT/GPT09-INTEGRATION-ENTRY/REPORT.md). 실제 통합 PARTIAL; F03/F04/C01 OPEN. 다음 [GPT-10 R01](operations/GPT-10.md) 독립 검증 준비만; Signature 실기기 승인 전 테마 확장 금지. |
+| 다음 행동 | GPT-10 R01 10f1ae4: 8 테마 합성 계약·10240 상태 조합·Windows 430×2 PASS, Linux host step PASS, Bootstrap PENDING. [보고](evidence/GPT-10/R01/REPORT.md). 다음 R01 최종 CI 확인→[GPT-10 R02](operations/GPT-10.md) 독립 증거 검사 준비. 실제 테마 확장·F03/F04/C01 차단 유지. |
 
 ## 근거 및 이관
 - [GPT-06 전체 종료 보고](evidence/GPT-06/REPORT-FINAL-CLOSURE.md). R01~R06 및 OPS-07 독립 준비 산출물 통합·자동 검증 완료. 결합 후보와 main 코드·시험·자산·CI 102개, 보호 경로 38개 blob 동일. 원본 아카이브 8개 SHA 동일. 활성 8개 문서 500021→24609 B(검증 코드 기준).

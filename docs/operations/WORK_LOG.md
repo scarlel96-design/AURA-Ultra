@@ -1,10 +1,8 @@
 # 작업 이력 — 최근 체크포인트
 2026-11-28 KST. [직전 원본](../archive/2026-11-28-d01-junit/WORK_LOG.md), blob 8181dab04fcac39caa474e40304b30704856d8e7.
 
-- F03 R14: be0bd7b2be4c, 46109868360 정책상 FAIL, 6+10 시험 PASS; 48 bytes/18 VALID/30 차단, 12 공식 키 대조. [보고](../evidence/MID-AUDIT/F03/REPORT-R14.md). 증거 ZIP 검증, 제품 변경 없음.
-- F03 R15: d9a05594825f, 46110391691 SUCCESS(증거 수집), 7+10 PASS, 28 SHA512 404, 3 공식 출처 exact/Guava 키 대조. R14 공통 CI SUCCESS. [보고](../evidence/MID-AUDIT/F03/REPORT-R15.md). 승격 없음.
-- F03 R16: 5c1df1f4ccf9, 46111088119 수집 392/389 일치, 3 차단, 7+10 PASS, ZIP 검증. R15 공통/main CI SUCCESS. [보고](../evidence/MID-AUDIT/F03/REPORT-R16.md). 427/430 누적, 신뢰 0.
-- F03 R17: c2b15e0eb373, 46112122206 9+10 PASS/출처 게이트 FAIL; POM 2 경로 exact, JAR 2 redirect 차단. [보고](../evidence/MID-AUDIT/F03/REPORT-R17.md). 반복 수집 종료. 제품 코드 우선 원칙 반영.
+- F03 R14~17 상세 이력 및 직전 원본: [보관](../archive/2026-11-30-gpt10-r01/WORK_LOG.md), 기준 0abef01878c6b60ca30485df2d9d3e0c55819c09; [F03 R17](../evidence/MID-AUDIT/F03/REPORT-R17.md). 기존 증거 유지.
+
 - GB R08-CLOSEOUT 총괄 검토: 63fbb8056428, 20 XML 108/81, 7 red→PASS, 8 jobs SUCCESS; 기존 6 상태 단언 보강/PR 본문 인계. [검토](../evidence/MID-AUDIT/GB-02-R08-CLOSEOUT-REVIEW.md). R09 금지, D01 별도 승인.
 - Host 재현성 후보 4cf403199dd1: CRLF 복구/정본 패키징 guard. 46113219202 Python3.14.7 4 PASS, PNG drift exact 재현·의도된 FAIL. [보고](../evidence/MID-AUDIT/HOST-REPRO/REPORT.md). 공통 CI PENDING; main 제품 미변경.
 - G01 최종 검수: e050937fd347 5 시험 파일/6 단언 추가, 삭제 0. 최종 XML/Bootstrap/PR 기록 대기. [D01 지시서](agent-orders/GB-01-D01.md) 준비(별도 승인).
@@ -73,3 +71,5 @@
 - CODEX-RV02 R04 35df27e: Windows/Linux 각277 PASS·8/8 mutants·67 exact·기존260 식별자 보존. [독립 마감](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R04-REVIEW.md). Linux 6a9f28c strict SUCCESS, 검사기10/10. 순수 복합 범위 GO; F03/F04/C01·실제 소비자 OPEN.
 
 - GPT09 통합 준비 R01 da7b09e: 7 모듈 분리 컴파일·232 PASS·40 소스/13 로그 exact. [보고](../evidence/MID-AUDIT/GPT09-INTEGRATION-ENTRY/REPORT.md). 실제 통합 PARTIAL; 다음 GPT10 R01 독립 검증 준비.
+
+- GPT-10 R01 10f1ae4: 8 합성 테마·10240 조합, 28 신규 시험, Windows430×2 PASS/Linux host PASS, Bootstrap PENDING; 367 기존 blob 보존. [보고](../evidence/GPT-10/R01/REPORT.md). 다음 CI 확인/R02.
