@@ -1,0 +1,136 @@
+R02 / Hosted Linux Domain CI
+Source tree: eb10a126f290196b1779fd3dd8c7061748a8ca89
+Tested head: 0b89f8bd12eb5a801ea173885244d5c7be9e7abe
+Run/job: https://github.com/scarlel96-design/AURA-Ultra/actions/runs/46240745551/job/141276748363
+Execute: ./gradlew -p modules/domain clean test --rerun-tasks --no-build-cache --no-daemon
+Gradle: SUCCESS; 113 distinct PASSED lines (the set matches Windows; 102 original and 11 new).
+Native evidence gate: python tools/check_domain_results.py modules/domain/build/test-results/test --ci
+Overall job: FAILURE in the existing JUnit registration checker; it used the baseline profile and rejected the unregistered AuthorityAcquisitionFenceTest class.
+Checker self-tests: 24 ran; step SUCCESS.
+Artifact upload: SUCCESS; item 15301388010, 7599 bytes, sha256:8913692fc098a5363a466aa55cdf9d36f965331c668173ba391351a9b1090d7f.
+Artifact metadata checked in Actions API; Linux ZIP not re-extracted in this workspace.
+No registry or workflow changes.
+
+Selected raw log lines:
+2026-11-29T08:04:10.0979681Z TEST_JVM version=17 vendor=Eclipse Temurin path=/usr/lib/jvm/temurin-17-jdk-amd64
+2026-11-29T08:04:10.2610575Z BUILD SUCCESSFUL in 1m 7s
+2026-11-29T08:04:10.8100177Z Ran 24 tests in 0.055s
+2026-11-29T08:04:10.8691476Z DOMAIN_INVENTORY baseline
+2026-11-29T08:04:10.8707018Z ValueError: Unknown or duplicate suite: io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest
+2026-11-29T08:04:10.8757208Z ##[error]Process completed with exit code 1.
+2026-11-29T08:04:12.0189473Z Artifact domain-junit-xml.zip successfully finalized. Artifact ID 15301388010
+
+All distinct Gradle PASSED lines:
+AuthorityAcquisitionFenceTest > aFenceFromAnotherScopeCannotBlessAnAuthenticCapability() PASSED
+AuthorityAcquisitionFenceTest > twoRequestsShareScopeOrderButCannotBeRetagged() PASSED
+AuthorityAcquisitionFenceTest > lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt() PASSED
+AuthorityAcquisitionFenceTest > rejectsForgedCapabilityAndFenceWithoutExposingFenceValues() PASSED
+AuthorityAcquisitionFenceTest > firstIssueIsAfterAnEmptyFence() PASSED
+AuthorityAcquisitionFenceTest > missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords() PASSED
+AuthorityAcquisitionFenceTest > comparesBeforeEqualAndAfterByIssuanceOrder() PASSED
+AuthorityAcquisitionFenceTest > regrantRejectsTheOldFenceWithoutResettingTheCounter() PASSED
+AuthorityAcquisitionFenceTest > repeatedReadsPreserveScopeTicketsPermissionsAndNextId() PASSED
+AuthorityAcquisitionFenceTest > exhaustedCounterDoesNotResetOnRegrant() PASSED
+AuthorityAcquisitionFenceTest > aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken() PASSED
+AuthorityContractTest > currentIssuedCheckCanGrant() PASSED
+AuthorityContractTest > trustedFailureAndUntrustedInputAreDistinct() PASSED
+AuthorityContractTest > ordinaryDataStatusDoesNotGrantOrRevokeAuthority() PASSED
+AuthorityContractTest > unissuedForeignAndStaleTicketsCannotGrant() PASSED
+AuthorityContractTest > ticketAndGenerationCeilingsFailClosed() PASSED
+AuthorityContractTest > capabilityConstructionAndCopyCannotForgeAcceptance() PASSED
+AuthorityContractTest > genericRevisionAndScalarContractRemainIndependent() PASSED
+AuthorityContractTest > foreignScopeSessionAndRequestAreRejected() PASSED
+AuthorityContractTest > invalidateWhileUnknownFencesPendingCheck() PASSED
+AuthorityContractTest > regrantRejectsPriorGeneration() PASSED
+AuthorityContractTest > restartRequiresFreshAuthority() PASSED
+AuthorityContractTest > duplicateAndConflictingCompletionAreHandled() PASSED
+AuthorityContractTest > sameStateCheckDoesNotResurrectInvalidatedGrant() PASSED
+AuthorityContractTest > unknownAndDeniedCannotAcquire() PASSED
+DraftContractTest > contextBlankTokenIsRejectedAndZeroCharacterStaysOpaque() PASSED
+DraftContractTest > probabilityKindIsNotRewritten() PASSED
+DraftContractTest > blankLocationIsRejected() PASSED
+DraftContractTest > wrongRainKindIsReportedAndNotCoerced() PASSED
+DraftContractTest > forecastWindowIsSeparateFromObservedAt() PASSED
+DraftContractTest > missingRainStaysNull() PASSED
+DraftContractTest > contextDraftDoesNotDefaultMissingAxes() PASSED
+DraftContractTest > blankReasonCodeIsRejected() PASSED
+DraftContractTest > observedAndForecastRainStayDistinctIncludingZero() PASSED
+DraftContractTest > invertedAndEmptyValidityWindowsFail() PASSED
+DraftContractTest > presentationRevisionZeroIsDistinctFromNull() PASSED
+DraftContractTest > nestedInvalidObservationFailsTheDraft() PASSED
+FreshnessTest > structurallyInvalidInputIsNotDegraded() PASSED
+FreshnessTest > lateArrivalBeforeObservedExpiryRemainsValid() PASSED
+FreshnessTest > boundaryIsExpiredAtOrAfter() PASSED
+FreshnessTest > expiredValidBecomesStaleCopyAndKeepsPayload() PASSED
+FreshnessTest > sameInstantFromDifferentZonesHasOneFreshness() PASSED
+FreshnessTest > errorDeniedAndUnavailableAreNotRewrittenWhenExpired() PASSED
+FreshnessTest > undeclaredExpiryDoesNotBecomeStaleOrImmortalClaim() PASSED
+FreshnessTest > instantMaxBoundary() PASSED
+FreshnessTest > staleIsNotPromotedWhenStillInsideWindow() PASSED
+FreshnessTest > callerReferenceTimeDecidesFreshnessWithoutAClock() PASSED
+FreshnessTest > freshDeniedDoesNotBecomeValid() PASSED
+IdentityTest > subjectRejectsBlankAndPaddedToken() PASSED
+IdentityTest > sourceIdKeepsCanonicalToken() PASSED
+IdentityTest > sourceIdRejectsBlankWhitespaceAndControl() PASSED
+IdentityTest > sourceIdIsCaseSensitiveAndDoesNotTrim() PASSED
+IdentityTest > subjectAcceptsUnnormalizedKoreanToken() PASSED
+PayloadIntegrityTest > classifiedValueDoesNotPublishAMutablePayload() PASSED
+PayloadIntegrityTest > cyclicCustomObjectIsRejectedWithoutBeingWalked() PASSED
+PayloadIntegrityTest > scalarZeroNullAndDeniedStayAccepted() PASSED
+PayloadIntegrityTest > higherRevisionStillReplacesEarlierDenial() PASSED
+PayloadIntegrityTest > mutableListDoesNotReplaceStoredScalarOrChangeDuplicateVerdict() PASSED
+PayloadIntegrityTest > mapSetNestedArrayAndCustomPayloadsAreRejected() PASSED
+PayloadIntegrityTest > directCursorConstructionRejectsMutablePayload() PASSED
+PipelineTest > deniedStreamRejectsALaterZeroForgery() PASSED
+PipelineTest > zeroReadingExpiresWithoutBecomingMissing() PASSED
+PipelineTest > deniedErrorAndStaleAreNotPresentedAsFreshValidReadings() PASSED
+PipelineTest > undeclaredTtlStaysDistinctFromFresh() PASSED
+PipelineTest > corruptUnitDoesNotReplaceStoredReading() PASSED
+RevisionGateTest > invalidIncomingDoesNotCreateOrReplaceCursor() PASSED
+RevisionGateTest > negativeRevisionsCompareNumerically() PASSED
+RevisionGateTest > keyMismatchKeepsTheCurrentStream() PASSED
+RevisionGateTest > equalRevisionWithOnlyReceiveTimeChangedIsDuplicate() PASSED
+RevisionGateTest > higherRevisionReplacesAndGapIsAllowed() PASSED
+RevisionGateTest > newerRevisionWithEarlierReceiveTimeIsAcceptedAndFlagged() PASSED
+RevisionGateTest > wrongUnitDoesNotPassTheGate() PASSED
+RevisionGateTest > negativeZeroIsNotTreatedAsTheSamePayload() PASSED
+RevisionGateTest > maxLongRevisionDuplicateAndPredecessor() PASSED
+RevisionGateTest > olderRevisionDoesNotReplaceCurrent() PASSED
+RevisionGateTest > equalRevisionWithDifferentPayloadDoesNotOverwrite() PASSED
+RevisionGateTest > sourceInsideObservationMustMatchKey() PASSED
+RevisionGateTest > outOfOrderSequenceKeepsTheNewestRevision() PASSED
+RevisionGateTest > blankSubjectKeyIsRejected() PASSED
+RevisionGateTest > firstValidRevisionIsAccepted() PASSED
+SourceScanTest > mainSourcesStayFreeOfPlatformClockAndNetwork() PASSED
+ValidationTest > malformedRangesAreRejected() PASSED
+ValidationTest > exclusiveLongEndpointAndMaxValue() PASSED
+ValidationTest > absentValueSkipsExpectedUnit() PASSED
+ValidationTest > futureTimestampsStayUncheckedUnlessCallerSelectsPolicy() PASSED
+ValidationTest > expiryBeforeObservedAtIsStructural() PASSED
+ValidationTest > absentValueStillSkipsUnitCharacterChecks() PASSED
+ValidationTest > internalWhitespaceInUnitIsRejectedEvenWhenExpectedMatches() PASSED
+ValidationTest > deniedAndErrorWithoutValueStayDistinct() PASSED
+ValidationTest > longRangeAcceptsIntExactlyAndRejectsDouble() PASSED
+ValidationTest > internalWhitespaceThatIsAlsoAControlCharacterIsRejected() PASSED
+ValidationTest > allKindsRemainUnchangedByValidation() PASSED
+ValidationTest > exclusiveAdjacentLongRangeIsEmpty() PASSED
+ValidationTest > unitMatchIsExactAndDoesNotConvert() PASSED
+ValidationTest > plainUnitTokensStayAccepted() PASSED
+ValidationTest > staleZeroRemainsAStaleReading() PASSED
+ValidationTest > exclusiveDoubleBoundsRejectEndpoints() PASSED
+ValidationTest > textualZeroIsNotTreatedAsMissing() PASSED
+ValidationTest > nonWhitespaceControlCharacterInUnitIsRejected() PASSED
+ValidationTest > injectedDeniedAndUnavailableNumbersAreRejected() PASSED
+ValidationTest > injectedErrorZeroIsNotAcceptedOrCoerced() PASSED
+ValidationTest > singlePointRangeAcceptsOnlyThatPoint() PASSED
+ValidationTest > validOrStaleWithoutValueIsRejectedAndNotRewritten() PASSED
+ValidationTest > negativeZeroIsAnActualReadingAndIsNotCanonicalized() PASSED
+ValidationTest > actualZeroStaysAReading() PASSED
+ValidationTest > missingValueIsUnavailableAndNotZero() PASSED
+ValidationTest > exclusiveNeighborAndExtremeInclusivePointsStayValid() PASSED
+ValidationTest > blankOrPaddedUnitIsRejectedWhenValueExists() PASSED
+ValidationTest > conflictingRangesAreRejectedBeforeComparison() PASSED
+ValidationTest > equalReferenceTimeIsNotFuture() PASSED
+ValidationTest > exclusiveExtremeWithNoRepresentableLongIsEmpty() PASSED
+ValidationTest > nonFiniteFloatsAreRejectedWithoutBecomingZero() PASSED
+ValidationTest > doubleRangeBoundaries() PASSED
