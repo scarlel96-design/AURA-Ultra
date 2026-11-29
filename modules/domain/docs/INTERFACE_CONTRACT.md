@@ -101,6 +101,12 @@ scope는 `authority`, `principal`, `category` 불투명 토큰이다. `SourceId`
 
 재시작은 새 coordinator다. 이전 coordinator는 호출자가 버리기 전까지 남아 있다. 세션 문자열을 재시작마다 새로 고르는 일은 어댑터의 책임이다.
 
+발급 경계는 데이터 장애 등 호출자가 직렬화한 사건 이전의 획득을 구분한다. `snapshotAcquisitionFence(scope)`는 현재 `GRANTED`이고 잠기지 않은 scope에서만 불투명 `AcquisitionFence`를 돌려준다. 권한 레코드가 없거나 권한이 `UNKNOWN` 또는 `DENIED`이면 `null`이다. `null`은 사용 허가가 아니다.
+
+`wasAcquiredAfter(capability, fence, scope, request)`는 현재 `permits`를 충족한 capability만 비교한다. 경계는 발급자 인스턴스, session, scope, generation과 비공개 발급 표식에 묶인다. 마지막 발급과 같거나 더 이른 획득은 거절한다. 다른 scope, 이전 generation, 외부 발급자와 위조 타입을 거절한다. 한 scope의 두 요청은 같은 발급 순서를 쓰지만, capability의 실제 요청은 일치해야 한다.
+
+두 연산은 레코드, 티켓, 카운터 및 권한을 바꾸지 않는다. 첫 발급 전 내부 경계는 0이다. 가장 큰 번호를 발급한 뒤에는 그 번호가 경계다. 가장 큰 번호의 capability는 기존 잠금 전까지 유효하지만, 그 번호와 같은 경계 뒤에 발급된 것으로 인정하지 않는다. 기존 획득 카운터는 generation이 바뀌어도 재설정하지 않는다.
+
 이 타입은 SDK 권한, 동시성, 저장, 소비자 화면 삭제를 증명하지 않는다. 같은 프로세스의 리플렉션을 막지 않는다. `openNearCeiling`은 모듈 내부에서 카운터만 옮기며 `GRANTED`를 만들지 않는다.
 
 ## 이 계약에 없는 것

@@ -252,6 +252,45 @@ class AuthorityCoordinator private constructor(
         )
     }
 
+    /** 현재 scope에 이미 발급한 획득의 경계를 기록한다. 상태를 바꾸지 않는다. */
+    fun snapshotAcquisitionFence(scope: AuthorityScope): AcquisitionFence? {
+        val record = records[scope] ?: return null
+        if (record.locked || record.state != AuthorityState.GRANTED) {
+            return null
+        }
+        val lastAcquisition = if (record.acquisitionsExhausted) Long.MAX_VALUE else record.nextAcquisition - 1
+        return IssuedAcquisitionFence(
+            seal,
+            record.issuance,
+            session.token,
+            scope,
+            record.generation,
+            lastAcquisition,
+        )
+    }
+
+    /** 현재 권한과 요청을 확인한다. 발급 경계 바로 뒤의 획득부터 인정한다. */
+    fun wasAcquiredAfter(
+        capability: AcquisitionCapability,
+        fence: AcquisitionFence,
+        scope: AuthorityScope,
+        request: AuthorityRequest,
+    ): Boolean {
+        val issuedFence = fence as? IssuedAcquisitionFence ?: return false
+        val record = records[scope] ?: return false
+        if (!permits(capability, scope, request)) {
+            return false
+        }
+        return issuedFence.admits(
+            seal,
+            record.issuance,
+            session.token,
+            scope,
+            record.generation,
+            capability.acquisitionId,
+        )
+    }
+
     private fun apply(record: ScopeRecord, result: TrustedCheckResult): Boolean {
         when (result) {
             TrustedCheckResult.FAILED -> {
@@ -350,6 +389,34 @@ class AuthorityCoordinator private constructor(
         val generation: Long
         val request: AuthorityRequest
         val acquisitionId: Long
+    }
+
+    /** 발급 경계의 값이나 발급 표식을 노출하지 않는 불투명 타입이다. */
+    interface AcquisitionFence
+
+    private class IssuedAcquisitionFence(
+        private val seal: Any,
+        private val issuance: Issuance,
+        private val sessionToken: String,
+        private val scope: AuthorityScope,
+        private val generation: Long,
+        private val lastAcquisition: Long,
+    ) : AcquisitionFence {
+        fun admits(
+            seal: Any,
+            issuance: Issuance,
+            sessionToken: String,
+            scope: AuthorityScope,
+            generation: Long,
+            acquisitionId: Long,
+        ): Boolean {
+            return this.seal === seal &&
+                this.issuance === issuance &&
+                this.sessionToken == sessionToken &&
+                this.scope == scope &&
+                this.generation == generation &&
+                acquisitionId > lastAcquisition
+        }
     }
 
     private class IssuedCapability(
