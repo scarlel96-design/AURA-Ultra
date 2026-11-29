@@ -71,3 +71,5 @@
 - GPT-09 R05 4f4e7d3: 76 PASS 재실행·8 Kotlin/4 로그 exact·후보 3 CI/4 jobs SUCCESS, 232 독립 명명 시험(이전156 재사용, composite 아님). [마감](../evidence/GPT-09/R05/REPORT.md). 독립 종료/PARTIAL; Codex RV02 인계 승인 대기.
 
 - CODEX-RV02 718ffdb: 원시 XML 26개·기존 226 식별자 exact·4 단언 FAIL 재현, 595 blob 보존. [검수](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-REVIEW.md). Domain fence 설계 조건부 수용; 소유권 승인 대기.
+
+- CODEX-RV02 R02 6964bd7: 113 PASS Windows/Linux·102 exact·9/9 mutants, 원시 XML 37개 검수. [보고](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R02-REVIEW.md). e718ea6 격리 CI 등록, strict PENDING; R03 승인 대기.
