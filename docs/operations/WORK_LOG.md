@@ -48,13 +48,7 @@
 
 - GPT-07 R02~07 상세 이력 및 직전 운영 원본: [보관](../archive/2026-11-29-gpt09-r03/WORK_LOG.md) (기준 caa07c2799615aa55b19851f8f023a57064ac13b). [GPT-07 계획/증거](GPT-07.md), 독립 종료/PARTIAL, 105 PASS·통합 차단 유지.
 
-- GPT-08 R01 96f936d: 공식 공급원 문서 대조, KMA 시각/격자 검사·Open-Meteo hourly decoded 입력/강수 구간. 105+15=120 PASS, 3/3 결함 검출, 기존 blob·로그 일치. [계획](GPT-08.md). 실제 API/JSON/KMA 코드표 및 통합 미검증.
-
-- GPT-08 R02 674c12f: KMA 페이지 조립/잠정 수치 후보. 신규 18+R01 15=33 재실행 PASS·264 조합·3/3 결함 검출. 원격 blob 일치; [계획](GPT-08.md). 최신 가이드/실제 API 미확인; 다음 R03.
-
-- 2026-11-29: GPT-08 R02 candidate 674c12f common CI 3/3 SUCCESS by run metadata. [Grok RV02 entry evidence order](agent-orders/GB-02-RV02-ENTRY-EVIDENCE.md) user-authorized bounded parallel assignment, execution not observed. R03 remains active; no source change or merge. Codex limited local/high-complexity entry, full integration after GPT-09.
-
-- GPT-08 R03 c273ff1: WeatherRecovery 공유 예산·단방향 전환·동일 키 캐시, 신규 18 PASS·3/3 결함 검출. 기존 37 blob 보존, 신규 3 blob 일치. [보고](GPT-08.md). R04 전체 회귀 대기; 실제 통합 NOT RUN. Grok 별도 증거 배정 실행 미확인.
+- GPT-08 R01~03 상세 이력 및 직전 원본: [보관](../archive/2026-11-29-rv02-r03/WORK_LOG.md) (기준 a1287a24f66722973cd00579165f363ed80da673); [계획](GPT-08.md).
 
 - GPT-08 R04: 156/156 실제 재실행·18 소스/9 로그 exact, 후보 CI 3/3 SUCCESS(HTTP429 재시도). 감사 전용 workflow inventory guard FAIL, 병합 금지. [마감](../evidence/GPT-08/R04/REPORT.md). 독립 종료/PARTIAL, 다음 GPT-09. 기존 통합 차단 유지.
 
@@ -73,3 +67,5 @@
 - CODEX-RV02 718ffdb: 원시 XML 26개·기존 226 식별자 exact·4 단언 FAIL 재현, 595 blob 보존. [검수](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-REVIEW.md). Domain fence 설계 조건부 수용; 소유권 승인 대기.
 
 - CODEX-RV02 R02 6964bd7: 113 PASS Windows/Linux·102 exact·9/9 mutants, 원시 XML 37개 검수. [보고](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R02-REVIEW.md). e718ea6 CI 113/30 PASS; R03 승인 대기.
+
+- CODEX-RV02 R03 b4fc387: Windows 260 PASS·10/10 mutants, 52 XML·65 blob 검수; 독립 Linux e3e9f2d control PASS/2 FAIL. [검수](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R03-REVIEW.md). R04 fault 순서 개선; PARTIAL.

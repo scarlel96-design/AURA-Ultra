@@ -29,4 +29,4 @@ GB/AG는 가용 시 배정(소진 시 약 1주 불가 가능). 인수는 사용�
 
 [GB-02 RV02 integration-entry evidence](GB-02-RV02-ENTRY-EVIDENCE.md): user-authorized quota-tail read-only reproduction, separate evidence branch, priority C2/C3/C1; submitted 09c0641; [central review](../../evidence/MID-AUDIT/RV02-ENTRY-REVIEW.md): four reproduced failures, completion policy open. Grok stopped, PR #7 HOLD; no integration or source edits.
 
-[Codex RV02](CODEX-RV02-ENTRY-REPAIR.md): 718ffdb 증거 검수 완료/PARTIAL, Intelligence 제한 작업 보류. [R02 Domain fence](CODEX-RV02-ENTRY-REPAIR-R02.md) 사용자 한정 승인 완료, 후보 6964bd7 범위 GO; GPT checker audit e718ea6 113/30 PASS. [R03](CODEX-RV02-ENTRY-REPAIR-R03.md) 별도 승인 대기; 기존 Grok 경로 변경 금지.
+[Codex RV02](CODEX-RV02-ENTRY-REPAIR.md): 718ffdb 증거 검수 완료/PARTIAL, Intelligence 제한 작업 보류. [R02 Domain fence](CODEX-RV02-ENTRY-REPAIR-R02.md) 사용자 한정 승인 완료, 후보 6964bd7 범위 GO; GPT checker audit e718ea6 113/30 PASS. [R03](CODEX-RV02-ENTRY-REPAIR-R03.md) b4fc387 Windows260 PASS, 독립 2 FAIL; [R04](CODEX-RV02-ENTRY-REPAIR-R04.md) 동일 Intelligence 범위 개선 대기. 기존 Grok 경로 변경 금지.

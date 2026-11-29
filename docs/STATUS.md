@@ -14,7 +14,7 @@
 | 정식 WO GO | 0/38 |
 | GPT 묶음 GO | 3/12 (PARTIAL 독립 준비 종료는 GO에 포함하지 않음) |
 | 출시 | NO-GO |
-| 다음 행동 | GPT-09 R05 76 PASS·8 소스/4 로그 exact·후보 CI 3/3 SUCCESS. [마감](evidence/GPT-09/R05/REPORT.md). Codex R02 6964bd7 Domain 113 PASS·9/9 결함 검출 검수. [R02 CI 등록](evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R02-REVIEW.md) e718ea6 strict CI 113/30 PASS·Domain 범위 GO. 다음 [R03](operations/agent-orders/CODEX-RV02-ENTRY-REPAIR-R03.md) 별도 승인. [RV02 증거 검수](evidence/MID-AUDIT/RV02-ENTRY-REVIEW.md): 4 FAIL, 통합 차단 유지. |
+| 다음 행동 | GPT-09 R05 76 PASS·8 소스/4 로그 exact·후보 CI 3/3 SUCCESS. [마감](evidence/GPT-09/R05/REPORT.md). Codex R02 6964bd7 Domain 113 PASS·9/9 결함 검출 검수. [R02 CI 등록](evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R02-REVIEW.md) e718ea6 strict CI 113/30 PASS·Domain 범위 GO. R03 b4fc387 Windows 260 PASS·10/10, 기존4 red→green. [독립 검수](evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R03-REVIEW.md) 동일 세대 fault 2 FAIL. 다음 [R04](operations/agent-orders/CODEX-RV02-ENTRY-REPAIR-R04.md); Linux 전체 복합 NOT RUN, 통합 차단 유지. |
 
 ## 근거 및 이관
 - [GPT-06 전체 종료 보고](evidence/GPT-06/REPORT-FINAL-CLOSURE.md). R01~R06 및 OPS-07 독립 준비 산출물 통합·자동 검증 완료. 결합 후보와 main 코드·시험·자산·CI 102개, 보호 경로 38개 blob 동일. 원본 아카이브 8개 SHA 동일. 활성 8개 문서 500021→24609 B(검증 코드 기준).
