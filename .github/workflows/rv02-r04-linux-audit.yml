@@ -29,10 +29,7 @@ jobs:
           test "$(git -C pinned-domain rev-parse HEAD)" = 6964bd7d0111180242447addba378f480b2049eb
           test "$(git -C pinned-domain rev-parse HEAD:modules/domain)" = 4b151ff2e29d54086e316c15e42f1e91d188c716
           test "$(git rev-parse HEAD:modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/audit/Probe.kt)" = 7ab26013ff65506eef53f2689cb78e101c764357
-          mkdir "$RUNNER_TEMP/rv04-composite"
-          git archive HEAD modules/intelligence gradle/wrapper gradlew gradlew.bat | tar -x -C "$RUNNER_TEMP/rv04-composite"
-          git -C pinned-domain archive HEAD modules/domain | tar -x -C "$RUNNER_TEMP/rv04-composite"
-          python 'docs/evidence/MID-AUDIT/RV02-R04-LINUX/verify.py' sources "$RUNNER_TEMP/rv04-composite"
+          python 'docs/evidence/MID-AUDIT/RV02-R04-LINUX/verify.py' materialize "$RUNNER_TEMP/rv04-composite" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/pinned-domain"
       - name: Clean Domain and Intelligence tests
         shell: bash
         run: |

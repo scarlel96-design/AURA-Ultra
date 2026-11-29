@@ -2,6 +2,7 @@
 import hashlib
 import json
 import sys
+import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -9,6 +10,22 @@ HERE = Path(__file__).resolve().parent
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+def materialize(root, intel, domain):
+    expected = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
+    require(not root.exists(), "scratch already exists")
+    root.mkdir()
+    for entry in expected:
+        name = entry["path"]
+        repo = domain if name.startswith("modules/domain/") else intel
+        actual = subprocess.check_output(["git", "-C", str(repo), "ls-tree", "HEAD", "--", name], text=True).strip()
+        require(actual == entry["mode"] + " blob " + entry["blob"] + "\t" + name, "tree mismatch " + name)
+        raw = subprocess.check_output(["git", "-C", str(repo), "cat-file", "blob", entry["blob"]])
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        path.chmod(0o755 if entry["mode"] == "100755" else 0o644)
+    sources(root)
 
 def sources(root):
     expected = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
@@ -20,9 +37,15 @@ def sources(root):
         raw = path.read_bytes()
         blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
         require(blob == entry["blob"], "blob mismatch " + entry["path"])
-        require(hashlib.sha256(raw).hexdigest() == entry["sha256"], "byte hash mismatch " + entry["path"])
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != entry["sha256"]:
+            # The only explicitly CRLF checkout path in this manifest.
+            require(entry["path"] == "gradlew.bat" and b"\r" not in raw and
+                    hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest() == entry["sha256"],
+                    "byte hash mismatch " + entry["path"])
+            print("CHECKOUT_EOL gradlew.bat: exact LF blob; CRLF SHA256 matches Windows manifest")
         require(("100755" if path.stat().st_mode & 0o111 else "100644") == entry["mode"], "mode mismatch " + entry["path"])
-    print("SOURCE_MANIFEST 67/67 exact blob, sha256 and mode", flush=True)
+    print("SOURCE_MANIFEST 67/67 exact blob and mode; SHA256 exact or explicit bat checkout EOL match", flush=True)
 
 def verify(directory, expected):
     suites = {cls for cls, method in expected}
@@ -75,5 +98,8 @@ def junit(root):
     print("COMPOSITE_RESULT 277 PASS / 0 FAIL / 0 ERROR / 0 SKIP")
 
 if __name__ == "__main__":
-    require(len(sys.argv) == 3 and sys.argv[1] in ("sources", "junit"), "usage: verify.py sources|junit ROOT")
-    (sources if sys.argv[1] == "sources" else junit)(Path(sys.argv[2]))
+    if len(sys.argv) == 5 and sys.argv[1] == "materialize":
+        materialize(Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]))
+    else:
+        require(len(sys.argv) == 3 and sys.argv[1] in ("sources", "junit"), "usage: verify.py materialize ROOT INTEL DOMAIN | sources|junit ROOT")
+        (sources if sys.argv[1] == "sources" else junit)(Path(sys.argv[2]))
