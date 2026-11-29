@@ -11,3 +11,6 @@
 - GPT11 R04 9ffd1c0: Kotlin82 PASS(신규25)·384 왕복·3/3 결함 검출·385 blob/mode 동일. R03 CI3/3 SUCCESS. [보고](../evidence/GPT-11/R04/REPORT.md). R04 CI 대기, 실제 저장·복원 UI 미연결.
 
 - GPT11 R05 b906790: Kotlin100 PASS(신규18)·확인 경쟁1000회·3/3 결함 검출·390 blob/mode 동일. R04 CI3/3 SUCCESS. [보고](../evidence/GPT-11/R05/REPORT.md). Push 공식 조건 검토, B-006/007 OPEN. R05 CI 대기.
+
+- GPT11 R05 b906790 마감: 공통CI3/3 SUCCESS·402×3 원본·100 PASS 저장 로그 대조. [마감](../evidence/GPT-11/R05/REPORT-CLOSEOUT.md). 독립 종료/PARTIAL.
+- GPT12 R01: 126 후보 경로 exact tree 비교, 17 동일/6 차이/103 없음, 후보 간 경로 중복0. [보고](../evidence/GPT-12/R01/REPORT.md). 실제 통합 차단, Codex 미착수.

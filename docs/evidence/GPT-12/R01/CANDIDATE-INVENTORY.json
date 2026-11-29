@@ -1,0 +1,1182 @@
+{
+  "schemaVersion": 1,
+  "kind": "read-only-candidate-inventory",
+  "authorization": "NONE: not a merge list or trust approval",
+  "mainCommit": "1c155c656942f07ea0a09e9639842ec7d15d6a9e",
+  "mainTree": "1c155c656942f07ea0a09e9639842ec7d15d6a9e",
+  "totals": {
+    "total": 126,
+    "identical": 17,
+    "different": 6,
+    "absent": 103
+  },
+  "openPullRequests": [
+    {
+      "number": 2,
+      "head": "fc98c3ad5993e131f733a9444b5849e737a49086",
+      "status": "HOLD"
+    },
+    {
+      "number": 3,
+      "head": "0c4890ea7f69c6145791d17d51b98c97fed45c1d",
+      "status": "HOLD"
+    },
+    {
+      "number": 5,
+      "head": "d847028dc914ebb0acfbf47ff6b83a179d9bf486",
+      "status": "HOLD"
+    },
+    {
+      "number": 6,
+      "head": "68f52ebd1914c7045e34f093fd91516c73af116b",
+      "status": "HOLD"
+    },
+    {
+      "number": 7,
+      "head": "7501dcfe990c7f16123b8fdc44a90baf7354533b",
+      "status": "HOLD"
+    }
+  ],
+  "groups": [
+    {
+      "group": "domain",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "branch": "codex/rv02-domain-fence",
+      "prefix": [
+        "modules/domain/"
+      ],
+      "gate": "F03/F04/C01 and explicit selective adoption",
+      "tree": "6964bd7d0111180242447addba378f480b2049eb",
+      "counts": {
+        "total": 27,
+        "identical": 17,
+        "different": 6,
+        "absent": 4
+      },
+      "entries": [
+        {
+          "path": "modules/domain/build.gradle.kts",
+          "mode": "100644",
+          "blob": "6e1ce82327ce61d889b97d5aa7b67d1a0023e2de",
+          "mainBlob": "6e1ce82327ce61d889b97d5aa7b67d1a0023e2de",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/docs/ASSUMPTIONS.md",
+          "mode": "100644",
+          "blob": "2c2ae53483865b125f04c51b9f81932a5e629a22",
+          "mainBlob": "06c82c773a1660003c360dd4f71915974b5f6203",
+          "mainMode": "100644",
+          "comparison": "different"
+        },
+        {
+          "path": "modules/domain/docs/BUILD.md",
+          "mode": "100644",
+          "blob": "b3aa176d5ff16c13ccbc58922733a6aa63cff12c",
+          "mainBlob": "b3aa176d5ff16c13ccbc58922733a6aa63cff12c",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/docs/CI_PROPOSAL.md",
+          "mode": "100644",
+          "blob": "16599ab6274e1be0915129d6922be8e87e8f7d98",
+          "mainBlob": "16599ab6274e1be0915129d6922be8e87e8f7d98",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/docs/INTERFACE_CONTRACT.md",
+          "mode": "100644",
+          "blob": "2e10a72094324b5400235d69d35d29938bd95139",
+          "mainBlob": "2b8eaffac62a1c1ff513618417fc3f8f79ae56eb",
+          "mainMode": "100644",
+          "comparison": "different"
+        },
+        {
+          "path": "modules/domain/gradle.properties",
+          "mode": "100644",
+          "blob": "5dce3fb83db1fb7741a28f2bcaa5d06dc1ea4dd8",
+          "mainBlob": "5dce3fb83db1fb7741a28f2bcaa5d06dc1ea4dd8",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/settings.gradle.kts",
+          "mode": "100644",
+          "blob": "23d5fac7661c8a731bc50de04fb8294fd31106e0",
+          "mainBlob": "23d5fac7661c8a731bc50de04fb8294fd31106e0",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt",
+          "mode": "100644",
+          "blob": "61df20ff389d67d02cd29a02b1b942ceadc8b311",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Constraints.kt",
+          "mode": "100644",
+          "blob": "3e0cf27daa4450ee0014ddc2e04ee24e828ac7ac",
+          "mainBlob": "3e0cf27daa4450ee0014ddc2e04ee24e828ac7ac",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/DomainParse.kt",
+          "mode": "100644",
+          "blob": "9f47f720a58787101403ade4dc1a907cc45d8c62",
+          "mainBlob": "9f47f720a58787101403ade4dc1a907cc45d8c62",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/draft/SnapshotDrafts.kt",
+          "mode": "100644",
+          "blob": "a7b00885c87e205272f43fbc1e29a79bd72afb9e",
+          "mainBlob": "a7b00885c87e205272f43fbc1e29a79bd72afb9e",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Freshness.kt",
+          "mode": "100644",
+          "blob": "34e8de3e905116353926d1148c41c60f411038f7",
+          "mainBlob": "0b93c7e583d708874d453b60a83dbe92207082f1",
+          "mainMode": "100644",
+          "comparison": "different"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Observation.kt",
+          "mode": "100644",
+          "blob": "ad61e197c700faf8a9dbeafda93a3071be0fd6f7",
+          "mainBlob": "24e3a3e88edb34498c76aaee06e40d20c50a0acd",
+          "mainMode": "100644",
+          "comparison": "different"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/RevisionGate.kt",
+          "mode": "100644",
+          "blob": "7af9a7f8ff0c256a1382bcefa6e8496d53dde48b",
+          "mainBlob": "a2264ba7534c0c4c1f0cba731827b34793f2aa7d",
+          "mainMode": "100644",
+          "comparison": "different"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/SourceId.kt",
+          "mode": "100644",
+          "blob": "8b58e80d1b457d6d4f2c6ca56f02a6fb9077981c",
+          "mainBlob": "8b58e80d1b457d6d4f2c6ca56f02a6fb9077981c",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Validation.kt",
+          "mode": "100644",
+          "blob": "d604cdd9ca01e26bdbc53f87e7cb679c21a11fca",
+          "mainBlob": "38d9c41fed7611e6a275247af1f8488d262ed749",
+          "mainMode": "100644",
+          "comparison": "different"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/AuthorityAcquisitionFenceTest.kt",
+          "mode": "100644",
+          "blob": "101499c51cc28ee7a61bad37cdd3e980af2da2ec",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/AuthorityContractTest.kt",
+          "mode": "100644",
+          "blob": "04c4d674dcb8047d875291449b8a44c6b330ecef",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/DraftContractTest.kt",
+          "mode": "100644",
+          "blob": "3318c79cb9d2f3e728f02f4bcdaac30744928ce5",
+          "mainBlob": "3318c79cb9d2f3e728f02f4bcdaac30744928ce5",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/Fixtures.kt",
+          "mode": "100644",
+          "blob": "3ef71db17a3e6a9cf4d36f1a020c1e789b42ce77",
+          "mainBlob": "3ef71db17a3e6a9cf4d36f1a020c1e789b42ce77",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/FreshnessTest.kt",
+          "mode": "100644",
+          "blob": "4bb8597844e6a9d25fa3b0bf765afdb8df578e4a",
+          "mainBlob": "4bb8597844e6a9d25fa3b0bf765afdb8df578e4a",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/IdentityTest.kt",
+          "mode": "100644",
+          "blob": "bbf9bb91a93c3df0060df7adb3a481542f98f0ef",
+          "mainBlob": "bbf9bb91a93c3df0060df7adb3a481542f98f0ef",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/PayloadIntegrityTest.kt",
+          "mode": "100644",
+          "blob": "7bfa680dcaf7db0420728ee87c03765940f913b6",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/PipelineTest.kt",
+          "mode": "100644",
+          "blob": "14f48f7fff6361522eec7072856ad69758006cbd",
+          "mainBlob": "14f48f7fff6361522eec7072856ad69758006cbd",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/RevisionGateTest.kt",
+          "mode": "100644",
+          "blob": "c544c23664669901ec658178d98d6158e5b7d72e",
+          "mainBlob": "c544c23664669901ec658178d98d6158e5b7d72e",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/SourceScanTest.kt",
+          "mode": "100644",
+          "blob": "6428a52da5fc2bea1d6428109d6162c1205baaa4",
+          "mainBlob": "6428a52da5fc2bea1d6428109d6162c1205baaa4",
+          "mainMode": "100644",
+          "comparison": "identical"
+        },
+        {
+          "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/ValidationTest.kt",
+          "mode": "100644",
+          "blob": "b7f191d121512130a0b6c471733c039e2bfe099a",
+          "mainBlob": "b7f191d121512130a0b6c471733c039e2bfe099a",
+          "mainMode": "100644",
+          "comparison": "identical"
+        }
+      ]
+    },
+    {
+      "group": "intelligence",
+      "ref": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "branch": "codex/rv02-entry-repair-r04",
+      "prefix": [
+        "modules/intelligence/"
+      ],
+      "gate": "F03/F04/C01 and explicit selective adoption",
+      "tree": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "counts": {
+        "total": 36,
+        "identical": 0,
+        "different": 0,
+        "absent": 36
+      },
+      "entries": [
+        {
+          "path": "modules/intelligence/build.gradle.kts",
+          "mode": "100644",
+          "blob": "324cb8439c9372b500b0fd3e79a458f146394d68",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/docs/ASSUMPTIONS.md",
+          "mode": "100644",
+          "blob": "c64c8054fe0cce9cda4fb80865eabc9155d390fa",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/docs/BUILD.md",
+          "mode": "100644",
+          "blob": "395777bdcaf603df84682e4e5dca9b302a29c298",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/docs/CI_PROPOSAL.md",
+          "mode": "100644",
+          "blob": "72e83a23424dafd7de3f4fc35af5ac180a758477",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/docs/INTERFACE_CONTRACT.md",
+          "mode": "100644",
+          "blob": "ae9ed7d260568bc2f76c7d728acd4d4839197150",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/docs/PROTECTION_DELIVERY_CONTRACT.md",
+          "mode": "100644",
+          "blob": "21ca944de0f7a3b74bb6d63fc6cb0ce1b9fe44dd",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/gradle.properties",
+          "mode": "100644",
+          "blob": "9528c545ddc07eadaf3d73ce1aead1da15ca20e3",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/settings.gradle.kts",
+          "mode": "100644",
+          "blob": "85b7cd380a2afc72d513bf1ec4e5af41e30adc56",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Axes.kt",
+          "mode": "100644",
+          "blob": "b77e2a755ec41742984081dcfc83275de6f75961",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Gate.kt",
+          "mode": "100644",
+          "blob": "b06fa07360c2937c9d1f3365fa291cc6edd5281e",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Machine.kt",
+          "mode": "100644",
+          "blob": "4eb0819aeea1f71a83b0596ef473817b91d4702b",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/Policy.kt",
+          "mode": "100644",
+          "blob": "6da2ac69ee3a4eb719e67d2afe20034a0f4d940c",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt",
+          "mode": "100644",
+          "blob": "0b7da435fa9bf8bbb7456f1da29bd02d9c0747cf",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/audit/Probe.kt",
+          "mode": "100644",
+          "blob": "7ab26013ff65506eef53f2689cb78e101c764357",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryCompletionSemanticsTest.kt",
+          "mode": "100644",
+          "blob": "2aa3a5c7ab3fae765bc554e8bb7fc1c30e96293d",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryDirectRegrantTest.kt",
+          "mode": "100644",
+          "blob": "b0dca4fbc5a2e6eb22216ed6ec27dc7ea2fa499c",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryFinalTimeGapTest.kt",
+          "mode": "100644",
+          "blob": "fcb31234e810b83094853e79d0bc1c70f8b2e376",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Fixtures.kt",
+          "mode": "100644",
+          "blob": "5395359752b85dd2dd82ab2e35601b8328f8e09e",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/GateTest.kt",
+          "mode": "100644",
+          "blob": "b13a473fe0c444d7b046d033ba8698e0cc4f9335",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/JunitXmlCheckTest.kt",
+          "mode": "100644",
+          "blob": "e5c142fca1d616e2ed561bb63bbd026f499e81a5",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/MachineTest.kt",
+          "mode": "100644",
+          "blob": "00b3cbe57115b31d485218ff73948144408776a3",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/PolicyTest.kt",
+          "mode": "100644",
+          "blob": "a497b23517d245bdefbded19a04127e8ab5228a2",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt",
+          "mode": "100644",
+          "blob": "63187b1865d74d86acd7837a5baddc94ce1ed19b",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round02Test.kt",
+          "mode": "100644",
+          "blob": "97cae6c5b425d1937f86735b6646a5676b20a6ea",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round03Test.kt",
+          "mode": "100644",
+          "blob": "87ab166b10a4f444f302b52f5d4b6a6e32900dd4",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round04Test.kt",
+          "mode": "100644",
+          "blob": "e73b976d4e9d97ebbed5fa0b079a315f12556866",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round05Test.kt",
+          "mode": "100644",
+          "blob": "fd67cc4b345fcc92620b6a4240d0fd5a28a91039",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round06Test.kt",
+          "mode": "100644",
+          "blob": "7cb69bc67aff72f68b2b62fc3fdd3db9bca307d6",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round07Test.kt",
+          "mode": "100644",
+          "blob": "7b2a6f6caae0b6e83b7dc664d3bdc7438f775ea8",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round08CloseoutTest.kt",
+          "mode": "100644",
+          "blob": "dd6c65c7bd6832811644a0154e19f3d44f87bc63",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round08Test.kt",
+          "mode": "100644",
+          "blob": "57c58b482e42bd811b23221b86deb7fa955b7106",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02FixtureBridge.kt",
+          "mode": "100644",
+          "blob": "cb44e3d1098a7677064e8ad7e37ca059b3fbc0ca",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02ReceiptBoundaryTest.kt",
+          "mode": "100644",
+          "blob": "a1f74c154a2a32e470df3f133990cedf7c78b5e3",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv04FaultOrderTest.kt",
+          "mode": "100644",
+          "blob": "f9a1183adf3f95f2c70eebd110467a63cf1a6e66",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/SourceScanTest.kt",
+          "mode": "100644",
+          "blob": "4e779b9e9e6bbee32cc91a441e77aaee64e47b16",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/intelligence/tools/check_junit_xml.py",
+          "mode": "100644",
+          "blob": "191e1883bb5c006d4e24cd26e4169dbe3ebc282d",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        }
+      ]
+    },
+    {
+      "group": "cache-weather",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "branch": "candidate/gpt-08-r03",
+      "prefix": [
+        "modules/cache/",
+        "modules/weather/"
+      ],
+      "gate": "F03/F04/C01; real providers and storage not approved",
+      "tree": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "counts": {
+        "total": 18,
+        "identical": 0,
+        "different": 0,
+        "absent": 18
+      },
+      "entries": [
+        {
+          "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/OfflineFallback.kt",
+          "mode": "100644",
+          "blob": "04669afc2cf35acc4f85da2153a77048b3b16f12",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/ProviderFailure.kt",
+          "mode": "100644",
+          "blob": "55737750d7aee9de15a08ea8c0015363c927641b",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/RecoveryEpisode.kt",
+          "mode": "100644",
+          "blob": "be2f6270eaa93a489fc56f62de65d0e521775e5b",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/RetryPlanner.kt",
+          "mode": "100644",
+          "blob": "76b324086c7aeb628449e840269af212567fa199",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/OfflineFallbackTest.kt",
+          "mode": "100644",
+          "blob": "90a3b54bcaa22a893b852bec2ad2ef33a8054ae2",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/ProviderFailureTest.kt",
+          "mode": "100644",
+          "blob": "c8dc91b6ef7f7e1f867090f46154c5cbbe45aa50",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/RecoveryEpisodeTest.kt",
+          "mode": "100644",
+          "blob": "bc940b91589fbd7dd976659481eaae6cbace1315",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/cache/src/test/kotlin/io/github/scarlel96/aura/cache/RetryPlannerTest.kt",
+          "mode": "100644",
+          "blob": "300c1e59208cc17f4abb9fe06ccbf2a185f45025",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/ForecastInput.kt",
+          "mode": "100644",
+          "blob": "8355a5217f5eb05e30ae461ea2d38a57a566a561",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/KmaPages.kt",
+          "mode": "100644",
+          "blob": "921ed36c7c42923f237c4f1304c72d3e0f308e6f",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/RainTimeline.kt",
+          "mode": "100644",
+          "blob": "d2d872e2287dc064fea9235dd9c0c8bbfb320a05",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/WeatherQuantity.kt",
+          "mode": "100644",
+          "blob": "c5e441709c9a5412fe02b2e817b9047fdffdf74c",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/WeatherRecovery.kt",
+          "mode": "100644",
+          "blob": "59a53f0df79ef08f42228f2cbb102564b69ec75a",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/ForecastInputTest.kt",
+          "mode": "100644",
+          "blob": "62c8dee6ed2ea0b7f877647c27d1bf1187bf01aa",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/KmaPagesTest.kt",
+          "mode": "100644",
+          "blob": "be9d74890616a2ec0e4f8be9c11d8b0a0ea98df5",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/RainTimelineTest.kt",
+          "mode": "100644",
+          "blob": "382322fb503205da45ca7954fed78fe60412257e",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/WeatherQuantityTest.kt",
+          "mode": "100644",
+          "blob": "a0726fe34e201823f84a08470c31e986351b46e8",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/weather/src/test/kotlin/io/github/scarlel96/aura/weather/WeatherRecoveryTest.kt",
+          "mode": "100644",
+          "blob": "a1b06ed88f98e43c754d3a9618a8f116d84204d5",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        }
+      ]
+    },
+    {
+      "group": "health-sensors-complications",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "branch": "candidate/gpt-09-r04",
+      "prefix": [
+        "modules/health/",
+        "modules/sensors/",
+        "modules/complications/"
+      ],
+      "gate": "F03/F04/C01; SDK/permission/consumer not approved",
+      "tree": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "counts": {
+        "total": 8,
+        "identical": 0,
+        "different": 0,
+        "absent": 8
+      },
+      "entries": [
+        {
+          "path": "modules/complications/src/main/kotlin/io/github/scarlel96/aura/complications/ComplicationProjection.kt",
+          "mode": "100644",
+          "blob": "7ba529f30c227313fd74a935b23ce5dfa7714aba",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/complications/src/test/kotlin/io/github/scarlel96/aura/complications/ComplicationProjectionTest.kt",
+          "mode": "100644",
+          "blob": "a8864f75e1e6ad9d8c1007ba9ec376bf4d77f421",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/health/src/main/kotlin/io/github/scarlel96/aura/health/HealthInput.kt",
+          "mode": "100644",
+          "blob": "e8e699bacd63f96e5b439cb416999c12a7f9df1e",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/health/src/main/kotlin/io/github/scarlel96/aura/health/SleepHistory.kt",
+          "mode": "100644",
+          "blob": "267d6df2aa3705f6d905d1e1ecd543934835568d",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/health/src/test/kotlin/io/github/scarlel96/aura/health/HealthInputTest.kt",
+          "mode": "100644",
+          "blob": "fc247c178a4dfe193687aab75a8c3ae7a3ad38dd",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/health/src/test/kotlin/io/github/scarlel96/aura/health/SleepHistoryTest.kt",
+          "mode": "100644",
+          "blob": "f684d7d3cdc3d28f54f05cd39ac4468775d2ad90",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/sensors/src/main/kotlin/io/github/scarlel96/aura/sensors/BatteryInput.kt",
+          "mode": "100644",
+          "blob": "705e875784fba7fd52a1231db268a642d3dbabfa",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/sensors/src/test/kotlin/io/github/scarlel96/aura/sensors/BatteryInputTest.kt",
+          "mode": "100644",
+          "blob": "d10de1846140f0eb9fae191d6e52d04a9d296e88",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        }
+      ]
+    },
+    {
+      "group": "theme-tools",
+      "ref": "ffbe719e926795d053e004b578a7e061baba236d",
+      "branch": "candidate/gpt-10-r02",
+      "prefix": [
+        "tools/theme_contract.py",
+        "tools/theme_evidence.py",
+        "tests/unit/test_theme_contract.py",
+        "tests/unit/test_theme_evidence.py"
+      ],
+      "gate": "synthetic only; Signature approval before theme expansion",
+      "tree": "ffbe719e926795d053e004b578a7e061baba236d",
+      "counts": {
+        "total": 4,
+        "identical": 0,
+        "different": 0,
+        "absent": 4
+      },
+      "entries": [
+        {
+          "path": "tests/unit/test_theme_contract.py",
+          "mode": "100644",
+          "blob": "edee9caccf881a3980f7cc25048e1dfe7628ad8d",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/unit/test_theme_evidence.py",
+          "mode": "100644",
+          "blob": "974a737f977c462b875753c5e79ac2725451d514",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tools/theme_contract.py",
+          "mode": "100644",
+          "blob": "b3d0913ce6e03a7b1398c48d6a16ea0aebdf1e8f",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tools/theme_evidence.py",
+          "mode": "100644",
+          "blob": "884724c48f61b56bcd39eb134be647ef7686c1b9",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        }
+      ]
+    },
+    {
+      "group": "configuration",
+      "ref": "b906790f976af242460b7239735ee94dc2dc14cb",
+      "branch": "candidate/gpt-11-r05",
+      "prefix": [
+        "modules/configuration/"
+      ],
+      "gate": "F03/F04/C01; actual app/transport/persistence not approved",
+      "tree": "b906790f976af242460b7239735ee94dc2dc14cb",
+      "counts": {
+        "total": 10,
+        "identical": 0,
+        "different": 0,
+        "absent": 10
+      },
+      "entries": [
+        {
+          "path": "modules/configuration/src/main/kotlin/io/github/scarlel96/aura/configuration/PreferencePresentation.kt",
+          "mode": "100644",
+          "blob": "fb6eda308e73ce2acad9e849ae826a4da7c8e562",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/main/kotlin/io/github/scarlel96/aura/configuration/PreferenceSync.kt",
+          "mode": "100644",
+          "blob": "6f94568ee11b6c281315edef961f9279e3a82d31",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/main/kotlin/io/github/scarlel96/aura/configuration/PresetCodec.kt",
+          "mode": "100644",
+          "blob": "03c72217464469390f20873da37e44d9c8ef7698",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/main/kotlin/io/github/scarlel96/aura/configuration/PresetReview.kt",
+          "mode": "100644",
+          "blob": "516c6cdcd390700682de446c24b5beb8e9a8e722",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/main/kotlin/io/github/scarlel96/aura/configuration/UserPreferences.kt",
+          "mode": "100644",
+          "blob": "6e7a71653c598a64882ab4da5da3d78e416b5db4",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/test/kotlin/io/github/scarlel96/aura/configuration/PreferencePresentationTest.kt",
+          "mode": "100644",
+          "blob": "52d70946ca6bc77f117d741f308edbc68be16a85",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/test/kotlin/io/github/scarlel96/aura/configuration/PreferenceSyncTest.kt",
+          "mode": "100644",
+          "blob": "5ca9c4f05287d95299e60c970eb27e7c133bb6b3",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/test/kotlin/io/github/scarlel96/aura/configuration/PresetCodecTest.kt",
+          "mode": "100644",
+          "blob": "c2a3ef4d287b33ff25702aec981eca5e5ced3d13",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/test/kotlin/io/github/scarlel96/aura/configuration/PresetReviewTest.kt",
+          "mode": "100644",
+          "blob": "4b6587b4f8536633a6c308aba14e646c668aa849",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "modules/configuration/src/test/kotlin/io/github/scarlel96/aura/configuration/UserPreferencesTest.kt",
+          "mode": "100644",
+          "blob": "35bd71facafafb11c385f94d6e4caa5b286f9e56",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        }
+      ]
+    },
+    {
+      "group": "ag-compatibility",
+      "ref": "fc98c3ad5993e131f733a9444b5849e737a49086",
+      "branch": "agent/antigravity/AG-01",
+      "prefix": [
+        "tests/compatibility/ag-01/"
+      ],
+      "gate": "A01 and owner approval; PR2 HOLD; inventory only",
+      "tree": "fc98c3ad5993e131f733a9444b5849e737a49086",
+      "counts": {
+        "total": 23,
+        "identical": 0,
+        "different": 0,
+        "absent": 23
+      },
+      "entries": [
+        {
+          "path": "tests/compatibility/ag-01/fixtures/ablation/ablation_a_single_clock_only.xml",
+          "mode": "100644",
+          "blob": "18496be5646c7a9233ed07f34e13120f40b68ed3",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/ablation/ablation_b_four_clocks_only.xml",
+          "mode": "100644",
+          "blob": "527b9fd5f89b27ae41fa4cce2c3e91983161f666",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/ablation/ablation_c_single_clock_plus_parttext.xml",
+          "mode": "100644",
+          "blob": "e6d5b5b62509fd3cb38db9fa3933b413938d2355",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/ablation/ablation_d_four_clocks_plus_ambient_hidden_parttext.xml",
+          "mode": "100644",
+          "blob": "74cc82b696ea72e3d266118366b1893dc245ea9e",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff3_part_blend_in_wff2.xml",
+          "mode": "100644",
+          "blob": "3ce006063c33224e63c5cb1107581e8f57a988bf",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff4_invalid_variant_and_reference_parent.xml",
+          "mode": "100644",
+          "blob": "8e76e6df2430dacfb466c106869c0e45882abc3c",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff4_reference_in_wff3.xml",
+          "mode": "100644",
+          "blob": "87aa89d9af25561d5943ec610fa730163b9459eb",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff4_reference_invalid_parent.xml",
+          "mode": "100644",
+          "blob": "e621b72a2604dd22b09c2bd0bf4a7cd658d4f24d",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff4_variant_duration_out_of_range.xml",
+          "mode": "100644",
+          "blob": "daa5d056f2158dece260c7a631c8458762451bfa",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff4_variant_transition_in_wff3.xml",
+          "mode": "100644",
+          "blob": "7e7dc030fcacfa89f3e0aeafb9ecb9cbbb0ee682",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff5_complicationslot_blend_in_wff4.xml",
+          "mode": "100644",
+          "blob": "aad9f9012f2ce6ae25084d0721b75f5b8f817571",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff5_group_blend_in_wff4.xml",
+          "mode": "100644",
+          "blob": "375ea9866622ec52d43711d21095ea7e6be300a7",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/negative/neg_wff5_stroke_join_font_minsize_in_wff4.xml",
+          "mode": "100644",
+          "blob": "f37c45d78f7045a1c257c2fffaff6905417ead07",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/wff2/poc_wff2_static_aod.xml",
+          "mode": "100644",
+          "blob": "b372dd99cebb94bfced000437baab9be1f987770",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/wff3/poc_wff3_part_blend_aod.xml",
+          "mode": "100644",
+          "blob": "62c9f50aa7c639c7de1cdf85ee4d6daaab684dec",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/wff4/poc_wff4_continuity.xml",
+          "mode": "100644",
+          "blob": "5f199afb2225883e91e052b9eef46c116f8226b5",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/wff4/poc_wff4_motion_triggers.xml",
+          "mode": "100644",
+          "blob": "166f00cf6dc029c5145194d8d18b9c3f7128ab8b",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/wff4/poc_wff4_reference_complication.xml",
+          "mode": "100644",
+          "blob": "ebad0459ca244a7b60eeb07441fc4a6b68653351",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/fixtures/wff5/poc_wff5_blend_features.xml",
+          "mode": "100644",
+          "blob": "a75aadac404cf04e81c45f75927869139eec614b",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/README.md",
+          "mode": "100644",
+          "blob": "a666ffc16ca36c1ddc02e6551425dc7c18524d51",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/run_ag01_verification.py",
+          "mode": "100644",
+          "blob": "885b3950bba7597d2570107ae3235c4f8a9a869f",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/test_ag01_suite.py",
+          "mode": "100644",
+          "blob": "68f921bc4c3215dfdc6e43923f844959b6cc9815",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        },
+        {
+          "path": "tests/compatibility/ag-01/wear_emulator_runtime.py",
+          "mode": "100644",
+          "blob": "4a8c097ca9bd1fd07f26731f0a4e5c3b9ee2fb0b",
+          "mainBlob": null,
+          "mainMode": null,
+          "comparison": "absent"
+        }
+      ]
+    }
+  ]
+}
