@@ -10,10 +10,11 @@
 | GPT-04/05 | PARTIAL |
 | GPT-07 | 독립 종료 / PARTIAL ([마감](operations/GPT-07.md)) |
 | GPT-08 | 독립 종료 / PARTIAL ([마감](operations/GPT-08.md)) |
+| GPT-09 | IN_PROGRESS / PARTIAL ([계획](operations/GPT-09.md)) |
 | 정식 WO GO | 0/38 |
 | GPT 묶음 GO | 3/12 (PARTIAL 독립 준비 종료는 GO에 포함하지 않음) |
 | 출시 | NO-GO |
-| 다음 행동 | GPT-08 R04 156 PASS·후보 CI 3/3 SUCCESS. [마감](evidence/GPT-08/R04/REPORT.md). 다음 GPT-09 독립 준비. 통합 차단 유지. |
+| 다음 행동 | GPT-09 R01 bfcc851·17 PASS·3/3 결함 검출. [계획](operations/GPT-09.md). 다음 R02 건강 이력/수면/가용성. 통합 차단 유지. |
 
 ## 근거 및 이관
 - [GPT-06 전체 종료 보고](evidence/GPT-06/REPORT-FINAL-CLOSURE.md). R01~R06 및 OPS-07 독립 준비 산출물 통합·자동 검증 완료. 결합 후보와 main 코드·시험·자산·CI 102개, 보호 경로 38개 blob 동일. 원본 아카이브 8개 SHA 동일. 활성 8개 문서 500021→24609 B(검증 코드 기준).
@@ -33,30 +34,4 @@ GPT-06 독립 준비 종료/PARTIAL. 2026-11-28 사용자 승인으로 GPT-07 �
 - F01 검증기 → F02 재현성 → F03 공급망 → F04 보호 계약. G01/AG A01은 별도 사용자 지시 및 소유권, D01 별도 배정. F00 관리자 보호 설정, C01 실제 통합/실기기 별도 승인. 외부 PR HOLD, 감사 브랜치 병합 금지. GPT-07 독립 허용. B-002~008 유지.
 - 최신 확인 main CI 46087742551 SUCCESS, doc 46088719146 SUCCESS; 46088719175 PENDING at report drafting. 기록 커밋 후 CI 별도 확인.
 
-- F01/F02 완료 세부 이력: [F01 종료](evidence/MID-AUDIT/F01/REPORT-R04-FINAL.md), [F02 종료](evidence/MID-AUDIT/F02/REPORT-R04-FINAL.md), [이전 STATUS 원본](archive/2026-11-28-f03-r03-status/STATUS.md) (기준 f0a5b3c6e3b789607c6d0e4f1640f7a9d9eb1397). 11개 scoped RESOLVED.
-
-- [F03 R01](evidence/MID-AUDIT/F03/REPORT-R01.md): c0a75d94dfc37e32a5fea1b52078dfaa215505c1, 19/19 Actions pin, checkout 5/5 false, 신규 9 methods. Red 370/9 policy errors; 중간 후보 Windows exit 처리 수정. 최종 후보 5 CI SUCCESS. Gradle OPEN.
-
-- [F03 R02](evidence/MID-AUDIT/F03/REPORT-R02.md): 후보 370 PASS×3+81 Domain, 4 ZIP/8 APK/47 layout 직접 검증. 8 exact blob main 통합; 통합 CI SUCCESS.
-
-- [F03 R03](evidence/MID-AUDIT/F03/REPORT-R03.md): pin/checkout 2개 scoped RESOLVED, main 370×3+81 PASS/4 ZIP 검증. Gradle audit 4cae0a70f3dfb6507846aad04336128229a85b6f, CI 46094868997 수집 중; trust/lock OPEN. F03 PARTIAL.
-
-- [F03 R04](evidence/MID-AUDIT/F03/REPORT-R04.md): graph Android 177/Domain 19, 오류 0; 664 unique artifact UNREVIEWED. e7dd34de38012410d057460b03a74e4c12378d1d, 46095415032 checksum 결과 234 MATCH/430 미확보(고유), 0 mismatch. GB R06 17 XML 대조, PR #3 HOLD. strict/lock OPEN.
-
-- [F03 R05](evidence/MID-AUDIT/F03/REPORT-R05.md): checksum 234/664 일치, 430 미확보(HTTP404), trust OPEN; audit host 378×3 PASS. strict/lock pilot fc3ffa3da8f06e911c5177be09843fa18db8c58f, CI 46095753190 진행 중. main 제품 코드 미변경.
-
-- [F03 R06](evidence/MID-AUDIT/F03/REPORT-R06.md): Domain strict 81 PASS, 합성 변조/잠금 누락 거부 PASS. Android 178/178 lock graph 정확, 기존 count gate 차단; 수정 3609f3890c69267653badcef03961d75934de35a, CI 46096211808 진행 중. trust OPEN.
-
-- [F03 R07](evidence/MID-AUDIT/F03/REPORT-R07.md): Domain strict/graph/negative PASS, audit host 383×3 PASS. Android HTTP429로 중단, 동일 SHA 단일 job 재시도 PENDING. [출처 검증 이관](evidence/MID-AUDIT/F03/PROVENANCE-HANDOFF.md). F03 PARTIAL.
-
-- [F03 R08](evidence/MID-AUDIT/F03/REPORT-R08.md): 46096211808 Android retry strict PASS, WFF2~5 Debug/Release 8종, Domain 81, 197 configs/6 locks exact, 2 ZIP 직접 검사. 430 미확보 및 독립 출처 신뢰 OPEN. F03 PARTIAL. GPT-09 변경 범위 통합 검증으로 대체.
-
-- [F03 R09](evidence/MID-AUDIT/F03/REPORT-R09.md): 373 components/664 artifacts provisional SBOM; OSV 21 MATCH/352 NO_KNOWN_MATCH/52 IDs, POM 237 declared/74 no direct/61 no pinned/1 hash mismatch. [CI](https://github.com/scarlel96-design/AURA-Ultra/actions/runs/46101636971) 증거 직접 검증, audit 정책 수정 CI PENDING. trust/출시 BLOCKED.
-
-- [R10/GB R07 검토](evidence/MID-AUDIT/F03/REPORT-R10-START.md): R09 정책 수정 CI SUCCESS; audit 7bb1331b024f80d47ab349dc51c37ff0defa0ae8 상세 수집 시작. GB R08 지시서 등록, HOLD.
-
-- [F03 R10](evidence/MID-AUDIT/F03/REPORT-R10.md): 52/52 권고 원문, CRITICAL 3/HIGH 21/MODERATE 26/LOW 2; 92 버전 일치, 관측상 buildscript/UTP. Portal 원본 해시 일치, Central 별도 metadata; trust OPEN. R11 개선 후보 검토.
-
-- [F03 R11](evidence/MID-AUDIT/F03/REPORT-R11.md): 공식 호환 후보 AGP9.5.1/Gradle9.6.1, scratch audit 6a651984c3e3377b5cf15baf8d175cf5e26a38d8, CI 46103946447 8 builds PASS, OSV 8 MATCH/9 IDs로 fail-closed, ZIP 직접 검사. 43 IDs 관측상 감소, 새 UTP coverage OPEN. [결과](evidence/MID-AUDIT/F03/REPORT-R11-RESULT.md). 제품 미변경.
-
-- [R12](evidence/MID-AUDIT/F03/REPORT-R12-RESULT.md) 9 IDs 잔여; [R13](evidence/MID-AUDIT/F03/REPORT-R13.md)~[R15](evidence/MID-AUDIT/F03/REPORT-R15.md) 출처 검토; [R16](evidence/MID-AUDIT/F03/REPORT-R16.md) 427/430; [R17](evidence/MID-AUDIT/F03/REPORT-R17.md) Portal 일치, JAR 2 redirect 차단. trust OPEN.
+- F01/F02 및 F03 R01~17 상세 이력: [직전 STATUS 원본](archive/2026-11-29-gpt09-r01/STATUS.md) (기준 01f1fceb44a160b52be434dd7af4dceef2fc10c4). 현재 차단은 [BLOCKERS](operations/BLOCKERS.md). 기존 증거 보존.
