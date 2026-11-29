@@ -36,3 +36,5 @@
 - GPT12 R05 f51612c: 실제16 tasks/8 APK PASS, OSV202 NO_KNOWN_MATCH·잔여8→0·원본 ZIP15333169694 exact·공통CI3/3 SUCCESS. [결과](../evidence/GPT-12/R05/REPORT-RESULT.md). R06 신규30·strict/공식 검증, F03 OPEN.
 
 - GPT12 R06 eeb8bab: strict 누락6 FAIL, 신규30 exact·서명9 VALID/21 미검증; 54700b0 공식 R05 WFF/APK/메모리/Debug서명 PASS·누락6 실바이트. [결과](../evidence/GPT-12/R06/REPORT.md). R07 한정 strict 재검증, F03 OPEN.
+
+- GPT12 R07 fa74ed5:357 exact·OSV delta2 clean·BC BOM 서명 VALID, fixture 변조/잠금누락 거절 PASS·graph86+1 empty, androidApis POM2 strict FAIL. [결과](../evidence/GPT-12/R07/REPORT.md). [Codex 진단](agent-orders/CODEX-GPT12-R07-F03.md) 대기, F03 OPEN.
