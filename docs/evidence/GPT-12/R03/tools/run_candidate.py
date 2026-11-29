@@ -32,6 +32,32 @@ def verify_wrapper_status(output):
             and len(valid)==1 and len(valid[0])==12 and valid[0][2]==SIGNER
             and valid[0][9] in {"8","9","10"} and valid[0][11]==PRIMARY)
 
+def candidate_root(text):
+    anchor = 'id("com.android.application") version "9.1.1"'
+    if text.count(anchor) != 1 or "buildscript" in text:
+        raise ValueError("Unexpected root build baseline")
+    return ('buildscript {\n    repositories {\n        google()\n        mavenCentral()\n    }\n'
+            '    dependencies {\n        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")\n    }\n}\n\n'
+            + text.replace(anchor, 'id("com.android.application") version "9.5.3"'))
+
+def candidate_wff(text):
+    anchor = "android {\n"
+    if text.count(anchor) != 1 or "enableKotlin" in text:
+        raise ValueError("Unexpected WFF build baseline")
+    return text.replace(anchor, anchor + "    enableKotlin = false\n", 1)
+
+def require_kgp(modules):
+    actual = {m for m in modules if m.startswith("org.jetbrains.kotlin:kotlin-gradle-plugin:")}
+    if actual != {"org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21"}:
+        raise ValueError("Unexpected resolved KGP: " + repr(sorted(actual)))
+
+def verify_resource_only(names):
+    if len(names) != len(set(names)):
+        raise ValueError("Duplicate APK entry")
+    if any(n.lower().endswith((".dex", ".class", ".so", ".kotlin_builtins", ".kotlin_module"))
+           or n.lower().startswith("kotlin/") for n in names):
+        raise ValueError("Unexpected code or Kotlin runtime resource in WFF")
+
 def main():
     out = Path(os.environ["EVIDENCE"]).resolve()
     signed = Path(os.environ["SIGNED_INPUT"]).resolve()
@@ -40,7 +66,7 @@ def main():
     if receipt.get("distribution_signature") != "VALID_PINNED_SIGNER" or receipt.get("negative_signature") != "REJECTED" or sha(distribution) != ZIP_SHA:
         raise ValueError("Signed input gate missing")
     source = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT,text=True).strip()
-    result = {"sourceCommit":source,"agp":"9.5.3","gradle":"9.9.3","trust":"UNREVIEWED","commands":{},"strictAdoption":"NOT RUN","device":"NOT RUN","detachedCompleteness":"UNPROVEN"}
+    result = {"sourceCommit":source,"agp":"9.5.3","gradle":"9.9.3","kgp":"2.4.21","wffKotlin":False,"trust":"UNREVIEWED","commands":{},"strictAdoption":"NOT RUN","device":"NOT RUN","detachedCompleteness":"UNPROVEN"}
     try:
         with tempfile.TemporaryDirectory(prefix="aura-r03-") as folder:
             temp = Path(folder)
@@ -83,9 +109,11 @@ def main():
             anchor='id("com.android.application") version "9.1.1"'
             if before.count(anchor)!=1 or (work/"gradle/verification-metadata.xml").exists():
                 raise ValueError("Unexpected baseline")
-            plugin.write_text(before.replace(anchor,'id("com.android.application") version "9.5.3"'),encoding="utf-8")
+            plugin.write_text(candidate_root(before), encoding="utf-8")
+            wff = work/"apps/watchface/build.gradle.kts"
+            wff.write_text(candidate_wff(wff.read_text()), encoding="utf-8")
             paths=["gradlew","gradlew.bat","gradle/wrapper/gradle-wrapper.jar","gradle/wrapper/gradle-wrapper.properties"]
-            result["scratchChanges"]={"build.gradle.kts":sha(plugin)}
+            result["scratchChanges"]={"build.gradle.kts":sha(plugin),"apps/watchface/build.gradle.kts":sha(wff)}
             for name in paths:
                 shutil.copy2(stub/name,work/name)
                 result["scratchChanges"][name]=sha(work/name)
@@ -101,6 +129,7 @@ def main():
             modules={m for row in rows for m in row["modules"]}
             if "com.android.tools.build:gradle:9.5.3" not in modules:
                 raise ValueError("Candidate AGP missing")
+            require_kgp(modules)
             write_json(out/"graph.json",rows)
             result["graph"]={"configurations":len(rows),"modules":len(modules)}
             tasks=candidate_tasks()
@@ -141,8 +170,9 @@ def main():
             for p in sorted(apks):
                 with zipfile.ZipFile(p) as z:
                     names=z.namelist()
-                    if z.testzip() or len(names)!=len(set(names)) or any(n.endswith(".dex") for n in names):
-                        raise ValueError("Invalid or executable WFF APK")
+                    if z.testzip():
+                        raise ValueError("Invalid WFF APK CRC")
+                    verify_resource_only(names)
                 result["apks"].append({"path":p.relative_to(work).as_posix(),"bytes":p.stat().st_size,"sha256":sha(p)})
                 dest=out/"apks"/p.relative_to(work/"apps/watchface/build/outputs/apk")
                 dest.parent.mkdir(parents=True,exist_ok=True)
@@ -153,6 +183,7 @@ def main():
             for p in reports:
                 if p.is_file(): shutil.copy2(p,out/"lint"/p.name)
             result["lintReports"]=len([p for p in reports if p.is_file()])
+            print("WFF_RESOURCE_ONLY 8 APKs; no DEX or Kotlin runtime resources", flush=True)
             # Preserve actual adverse outcomes. No release trust or promotion.
             if result["osv"]["counts"].get("MATCH") or result["osv"]["counts"].get("UNKNOWN"):
                 raise ValueError("Dependency advisory or unknown scan; no promotion")
