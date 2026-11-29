@@ -242,3 +242,105 @@ class RV01InventoryTests(unittest.TestCase):
         self.assertEqual(102, verify(self.root, ci_profile("push", "refs/heads/" + RV01_BRANCH, "", "", repo)))
         with self.assertRaises(ValueError):
             verify(self.root, ci_profile("pull_request", "refs/pull/6/merge", RV01_BRANCH, "other/fork", repo))
+
+
+class RV02FenceInventoryTests(unittest.TestCase):
+    setUp = DomainEvidenceTests.setUp
+    add_d01 = D01InventoryTests.add_d01
+    add_rv01 = RV01InventoryTests.add_rv01
+
+    def add_fence(self):
+        from check_domain_results import RV02_FENCE_METHODS
+        name = "io.github.scarlel96.aura.domain.AuthorityAcquisitionFenceTest"
+        methods = RV02_FENCE_METHODS["AuthorityAcquisitionFenceTest"]
+        suite = ET.Element("testsuite", name=name, tests=str(len(methods)),
+                           failures="0", errors="0", skipped="0")
+        for method in sorted(methods):
+            ET.SubElement(suite, "testcase", classname=name, name=method)
+        self.fence_path = self.root / f"TEST-{name}.xml"
+        ET.ElementTree(suite).write(self.fence_path)
+
+    def edit_fence(self, edit):
+        tree = ET.parse(self.fence_path)
+        edit(tree.getroot())
+        tree.write(self.fence_path)
+
+    def full_inventory(self):
+        self.add_d01()
+        self.add_rv01()
+        self.add_fence()
+
+    def test_exact_113_and_older_profiles(self):
+        self.full_inventory()
+        self.assertEqual(113, verify(self.root, "rv02-fence"))
+        for profile in ("baseline", "d01", "rv01"):
+            with self.subTest(profile=profile), self.assertRaises(ValueError):
+                verify(self.root, profile)
+        self.fence_path.unlink()
+        self.assertEqual(102, verify(self.root, "rv01"))
+        self.rv01_path.unlink()
+        self.assertEqual(88, verify(self.root, "d01"))
+        self.d01_path.unlink()
+        self.assertEqual(81, verify(self.root))
+
+    def test_requires_every_suite(self):
+        self.full_inventory()
+        paths = list(self.root.glob("*.xml"))
+        self.assertEqual(10, len(paths))
+        for path in paths:
+            with self.subTest(path=path.name):
+                original = path.read_bytes()
+                path.unlink()
+                with self.assertRaises(ValueError):
+                    verify(self.root, "rv02-fence")
+                path.write_bytes(original)
+
+    def test_rejects_renamed_duplicate_wrong_class_and_missing(self):
+        self.full_inventory()
+        edits = (
+            lambda s: s.find("testcase").set("name", "invented()"),
+            lambda s: s.findall("testcase")[1].set("name", s.find("testcase").get("name")),
+            lambda s: s.find("testcase").set("classname", "other.Class"),
+            lambda s: (s.remove(s.find("testcase")), s.set("tests", "10")),
+        )
+        for i, edit in enumerate(edits):
+            with self.subTest(edit=i):
+                self.add_fence()
+                self.edit_fence(edit)
+                with self.assertRaises(ValueError):
+                    verify(self.root, "rv02-fence")
+
+    def test_rejects_nonpassing_and_hidden_results(self):
+        self.full_inventory()
+        for counter_name, tag in (("failures", "failure"), ("errors", "error"), ("skipped", "skipped")):
+            with self.subTest(tag=tag):
+                self.add_fence()
+                self.edit_fence(lambda s: s.set(counter_name, "1"))
+                with self.assertRaises(ValueError):
+                    verify(self.root, "rv02-fence")
+                self.add_fence()
+                self.edit_fence(lambda s: ET.SubElement(s.find("testcase"), tag))
+                with self.assertRaises(ValueError):
+                    verify(self.root, "rv02-fence")
+
+    def test_rejects_extra_suite(self):
+        self.full_inventory()
+        (self.root / "TEST-extra.xml").write_bytes(self.fence_path.read_bytes())
+        with self.assertRaises(ValueError):
+            verify(self.root, "rv02-fence")
+
+    def test_exact_branch_selection(self):
+        from check_domain_results import RV02_FENCE_BRANCH
+        repo = "scarlel96-design/AURA-Ultra"
+        for event in ("push", "workflow_dispatch"):
+            for branch, profile in ((RV02_FENCE_BRANCH, "rv02-fence"), (RV01_BRANCH, "rv01"),
+                                    (D01_BRANCH, "d01"), ("main", "baseline"),
+                                    (RV02_FENCE_BRANCH + "-other", "baseline"),
+                                    ("codex/rv02-domain-fence", "baseline")):
+                with self.subTest(event=event, branch=branch):
+                    self.assertEqual(profile, ci_profile(event, "refs/heads/" + branch, "", "", repo))
+        self.assertEqual("baseline", ci_profile("push", "refs/tags/" + RV02_FENCE_BRANCH, "", "", repo))
+        self.assertEqual("rv02-fence", ci_profile("pull_request", "refs/pull/8/merge", RV02_FENCE_BRANCH, repo, repo))
+        self.assertEqual("baseline", ci_profile("pull_request", "refs/pull/8/merge", RV02_FENCE_BRANCH, "other/fork", repo))
+        with self.assertRaises(ValueError):
+            ci_profile("pull_request", "refs/pull/8/merge", RV02_FENCE_BRANCH, "", repo)

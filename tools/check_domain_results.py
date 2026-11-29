@@ -138,21 +138,41 @@ RV01_METHODS = {
         "unknownAndDeniedCannotAcquire()",
     )),
 }
-BRANCH_PROFILES = {D01_BRANCH: "d01", RV01_BRANCH: "rv01"}
+RV02_FENCE_BRANCH = "audit/rv02-domain-fence-ci"
+RV02_FENCE_METHODS = {
+    "AuthorityAcquisitionFenceTest": frozenset((
+        "aCoordinatorWithTheSameSessionTextCannotBorrowEitherToken()",
+        "aFenceFromAnotherScopeCannotBlessAnAuthenticCapability()",
+        "comparesBeforeEqualAndAfterByIssuanceOrder()",
+        "exhaustedCounterDoesNotResetOnRegrant()",
+        "firstIssueIsAfterAnEmptyFence()",
+        "lastIdRemainsPermittedUntilExistingOverflowLockButEqualFenceRejectsIt()",
+        "missingUnknownAndDeniedScopesDoNotProduceFencesOrNewRecords()",
+        "regrantRejectsTheOldFenceWithoutResettingTheCounter()",
+        "rejectsForgedCapabilityAndFenceWithoutExposingFenceValues()",
+        "repeatedReadsPreserveScopeTicketsPermissionsAndNextId()",
+        "twoRequestsShareScopeOrderButCannotBeRetagged()",
+    )),
+}
+BRANCH_PROFILES = {D01_BRANCH: "d01", RV01_BRANCH: "rv01", RV02_FENCE_BRANCH: "rv02-fence"}
 
 
 def expected_methods(profile):
-    if profile not in ("baseline", "d01", "rv01"):
+    if profile not in ("baseline", "d01", "rv01", "rv02-fence"):
         raise ValueError("Unknown test inventory: " + str(profile))
     expected = dict(BASELINE_METHODS)
-    if profile in ("d01", "rv01"):
+    if profile in ("d01", "rv01", "rv02-fence"):
         if set(expected) & set(D01_METHODS):
             raise ValueError("D01 inventory overlaps the baseline")
         expected.update(D01_METHODS)
-    if profile == "rv01":
+    if profile in ("rv01", "rv02-fence"):
         if set(expected) & set(RV01_METHODS):
             raise ValueError("RV01 inventory overlaps earlier inventories")
         expected.update(RV01_METHODS)
+    if profile == "rv02-fence":
+        if set(expected) & set(RV02_FENCE_METHODS):
+            raise ValueError("RV02 fence inventory overlaps earlier inventories")
+        expected.update(RV02_FENCE_METHODS)
     return {PREFIX + name: methods for name, methods in expected.items()}
 
 
@@ -230,7 +250,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--profile", choices=("baseline", "d01", "rv01"), default="baseline")
+    mode.add_argument("--profile", choices=("baseline", "d01", "rv01", "rv02-fence"), default="baseline")
     mode.add_argument("--ci", action="store_true")
     args = parser.parse_args()
     profile = args.profile
