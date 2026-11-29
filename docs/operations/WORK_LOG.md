@@ -16,3 +16,5 @@
 - GPT12 R01: 126 후보 경로 exact tree 비교, 17 동일/6 차이/103 없음, 후보 간 경로 중복0. [보고](../evidence/GPT-12/R01/REPORT.md). 실제 통합 차단, Codex 미착수.
 
 - 2026-11-30 사용자 기준 명확화: GPT12 종료 시 실제 출시 가능 품질·완성도의 통합 후보 필수. 종료 후 별도 심층 전면 감사. [기준](GPT-12.md). R01 기록 커밋 d924ea0 공통 CI3/3 SUCCESS(메타데이터). 새 구현/감사/출시 착수 아님.
+
+- 2026-11-30 사용자 지시: GPT12 후반 실제 스마트폰·워치 연동 개발·테스트, Codex 로컬 실행 고려. [준비 명세](agent-orders/CODEX-GPT12-DEVICE-PREP.md). 외부 분석 대조: main 앱 watchface만, configuration 미반영, WO0/38, GPT3/12, 출시 NO-GO. 이전 기준 기록 CI3/3 SUCCESS(메타데이터). 실제 착수/기기 변경 없음.
