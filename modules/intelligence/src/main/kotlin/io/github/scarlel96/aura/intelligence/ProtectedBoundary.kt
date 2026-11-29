@@ -4,6 +4,7 @@ import io.github.scarlel96.aura.domain.AuthorityCoordinator
 import io.github.scarlel96.aura.domain.AuthorityDecision
 import io.github.scarlel96.aura.domain.AuthorityScope
 import io.github.scarlel96.aura.domain.AuthorityRequest
+import io.github.scarlel96.aura.domain.AuthorityState
 import io.github.scarlel96.aura.domain.AuthorityView
 import io.github.scarlel96.aura.domain.ClassifiedValue
 import io.github.scarlel96.aura.domain.DomainParse
@@ -30,10 +31,15 @@ import java.time.Instant
 class ProtectedBoundary(
     private val coordinator: AuthorityCoordinator,
     bindings: Collection<Pair<AuthorityScope, AuthorityRequest>>,
+    private val monotonicMillis: () -> Long,
+    private val receiptLifetimeMs: Long,
 ) {
     private val slots = LinkedHashMap<StreamKey, Slot>()
+    private val seal = Any()
+    private var lastTick: Long? = null
 
     init {
+        require(receiptLifetimeMs > 0)
         for (binding in bindings) {
             slots.putIfAbsent(StreamKey(binding.first, binding.second), Slot())
         }
@@ -52,12 +58,33 @@ class ProtectedBoundary(
         if (capability.scope != scope || capability.request != request) {
             return reject(ProtectionIssue.RETAG_REJECTED)
         }
-        if (slot.open != null || capability.acquisitionId <= slot.seenAcquisition) {
+        reconcile(slot, key)
+        if (capability.acquisitionId <= slot.seenAcquisition) {
+            return reject(ProtectionIssue.DUPLICATE_ACQUISITION)
+        }
+        val fault = slot.fault
+        if (fault != null &&
+            (fault.fence == null || !coordinator.wasAcquiredAfter(capability, fault.fence, scope, request))
+        ) {
+            return reject(ProtectionIssue.FAULT_FENCE)
+        }
+        val tick = readTick() ?: return reject(ProtectionIssue.RECEIPT_CLOCK_INVALID)
+        if (tick > Long.MAX_VALUE - receiptLifetimeMs) {
+            return reject(ProtectionIssue.RECEIPT_DEADLINE_OVERFLOW)
+        }
+        if (slot.open?.let { tick >= it.deadline } == true) {
+            slot.open = null
+        }
+        if (slot.pending?.let { tick >= it.deadline } == true) {
+            clearSlot(slot, WithdrawalReason.RECEIPT_EXPIRED, key, capability.generation)
+        }
+        if (slot.open != null || slot.pending != null) {
             return reject(ProtectionIssue.DUPLICATE_ACQUISITION)
         }
         val order = issueOrder(slot) ?: return reject(ProtectionIssue.ORDER_LOCKED)
+        slot.generation = capability.generation
         slot.seenAcquisition = capability.acquisitionId
-        val open = BoundAcquisition(capability, scope, request, order, capability.generation, capability.acquisitionId)
+        val open = BoundAcquisition(seal, capability, order, tick + receiptLifetimeMs)
         slot.open = open
         return ProtectionDecision(ProtectionOutcome.ACCEPTED, null, null, null, open)
     }
@@ -67,41 +94,54 @@ class ProtectedBoundary(
         observation: Observation<*>,
         dataRevision: Long,
         referenceTime: Instant,
-        provenance: ResultProvenance,
+        provenance: ResultProvenance?,
     ): ProtectionDecision {
         val bound = receipt as? BoundAcquisition ?: return reject(ProtectionIssue.FOREIGN_RECORD)
+        if (bound.seal !== seal) return reject(ProtectionIssue.FOREIGN_RECORD)
         val key = StreamKey(bound.scope, bound.request)
         val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
         if (slot.open !== bound) {
             return reject(ProtectionIssue.STALE_RECEIPT)
         }
+        if (!coordinator.permits(bound.capability, bound.scope, bound.request)) {
+            reconcile(slot, key)
+            return withdrawn(slot)
+        }
+        val timeIssue = receiptTimeIssue(bound)
+        if (timeIssue != null) {
+            slot.open = null
+            return reject(timeIssue)
+        }
         if (provenance != ResultProvenance.CURRENT) {
             slot.open = null
             return reject(ProtectionIssue.PROVENANCE_REJECTED)
         }
+        bound.attempts += 1
         val screened = screen(observation, referenceTime)
         if (screened != null) {
-            return reject(screened)
-        }
-        if (!coordinator.permits(bound.capability, bound.scope, bound.request)) {
-            withdrawScope(bound.scope, WithdrawalReason.NOT_PERMITTED)
-            return withdrawn(slot)
+            return retryOrClose(slot, bound, screened)
         }
         val parsedKey = observationKey(observation.source, bound.request.stream)
         if (parsedKey is DomainParse.Rejected) {
-            return reject(ProtectionIssue.INVALID_OBSERVATION)
+            return retryOrClose(slot, bound, ProtectionIssue.INVALID_OBSERVATION)
         }
         val observationKey = (parsedKey as DomainParse.Accepted).value
         val revision = revise(slot, observationKey, dataRevision, observation)
         if (revision != null) {
+            if (revision == ProtectionIssue.INVALID_OBSERVATION) return retryOrClose(slot, bound, revision)
+            slot.open = null
             return reject(revision)
+        }
+        if (isRollback(slot, referenceTime)) {
+            slot.open = null
+            return reject(ProtectionIssue.CLOCK_ROLLBACK)
         }
         bound.observation = observation
         bound.dataRevision = dataRevision
-        bound.referenceTime = referenceTime
         slot.open = null
         slot.pending = bound
         slot.cursor = revisionCursor(observationKey, dataRevision, observation)
+        slot.finalTime = referenceTime
         return ProtectionDecision(ProtectionOutcome.ACCEPTED, null, null, null, bound)
     }
 
@@ -111,21 +151,25 @@ class ProtectedBoundary(
         request: AuthorityRequest,
         referenceTime: Instant,
     ): ProtectionDecision {
+        val issuer = when (receipt) {
+            is BoundAcquisition -> receipt.seal
+            is IssuedRecord -> receipt.seal
+            else -> null
+        }
+        if (issuer !== seal) return reject(ProtectionIssue.FOREIGN_RECORD)
         if (receipt.scope != scope || receipt.request != request) {
             return reject(ProtectionIssue.RETAG_REJECTED)
         }
         val key = StreamKey(scope, request)
         val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
-        if (receipt === slot.pending) {
-            return finish(slot, slot.pending!!, key, referenceTime)
+        if (receipt !== slot.pending && receipt !== slot.published) return reject(ProtectionIssue.STALE_RECEIPT)
+        if (receipt === slot.published && slot.pending != null) return reject(ProtectionIssue.STALE_RECEIPT)
+        if (reconcile(slot, key)) return withdrawn(slot)
+        return when (receipt) {
+            is BoundAcquisition -> finish(slot, receipt, key, referenceTime)
+            is IssuedRecord -> recheck(slot, receipt, key, referenceTime)
+            else -> reject(ProtectionIssue.FOREIGN_RECORD)
         }
-        if (receipt === slot.published) {
-            return recheck(slot, slot.published!!, key, referenceTime)
-        }
-        if (receipt is BoundAcquisition || receipt is IssuedRecord) {
-            return reject(ProtectionIssue.STALE_RECEIPT)
-        }
-        return reject(ProtectionIssue.FOREIGN_RECORD)
     }
 
     fun read(
@@ -135,6 +179,7 @@ class ProtectedBoundary(
     ): ProtectionDecision {
         val key = StreamKey(scope, request)
         val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
+        reconcile(slot, key)
         val pending = slot.pending
         if (pending != null) {
             return commit(pending, scope, request, referenceTime)
@@ -152,23 +197,60 @@ class ProtectedBoundary(
 
     fun invalidate(scope: AuthorityScope): AuthorityDecision<AuthorityView> {
         val decision = coordinator.invalidate(scope)
-        withdrawScope(scope, WithdrawalReason.AUTHORITY_INVALIDATED)
+        for ((key, slot) in slots) {
+            if (key.scope == scope) {
+                clearSlot(slot, WithdrawalReason.AUTHORITY_INVALIDATED, key, decision.view.generation)
+                slot.faultContext = null
+            }
+        }
         return decision
     }
 
-    fun noteStreamFault(
-        scope: AuthorityScope,
-        request: AuthorityRequest,
-        status: ObservationStatus,
-    ): ProtectionDecision {
+    fun cancel(receipt: ProtectedReceipt): ProtectionDecision {
+        val bound = receipt as? BoundAcquisition ?: return reject(ProtectionIssue.FOREIGN_RECORD)
+        if (bound.seal !== seal) return reject(ProtectionIssue.FOREIGN_RECORD)
+        val key = StreamKey(bound.scope, bound.request)
+        val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
+        if (bound !== slot.open && bound !== slot.pending) return reject(ProtectionIssue.STALE_RECEIPT)
+        if (reconcile(slot, key)) return withdrawn(slot)
+        val timeIssue = receiptTimeIssue(bound)
+        if (bound === slot.open) {
+            slot.open = null
+            return reject(timeIssue ?: ProtectionIssue.RECEIPT_CANCELLED)
+        }
+        clearSlot(slot, timeIssue?.let(::receiptWithdrawal) ?: WithdrawalReason.RECEIPT_CANCELLED, key, bound.generation)
+        return withdrawn(slot)
+    }
+
+    /** Bind a fault to the generation known by the trusted serial caller. */
+    fun captureStreamFaultContext(scope: AuthorityScope, request: AuthorityRequest): StreamFaultContext {
+        val key = StreamKey(scope, request)
+        val view = coordinator.view(scope)
+        val context = IssuedFaultContext(seal, key, view.generation, view.state, view.locked)
+        slots[key]?.faultContext = context
+        return context
+    }
+
+    fun noteStreamFault(context: StreamFaultContext, status: ObservationStatus): ProtectionDecision {
         val reason = when (status) {
             ObservationStatus.ERROR -> WithdrawalReason.STREAM_ERROR
             ObservationStatus.UNAVAILABLE -> WithdrawalReason.STREAM_UNAVAILABLE
             else -> return reject(ProtectionIssue.INVALID_OBSERVATION)
         }
-        val key = StreamKey(scope, request)
+        val issued = context as? IssuedFaultContext ?: return reject(ProtectionIssue.FOREIGN_FAULT)
+        if (issued.seal !== seal) return reject(ProtectionIssue.FOREIGN_FAULT)
+        val key = issued.key
         val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
-        clearSlot(slot, reason, key)
+        val view = coordinator.view(key.scope)
+        if (slot.faultContext !== issued || issued.generation != view.generation ||
+            issued.state != view.state || issued.locked != view.locked
+        ) {
+            return reject(ProtectionIssue.STALE_FAULT)
+        }
+        reconcile(slot, key, view)
+        slot.faultContext = null
+        slot.fault = FaultFence(view.generation, coordinator.snapshotAcquisitionFence(key.scope))
+        clearSlot(slot, reason, key, view.generation)
         return withdrawn(slot)
     }
 
@@ -190,16 +272,18 @@ class ProtectedBoundary(
         referenceTime: Instant,
     ): ProtectionDecision {
         val observation = pending.observation ?: return reject(ProtectionIssue.STALE_RECEIPT)
-        val timeReason = expiryReason(pending.referenceTime, observation, referenceTime)
+        val receiptIssue = receiptTimeIssue(pending)
+        val timeReason = receiptIssue?.let(::receiptWithdrawal) ?: expiryReason(slot, observation, referenceTime)
         if (timeReason != null) {
-            clearSlot(slot, timeReason, key)
+            clearSlot(slot, timeReason, key, pending.generation)
             return withdrawn(slot)
         }
         if (!coordinator.permits(pending.capability, key.scope, key.request)) {
-            withdrawScope(key.scope, WithdrawalReason.NOT_PERMITTED)
+            clearSlot(slot, WithdrawalReason.NOT_PERMITTED, key, pending.generation)
             return withdrawn(slot)
         }
         val record = IssuedRecord(
+            seal = seal,
             capability = pending.capability,
             scope = pending.scope,
             request = pending.request,
@@ -207,12 +291,12 @@ class ProtectedBoundary(
             generation = pending.generation,
             acquisitionId = pending.acquisitionId,
             dataRevision = pending.dataRevision,
-            referenceTime = checkNotNull(pending.referenceTime),
             observation = observation,
         )
         slot.pending = null
         slot.published = record
         slot.withdrawal = null
+        slot.finalTime = referenceTime
         return ProtectionDecision(ProtectionOutcome.PUBLISHED, null, record, null)
     }
 
@@ -222,16 +306,43 @@ class ProtectedBoundary(
         key: StreamKey,
         referenceTime: Instant,
     ): ProtectionDecision {
-        val timeReason = expiryReason(published.referenceTime, published.observation, referenceTime)
+        val timeReason = expiryReason(slot, published.observation, referenceTime)
         if (timeReason != null) {
-            clearSlot(slot, timeReason, key)
+            clearSlot(slot, timeReason, key, published.generation)
             return withdrawn(slot)
         }
         if (!coordinator.permits(published.capability, key.scope, key.request)) {
-            withdrawScope(key.scope, WithdrawalReason.NOT_PERMITTED)
+            clearSlot(slot, WithdrawalReason.NOT_PERMITTED, key, published.generation)
             return withdrawn(slot)
         }
+        slot.finalTime = referenceTime
         return ProtectionDecision(ProtectionOutcome.PUBLISHED, null, published, null)
+    }
+
+    private fun readTick(): Long? {
+        val tick = try {
+            monotonicMillis()
+        } catch (_: Exception) {
+            return null
+        }
+        if (tick < 0 || lastTick?.let { tick < it } == true) return null
+        lastTick = tick
+        return tick
+    }
+
+    private fun receiptTimeIssue(receipt: BoundAcquisition): ProtectionIssue? {
+        val tick = readTick() ?: return ProtectionIssue.RECEIPT_CLOCK_INVALID
+        return if (tick >= receipt.deadline) ProtectionIssue.RECEIPT_EXPIRED else null
+    }
+
+    private fun receiptWithdrawal(issue: ProtectionIssue): WithdrawalReason =
+        if (issue == ProtectionIssue.RECEIPT_EXPIRED) WithdrawalReason.RECEIPT_EXPIRED
+        else WithdrawalReason.RECEIPT_CLOCK_INVALID
+
+    private fun retryOrClose(slot: Slot, bound: BoundAcquisition, issue: ProtectionIssue): ProtectionDecision {
+        if (bound.attempts < MAX_ACCEPT_ATTEMPTS) return reject(issue)
+        slot.open = null
+        return reject(ProtectionIssue.RETRY_EXHAUSTED)
     }
 
     private fun screen(observation: Observation<*>, referenceTime: Instant): ProtectionIssue? {
@@ -260,11 +371,11 @@ class ProtectedBoundary(
     }
 
     private fun expiryReason(
-        acceptedAt: Instant?,
+        slot: Slot,
         observation: Observation<*>,
         referenceTime: Instant,
     ): WithdrawalReason? {
-        if (acceptedAt == null || referenceTime < acceptedAt) {
+        if (isRollback(slot, referenceTime)) {
             return WithdrawalReason.CLOCK_ROLLBACK
         }
         return when (val derived = deriveStatus(observation, referenceTime)) {
@@ -278,6 +389,9 @@ class ProtectedBoundary(
                 }
         }
     }
+
+    private fun isRollback(slot: Slot, referenceTime: Instant): Boolean =
+        slot.finalTime?.let { referenceTime < it } == true
 
     @Suppress("UNCHECKED_CAST")
     private fun <T> revise(
@@ -319,15 +433,21 @@ class ProtectedBoundary(
         return order
     }
 
-    private fun withdrawScope(scope: AuthorityScope, reason: WithdrawalReason) {
-        for ((key, slot) in slots) {
-            if (key.scope == scope) {
-                clearSlot(slot, reason, key)
-            }
+    private fun reconcile(slot: Slot, key: StreamKey, view: AuthorityView = coordinator.view(key.scope)): Boolean {
+        val granted = view.state == AuthorityState.GRANTED && !view.locked
+        val generation = slot.generation
+        val stale = generation != null && (!granted || generation != view.generation)
+        if (stale && generation != null) {
+            clearSlot(slot, WithdrawalReason.NOT_PERMITTED, key, generation)
         }
+        val fault = slot.fault
+        if (granted && fault != null && fault.generation != view.generation) {
+            slot.fault = null
+        }
+        return stale
     }
 
-    private fun clearSlot(slot: Slot, reason: WithdrawalReason, key: StreamKey) {
+    private fun clearSlot(slot: Slot, reason: WithdrawalReason, key: StreamKey, generation: Long) {
         val issued = if (slot.orderLocked) slot.nextOrder else slot.nextOrder - 1
         if (issued > slot.fence) {
             slot.fence = issued
@@ -335,8 +455,9 @@ class ProtectedBoundary(
         slot.open = null
         slot.pending = null
         slot.published = null
+        slot.generation = null
         slot.cursor = null
-        slot.withdrawal = StreamWithdrawal(key.scope, key.request, slot.fence, reason)
+        slot.withdrawal = StreamWithdrawal(key.scope, key.request, slot.fence, reason, generation)
     }
 
     private fun withdrawn(slot: Slot): ProtectionDecision {
@@ -349,11 +470,25 @@ class ProtectedBoundary(
 
     private data class StreamKey(val scope: AuthorityScope, val request: AuthorityRequest)
 
+    private class IssuedFaultContext(
+        val seal: Any,
+        val key: StreamKey,
+        val generation: Long,
+        val state: AuthorityState,
+        val locked: Boolean,
+    ) : StreamFaultContext
+
+    private class FaultFence(val generation: Long, val fence: AuthorityCoordinator.AcquisitionFence?)
+
     private class Slot {
         var nextOrder: Long = 1
         var orderLocked: Boolean = false
         var fence: Long = 0
         var seenAcquisition: Long = 0
+        var generation: Long? = null
+        var finalTime: Instant? = null
+        var fault: FaultFence? = null
+        var faultContext: IssuedFaultContext? = null
         var open: BoundAcquisition? = null
         var pending: BoundAcquisition? = null
         var published: IssuedRecord? = null
@@ -362,19 +497,22 @@ class ProtectedBoundary(
     }
 
     private class BoundAcquisition(
+        val seal: Any,
         val capability: AuthorityCoordinator.AcquisitionCapability,
-        override val scope: AuthorityScope,
-        override val request: AuthorityRequest,
         override val order: Long,
-        override val generation: Long,
-        override val acquisitionId: Long,
+        val deadline: Long,
     ) : ProtectedReceipt {
+        override val scope: AuthorityScope get() = capability.scope
+        override val request: AuthorityRequest get() = capability.request
+        override val generation: Long get() = capability.generation
+        override val acquisitionId: Long get() = capability.acquisitionId
+        var attempts: Int = 0
         var observation: Observation<*>? = null
         var dataRevision: Long = 0
-        var referenceTime: Instant? = null
     }
 
     private class IssuedRecord(
+        val seal: Any,
         val capability: AuthorityCoordinator.AcquisitionCapability,
         override val scope: AuthorityScope,
         override val request: AuthorityRequest,
@@ -382,12 +520,17 @@ class ProtectedBoundary(
         override val generation: Long,
         override val acquisitionId: Long,
         override val dataRevision: Long,
-        val referenceTime: Instant,
         val observation: Observation<*>,
     ) : ProtectedRecord {
         override fun payload(): Observation<*> = observation
     }
+
+    private companion object {
+        const val MAX_ACCEPT_ATTEMPTS = 6
+    }
 }
+
+interface StreamFaultContext
 
 interface ProtectedReceipt {
     val scope: AuthorityScope
@@ -432,6 +575,15 @@ enum class ProtectionIssue {
     SUPERSEDED,
     ORDER_LOCKED,
     ABSENT,
+    FAULT_FENCE,
+    FOREIGN_FAULT,
+    STALE_FAULT,
+    RECEIPT_CLOCK_INVALID,
+    RECEIPT_DEADLINE_OVERFLOW,
+    RECEIPT_EXPIRED,
+    RECEIPT_CANCELLED,
+    RETRY_EXHAUSTED,
+    CLOCK_ROLLBACK,
 }
 
 enum class WithdrawalReason {
@@ -442,6 +594,9 @@ enum class WithdrawalReason {
     NOT_PERMITTED,
     EXPIRED,
     CLOCK_ROLLBACK,
+    RECEIPT_EXPIRED,
+    RECEIPT_CANCELLED,
+    RECEIPT_CLOCK_INVALID,
 }
 
 class StreamWithdrawal(
@@ -449,6 +604,7 @@ class StreamWithdrawal(
     val request: AuthorityRequest,
     val order: Long,
     val reason: WithdrawalReason,
+    val generation: Long,
 )
 
 class ProtectionDecision(
