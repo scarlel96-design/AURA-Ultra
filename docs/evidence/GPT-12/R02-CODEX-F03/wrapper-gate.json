@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "phase": "wrapper",
+  "checksum_source": "https://gradle.org/release-checksums/",
+  "inputs": [
+    {
+      "pin": {
+        "filename": "gradle-9.9.3-bin.zip",
+        "sha256": "4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b",
+        "source": "https://services.gradle.org/distributions/gradle-9.9.3-bin.zip"
+      },
+      "bytes": null,
+      "observed_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "pin": {
+        "filename": "gradle-wrapper.jar",
+        "sha256": "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+        "source": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256"
+      },
+      "bytes": null,
+      "observed_sha256": null,
+      "status": "MISSING"
+    }
+  ],
+  "byte_gate": "BLOCKED",
+  "candidate_executed": false,
+  "publisher_signature_verified": false,
+  "trust_approved": false
+}

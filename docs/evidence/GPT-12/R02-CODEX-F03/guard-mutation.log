@@ -1,0 +1,18 @@
+test_hash_mismatch_rejects_same_name_and_same_size (test_verify_candidate_inputs.CandidateInputTests.test_hash_mismatch_rejects_same_name_and_same_size) ... FAIL
+
+======================================================================
+FAIL: test_hash_mismatch_rejects_same_name_and_same_size (test_verify_candidate_inputs.CandidateInputTests.test_hash_mismatch_rejects_same_name_and_same_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r02-f03-scratch\mutant\test_verify_candidate_inputs.py", line 59, in test_hash_mismatch_rejects_same_name_and_same_size
+    self.assertEqual("DIGEST_MISMATCH", gate.inspect_file(source, expected)["status"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DIGEST_MISMATCH' != 'SHA256_MATCH'
+- DIGEST_MISMATCH
++ SHA256_MATCH
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)

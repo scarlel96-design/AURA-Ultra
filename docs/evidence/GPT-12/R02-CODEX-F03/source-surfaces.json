@@ -1,0 +1,424 @@
+{
+  "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+  "root": "64e7b5867d730e3320e3ee375ac95e7dfdbef864",
+  "entries": [
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": ".github/workflows/bootstrap.yml",
+      "sha": "213c71e43faeec984b0b900b3e6d1f19992cf15b",
+      "mode": "100644",
+      "sha256": "b0e0d35d5da0cd942a84d65a954567d17949dc82b4304f3991f92af4eee0785b",
+      "selected_source_lines": [
+        {
+          "line": 18,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 35,
+          "text": "run: echo 'b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -"
+        },
+        {
+          "line": 58,
+          "text": "packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'"
+        },
+        {
+          "line": 62,
+          "text": "test -f \"$ANDROID_HOME/platforms/android-37.0/android.jar\""
+        },
+        {
+          "line": 65,
+          "text": "cat \"$ANDROID_HOME/platforms/android-37.0/source.properties\""
+        },
+        {
+          "line": 66,
+          "text": "./gradlew --version"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": ".github/workflows/doc-budget.yml",
+      "sha": "2f92d3233e72b08dd0194f098ad026cd050d7346",
+      "mode": "100644",
+      "sha256": "fcc96271e03ab6785e7ce95e392bd4ae16914089695504872e3669db6849de53",
+      "selected_source_lines": [
+        {
+          "line": 15,
+          "text": "persist-credentials: false"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": ".github/workflows/domain-kotlin.yml",
+      "sha": "c92fb29b0059dd544dd84a1d71412657f6f1b61d",
+      "mode": "100644",
+      "sha256": "882456bdecbaa16421a0142a73f4bd4f3e400ccf79cc86374a73c2091efda044",
+      "selected_source_lines": [
+        {
+          "line": 7,
+          "text": "- 'gradlew'"
+        },
+        {
+          "line": 8,
+          "text": "- 'gradlew.bat'"
+        },
+        {
+          "line": 17,
+          "text": "- 'gradlew'"
+        },
+        {
+          "line": 18,
+          "text": "- 'gradlew.bat'"
+        },
+        {
+          "line": 36,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 51,
+          "text": "run: echo \"b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13  gradle/wrapper/gradle-wrapper.jar\" | sha256sum -c -"
+        },
+        {
+          "line": 53,
+          "text": "run: ./gradlew -p modules/domain clean test --rerun-tasks --no-build-cache --no-daemon"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": ".github/workflows/intelligence-rv02.yml",
+      "sha": "6878790ad485e1826de46757124d4c4487181289",
+      "mode": "100644",
+      "sha256": "c3ab3b18ab47ece59c3d947657609aace197d6fd19319685b78b64801774e5b8",
+      "selected_source_lines": [
+        {
+          "line": 11,
+          "text": "- 'gradlew'"
+        },
+        {
+          "line": 12,
+          "text": "- 'gradlew.bat'"
+        },
+        {
+          "line": 27,
+          "text": "- 'gradlew'"
+        },
+        {
+          "line": 28,
+          "text": "- 'gradlew.bat'"
+        },
+        {
+          "line": 54,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 72,
+          "text": "run: echo \"b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13  gradle/wrapper/gradle-wrapper.jar\" | sha256sum -c -"
+        },
+        {
+          "line": 78,
+          "text": "run: ./gradlew -p \"$RUNNER_TEMP/rv02-composite/modules/domain\" clean test --rerun-tasks --no-build-cache --no-daemon"
+        },
+        {
+          "line": 84,
+          "text": "run: ./gradlew -p \"$RUNNER_TEMP/rv02-composite/modules/intelligence\" clean test --rerun-tasks --no-build-cache --no-daemon"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": ".github/workflows/reproduce-packaging.yml",
+      "sha": "d819af2dea9f198a335d8dd273a14ed4af321141",
+      "mode": "100644",
+      "sha256": "389da1a4b344028c53422b67e6931c7725b2b6b9770e79b768ac5347f801d787",
+      "selected_source_lines": [
+        {
+          "line": 17,
+          "text": "persist-credentials: false"
+        },
+        {
+          "line": 34,
+          "text": "echo '2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -"
+        },
+        {
+          "line": 39,
+          "text": "run: ./gradlew --no-daemon --stacktrace clean :apps:watchface:assembleWff2Debug"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": ".github/workflows/windows-repro.yml",
+      "sha": "b1bf3aff66cd92b185fbdd11ee0c5159536be259",
+      "mode": "100644",
+      "sha256": "81a737c1fe08a1d1bc5553be64a804f425fe0b1284620f783c40b105218bc13c",
+      "selected_source_lines": [
+        {
+          "line": 24,
+          "text": "persist-credentials: false"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "apps/watchface/build.gradle.kts",
+      "sha": "679c0f0ab5c63d440531bf836b4c96dff4549c88",
+      "mode": "100644",
+      "sha256": "bd80ec1786fcb751e541d545f7e6b4231a135b3455ed2095e25613e0f6d0109f",
+      "selected_source_lines": [
+        {
+          "line": 7,
+          "text": "compileSdk = 37"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "build.gradle.kts",
+      "sha": "568d21129f918b80c5803b61b34c156c9d9805d5",
+      "mode": "100644",
+      "sha256": "9280b4610fd317014ebe7698a96c0e2bb23894699d1e15401f4089576dfe6523",
+      "selected_source_lines": []
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "gradle.properties",
+      "sha": "3cdd395c19dba1c59027888f903ccf89d6737f05",
+      "mode": "100644",
+      "sha256": "e6e2f2f4d30ce4bfc09dc80a62b51f7462f78850689d491f053edbc49e5ce96b",
+      "selected_source_lines": []
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha": "176adb175413de78ecfac48f71ae22ebf4fd25a7",
+      "mode": "100644",
+      "sha256": "126e842da7776c9d5c35fbcd6622d598f48d9425e652c7aada5bb78728a7da24",
+      "selected_source_lines": [
+        {
+          "line": 1,
+          "text": "distributionBase=GRADLE_USER_HOME"
+        },
+        {
+          "line": 7,
+          "text": "zipStoreBase=GRADLE_USER_HOME"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "modules/domain/build.gradle.kts",
+      "sha": "6e1ce82327ce61d889b97d5aa7b67d1a0023e2de",
+      "mode": "100644",
+      "sha256": "dfdc60ff2e57747e1a13e93666596e7a6e40e2d37dec4ba803d071692f07a5ea",
+      "selected_source_lines": [
+        {
+          "line": 2,
+          "text": "kotlin(\"jvm\") version \"2.4.21\""
+        },
+        {
+          "line": 6,
+          "text": "jvmToolchain(17)"
+        },
+        {
+          "line": 13,
+          "text": "toolchain {"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "modules/domain/gradle.properties",
+      "sha": "5dce3fb83db1fb7741a28f2bcaa5d06dc1ea4dd8",
+      "mode": "100644",
+      "sha256": "527ea8422fcef1793957880c724f5a4cea93a262fcb2668ad265eac3b989498c",
+      "selected_source_lines": []
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "modules/domain/settings.gradle.kts",
+      "sha": "23d5fac7661c8a731bc50de04fb8294fd31106e0",
+      "mode": "100644",
+      "sha256": "b7372132be6d9a2f5621616d9568de89d445b3e47f0449c525c9433e3502559b",
+      "selected_source_lines": [
+        {
+          "line": 3,
+          "text": "gradlePluginPortal()"
+        },
+        {
+          "line": 4,
+          "text": "mavenCentral()"
+        },
+        {
+          "line": 9,
+          "text": "id(\"org.gradle.toolchains.foojay-resolver-convention\") version \"1.0.0\""
+        },
+        {
+          "line": 13,
+          "text": "repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)"
+        },
+        {
+          "line": 15,
+          "text": "mavenCentral()"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "settings.gradle.kts",
+      "sha": "482f7f092ccf6a6092881d05300381b6550167fa",
+      "mode": "100644",
+      "sha256": "af9ef513a4da63eed20243c1bb6d99f0f8da44a1a927b7d44b0cca026d5b0509",
+      "selected_source_lines": [
+        {
+          "line": 3,
+          "text": "google()"
+        },
+        {
+          "line": 4,
+          "text": "mavenCentral()"
+        },
+        {
+          "line": 5,
+          "text": "gradlePluginPortal()"
+        },
+        {
+          "line": 9,
+          "text": "repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)"
+        },
+        {
+          "line": 11,
+          "text": "google()"
+        },
+        {
+          "line": 12,
+          "text": "mavenCentral()"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "tools/check_basic_face_build.py",
+      "sha": "172185e91f28e8c8ae920293a2fd7a8a3cf69ea6",
+      "mode": "100644",
+      "sha256": "45cbbadf4dc65fc69e21e709c87680c5a6f0ddf20d5af8967f40eeb875f8450e",
+      "selected_source_lines": [
+        {
+          "line": 1,
+          "text": "\"\"\"Build the candidate in a temporary project, without changing the product face.\"\"\""
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "tools/check_flavor_isolation.py",
+      "sha": "86fae22994e6a70dee45d7a9e9807ccc55ac87fc",
+      "mode": "100644",
+      "sha256": "4dcfc7ec4fd836381aee737d3ab0fae9e31ea920ba9058c015754b4ffbf9916d",
+      "selected_source_lines": [
+        {
+          "line": 16,
+          "text": "FILES = (\"settings.gradle.kts\", \"build.gradle.kts\", \"gradle.properties\", \"gradlew\", \"gradlew.bat\")"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "tools/check_material_baseline.py",
+      "sha": "0b43df5f1a0800e72a56c329bbed226674290d99",
+      "mode": "100644",
+      "sha256": "627620913c4b0b40d0edd118194c677229dc2c24cb22b4d6a84b1ee7066d021c",
+      "selected_source_lines": [
+        {
+          "line": 33,
+          "text": "\"use the reviewed CI toolchain or review the changed baseline\")"
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "tools/check_signature_material_build.py",
+      "sha": "b3cc6257a576f7a5e809ceefd46ecc8e8ca33832",
+      "mode": "100644",
+      "sha256": "9f5e1e80799c1e3506d894df338104a355d5252d93ce2a20651d4272e489e226",
+      "selected_source_lines": [
+        {
+          "line": 1,
+          "text": "\"\"\"Build and verify four real material candidate APKs in a committed snapshot.\"\"\""
+        }
+      ]
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "tools/committed_build_inputs.py",
+      "sha": "bec92b947643e9a16c3f3ac8de46ac5119aed18c",
+      "mode": "100644",
+      "sha256": "bd311d9390b24dccfb5ed833ef10624bc2cef4b65d2c61a2aad50f07bf31a8ce",
+      "selected_source_lines": []
+    },
+    {
+      "base": "9a72d1780f76b51dcbc36b8aedfe077968dcdcd3",
+      "path": "tools/prepare_rv02_composite.py",
+      "sha": "c1310f46b151183cdf25304b5c322cb386032519",
+      "mode": "100644",
+      "sha256": "4f609e7ab992cc389a61c4fadc17ac13f00d6e4e2daad9aba119302a9b994429",
+      "selected_source_lines": []
+    },
+    {
+      "base": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "path": "modules/intelligence/settings.gradle.kts",
+      "mode": "100644",
+      "sha": "85b7cd380a2afc72d513bf1ec4e5af41e30adc56",
+      "sha256": "4249f1da2a488ded92a5af3bb364538c17620d32269a55e8553147e2ddbe8ea1",
+      "selected_source_lines": [
+        {
+          "line": 3,
+          "text": "gradlePluginPortal()"
+        },
+        {
+          "line": 4,
+          "text": "mavenCentral()"
+        },
+        {
+          "line": 9,
+          "text": "id(\"org.gradle.toolchains.foojay-resolver-convention\") version \"1.0.0\""
+        },
+        {
+          "line": 13,
+          "text": "repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)"
+        },
+        {
+          "line": 15,
+          "text": "mavenCentral()"
+        },
+        {
+          "line": 21,
+          "text": "includeBuild(\"../domain\") {"
+        }
+      ]
+    },
+    {
+      "base": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "path": "modules/intelligence/build.gradle.kts",
+      "mode": "100644",
+      "sha": "324cb8439c9372b500b0fd3e79a458f146394d68",
+      "sha256": "c32632468ef28ccb0e18e7c7d5ee258605eeb04a5b55d20e327b1d3a69bc5fb3",
+      "selected_source_lines": [
+        {
+          "line": 2,
+          "text": "kotlin(\"jvm\") version \"2.4.21\""
+        },
+        {
+          "line": 6,
+          "text": "jvmToolchain(17)"
+        },
+        {
+          "line": 13,
+          "text": "toolchain {"
+        }
+      ]
+    }
+  ],
+  "trackedSensitive": []
+}

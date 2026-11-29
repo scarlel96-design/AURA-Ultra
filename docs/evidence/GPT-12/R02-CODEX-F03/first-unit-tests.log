@@ -1,0 +1,42 @@
+test_actual_missing_distribution_blocks_without_hash (test_verify_candidate_inputs.CandidateInputTests.test_actual_missing_distribution_blocks_without_hash) ... ok
+test_changed_input_never_reports_match (test_verify_candidate_inputs.CandidateInputTests.test_changed_input_never_reports_match) ... ok
+test_directory_rejected (test_verify_candidate_inputs.CandidateInputTests.test_directory_rejected) ... ok
+test_exact_fixture_reports_digest_and_bytes (test_verify_candidate_inputs.CandidateInputTests.test_exact_fixture_reports_digest_and_bytes) ... ok
+test_fixture_distribution_and_generated_wrapper_both_required (test_verify_candidate_inputs.CandidateInputTests.test_fixture_distribution_and_generated_wrapper_both_required) ... FAIL
+test_hash_mismatch_rejects_same_name_and_same_size (test_verify_candidate_inputs.CandidateInputTests.test_hash_mismatch_rejects_same_name_and_same_size) ... ok
+test_published_pins_are_exact (test_verify_candidate_inputs.CandidateInputTests.test_published_pins_are_exact) ... ok
+test_wrapper_phase_checks_distribution_again (test_verify_candidate_inputs.CandidateInputTests.test_wrapper_phase_checks_distribution_again) ... FAIL
+test_wrong_filename_rejects_identical_bytes (test_verify_candidate_inputs.CandidateInputTests.test_wrong_filename_rejects_identical_bytes) ... ok
+
+======================================================================
+FAIL: test_fixture_distribution_and_generated_wrapper_both_required (test_verify_candidate_inputs.CandidateInputTests.test_fixture_distribution_and_generated_wrapper_both_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r02-f03\docs\evidence\GPT-12\R02-CODEX-F03\test_verify_candidate_inputs.py", line 96, in test_fixture_distribution_and_generated_wrapper_both_required
+    self.assertEqual(["SHA256_MATCH", "MISSING"], [item["status"] for item in output["inputs"]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['SHA256_MATCH', 'MISSING'] != ['CHANGED_DURING_READ', 'MISSING']
+
+First differing element 0:
+'SHA256_MATCH'
+'CHANGED_DURING_READ'
+
+- ['SHA256_MATCH', 'MISSING']
++ ['CHANGED_DURING_READ', 'MISSING']
+
+======================================================================
+FAIL: test_wrapper_phase_checks_distribution_again (test_verify_candidate_inputs.CandidateInputTests.test_wrapper_phase_checks_distribution_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r02-f03\docs\evidence\GPT-12\R02-CODEX-F03\test_verify_candidate_inputs.py", line 112, in test_wrapper_phase_checks_distribution_again
+    self.assertEqual("DIGEST_MISMATCH", output["inputs"][0]["status"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DIGEST_MISMATCH' != 'CHANGED_DURING_READ'
+- DIGEST_MISMATCH
++ CHANGED_DURING_READ
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.071s
+
+FAILED (failures=2)

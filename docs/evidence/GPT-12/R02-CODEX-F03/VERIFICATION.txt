@@ -1,0 +1,44 @@
+CODEX-GPT12-R02-F03 — bounded evidence and candidate input checks
+BASE MAIN: 9a72d1780f76b51dcbc36b8aedfe077968dcdcd3
+BRANCH: codex/gpt12-r02-f03
+CHANGED: isolated verify_candidate_inputs.py and new tests only; no product source changes.
+ROOT: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com
+EVIDENCE: ROOT\gpt12-r02-f03\docs\evidence\GPT-12\R02-CODEX-F03
+SCRATCH: ROOT\gpt12-r02-f03-scratch
+MODIFIED_FILE: EVIDENCE\verify_candidate_inputs.py
+DIFF_FILE: EVIDENCE\candidate-input-guard.diff
+VERIFICATION: EVIDENCE\VERIFICATION.txt
+ROLLBACK_SCRIPT: EVIDENCE\ROLLBACK.sh
+
+BASELINE
+Input: original main plus prior independent F03 evidence. Main has no R02 evidence guard.
+Prior R12 input AGP9.5.3/Gradle9.6.1: eight assemble and eight lint tasks, prior Gradle build exit 0; prior adverse gate exit 1, 8 matched coordinates/9 IDs. Do not count old Gradle output as a 9.9.3 run.
+Actual initial new-guard command: python -B -m unittest discover -s EVIDENCE -p test_verify_candidate_inputs.py -v
+Input: first isolated guard SHA256 f75819f516d34d909659a195f8b7daad6a96e78e5723e5d3e78eb8c3330f313d and its initial nine synthetic tests.
+Literal output: Ran 9 tests; FAILED (failures=2), exit 1. Different Windows path/descriptor change timestamps caused false CHANGED_DURING_READ. First raw log: first-unit-tests.log.
+Current network command repeated only for the official new-candidate endpoint set:
+  curl.exe --disable --head --silent --show-error --connect-timeout 4 --max-time 9 --proto '=https' <endpoint>
+Exact inputs and results are in local-preflight.log. Each of 7 requests: curl (6), Could not resolve host. Native Git ls-remote to named repository: exit 128, same DNS class of blocker. No transfer or HTTP response occurred.
+
+MODIFIED
+Candidate gate script SHA256: 296a06698d1d7848da4c09fccf73f72e141a1feb1ed3b1fc3b33f326943a5133
+New tests SHA256: bbfd377fac82a5902d71ebda2a2d41019d183c817adddea8efd96d0baa2cbb13
+Patch SHA256: b1a212d3c98f34dc9a31f909d453623cf757a7135c510790f46e714ba99ce289
+Command: python -B -m unittest discover -s EVIDENCE -p test_verify_candidate_inputs.py -v
+Input: only inert fixture bytes and the corrected isolated guard. Literal result: Ran 10 tests in 0.035s / OK. Exit 0.
+Command: python -B EVIDENCE\verify_candidate_inputs.py distribution SCRATCH\inputs\gradle-9.9.3-bin.zip
+Input: genuine requested official ZIP is absent. Literal receipt: status=MISSING, byte_gate=BLOCKED, observed_sha256=null, candidate_executed=false. Exit 1.
+Command: python -B EVIDENCE\verify_candidate_inputs.py wrapper SCRATCH\inputs\gradle-9.9.3-bin.zip SCRATCH\inputs\gradle-wrapper.jar
+Input: ZIP and generated JAR both absent. Literal receipt: two MISSING, byte_gate=BLOCKED, trust_approved=false. Exit 1.
+Command: python -B -m unittest discover -s SCRATCH\mutant -p test_verify_candidate_inputs.py -k test_hash_mismatch_rejects_same_name_and_same_size -v
+Input: disposable mutation of the input byte comparison, same test fixture bytes. Literal target failure: AssertionError: 'DIGEST_MISMATCH' != 'SHA256_MATCH'. Exit 1. See guard-mutation.log. No product source or setting was mutated.
+Source check: selected 22 Git blobs retrieved from pinned main / R04, hash recomputation matched. Current candidate Gradle execution, candidate graph, trust/signatures, WFF builds, strict/locking, SBOM, license/release and device gates NOT RUN.
+
+ROLLBACK
+Input: separate copy of the two R02 evidence-code files only.
+Command: "C:\Program Files\Git\usr\bin\sh.exe" EVIDENCE\ROLLBACK.sh SCRATCH\rollback
+Literal result: NtCreateDirectoryObject access error, exit -1073741502.
+Native equivalent:
+  git -C SCRATCH\rollback -c core.autocrlf=false apply --check --reverse EVIDENCE\candidate-input-guard.diff
+  git -C SCRATCH\rollback -c core.autocrlf=false apply --reverse EVIDENCE\candidate-input-guard.diff
+Literal result: NATIVE_CHECK_EXIT:0 / NATIVE_REVERSE_EXIT:0 / RESTORED=R02 evidence code absent on disposable copy. Both test and guard paths absent. Evidence candidate files were not reverted.

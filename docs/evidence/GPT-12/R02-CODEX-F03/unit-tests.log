@@ -1,0 +1,15 @@
+test_actual_missing_distribution_blocks_without_hash (test_verify_candidate_inputs.CandidateInputTests.test_actual_missing_distribution_blocks_without_hash) ... ok
+test_changed_input_never_reports_match (test_verify_candidate_inputs.CandidateInputTests.test_changed_input_never_reports_match) ... ok
+test_directory_rejected (test_verify_candidate_inputs.CandidateInputTests.test_directory_rejected) ... ok
+test_exact_fixture_reports_digest_and_bytes (test_verify_candidate_inputs.CandidateInputTests.test_exact_fixture_reports_digest_and_bytes) ... ok
+test_fixture_distribution_and_generated_wrapper_both_required (test_verify_candidate_inputs.CandidateInputTests.test_fixture_distribution_and_generated_wrapper_both_required) ... ok
+test_hash_mismatch_rejects_same_name_and_same_size (test_verify_candidate_inputs.CandidateInputTests.test_hash_mismatch_rejects_same_name_and_same_size) ... ok
+test_published_pins_are_exact (test_verify_candidate_inputs.CandidateInputTests.test_published_pins_are_exact) ... ok
+test_windows_change_time_does_not_hide_size_or_file_identity (test_verify_candidate_inputs.CandidateInputTests.test_windows_change_time_does_not_hide_size_or_file_identity) ... ok
+test_wrapper_phase_checks_distribution_again (test_verify_candidate_inputs.CandidateInputTests.test_wrapper_phase_checks_distribution_again) ... ok
+test_wrong_filename_rejects_identical_bytes (test_verify_candidate_inputs.CandidateInputTests.test_wrong_filename_rejects_identical_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.035s
+
+OK
