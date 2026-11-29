@@ -7,3 +7,5 @@
 - GPT11 R02 3f4e7cd: Kotlin39 PASS(신규23)·동시 변경500회·3/3 결함 검출·376 blob/mode 동일. [보고](../evidence/GPT-11/R02/REPORT.md). CI 대기. 실제 동기화 미연결, 제품 NO-GO/PR HOLD.
 
 - GPT11 R03 45b26d1: Kotlin57 PASS(신규18)·표시768 조합·3/3 결함 검출·380 blob/mode 동일. R02 CI3/3 SUCCESS. [보고](../evidence/GPT-11/R03/REPORT.md). R03 CI 대기, 실제 UI 미연결.
+
+- GPT11 R04 9ffd1c0: Kotlin82 PASS(신규25)·384 왕복·3/3 결함 검출·385 blob/mode 동일. R03 CI3/3 SUCCESS. [보고](../evidence/GPT-11/R04/REPORT.md). R04 CI 대기, 실제 저장·복원 UI 미연결.
