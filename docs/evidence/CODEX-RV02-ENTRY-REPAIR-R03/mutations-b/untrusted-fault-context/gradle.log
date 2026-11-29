@@ -1,0 +1,96 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :domain:compileKotlin UP-TO-DATE
+> Task :domain:compileJava NO-SOURCE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar UP-TO-DATE
+
+> Task :compileKotlin
+w: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r03-mutants-b/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt:439:22 Condition is always 'true'.
+
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+> Task :compileTestKotlin UP-TO-DATE
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test FAILED
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17
+
+Rv02ReceiptBoundaryTest > pendingAtDeadlineWithdrawsWithoutFallingBackToOldPublication() PASSED
+
+Rv02ReceiptBoundaryTest > exactOldGaitReadAt0010WithdrawsAfter0200WithoutTouchingPulse() PASSED
+
+Rv02ReceiptBoundaryTest > maximumDomainIssueIsStillFencedAndNeverReused() PASSED
+
+Rv02ReceiptBoundaryTest > monotonicRegressionAndClockFailureCloseTheAffectedReceipt() PASSED
+
+Rv02ReceiptBoundaryTest > fiveInvalidAttemptsAllowSixthSuccessWithoutRaisingWallTime() PASSED
+
+Rv02ReceiptBoundaryTest > sixthFailureIsTerminalAndDoesNotClearExistingPublication() PASSED
+
+Rv02ReceiptBoundaryTest > cancelledOpenPreservesPublicationAndCancelledPendingWithdraws() PASSED
+
+Rv02ReceiptBoundaryTest > invalidAndReplayedFaultContextsDoNotAlterLatestFence() FAILED
+    org.opentest4j.AssertionFailedError: expected: <STALE_FAULT> but was: <null>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+        at app//kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+        at app//kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+        at app//kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+        at app//io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest.invalidAndReplayedFaultContextsDoNotAlterLatestFence(Rv02ReceiptBoundaryTest.kt:255)
+
+Rv02ReceiptBoundaryTest > deadlineOverflowDoesNotConsumeOrderOrCapability() PASSED
+
+Rv02ReceiptBoundaryTest > staleFaultReceiptAndContextCannotClearNewGeneration() FAILED
+    org.opentest4j.AssertionFailedError: expected: <STALE_FAULT> but was: <null>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+        at app//kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+        at app//kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+        at app//kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+        at app//io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest.staleFaultReceiptAndContextCannotClearNewGeneration(Rv02ReceiptBoundaryTest.kt:238)
+
+Rv02ReceiptBoundaryTest > missingUnknownAndForeignProvenanceFailClosed() PASSED
+
+Rv02ReceiptBoundaryTest > openDeadlineIsFixedAndExpiresAtEqualityDespiteRetries() PASSED
+
+Rv02ReceiptBoundaryTest > abandonedOpenCanBeReplacedAtDeadlineOnlyByFreshCapability() PASSED
+
+Rv02ReceiptBoundaryTest > revisionSupersededIsTerminalWithoutChangingCurrentRecord() PASSED
+
+Rv02ReceiptBoundaryTest > repeatedFaultReplacesFenceAndRejectsPreviouslyEqualAcquisitionOnlyInItsStream() PASSED
+
+Rv02ReceiptBoundaryTest > publicationAtLastTickSurvivesReceiptDeadlineUntilObservationTtl() PASSED
+
+16 tests completed, 2 failed
+
+[Incubating] Problems report is available at: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r03-mutants-b/modules/intelligence/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r03-mutants-b/modules/intelligence/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1m 31s
+6 actionable tasks: 3 executed, 3 up-to-date

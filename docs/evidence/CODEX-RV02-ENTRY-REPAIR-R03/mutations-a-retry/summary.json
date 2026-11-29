@@ -1,0 +1,127 @@
+[
+  {
+    "mutation": "no-final-watermark",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.EntryFinalTimeGapTest"
+    ],
+    "input_sha256": "1a4ce1e156ba68711adcb05cf8ca96206bab2a4c86efdff46d85988d32119927",
+    "exit": 1,
+    "tests": 1,
+    "assertion_failures": [
+      "laterFinalReadThenEarlierTickAtOrAfterAcceptedAt()"
+    ],
+    "expected": "laterFinalReadThenEarlierTickAtOrAfterAcceptedAt",
+    "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+  },
+  {
+    "mutation": "no-begin-generation-reconciliation",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.EntryDirectRegrantTest"
+    ],
+    "input_sha256": "f3387e5e410bee1a6e08190bf8c63f23c172b1ccd178edfb56936d76ed4ce6f5",
+    "exit": 1,
+    "tests": 2,
+    "assertion_failures": [
+      "freshBeginAfterDirectRegrantWithOldOpenReceipt()"
+    ],
+    "expected": "freshBeginAfterDirectRegrantWithOldOpenReceipt",
+    "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+  },
+  {
+    "mutation": "stale-sibling-clears-current",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.EntryDirectRegrantTest"
+    ],
+    "input_sha256": "85fdf9c4f65cb5672179d9e434a9ca3920fa72a98b9ace9c88c2d3280478e5bd",
+    "exit": 1,
+    "tests": 2,
+    "assertion_failures": [
+      "oldPublishedSiblingCheckKeepsFreshGeneration()"
+    ],
+    "expected": "oldPublishedSiblingCheckKeepsFreshGeneration",
+    "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+  },
+  {
+    "mutation": "no-issuance-fence",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.EntryCompletionSemanticsTest"
+    ],
+    "input_sha256": "ae72428a79f481e102abe6f7c5a71a2c74ecdaeebd9b0beabf05a6dd3673ac1a",
+    "exit": 1,
+    "tests": 4,
+    "assertion_failures": [
+      "preFaultCapabilityFirstBeginAfterFaultFailsClosed()"
+    ],
+    "expected": "preFaultCapabilityFirstBeginAfterFaultFailsClosed",
+    "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+  },
+  {
+    "mutation": "retry-budget-reset",
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\gradlew.bat",
+      "-p",
+      "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-a\\modules\\intelligence",
+      "test",
+      "--offline",
+      "--no-daemon",
+      "--no-build-cache",
+      "--tests",
+      "io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest"
+    ],
+    "input_sha256": "f569113acb0ecb2785a1283e9f76b6ca5710ab3c207a328f0b8811fade58f911",
+    "exit": 1,
+    "tests": 16,
+    "assertion_failures": [
+      "sixthFailureIsTerminalAndDoesNotClearExistingPublication()"
+    ],
+    "expected": "sixthFailureIsTerminalAndDoesNotClearExistingPublication",
+    "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+  }
+]

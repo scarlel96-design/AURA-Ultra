@@ -1,0 +1,25 @@
+{
+  "mutation": "cancel-leaves-open",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-b\\gradlew.bat",
+    "-p",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-b\\modules\\intelligence",
+    "test",
+    "--offline",
+    "--no-daemon",
+    "--no-build-cache",
+    "--tests",
+    "io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest"
+  ],
+  "input_sha256": "76facc2bb6ec3be20927ce0db8488c7068db6350ad79f9aa92a439a4a3c04efc",
+  "exit": 1,
+  "tests": 16,
+  "assertion_failures": [
+    "cancelledOpenPreservesPublicationAndCancelledPendingWithdraws()"
+  ],
+  "expected": "cancelledOpenPreservesPublicationAndCancelledPendingWithdraws",
+  "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+}

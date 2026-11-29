@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" tests="16" skipped="0" failures="1" errors="0" timestamp="2026-11-29T08:50:24.535Z" hostname="서브컴퓨터" time="0.266">
+  <properties/>
+  <testcase name="pendingAtDeadlineWithdrawsWithoutFallingBackToOldPublication()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.135"/>
+  <testcase name="exactOldGaitReadAt0010WithdrawsAfter0200WithoutTouchingPulse()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.003"/>
+  <testcase name="maximumDomainIssueIsStillFencedAndNeverReused()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.009"/>
+  <testcase name="monotonicRegressionAndClockFailureCloseTheAffectedReceipt()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.003"/>
+  <testcase name="fiveInvalidAttemptsAllowSixthSuccessWithoutRaisingWallTime()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.005"/>
+  <testcase name="sixthFailureIsTerminalAndDoesNotClearExistingPublication()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.003"/>
+  <testcase name="cancelledOpenPreservesPublicationAndCancelledPendingWithdraws()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.011">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;STALE_RECEIPT&gt; but was: &lt;RECEIPT_CANCELLED&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;STALE_RECEIPT&gt; but was: &lt;RECEIPT_CANCELLED&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+	at kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+	at io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest.cancelledOpenPreservesPublicationAndCancelledPendingWithdraws(Rv02ReceiptBoundaryTest.kt:151)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="invalidAndReplayedFaultContextsDoNotAlterLatestFence()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <testcase name="deadlineOverflowDoesNotConsumeOrderOrCapability()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.035"/>
+  <testcase name="staleFaultReceiptAndContextCannotClearNewGeneration()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.004"/>
+  <testcase name="missingUnknownAndForeignProvenanceFailClosed()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="openDeadlineIsFixedAndExpiresAtEqualityDespiteRetries()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="abandonedOpenCanBeReplacedAtDeadlineOnlyByFreshCapability()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <testcase name="revisionSupersededIsTerminalWithoutChangingCurrentRecord()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.001"/>
+  <testcase name="repeatedFaultReplacesFenceAndRejectsPreviouslyEqualAcquisitionOnlyInItsStream()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <testcase name="publicationAtLastTickSurvivesReceiptDeadlineUntilObservationTtl()" classname="io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

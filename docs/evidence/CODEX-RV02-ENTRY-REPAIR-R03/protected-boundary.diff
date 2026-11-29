@@ -1,0 +1,1368 @@
+diff --git a/modules/intelligence/docs/INTERFACE_CONTRACT.md b/modules/intelligence/docs/INTERFACE_CONTRACT.md
+index cb3bd4dc7dca44b3521fafc9e74f181e94f4a8bb..c578b21bd5f649e585efc126807a44fcd2d1960a 100644
+--- a/modules/intelligence/docs/INTERFACE_CONTRACT.md
++++ b/modules/intelligence/docs/INTERFACE_CONTRACT.md
+@@ -91,13 +91,19 @@ Wear Services, WFF 렌더링, 실제 공급원 연결, 실기기, 배터리 측
+ 
+ ## 보호 수신 경계
+ 
+-`ProtectedBoundary`는 `step` 밖에 있는 순수 후보다. 기계 상태, `deliveredIntent`, 전달 epoch, AOD, 그래픽 제한, 정책 임계값을 바꾸지 않는다. 설정된 합성 scope와 stream만 받는다. `begin`이 현재 capability, 기대 scope, 기대 요청에 순서를 묶는다. 호출자는 순서 숫자를 넘기지 못한다. `accept`는 그 영수증을 한 번만 소모하고, 신뢰된 어댑터가 `CURRENT`로 표시한 결과만 대기열에 둔다. `HISTORICAL`과 `UNKNOWN`은 거절한다. 시각으로 출처를 추정하지 않는다. 실제 SDK 출처 증명은 어댑터 의무다.
++`ProtectedBoundary`는 `step` 밖에 있는 순수 후보다. 기계 상태, `deliveredIntent`, 전달 epoch, AOD, 그래픽 제한, 정책 임계값을 바꾸지 않는다. 설정된 scope와 stream만 받는다. `begin`은 진짜 현재 capability와 요청에 순서를 묶는다. 스트림마다 열린 영수증 또는 공개 대기 영수증 하나를 유지한다. 사용한 acquisition을 다시 시작하지 않는다. 순서 상한은 감싸지 않는다.
+ 
+-대기 영수증에는 페이로드가 없다. `commit`과 `read`는 호출자가 준 `referenceTime`으로 신선도와 시계 후퇴를 다시 본다. 만료 시각과 같거나 그 이후, 또는 수신 시각보다 이른 시각이면 그 스트림의 대기 값과 공개 값을 함께 철회한다. 더 오래된 값으로 대체하지 않는다. TTL 철회는 권한 generation을 바꾸지 않는다. 시스템 시계는 읽지 않는다.
++생성 시 신뢰된 직렬 호출자의 `monotonicMillis` 공급원과 양수 `receiptLifetimeMs`가 필요하다. 시간은 고정 원점의 음이 아닌 단조 밀리초다. `begin`은 오버플로를 검사하고 마감을 한 번 정한다. 재시도와 대기 전환은 마감을 바꾸지 않는다. 같은 단조 샘플은 유효하고 후퇴·오류는 실패다. 마감과 같거나 이후의 열린·대기 영수증은 처리 시 종료한다. 이미 공개한 기록에는 영수증 수명을 적용하지 않는다. 기본 SDK 제한을 가정하지 않고 시스템 시계를 직접 읽지 않는다.
+ 
+-스트림 `ERROR`와 `UNAVAILABLE`은 그 슬롯의 대기 값과 공개 값을 지우고 순서 울타리를 올린다. 권한 generation은 바꾸지 않는다. 장애 전의 같은 acquisition은 다시 시작할 수 없고, 회복은 새 acquire가 필요하다. 권한 무효화는 coordinator generation을 돌리고 그 scope의 슬롯을 비운다. coordinator를 직접 무효화한 경우에도 최종 검사가 같은 scope의 대기 값과 공개 값을 함께 지운다. 다른 scope는 남긴다. 이미 사라진 영수증을 다시 `commit`하면 거절이며, 더 새로운 공개 값을 지우거나 권한 철회로 표시하지 않는다. 재허가 이전 이력 공개 함수는 없다. 누락 값을 0으로 바꾸지 않는다. `FORECAST`는 권한 상태가 아니다. 슬롯은 설정한 stream마다 하나다. acquisition 목록은 쌓지 않고, 슬롯은 마지막으로 시작한 acquisition 번호만 기억한다. 순서가 `Long.MAX_VALUE`를 넘기려 하면 잠그고 감싸지 않는다.
++진짜 현재 영수증은 최대 6회 접수할 수 있다. 관측·종류·예측·값·TTL 검증 오류만 재시도할 수 있다. 여섯 번째 검증 실패는 `RETRY_EXHAUSTED`다. 최초 성공은 페이로드를 외부에 노출하지 않고 공개 대기로 전환한다. `HISTORICAL`, `UNKNOWN`, 누락 출처, `SUPERSEDED`, 권한 변경, 취소 및 영수증 만료는 종료다. `cancel`은 정확히 일치하는 열린 또는 대기 영수증에만 적용한다. 열린 영수증의 취소는 이전 공개 값을 보존한다. 대기 영수증의 종료는 해당 스트림을 철회하며 이전 값으로 돌아가지 않는다. 실제 SDK 출처 증명은 어댑터 의무다.
+ 
+-이 경계의 시험은 등록된 Intelligence 108개에 포함되지 않는다. 108개의 식별자와 기대는 유지한다. 공통 검사기 등록 전에 이 수량을 등록된 수량으로 말하지 않는다.
++`commit`과 `read`는 관측 TTL을 호출자의 벽시계 `referenceTime`으로 검사한다. 만료와 같거나 이후면 `EXPIRED`다. 스트림은 성공한 접수·최종 공개·읽기의 최대 시각을 유지한다. 실패한 접수는 최대 시각을 올리지 않는다. 최대 시각 미만의 최종 공개·읽기는 `WITHDRAWN/CLOCK_ROLLBACK`이며 값이 없다. 같은 시각은 허용한다. 철회나 새 세대가 최대 시각을 초기화하지 않는다. 복구에는 새 acquisition과 최대 시각 이상의 신선한 관측이 필요하다.
++
++현재 coordinator와 다른 세대의 열린·대기·공개 기록은 새 `begin` 또는 최종 검사에서 해당 슬롯만 정리한다. 명시적 권한 무효화는 영향을 받는 scope를 비운다. 늦은 이전 영수증은 더 새 세대나 다른 스트림을 지우지 않는다. 철회 기록은 해당 stream, 순서 및 generation에 연결된다.
++
++신뢰된 직렬 호출자는 `captureStreamFaultContext`로 scope와 stream을 당시 세대에 묶는다. 이후 `noteStreamFault`는 해당 경계가 발급한 최신 문맥과 현재 세대가 일치할 때만 처리한다. 과거 이벤트를 현재 문맥으로 다시 묶지 않는다. 정상 fault는 해당 stream만 철회하고 Domain 발급 경계를 기록한다. 같은 세대에서는 경계 뒤에 발급한 capability만 받는다. 경계가 없으면 새로 확인된 권한 세대까지 닫아 둔다. 일반 fault는 coordinator의 권한이나 세대를 바꾸지 않는다.
++
++등록된 Intelligence 124개 식별자와 원본 집중 7개 식별자를 유지한다. R03 신규 인벤토리와 합성 소스 pin은 GPT 총괄 검수 대상이다.
+ 
+ 나중 F04·C01·GPT-07이 실제 경로를 연결할 때 비워야 하는 필드는 다음과 같다. 이번 후보는 그 경로를 구현하지 않는다.
+ 
+diff --git a/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt b/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt
+index 8f002b6e2ce41a57e36f7c044a2fc08a19132573..cd74e5f9fb9da400ef13866c923b41dd284a4c4d 100644
+--- a/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt
++++ b/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt
+@@ -4,6 +4,7 @@ import io.github.scarlel96.aura.domain.AuthorityCoordinator
+ import io.github.scarlel96.aura.domain.AuthorityDecision
+ import io.github.scarlel96.aura.domain.AuthorityScope
+ import io.github.scarlel96.aura.domain.AuthorityRequest
++import io.github.scarlel96.aura.domain.AuthorityState
+ import io.github.scarlel96.aura.domain.AuthorityView
+ import io.github.scarlel96.aura.domain.ClassifiedValue
+ import io.github.scarlel96.aura.domain.DomainParse
+@@ -30,10 +31,15 @@ import java.time.Instant
+ class ProtectedBoundary(
+     private val coordinator: AuthorityCoordinator,
+     bindings: Collection<Pair<AuthorityScope, AuthorityRequest>>,
++    private val monotonicMillis: () -> Long,
++    private val receiptLifetimeMs: Long,
+ ) {
+     private val slots = LinkedHashMap<StreamKey, Slot>()
++    private val seal = Any()
++    private var lastTick: Long? = null
+ 
+     init {
++        require(receiptLifetimeMs > 0)
+         for (binding in bindings) {
+             slots.putIfAbsent(StreamKey(binding.first, binding.second), Slot())
+         }
+@@ -52,12 +58,33 @@ class ProtectedBoundary(
+         if (capability.scope != scope || capability.request != request) {
+             return reject(ProtectionIssue.RETAG_REJECTED)
+         }
+-        if (slot.open != null || capability.acquisitionId <= slot.seenAcquisition) {
++        reconcile(slot, key)
++        if (capability.acquisitionId <= slot.seenAcquisition) {
++            return reject(ProtectionIssue.DUPLICATE_ACQUISITION)
++        }
++        val fault = slot.fault
++        if (fault != null &&
++            (fault.fence == null || !coordinator.wasAcquiredAfter(capability, fault.fence, scope, request))
++        ) {
++            return reject(ProtectionIssue.FAULT_FENCE)
++        }
++        val tick = readTick() ?: return reject(ProtectionIssue.RECEIPT_CLOCK_INVALID)
++        if (tick > Long.MAX_VALUE - receiptLifetimeMs) {
++            return reject(ProtectionIssue.RECEIPT_DEADLINE_OVERFLOW)
++        }
++        if (slot.open?.let { tick >= it.deadline } == true) {
++            slot.open = null
++        }
++        if (slot.pending?.let { tick >= it.deadline } == true) {
++            clearSlot(slot, WithdrawalReason.RECEIPT_EXPIRED, key, capability.generation)
++        }
++        if (slot.open != null || slot.pending != null) {
+             return reject(ProtectionIssue.DUPLICATE_ACQUISITION)
+         }
+         val order = issueOrder(slot) ?: return reject(ProtectionIssue.ORDER_LOCKED)
++        slot.generation = capability.generation
+         slot.seenAcquisition = capability.acquisitionId
+-        val open = BoundAcquisition(capability, scope, request, order, capability.generation, capability.acquisitionId)
++        val open = BoundAcquisition(seal, capability, order, tick + receiptLifetimeMs)
+         slot.open = open
+         return ProtectionDecision(ProtectionOutcome.ACCEPTED, null, null, null, open)
+     }
+@@ -67,41 +94,54 @@ class ProtectedBoundary(
+         observation: Observation<*>,
+         dataRevision: Long,
+         referenceTime: Instant,
+-        provenance: ResultProvenance,
++        provenance: ResultProvenance?,
+     ): ProtectionDecision {
+         val bound = receipt as? BoundAcquisition ?: return reject(ProtectionIssue.FOREIGN_RECORD)
++        if (bound.seal !== seal) return reject(ProtectionIssue.FOREIGN_RECORD)
+         val key = StreamKey(bound.scope, bound.request)
+         val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
+         if (slot.open !== bound) {
+             return reject(ProtectionIssue.STALE_RECEIPT)
+         }
++        if (!coordinator.permits(bound.capability, bound.scope, bound.request)) {
++            reconcile(slot, key)
++            return withdrawn(slot)
++        }
++        val timeIssue = receiptTimeIssue(bound)
++        if (timeIssue != null) {
++            slot.open = null
++            return reject(timeIssue)
++        }
+         if (provenance != ResultProvenance.CURRENT) {
+             slot.open = null
+             return reject(ProtectionIssue.PROVENANCE_REJECTED)
+         }
++        bound.attempts += 1
+         val screened = screen(observation, referenceTime)
+         if (screened != null) {
+-            return reject(screened)
+-        }
+-        if (!coordinator.permits(bound.capability, bound.scope, bound.request)) {
+-            withdrawScope(bound.scope, WithdrawalReason.NOT_PERMITTED)
+-            return withdrawn(slot)
++            return retryOrClose(slot, bound, screened)
+         }
+         val parsedKey = observationKey(observation.source, bound.request.stream)
+         if (parsedKey is DomainParse.Rejected) {
+-            return reject(ProtectionIssue.INVALID_OBSERVATION)
++            return retryOrClose(slot, bound, ProtectionIssue.INVALID_OBSERVATION)
+         }
+         val observationKey = (parsedKey as DomainParse.Accepted).value
+         val revision = revise(slot, observationKey, dataRevision, observation)
+         if (revision != null) {
++            if (revision == ProtectionIssue.INVALID_OBSERVATION) return retryOrClose(slot, bound, revision)
++            slot.open = null
+             return reject(revision)
+         }
++        if (isRollback(slot, referenceTime)) {
++            slot.open = null
++            return reject(ProtectionIssue.CLOCK_ROLLBACK)
++        }
+         bound.observation = observation
+         bound.dataRevision = dataRevision
+-        bound.referenceTime = referenceTime
+         slot.open = null
+         slot.pending = bound
+         slot.cursor = revisionCursor(observationKey, dataRevision, observation)
++        slot.finalTime = referenceTime
+         return ProtectionDecision(ProtectionOutcome.ACCEPTED, null, null, null, bound)
+     }
+ 
+@@ -111,21 +151,25 @@ class ProtectedBoundary(
+         request: AuthorityRequest,
+         referenceTime: Instant,
+     ): ProtectionDecision {
++        val issuer = when (receipt) {
++            is BoundAcquisition -> receipt.seal
++            is IssuedRecord -> receipt.seal
++            else -> null
++        }
++        if (issuer !== seal) return reject(ProtectionIssue.FOREIGN_RECORD)
+         if (receipt.scope != scope || receipt.request != request) {
+             return reject(ProtectionIssue.RETAG_REJECTED)
+         }
+         val key = StreamKey(scope, request)
+         val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
+-        if (receipt === slot.pending) {
+-            return finish(slot, slot.pending!!, key, referenceTime)
+-        }
+-        if (receipt === slot.published) {
+-            return recheck(slot, slot.published!!, key, referenceTime)
+-        }
+-        if (receipt is BoundAcquisition || receipt is IssuedRecord) {
+-            return reject(ProtectionIssue.STALE_RECEIPT)
++        if (receipt !== slot.pending && receipt !== slot.published) return reject(ProtectionIssue.STALE_RECEIPT)
++        if (receipt === slot.published && slot.pending != null) return reject(ProtectionIssue.STALE_RECEIPT)
++        if (reconcile(slot, key)) return withdrawn(slot)
++        return when (receipt) {
++            is BoundAcquisition -> finish(slot, receipt, key, referenceTime)
++            is IssuedRecord -> recheck(slot, receipt, key, referenceTime)
++            else -> reject(ProtectionIssue.FOREIGN_RECORD)
+         }
+-        return reject(ProtectionIssue.FOREIGN_RECORD)
+     }
+ 
+     fun read(
+@@ -135,6 +179,7 @@ class ProtectedBoundary(
+     ): ProtectionDecision {
+         val key = StreamKey(scope, request)
+         val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
++        reconcile(slot, key)
+         val pending = slot.pending
+         if (pending != null) {
+             return commit(pending, scope, request, referenceTime)
+@@ -152,23 +197,60 @@ class ProtectedBoundary(
+ 
+     fun invalidate(scope: AuthorityScope): AuthorityDecision<AuthorityView> {
+         val decision = coordinator.invalidate(scope)
+-        withdrawScope(scope, WithdrawalReason.AUTHORITY_INVALIDATED)
++        for ((key, slot) in slots) {
++            if (key.scope == scope) {
++                clearSlot(slot, WithdrawalReason.AUTHORITY_INVALIDATED, key, decision.view.generation)
++                slot.faultContext = null
++            }
++        }
+         return decision
+     }
+ 
+-    fun noteStreamFault(
+-        scope: AuthorityScope,
+-        request: AuthorityRequest,
+-        status: ObservationStatus,
+-    ): ProtectionDecision {
++    fun cancel(receipt: ProtectedReceipt): ProtectionDecision {
++        val bound = receipt as? BoundAcquisition ?: return reject(ProtectionIssue.FOREIGN_RECORD)
++        if (bound.seal !== seal) return reject(ProtectionIssue.FOREIGN_RECORD)
++        val key = StreamKey(bound.scope, bound.request)
++        val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
++        if (bound !== slot.open && bound !== slot.pending) return reject(ProtectionIssue.STALE_RECEIPT)
++        if (reconcile(slot, key)) return withdrawn(slot)
++        val timeIssue = receiptTimeIssue(bound)
++        if (bound === slot.open) {
++            slot.open = null
++            return reject(timeIssue ?: ProtectionIssue.RECEIPT_CANCELLED)
++        }
++        clearSlot(slot, timeIssue?.let(::receiptWithdrawal) ?: WithdrawalReason.RECEIPT_CANCELLED, key, bound.generation)
++        return withdrawn(slot)
++    }
++
++    /** Bind a fault to the generation known by the trusted serial caller. */
++    fun captureStreamFaultContext(scope: AuthorityScope, request: AuthorityRequest): StreamFaultContext {
++        val key = StreamKey(scope, request)
++        val view = coordinator.view(scope)
++        val context = IssuedFaultContext(seal, key, view.generation, view.state, view.locked)
++        slots[key]?.faultContext = context
++        return context
++    }
++
++    fun noteStreamFault(context: StreamFaultContext, status: ObservationStatus): ProtectionDecision {
+         val reason = when (status) {
+             ObservationStatus.ERROR -> WithdrawalReason.STREAM_ERROR
+             ObservationStatus.UNAVAILABLE -> WithdrawalReason.STREAM_UNAVAILABLE
+             else -> return reject(ProtectionIssue.INVALID_OBSERVATION)
+         }
+-        val key = StreamKey(scope, request)
++        val issued = context as? IssuedFaultContext ?: return reject(ProtectionIssue.FOREIGN_FAULT)
++        if (issued.seal !== seal) return reject(ProtectionIssue.FOREIGN_FAULT)
++        val key = issued.key
+         val slot = slots[key] ?: return reject(ProtectionIssue.UNKNOWN_MAPPING)
+-        clearSlot(slot, reason, key)
++        val view = coordinator.view(key.scope)
++        if (slot.faultContext !== issued || issued.generation != view.generation ||
++            issued.state != view.state || issued.locked != view.locked
++        ) {
++            return reject(ProtectionIssue.STALE_FAULT)
++        }
++        reconcile(slot, key, view)
++        slot.faultContext = null
++        slot.fault = FaultFence(view.generation, coordinator.snapshotAcquisitionFence(key.scope))
++        clearSlot(slot, reason, key, view.generation)
+         return withdrawn(slot)
+     }
+ 
+@@ -190,16 +272,18 @@ class ProtectedBoundary(
+         referenceTime: Instant,
+     ): ProtectionDecision {
+         val observation = pending.observation ?: return reject(ProtectionIssue.STALE_RECEIPT)
+-        val timeReason = expiryReason(pending.referenceTime, observation, referenceTime)
++        val receiptIssue = receiptTimeIssue(pending)
++        val timeReason = receiptIssue?.let(::receiptWithdrawal) ?: expiryReason(slot, observation, referenceTime)
+         if (timeReason != null) {
+-            clearSlot(slot, timeReason, key)
++            clearSlot(slot, timeReason, key, pending.generation)
+             return withdrawn(slot)
+         }
+         if (!coordinator.permits(pending.capability, key.scope, key.request)) {
+-            withdrawScope(key.scope, WithdrawalReason.NOT_PERMITTED)
++            clearSlot(slot, WithdrawalReason.NOT_PERMITTED, key, pending.generation)
+             return withdrawn(slot)
+         }
+         val record = IssuedRecord(
++            seal = seal,
+             capability = pending.capability,
+             scope = pending.scope,
+             request = pending.request,
+@@ -207,12 +291,12 @@ class ProtectedBoundary(
+             generation = pending.generation,
+             acquisitionId = pending.acquisitionId,
+             dataRevision = pending.dataRevision,
+-            referenceTime = checkNotNull(pending.referenceTime),
+             observation = observation,
+         )
+         slot.pending = null
+         slot.published = record
+         slot.withdrawal = null
++        slot.finalTime = referenceTime
+         return ProtectionDecision(ProtectionOutcome.PUBLISHED, null, record, null)
+     }
+ 
+@@ -222,18 +306,45 @@ class ProtectedBoundary(
+         key: StreamKey,
+         referenceTime: Instant,
+     ): ProtectionDecision {
+-        val timeReason = expiryReason(published.referenceTime, published.observation, referenceTime)
++        val timeReason = expiryReason(slot, published.observation, referenceTime)
+         if (timeReason != null) {
+-            clearSlot(slot, timeReason, key)
++            clearSlot(slot, timeReason, key, published.generation)
+             return withdrawn(slot)
+         }
+         if (!coordinator.permits(published.capability, key.scope, key.request)) {
+-            withdrawScope(key.scope, WithdrawalReason.NOT_PERMITTED)
++            clearSlot(slot, WithdrawalReason.NOT_PERMITTED, key, published.generation)
+             return withdrawn(slot)
+         }
++        slot.finalTime = referenceTime
+         return ProtectionDecision(ProtectionOutcome.PUBLISHED, null, published, null)
+     }
+ 
++    private fun readTick(): Long? {
++        val tick = try {
++            monotonicMillis()
++        } catch (_: Exception) {
++            return null
++        }
++        if (tick < 0 || lastTick?.let { tick < it } == true) return null
++        lastTick = tick
++        return tick
++    }
++
++    private fun receiptTimeIssue(receipt: BoundAcquisition): ProtectionIssue? {
++        val tick = readTick() ?: return ProtectionIssue.RECEIPT_CLOCK_INVALID
++        return if (tick >= receipt.deadline) ProtectionIssue.RECEIPT_EXPIRED else null
++    }
++
++    private fun receiptWithdrawal(issue: ProtectionIssue): WithdrawalReason =
++        if (issue == ProtectionIssue.RECEIPT_EXPIRED) WithdrawalReason.RECEIPT_EXPIRED
++        else WithdrawalReason.RECEIPT_CLOCK_INVALID
++
++    private fun retryOrClose(slot: Slot, bound: BoundAcquisition, issue: ProtectionIssue): ProtectionDecision {
++        if (bound.attempts < MAX_ACCEPT_ATTEMPTS) return reject(issue)
++        slot.open = null
++        return reject(ProtectionIssue.RETRY_EXHAUSTED)
++    }
++
+     private fun screen(observation: Observation<*>, referenceTime: Instant): ProtectionIssue? {
+         if (!validateObservation(observation).accepted) {
+             return ProtectionIssue.INVALID_OBSERVATION
+@@ -260,11 +371,11 @@ class ProtectedBoundary(
+     }
+ 
+     private fun expiryReason(
+-        acceptedAt: Instant?,
++        slot: Slot,
+         observation: Observation<*>,
+         referenceTime: Instant,
+     ): WithdrawalReason? {
+-        if (acceptedAt == null || referenceTime < acceptedAt) {
++        if (isRollback(slot, referenceTime)) {
+             return WithdrawalReason.CLOCK_ROLLBACK
+         }
+         return when (val derived = deriveStatus(observation, referenceTime)) {
+@@ -279,6 +390,9 @@ class ProtectedBoundary(
+         }
+     }
+ 
++    private fun isRollback(slot: Slot, referenceTime: Instant): Boolean =
++        slot.finalTime?.let { referenceTime < it } == true
++
+     @Suppress("UNCHECKED_CAST")
+     private fun <T> revise(
+         slot: Slot,
+@@ -319,15 +433,21 @@ class ProtectedBoundary(
+         return order
+     }
+ 
+-    private fun withdrawScope(scope: AuthorityScope, reason: WithdrawalReason) {
+-        for ((key, slot) in slots) {
+-            if (key.scope == scope) {
+-                clearSlot(slot, reason, key)
+-            }
++    private fun reconcile(slot: Slot, key: StreamKey, view: AuthorityView = coordinator.view(key.scope)): Boolean {
++        val granted = view.state == AuthorityState.GRANTED && !view.locked
++        val generation = slot.generation
++        val stale = generation != null && (!granted || generation != view.generation)
++        if (stale && generation != null) {
++            clearSlot(slot, WithdrawalReason.NOT_PERMITTED, key, generation)
++        }
++        val fault = slot.fault
++        if (granted && fault != null && fault.generation != view.generation) {
++            slot.fault = null
+         }
++        return stale
+     }
+ 
+-    private fun clearSlot(slot: Slot, reason: WithdrawalReason, key: StreamKey) {
++    private fun clearSlot(slot: Slot, reason: WithdrawalReason, key: StreamKey, generation: Long) {
+         val issued = if (slot.orderLocked) slot.nextOrder else slot.nextOrder - 1
+         if (issued > slot.fence) {
+             slot.fence = issued
+@@ -335,8 +455,9 @@ class ProtectedBoundary(
+         slot.open = null
+         slot.pending = null
+         slot.published = null
++        slot.generation = null
+         slot.cursor = null
+-        slot.withdrawal = StreamWithdrawal(key.scope, key.request, slot.fence, reason)
++        slot.withdrawal = StreamWithdrawal(key.scope, key.request, slot.fence, reason, generation)
+     }
+ 
+     private fun withdrawn(slot: Slot): ProtectionDecision {
+@@ -349,11 +470,25 @@ class ProtectedBoundary(
+ 
+     private data class StreamKey(val scope: AuthorityScope, val request: AuthorityRequest)
+ 
++    private class IssuedFaultContext(
++        val seal: Any,
++        val key: StreamKey,
++        val generation: Long,
++        val state: AuthorityState,
++        val locked: Boolean,
++    ) : StreamFaultContext
++
++    private class FaultFence(val generation: Long, val fence: AuthorityCoordinator.AcquisitionFence?)
++
+     private class Slot {
+         var nextOrder: Long = 1
+         var orderLocked: Boolean = false
+         var fence: Long = 0
+         var seenAcquisition: Long = 0
++        var generation: Long? = null
++        var finalTime: Instant? = null
++        var fault: FaultFence? = null
++        var faultContext: IssuedFaultContext? = null
+         var open: BoundAcquisition? = null
+         var pending: BoundAcquisition? = null
+         var published: IssuedRecord? = null
+@@ -362,19 +497,22 @@ class ProtectedBoundary(
+     }
+ 
+     private class BoundAcquisition(
++        val seal: Any,
+         val capability: AuthorityCoordinator.AcquisitionCapability,
+-        override val scope: AuthorityScope,
+-        override val request: AuthorityRequest,
+         override val order: Long,
+-        override val generation: Long,
+-        override val acquisitionId: Long,
++        val deadline: Long,
+     ) : ProtectedReceipt {
++        override val scope: AuthorityScope get() = capability.scope
++        override val request: AuthorityRequest get() = capability.request
++        override val generation: Long get() = capability.generation
++        override val acquisitionId: Long get() = capability.acquisitionId
++        var attempts: Int = 0
+         var observation: Observation<*>? = null
+         var dataRevision: Long = 0
+-        var referenceTime: Instant? = null
+     }
+ 
+     private class IssuedRecord(
++        val seal: Any,
+         val capability: AuthorityCoordinator.AcquisitionCapability,
+         override val scope: AuthorityScope,
+         override val request: AuthorityRequest,
+@@ -382,13 +520,18 @@ class ProtectedBoundary(
+         override val generation: Long,
+         override val acquisitionId: Long,
+         override val dataRevision: Long,
+-        val referenceTime: Instant,
+         val observation: Observation<*>,
+     ) : ProtectedRecord {
+         override fun payload(): Observation<*> = observation
+     }
++
++    private companion object {
++        const val MAX_ACCEPT_ATTEMPTS = 6
++    }
+ }
+ 
++interface StreamFaultContext
++
+ interface ProtectedReceipt {
+     val scope: AuthorityScope
+     val request: AuthorityRequest
+@@ -432,6 +575,15 @@ enum class ProtectionIssue {
+     SUPERSEDED,
+     ORDER_LOCKED,
+     ABSENT,
++    FAULT_FENCE,
++    FOREIGN_FAULT,
++    STALE_FAULT,
++    RECEIPT_CLOCK_INVALID,
++    RECEIPT_DEADLINE_OVERFLOW,
++    RECEIPT_EXPIRED,
++    RECEIPT_CANCELLED,
++    RETRY_EXHAUSTED,
++    CLOCK_ROLLBACK,
+ }
+ 
+ enum class WithdrawalReason {
+@@ -442,6 +594,9 @@ enum class WithdrawalReason {
+     NOT_PERMITTED,
+     EXPIRED,
+     CLOCK_ROLLBACK,
++    RECEIPT_EXPIRED,
++    RECEIPT_CANCELLED,
++    RECEIPT_CLOCK_INVALID,
+ }
+ 
+ class StreamWithdrawal(
+@@ -449,6 +604,7 @@ class StreamWithdrawal(
+     val request: AuthorityRequest,
+     val order: Long,
+     val reason: WithdrawalReason,
++    val generation: Long,
+ )
+ 
+ class ProtectionDecision(
+diff --git a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryCompletionSemanticsTest.kt b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryCompletionSemanticsTest.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..2aa3a5c7ab3fae765bc554e8bb7fc1c30e96293d
+--- /dev/null
++++ b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryCompletionSemanticsTest.kt
+@@ -0,0 +1,146 @@
++package io.github.scarlel96.aura.intelligence
++
++import io.github.scarlel96.aura.domain.AuthorityCoordinator
++import io.github.scarlel96.aura.domain.AuthorityOutcome
++import io.github.scarlel96.aura.domain.AuthorityRequest
++import io.github.scarlel96.aura.domain.AuthorityScope
++import io.github.scarlel96.aura.domain.AuthoritySession
++import io.github.scarlel96.aura.domain.AuthorityState
++import io.github.scarlel96.aura.domain.DomainParse
++import io.github.scarlel96.aura.domain.Observation
++import io.github.scarlel96.aura.domain.ObservationKind
++import io.github.scarlel96.aura.domain.ObservationStatus
++import io.github.scarlel96.aura.domain.SourceId
++import io.github.scarlel96.aura.domain.TrustedCheckResult
++import java.time.Instant
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertTrue
++
++/**
++ * Scratch-only probe. This class is not part of the registered 124 inventory.
++ * Invalid screen rejection and provenance rejection are recorded as observed policy.
++ * A pre-fault capability that is first begun after the fault is expected to fail closed.
++ */
++class EntryCompletionSemanticsTest {
++    @Test
++    fun invalidRejectionLeavesReceiptForSecondAccept() {
++        val coordinator = coordinator()
++        val health = scope("health")
++        val pulse = request("pulse")
++        val boundary = ProtectedBoundary(coordinator, listOf(health to pulse))
++        val capability = grant(coordinator, health, pulse)
++        val started = boundary.begin(capability, health, pulse)
++        assertEquals(ProtectionOutcome.ACCEPTED, started.outcome, started.issue?.name)
++        val receipt = checkNotNull(started.receipt)
++        val first = boundary.accept(receipt, observed(1.0, unit = ""), 1, reference(), ResultProvenance.CURRENT)
++        assertEquals(ProtectionOutcome.REJECTED, first.outcome, "${first.outcome}/${first.issue}")
++        assertEquals(ProtectionIssue.INVALID_OBSERVATION, first.issue)
++        val second = boundary.accept(receipt, observed(2.0), 1, reference(), ResultProvenance.CURRENT)
++        assertEquals(
++            ProtectionOutcome.ACCEPTED,
++            second.outcome,
++            "observed second accept after invalid rejection; actual=${second.outcome} issue=${second.issue}",
++        )
++        val published = boundary.read(health, pulse, reference())
++        assertEquals(ProtectionOutcome.PUBLISHED, published.outcome, published.withdrawal?.reason?.name)
++        assertEquals(2.0, published.record?.payload()?.value)
++        assertEquals(capability.acquisitionId, published.record?.acquisitionId)
++    }
++
++    @Test
++    fun historicalProvenanceConsumesReceipt() {
++        val coordinator = coordinator()
++        val health = scope("health")
++        val pulse = request("pulse")
++        val boundary = ProtectedBoundary(coordinator, listOf(health to pulse))
++        val capability = grant(coordinator, health, pulse)
++        val started = boundary.begin(capability, health, pulse)
++        val receipt = checkNotNull(started.receipt)
++        val first = boundary.accept(receipt, observed(1.0), 1, reference(), ResultProvenance.HISTORICAL)
++        assertEquals(ProtectionOutcome.REJECTED, first.outcome)
++        assertEquals(ProtectionIssue.PROVENANCE_REJECTED, first.issue)
++        val second = boundary.accept(receipt, observed(2.0), 1, reference(), ResultProvenance.CURRENT)
++        assertEquals(ProtectionOutcome.REJECTED, second.outcome, "${second.outcome}/${second.issue}")
++        assertEquals(ProtectionIssue.STALE_RECEIPT, second.issue)
++        assertEquals(ProtectionIssue.ABSENT, boundary.read(health, pulse, reference()).issue)
++        assertTrue(coordinator.permits(capability, health, pulse))
++    }
++
++    @Test
++    fun preFaultCapabilityFirstBeginAfterFaultFailsClosed() {
++        val coordinator = coordinator()
++        val health = scope("health")
++        val pulse = request("pulse")
++        val boundary = ProtectedBoundary(coordinator, listOf(health to pulse))
++        val capability = grant(coordinator, health, pulse)
++        val generation = coordinator.view(health).generation
++        assertEquals(AuthorityState.GRANTED, coordinator.view(health).state)
++        val fault = boundary.noteStreamFault(health, pulse, ObservationStatus.ERROR)
++        assertEquals(ProtectionOutcome.WITHDRAWN, fault.outcome)
++        assertEquals(WithdrawalReason.STREAM_ERROR, fault.withdrawal?.reason)
++        assertEquals(generation, coordinator.view(health).generation)
++        assertEquals(AuthorityState.GRANTED, coordinator.view(health).state)
++        assertTrue(coordinator.permits(capability, health, pulse))
++        val started = boundary.begin(capability, health, pulse)
++        assertEquals(
++            ProtectionOutcome.REJECTED,
++            started.outcome,
++            "pre-fault capability first begun after the fault must fail closed; actual=${started.outcome} " +
++                "issue=${started.issue} generation=${coordinator.view(health).generation}",
++        )
++    }
++
++    @Test
++    fun capabilityAcquiredAfterFaultCanBegin() {
++        val coordinator = coordinator()
++        val health = scope("health")
++        val pulse = request("pulse")
++        val boundary = ProtectedBoundary(coordinator, listOf(health to pulse))
++        val fault = boundary.noteStreamFault(health, pulse, ObservationStatus.ERROR)
++        assertEquals(WithdrawalReason.STREAM_ERROR, fault.withdrawal?.reason)
++        val capability = grant(coordinator, health, pulse)
++        assertTrue(coordinator.permits(capability, health, pulse))
++        val started = boundary.begin(capability, health, pulse)
++        assertEquals(ProtectionOutcome.ACCEPTED, started.outcome, started.issue?.name)
++    }
++
++    private fun coordinator(): AuthorityCoordinator {
++        val session = (AuthoritySession.parse("rv02-session") as DomainParse.Accepted).value
++        return AuthorityCoordinator.open(session)
++    }
++
++    private fun grant(
++        coordinator: AuthorityCoordinator,
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++    ): AuthorityCoordinator.AcquisitionCapability {
++        val ticket = checkNotNull(coordinator.issueCheck(scope).value)
++        assertEquals(AuthorityOutcome.ACCEPTED, coordinator.complete(ticket, TrustedCheckResult.GRANTED).outcome)
++        return checkNotNull(coordinator.acquire(scope, request).value)
++    }
++
++    private fun scope(category: String): AuthorityScope {
++        return (AuthorityScope.parse("synthetic-authority", "synthetic-principal", category) as DomainParse.Accepted).value
++    }
++
++    private fun request(stream: String): AuthorityRequest {
++        return (AuthorityRequest.parse(stream) as DomainParse.Accepted).value
++    }
++
++    private fun reference(): Instant = Instant.parse("2026-11-28T00:10:00Z")
++
++    private fun observed(value: Double, unit: String = "1"): Observation<Double> {
++        val source = (SourceId.parse("synthetic-source") as DomainParse.Accepted).value
++        return Observation(
++            value = value,
++            unit = unit,
++            source = source,
++            observedAt = Instant.parse("2026-11-28T00:00:00Z"),
++            receivedAt = Instant.parse("2026-11-28T00:00:01Z"),
++            expiresAt = Instant.parse("2026-11-28T02:00:00Z"),
++            status = ObservationStatus.VALID,
++            kind = ObservationKind.OBSERVED,
++        )
++    }
++}
+diff --git a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryDirectRegrantTest.kt b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryDirectRegrantTest.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0dca4fbc5a2e6eb22216ed6ec27dc7ea2fa499c
+--- /dev/null
++++ b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryDirectRegrantTest.kt
+@@ -0,0 +1,174 @@
++package io.github.scarlel96.aura.intelligence
++
++import io.github.scarlel96.aura.domain.AuthorityCoordinator
++import io.github.scarlel96.aura.domain.AuthorityOutcome
++import io.github.scarlel96.aura.domain.AuthorityRequest
++import io.github.scarlel96.aura.domain.AuthorityScope
++import io.github.scarlel96.aura.domain.AuthoritySession
++import io.github.scarlel96.aura.domain.AuthorityState
++import io.github.scarlel96.aura.domain.DomainParse
++import io.github.scarlel96.aura.domain.Observation
++import io.github.scarlel96.aura.domain.ObservationKind
++import io.github.scarlel96.aura.domain.ObservationStatus
++import io.github.scarlel96.aura.domain.SourceId
++import io.github.scarlel96.aura.domain.TrustedCheckResult
++import java.time.Instant
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertFalse
++import kotlin.test.assertNotEquals
++import kotlin.test.assertTrue
++
++/**
++ * Scratch-only probe. This class is not part of the registered 124 inventory.
++ * Acceptance: direct regrant reconciles a stale open receipt and does not let an
++ * old published sibling clear a fresh same-scope publication. An unrelated scope stays.
++ */
++class EntryDirectRegrantTest {
++    @Test
++    fun freshBeginAfterDirectRegrantWithOldOpenReceipt() {
++        val coordinator = coordinator()
++        val health = scope("health")
++        val steps = scope("steps")
++        val pulse = request("pulse")
++        val gait = request("gait")
++        val boundary = ProtectedBoundary(
++            coordinator,
++            listOf(health to pulse, health to gait, steps to gait),
++        )
++        val stepsCapability = grant(coordinator, steps, gait)
++        val stepsAccepted = open(boundary, stepsCapability, steps, gait, observed(9.0), 1, reference())
++        assertEquals(ProtectionOutcome.ACCEPTED, stepsAccepted.outcome, stepsAccepted.issue?.name)
++        assertEquals(9.0, boundary.read(steps, gait, reference()).record?.payload()?.value)
++        val gaitCapability = grant(coordinator, health, gait)
++        val opened = boundary.begin(gaitCapability, health, gait)
++        assertEquals(ProtectionOutcome.ACCEPTED, opened.outcome, opened.issue?.name)
++        val invalidated = coordinator.invalidate(health)
++        assertEquals(AuthorityOutcome.ACCEPTED, invalidated.outcome)
++        assertEquals(AuthorityState.UNKNOWN, coordinator.view(health).state)
++        val fresh = grant(coordinator, health, gait)
++        assertNotEquals(gaitCapability.generation, fresh.generation)
++        assertTrue(coordinator.permits(fresh, health, gait))
++        assertFalse(coordinator.permits(gaitCapability, health, gait))
++        val restarted = boundary.begin(fresh, health, gait)
++        val stepsAfter = boundary.read(steps, gait, reference())
++        assertEquals(
++            ProtectionOutcome.ACCEPTED,
++            restarted.outcome,
++            "fresh begin must not stay blocked by the old open receipt; actual=${restarted.outcome} " +
++                "issue=${restarted.issue} steps=${stepsAfter.outcome}/${stepsAfter.record?.payload()?.value}/" +
++                "${stepsAfter.withdrawal?.reason}",
++        )
++        assertEquals(9.0, stepsAfter.record?.payload()?.value)
++    }
++
++    @Test
++    fun oldPublishedSiblingCheckKeepsFreshGeneration() {
++        val coordinator = coordinator()
++        val health = scope("health")
++        val steps = scope("steps")
++        val pulse = request("pulse")
++        val gait = request("gait")
++        val boundary = ProtectedBoundary(
++            coordinator,
++            listOf(health to pulse, health to gait, steps to gait),
++        )
++        val pulseCapability = grant(coordinator, health, pulse)
++        val stepsCapability = grant(coordinator, steps, gait)
++        open(boundary, stepsCapability, steps, gait, observed(9.0), 1, reference())
++        assertEquals(9.0, boundary.read(steps, gait, reference()).record?.payload()?.value)
++        val old = open(boundary, pulseCapability, health, pulse, observed(8.0), 1, reference())
++        assertEquals(ProtectionOutcome.ACCEPTED, old.outcome, old.issue?.name)
++        val oldRead = boundary.read(health, pulse, reference())
++        assertEquals(ProtectionOutcome.PUBLISHED, oldRead.outcome, oldRead.issue?.name ?: oldRead.withdrawal?.reason?.name)
++        val oldRecord = checkNotNull(oldRead.record)
++        assertEquals(8.0, oldRecord.payload().value)
++        val invalidated = coordinator.invalidate(health)
++        assertEquals(AuthorityOutcome.ACCEPTED, invalidated.outcome)
++        val freshGait = grant(coordinator, health, gait)
++        assertTrue(coordinator.permits(freshGait, health, gait))
++        assertFalse(coordinator.permits(pulseCapability, health, pulse))
++        val fresh = open(boundary, freshGait, health, gait, observed(3.0), 1, reference())
++        assertEquals(ProtectionOutcome.ACCEPTED, fresh.outcome, fresh.issue?.name)
++        val publishedGait = boundary.read(health, gait, reference())
++        assertEquals(ProtectionOutcome.PUBLISHED, publishedGait.outcome, publishedGait.withdrawal?.reason?.name)
++        assertEquals(3.0, publishedGait.record?.payload()?.value)
++        val generation = coordinator.view(health).generation
++        val staleCheck = boundary.commit(oldRecord, health, pulse, reference())
++        val gaitAfter = boundary.read(health, gait, reference())
++        val pulseAfter = boundary.read(health, pulse, reference())
++        val stepsAfter = boundary.read(steps, gait, reference())
++        assertEquals(
++            ProtectionOutcome.PUBLISHED,
++            gaitAfter.outcome,
++            "old published sibling check must not clear the fresh generation; stale=${staleCheck.outcome} " +
++                "issue=${staleCheck.issue} reason=${staleCheck.withdrawal?.reason} " +
++                "gait=${gaitAfter.outcome}/${gaitAfter.withdrawal?.reason}/${gaitAfter.record?.payload()?.value} " +
++                "pulse=${pulseAfter.outcome}/${pulseAfter.withdrawal?.reason}/${pulseAfter.record?.payload()?.value} " +
++                "steps=${stepsAfter.outcome}/${stepsAfter.record?.payload()?.value} " +
++                "generation=${coordinator.view(health).generation} was=$generation",
++        )
++        assertEquals(3.0, gaitAfter.record?.payload()?.value)
++        assertEquals(9.0, stepsAfter.record?.payload()?.value)
++        assertEquals(generation, coordinator.view(health).generation)
++    }
++
++    private fun open(
++        boundary: ProtectedBoundary,
++        capability: AuthorityCoordinator.AcquisitionCapability,
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++        observation: Observation<*>,
++        revision: Long,
++        time: Instant,
++    ): ProtectionDecision {
++        val started = boundary.begin(capability, scope, request)
++        assertEquals(ProtectionOutcome.ACCEPTED, started.outcome, started.issue?.name)
++        return boundary.accept(
++            checkNotNull(started.receipt),
++            observation,
++            revision,
++            time,
++            ResultProvenance.CURRENT,
++        )
++    }
++
++    private fun coordinator(): AuthorityCoordinator {
++        val session = (AuthoritySession.parse("rv02-session") as DomainParse.Accepted).value
++        return AuthorityCoordinator.open(session)
++    }
++
++    private fun grant(
++        coordinator: AuthorityCoordinator,
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++    ): AuthorityCoordinator.AcquisitionCapability {
++        val ticket = checkNotNull(coordinator.issueCheck(scope).value)
++        assertEquals(AuthorityOutcome.ACCEPTED, coordinator.complete(ticket, TrustedCheckResult.GRANTED).outcome)
++        return checkNotNull(coordinator.acquire(scope, request).value)
++    }
++
++    private fun scope(category: String): AuthorityScope {
++        return (AuthorityScope.parse("synthetic-authority", "synthetic-principal", category) as DomainParse.Accepted).value
++    }
++
++    private fun request(stream: String): AuthorityRequest {
++        return (AuthorityRequest.parse(stream) as DomainParse.Accepted).value
++    }
++
++    private fun reference(): Instant = Instant.parse("2026-11-28T00:10:00Z")
++
++    private fun observed(value: Double): Observation<Double> {
++        val source = (SourceId.parse("synthetic-source") as DomainParse.Accepted).value
++        return Observation(
++            value = value,
++            unit = "1",
++            source = source,
++            observedAt = Instant.parse("2026-11-28T00:00:00Z"),
++            receivedAt = Instant.parse("2026-11-28T00:00:01Z"),
++            expiresAt = Instant.parse("2026-11-28T02:00:00Z"),
++            status = ObservationStatus.VALID,
++            kind = ObservationKind.OBSERVED,
++        )
++    }
++}
+diff --git a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryFinalTimeGapTest.kt b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryFinalTimeGapTest.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..fcb31234e810b83094853e79d0bc1c70f8b2e376
+--- /dev/null
++++ b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/EntryFinalTimeGapTest.kt
+@@ -0,0 +1,106 @@
++package io.github.scarlel96.aura.intelligence
++
++import io.github.scarlel96.aura.domain.AuthorityCoordinator
++import io.github.scarlel96.aura.domain.AuthorityOutcome
++import io.github.scarlel96.aura.domain.AuthorityRequest
++import io.github.scarlel96.aura.domain.AuthorityScope
++import io.github.scarlel96.aura.domain.AuthoritySession
++import io.github.scarlel96.aura.domain.DomainParse
++import io.github.scarlel96.aura.domain.Observation
++import io.github.scarlel96.aura.domain.ObservationKind
++import io.github.scarlel96.aura.domain.ObservationStatus
++import io.github.scarlel96.aura.domain.SourceId
++import io.github.scarlel96.aura.domain.TrustedCheckResult
++import java.time.Instant
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNull
++
++/**
++ * Scratch-only probe. This class is not part of the registered 124 inventory.
++ * Acceptance condition: after a later successful final read, an earlier tick
++ * that is still at or after acceptedAt fails closed, without an authority change.
++ */
++class EntryFinalTimeGapTest {
++    @Test
++    fun laterFinalReadThenEarlierTickAtOrAfterAcceptedAt() {
++        val coordinator = coordinator()
++        val health = scope("health")
++        val pulse = request("pulse")
++        val boundary = ProtectedBoundary(coordinator, listOf(health to pulse))
++        val capability = grant(coordinator, health, pulse)
++        val acceptedAt = Instant.parse("2026-11-28T00:10:00Z")
++        val laterTick = Instant.parse("2026-11-28T01:00:00Z")
++        val earlierTick = Instant.parse("2026-11-28T00:30:00Z")
++        val started = boundary.begin(capability, health, pulse)
++        assertEquals(ProtectionOutcome.ACCEPTED, started.outcome, started.issue?.name)
++        val accepted = boundary.accept(
++            checkNotNull(started.receipt),
++            observed(12.0),
++            1,
++            acceptedAt,
++            ResultProvenance.CURRENT,
++        )
++        assertEquals(ProtectionOutcome.ACCEPTED, accepted.outcome, accepted.issue?.name)
++        assertNull(accepted.record)
++        val committed = boundary.commit(checkNotNull(accepted.receipt), health, pulse, acceptedAt)
++        assertEquals(
++            ProtectionOutcome.PUBLISHED,
++            committed.outcome,
++            committed.issue?.name ?: committed.withdrawal?.reason?.name,
++        )
++        val later = boundary.read(health, pulse, laterTick)
++        assertEquals(ProtectionOutcome.PUBLISHED, later.outcome, later.withdrawal?.reason?.name)
++        assertEquals(12.0, later.record?.payload()?.value)
++        val generation = coordinator.view(health).generation
++        val earlier = boundary.read(health, pulse, earlierTick)
++        assertEquals(
++            ProtectionOutcome.WITHDRAWN,
++            earlier.outcome,
++            "expected fail-closed monotonic final time; acceptedAt=$acceptedAt later=$laterTick earlier=$earlierTick " +
++                "actual=${earlier.outcome} issue=${earlier.issue} reason=${earlier.withdrawal?.reason} " +
++                "value=${earlier.record?.payload()?.value} generation=${coordinator.view(health).generation} " +
++                "acceptedGeneration=$generation",
++        )
++        assertEquals(WithdrawalReason.CLOCK_ROLLBACK, earlier.withdrawal?.reason)
++        assertEquals(generation, coordinator.view(health).generation)
++        assertNull(earlier.record)
++    }
++
++    private fun coordinator(): AuthorityCoordinator {
++        val session = (AuthoritySession.parse("rv02-session") as DomainParse.Accepted).value
++        return AuthorityCoordinator.open(session)
++    }
++
++    private fun grant(
++        coordinator: AuthorityCoordinator,
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++    ): AuthorityCoordinator.AcquisitionCapability {
++        val ticket = checkNotNull(coordinator.issueCheck(scope).value)
++        assertEquals(AuthorityOutcome.ACCEPTED, coordinator.complete(ticket, TrustedCheckResult.GRANTED).outcome)
++        return checkNotNull(coordinator.acquire(scope, request).value)
++    }
++
++    private fun scope(category: String): AuthorityScope {
++        return (AuthorityScope.parse("synthetic-authority", "synthetic-principal", category) as DomainParse.Accepted).value
++    }
++
++    private fun request(stream: String): AuthorityRequest {
++        return (AuthorityRequest.parse(stream) as DomainParse.Accepted).value
++    }
++
++    private fun observed(value: Double): Observation<Double> {
++        val source = (SourceId.parse("synthetic-source") as DomainParse.Accepted).value
++        return Observation(
++            value = value,
++            unit = "1",
++            source = source,
++            observedAt = Instant.parse("2026-11-28T00:00:00Z"),
++            receivedAt = Instant.parse("2026-11-28T00:00:01Z"),
++            expiresAt = Instant.parse("2026-11-28T02:00:00Z"),
++            status = ObservationStatus.VALID,
++            kind = ObservationKind.OBSERVED,
++        )
++    }
++}
+diff --git a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt
+index db114555b7933d0c739fe4c8da5764df17ba1bc8..63187b1865d74d86acd7837a5baddc94ce1ed19b 100644
+--- a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt
++++ b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt
+@@ -426,12 +426,13 @@ class ProtectedBoundaryTest {
+         assertNull(rolled.record)
+         assertEquals(generation, coordinator.view(health).generation)
+         assertEquals(AuthorityState.GRANTED, coordinator.view(health).state)
+-        assertEquals(3.0, boundary.read(health, gait, reference()).record?.payload()?.value)
++        assertEquals(3.0, boundary.read(health, gait, expiry()).record?.payload()?.value)
+         val zeroCapability = grant(coordinator, health, pulse)
+-        val explicitZero = open(boundary, zeroCapability, health, pulse, observed(0.0), 1, reference())
++        val freshZero = observed(0.0, receivedAt = expiry(), expiresAt = later())
++        val explicitZero = open(boundary, zeroCapability, health, pulse, freshZero, 1, expiry())
+         assertEquals(ProtectionOutcome.ACCEPTED, explicitZero.outcome)
+-        assertEquals(0.0, boundary.read(health, pulse, reference()).record?.payload()?.value)
+-        assertFalse(boundary.read(health, pulse, reference()).record?.payload()?.value == null)
++        assertEquals(0.0, boundary.read(health, pulse, expiry()).record?.payload()?.value)
++        assertFalse(boundary.read(health, pulse, expiry()).record?.payload()?.value == null)
+     }
+ 
+     @Test
+diff --git a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02FixtureBridge.kt b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02FixtureBridge.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..cb44e3d1098a7677064e8ad7e37ca059b3fbc0ca
+--- /dev/null
++++ b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02FixtureBridge.kt
+@@ -0,0 +1,21 @@
++package io.github.scarlel96.aura.intelligence
++
++import io.github.scarlel96.aura.domain.AuthorityCoordinator
++import io.github.scarlel96.aura.domain.AuthorityRequest
++import io.github.scarlel96.aura.domain.AuthorityScope
++import io.github.scarlel96.aura.domain.ObservationStatus
++
++// Keep legacy test call sites on deterministic time. Production requires a supplied clock and fault context.
++internal fun ProtectedBoundary(
++    coordinator: AuthorityCoordinator,
++    bindings: Collection<Pair<AuthorityScope, AuthorityRequest>>,
++): ProtectedBoundary {
++    var tick = 0L
++    return ProtectedBoundary(coordinator, bindings, { tick++ }, 1000L)
++}
++
++internal fun ProtectedBoundary.noteStreamFault(
++    scope: AuthorityScope,
++    request: AuthorityRequest,
++    status: ObservationStatus,
++): ProtectionDecision = noteStreamFault(captureStreamFaultContext(scope, request), status)
+diff --git a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02ReceiptBoundaryTest.kt b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02ReceiptBoundaryTest.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..a1f74c154a2a32e470df3f133990cedf7c78b5e3
+--- /dev/null
++++ b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Rv02ReceiptBoundaryTest.kt
+@@ -0,0 +1,346 @@
++package io.github.scarlel96.aura.intelligence
++
++import io.github.scarlel96.aura.domain.AuthorityCoordinator
++import io.github.scarlel96.aura.domain.AuthorityOutcome
++import io.github.scarlel96.aura.domain.AuthorityRequest
++import io.github.scarlel96.aura.domain.AuthorityScope
++import io.github.scarlel96.aura.domain.AuthoritySession
++import io.github.scarlel96.aura.domain.AuthorityState
++import io.github.scarlel96.aura.domain.DomainParse
++import io.github.scarlel96.aura.domain.Observation
++import io.github.scarlel96.aura.domain.ObservationKind
++import io.github.scarlel96.aura.domain.ObservationStatus
++import io.github.scarlel96.aura.domain.SourceId
++import io.github.scarlel96.aura.domain.TrustedCheckResult
++import java.time.Instant
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertFailsWith
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
++import kotlin.test.assertTrue
++
++class Rv02ReceiptBoundaryTest {
++    @Test
++    fun fiveInvalidAttemptsAllowSixthSuccessWithoutRaisingWallTime() {
++        val h = Harness()
++        val receipt = h.open(h.grant())
++        repeat(5) {
++            val decision = if (it == 3) h.accept(receipt, at = EXPIRES)
++            else h.accept(receipt, observation = reading(unit = ""))
++            assertEquals(if (it == 3) ProtectionIssue.TTL_SEPARATE else ProtectionIssue.INVALID_OBSERVATION, decision.issue)
++            assertNull(decision.record)
++        }
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(receipt).outcome)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(receipt).issue)
++        assertEquals(7.0, h.read().record?.payload()?.value)
++    }
++
++    @Test
++    fun sixthFailureIsTerminalAndDoesNotClearExistingPublication() {
++        val h = Harness()
++        h.publish(5.0)
++        val cap = h.grant()
++        val receipt = h.open(cap)
++        repeat(5) { assertEquals(ProtectionIssue.INVALID_OBSERVATION, h.accept(receipt, reading(unit = "")).issue) }
++        assertEquals(ProtectionIssue.RETRY_EXHAUSTED, h.accept(receipt, reading(unit = "")).issue)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(receipt).issue)
++        assertEquals(ProtectionIssue.DUPLICATE_ACQUISITION, h.boundary.begin(cap, h.health, h.pulse).issue)
++        assertEquals(5.0, h.read().record?.payload()?.value)
++        assertEquals(AuthorityState.GRANTED, h.coordinator.view(h.health).state)
++        assertEquals(8.0, h.publish(8.0, revision = 2).record?.payload()?.value)
++    }
++
++    @Test
++    fun revisionSupersededIsTerminalWithoutChangingCurrentRecord() {
++        val h = Harness()
++        val old = h.publish(5.0, revision = 2).record
++        val receipt = h.open(h.grant())
++        assertEquals(ProtectionIssue.SUPERSEDED, h.accept(receipt, revision = 1).issue)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(receipt, revision = 3).issue)
++        assertTrue(old === h.read().record)
++    }
++
++    @Test
++    fun openDeadlineIsFixedAndExpiresAtEqualityDespiteRetries() {
++        val h = Harness()
++        val cap = h.grant()
++        val receipt = h.open(cap)
++        h.tick = 9
++        assertEquals(ProtectionIssue.INVALID_OBSERVATION, h.accept(receipt, reading(unit = "")).issue)
++        h.tick = 10
++        assertEquals(ProtectionIssue.RECEIPT_EXPIRED, h.accept(receipt).issue)
++        h.tick = 11
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(receipt).issue)
++        assertEquals(ProtectionIssue.DUPLICATE_ACQUISITION, h.boundary.begin(cap, h.health, h.pulse).issue)
++        assertEquals(7.0, h.publish(7.0).record?.payload()?.value)
++    }
++
++    @Test
++    fun abandonedOpenCanBeReplacedAtDeadlineOnlyByFreshCapability() {
++        val h = Harness()
++        val old = h.open(h.grant())
++        val next = h.grant()
++        h.tick = 9
++        assertEquals(ProtectionIssue.DUPLICATE_ACQUISITION, h.boundary.begin(next, h.health, h.pulse).issue)
++        h.tick = 10
++        val active = h.open(next)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(old).issue)
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(active).outcome)
++        assertEquals(7.0, h.read().record?.payload()?.value)
++    }
++
++    @Test
++    fun pendingAtDeadlineWithdrawsWithoutFallingBackToOldPublication() {
++        val h = Harness()
++        val previous = assertNotNull(h.publish(5.0).record)
++        h.tick = 1
++        val receipt = h.open(h.grant())
++        h.tick = 10
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(receipt, revision = 2).outcome)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.boundary.commit(previous, h.health, h.pulse, REF).issue)
++        h.tick = 11
++        val withdrawn = h.read()
++        assertEquals(ProtectionOutcome.WITHDRAWN, withdrawn.outcome)
++        assertEquals(WithdrawalReason.RECEIPT_EXPIRED, withdrawn.withdrawal?.reason)
++        assertNull(withdrawn.record)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.boundary.commit(receipt, h.health, h.pulse, REF).issue)
++        assertEquals(WithdrawalReason.RECEIPT_EXPIRED, h.read().withdrawal?.reason)
++    }
++
++    @Test
++    fun publicationAtLastTickSurvivesReceiptDeadlineUntilObservationTtl() {
++        val h = Harness()
++        val receipt = h.open(h.grant())
++        h.tick = 9
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(receipt).outcome)
++        assertEquals(7.0, h.read().record?.payload()?.value)
++        h.tick = 10
++        assertEquals(7.0, h.read(MID).record?.payload()?.value)
++        assertEquals(WithdrawalReason.EXPIRED, h.read(EXPIRES).withdrawal?.reason)
++        val tooEarly = h.open(h.grant())
++        assertEquals(ProtectionIssue.CLOCK_ROLLBACK, h.accept(tooEarly, at = REF).issue)
++        assertEquals(8.0, h.publish(8.0, at = MID, expires = LATER).record?.payload()?.value)
++    }
++
++    @Test
++    fun exactOldGaitReadAt0010WithdrawsAfter0200WithoutTouchingPulse() {
++        val h = Harness()
++        val currentGait = h.grant(h.gait)
++        val gait = h.open(currentGait, h.gait)
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(gait, reading(3.0, expires = LATER)).outcome)
++        assertEquals(3.0, h.read(EXPIRES, h.gait).record?.payload()?.value)
++        assertEquals(5.0, h.publish(5.0).record?.payload()?.value)
++        val old = h.read(REF, h.gait)
++        assertEquals(ProtectionOutcome.WITHDRAWN, old.outcome)
++        assertEquals(WithdrawalReason.CLOCK_ROLLBACK, old.withdrawal?.reason)
++        assertEquals(currentGait.generation, old.withdrawal?.generation)
++        assertEquals(currentGait.generation, h.coordinator.view(h.health).generation)
++        assertNull(old.record)
++        assertEquals(5.0, h.read().record?.payload()?.value)
++        assertEquals(WithdrawalReason.CLOCK_ROLLBACK, h.read(EXPIRES, h.gait).withdrawal?.reason)
++    }
++
++    @Test
++    fun cancelledOpenPreservesPublicationAndCancelledPendingWithdraws() {
++        val h = Harness()
++        assertEquals(3.0, h.publish(3.0).record?.payload()?.value)
++        val cap = h.grant()
++        val open = h.open(cap)
++        assertEquals(ProtectionIssue.RECEIPT_CANCELLED, h.boundary.cancel(open).issue)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.boundary.cancel(open).issue)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(open).issue)
++        assertEquals(3.0, h.read().record?.payload()?.value)
++        val next = h.open(h.grant())
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(next, revision = 2).outcome)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.boundary.cancel(open).issue)
++        val cancelled = h.boundary.cancel(next)
++        assertEquals(WithdrawalReason.RECEIPT_CANCELLED, cancelled.withdrawal?.reason)
++        assertNull(cancelled.record)
++        assertNull(h.read().record)
++        assertEquals(AuthorityState.GRANTED, h.coordinator.view(h.health).state)
++    }
++
++    @Test
++    fun missingUnknownAndForeignProvenanceFailClosed() {
++        val h = Harness()
++        val other = h.newBoundary()
++        val first = h.open(h.grant())
++        assertEquals(ProtectionIssue.FOREIGN_RECORD, other.accept(first, reading(), 1, REF, ResultProvenance.CURRENT).issue)
++        assertEquals(ProtectionIssue.FOREIGN_RECORD, other.cancel(first).issue)
++        assertEquals(ProtectionIssue.PROVENANCE_REJECTED, h.accept(first, provenance = null).issue)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(first).issue)
++        val second = h.open(h.grant())
++        assertEquals(ProtectionIssue.PROVENANCE_REJECTED, h.accept(second, provenance = ResultProvenance.UNKNOWN).issue)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(second).issue)
++        assertNull(h.read().record)
++    }
++
++    @Test
++    fun monotonicRegressionAndClockFailureCloseTheAffectedReceipt() {
++        val h = Harness()
++        h.tick = 6
++        val first = h.open(h.grant())
++        h.tick = 5
++        assertEquals(ProtectionIssue.RECEIPT_CLOCK_INVALID, h.accept(first).issue)
++        h.tick = 6
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(first).issue)
++        val second = h.open(h.grant())
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(second).outcome)
++        h.clockError = true
++        assertEquals(WithdrawalReason.RECEIPT_CLOCK_INVALID, h.read().withdrawal?.reason)
++        h.clockError = false
++        assertEquals(7.0, h.publish(7.0).record?.payload()?.value)
++    }
++
++    @Test
++    fun deadlineOverflowDoesNotConsumeOrderOrCapability() {
++        val h = Harness()
++        val cap = h.grant()
++        h.tick = Long.MAX_VALUE - 9
++        assertEquals(ProtectionIssue.RECEIPT_DEADLINE_OVERFLOW, h.boundary.begin(cap, h.health, h.pulse).issue)
++        assertEquals(1L, h.boundary.peekNextOrder(h.health, h.pulse))
++        assertTrue(h.coordinator.permits(cap, h.health, h.pulse))
++        val max = Harness()
++        max.tick = Long.MAX_VALUE - 10
++        val receipt = max.open(max.grant())
++        max.tick = Long.MAX_VALUE - 1
++        assertEquals(ProtectionOutcome.ACCEPTED, max.accept(receipt).outcome)
++        max.tick = Long.MAX_VALUE
++        assertEquals(WithdrawalReason.RECEIPT_EXPIRED, max.read().withdrawal?.reason)
++        assertFailsWith<IllegalArgumentException> { max.newBoundary(lifetime = 0) }
++    }
++
++    @Test
++    fun repeatedFaultReplacesFenceAndRejectsPreviouslyEqualAcquisitionOnlyInItsStream() {
++        val h = Harness()
++        val first = h.grant()
++        val sibling = h.grant(h.gait)
++        assertEquals(WithdrawalReason.STREAM_ERROR, h.fault().withdrawal?.reason)
++        assertEquals(ProtectionIssue.FAULT_FENCE, h.boundary.begin(first, h.health, h.pulse).issue)
++        val equal = h.grant()
++        assertEquals(WithdrawalReason.STREAM_ERROR, h.fault().withdrawal?.reason)
++        assertEquals(ProtectionIssue.FAULT_FENCE, h.boundary.begin(equal, h.health, h.pulse).issue)
++        val gait = h.open(sibling, h.gait)
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(gait, reading(3.0)).outcome)
++        assertEquals(3.0, h.read(request = h.gait).record?.payload()?.value)
++        assertEquals(7.0, h.publish(7.0).record?.payload()?.value)
++    }
++
++    @Test
++    fun staleFaultReceiptAndContextCannotClearNewGeneration() {
++        val h = Harness()
++        assertEquals(5.0, h.publish(5.0, at = MID).record?.payload()?.value)
++        val oldReceipt = h.open(h.grant())
++        val oldFault = h.boundary.captureStreamFaultContext(h.health, h.pulse)
++        h.coordinator.invalidate(h.health)
++        val current = h.open(h.grant())
++        assertEquals(ProtectionIssue.STALE_FAULT, h.boundary.noteStreamFault(oldFault, ObservationStatus.ERROR).issue)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.boundary.cancel(oldReceipt).issue)
++        assertEquals(ProtectionIssue.STALE_RECEIPT, h.accept(oldReceipt).issue)
++        assertEquals(ProtectionOutcome.ACCEPTED, h.accept(current, at = MID).outcome)
++        assertEquals(7.0, h.read(MID).record?.payload()?.value)
++        assertEquals(ProtectionIssue.FOREIGN_FAULT, h.boundary.noteStreamFault(object : StreamFaultContext {}, ObservationStatus.ERROR).issue)
++        val foreign = h.newBoundary().captureStreamFaultContext(h.health, h.pulse)
++        assertEquals(ProtectionIssue.FOREIGN_FAULT, h.boundary.noteStreamFault(foreign, ObservationStatus.ERROR).issue)
++        assertEquals(7.0, h.read(MID).record?.payload()?.value)
++    }
++
++    @Test
++    fun invalidAndReplayedFaultContextsDoNotAlterLatestFence() {
++        val h = Harness()
++        val old = h.boundary.captureStreamFaultContext(h.health, h.pulse)
++        val cap = h.grant()
++        val current = h.boundary.captureStreamFaultContext(h.health, h.pulse)
++        assertEquals(ProtectionIssue.STALE_FAULT, h.boundary.noteStreamFault(old, ObservationStatus.ERROR).issue)
++        assertEquals(ProtectionIssue.INVALID_OBSERVATION, h.boundary.noteStreamFault(current, ObservationStatus.DENIED).issue)
++        assertEquals(WithdrawalReason.STREAM_UNAVAILABLE, h.boundary.noteStreamFault(current, ObservationStatus.UNAVAILABLE).withdrawal?.reason)
++        assertEquals(ProtectionIssue.STALE_FAULT, h.boundary.noteStreamFault(current, ObservationStatus.ERROR).issue)
++        assertEquals(ProtectionIssue.FAULT_FENCE, h.boundary.begin(cap, h.health, h.pulse).issue)
++        assertEquals(WithdrawalReason.STREAM_UNAVAILABLE, h.read().withdrawal?.reason)
++    }
++
++    @Test
++    fun maximumDomainIssueIsStillFencedAndNeverReused() {
++        val h = Harness()
++        h.grant()
++        val records = AuthorityCoordinator::class.java.getDeclaredField("records").apply { isAccessible = true }
++        val record = checkNotNull((records.get(h.coordinator) as Map<*, *>)[h.health])
++        record.javaClass.getDeclaredField("nextAcquisition").apply { isAccessible = true }.setLong(record, Long.MAX_VALUE)
++        val cap = h.grant()
++        assertEquals(Long.MAX_VALUE, cap.acquisitionId)
++        assertEquals(WithdrawalReason.STREAM_ERROR, h.fault().withdrawal?.reason)
++        assertTrue(h.coordinator.permits(cap, h.health, h.pulse))
++        assertEquals(ProtectionIssue.FAULT_FENCE, h.boundary.begin(cap, h.health, h.pulse).issue)
++        assertNull(h.coordinator.acquire(h.health, h.pulse).value)
++        assertEquals(ProtectionIssue.NOT_PERMITTED, h.boundary.begin(cap, h.health, h.pulse).issue)
++    }
++
++    private class Harness {
++        private val session = (AuthoritySession.parse("r03-session") as DomainParse.Accepted).value
++        val coordinator = AuthorityCoordinator.open(session)
++        val health = (AuthorityScope.parse("test-authority", "test-principal", "health") as DomainParse.Accepted).value
++        val pulse = (AuthorityRequest.parse("pulse") as DomainParse.Accepted).value
++        val gait = (AuthorityRequest.parse("gait") as DomainParse.Accepted).value
++        var tick = 0L
++        var clockError = false
++        val boundary = newBoundary()
++
++        fun newBoundary(lifetime: Long = 10): ProtectedBoundary =
++            ProtectedBoundary(coordinator, listOf(health to pulse, health to gait), {
++                check(!clockError)
++                tick
++            }, lifetime)
++
++        fun grant(request: AuthorityRequest = pulse): AuthorityCoordinator.AcquisitionCapability {
++            val ticket = checkNotNull(coordinator.issueCheck(health).value)
++            assertEquals(AuthorityOutcome.ACCEPTED, coordinator.complete(ticket, TrustedCheckResult.GRANTED).outcome)
++            return checkNotNull(coordinator.acquire(health, request).value)
++        }
++
++        fun open(cap: AuthorityCoordinator.AcquisitionCapability, request: AuthorityRequest = pulse): ProtectedReceipt {
++            val start = boundary.begin(cap, health, request)
++            assertEquals(ProtectionOutcome.ACCEPTED, start.outcome, start.issue?.name)
++            return assertNotNull(start.receipt)
++        }
++
++        fun accept(
++            receipt: ProtectedReceipt,
++            observation: Observation<*> = reading(),
++            revision: Long = 1,
++            at: Instant = REF,
++            provenance: ResultProvenance? = ResultProvenance.CURRENT,
++        ): ProtectionDecision = boundary.accept(receipt, observation, revision, at, provenance)
++
++        fun read(at: Instant = REF, request: AuthorityRequest = pulse): ProtectionDecision =
++            boundary.read(health, request, at)
++
++        fun publish(value: Double, revision: Long = 1, at: Instant = REF, expires: Instant = EXPIRES): ProtectionDecision {
++            val decision = accept(open(grant()), reading(value, expires = expires), revision, at)
++            assertEquals(ProtectionOutcome.ACCEPTED, decision.outcome, decision.issue?.name)
++            return read(at)
++        }
++
++        fun fault(): ProtectionDecision =
++            boundary.noteStreamFault(boundary.captureStreamFaultContext(health, pulse), ObservationStatus.ERROR)
++    }
++
++    private companion object {
++        val REF: Instant = Instant.parse("2026-11-28T00:10:00Z")
++        val MID: Instant = Instant.parse("2026-11-28T01:00:00Z")
++        val EXPIRES: Instant = Instant.parse("2026-11-28T02:00:00Z")
++        val LATER: Instant = Instant.parse("2026-11-28T04:00:00Z")
++
++        fun reading(value: Double = 7.0, unit: String = "1", expires: Instant = EXPIRES): Observation<Double> =
++            Observation(
++                value = value,
++                unit = unit,
++                source = (SourceId.parse("test-source") as DomainParse.Accepted).value,
++                observedAt = Instant.parse("2026-11-28T00:00:00Z"),
++                receivedAt = Instant.parse("2026-11-28T00:00:01Z"),
++                expiresAt = expires,
++                status = ObservationStatus.VALID,
++                kind = ObservationKind.OBSERVED,
++            )
++    }
++}

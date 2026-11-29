@@ -1,0 +1,90 @@
+CODEX-RV02-ENTRY-REPAIR R03 / Windows JDK 17 / Gradle 9.3.1
+BRANCH: codex/rv02-entry-repair-r03
+CHANGED: ProtectedBoundary receipt lifecycle, final reference time, generation reconciliation and issuance fence.
+ROOT: C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com
+EVIDENCE: ROOT\rv02-entry-repair-r03\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R03
+MODIFIED_FILE: ROOT\rv02-entry-repair-r03\modules\intelligence\src\main\kotlin\io\github\scarlel96\aura\intelligence\ProtectedBoundary.kt
+DIFF_FILE: EVIDENCE\protected-boundary.diff
+VERIFICATION: EVIDENCE\VERIFICATION.txt
+ROLLBACK: EVIDENCE\ROLLBACK.sh
+
+BASELINE
+INPUT: 718ffdbc1a61a6978254156d7d45f0780bcf0fc0 evidence, original Intelligence tree dcd75fb4809140dfe806c8f504da08cd565630eb.
+The R01 commands used the registered Intelligence tree from PR #7 and historical Domain pin 558e18804d08ebd4d79be620962c256e0af07f96.
+COMMANDS: gradlew.bat -p <R01-baseline>\modules\domain clean test --offline --no-daemon --no-build-cache
+          gradlew.bat -p <R01-baseline>\modules\intelligence clean test --offline --no-daemon --no-build-cache
+LITERAL RESULTS: DOMAIN_RESULT 102 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+                 INTELLIGENCE_RESULT 124 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+HISTORICAL GRADLE EXIT: 0, 0. Original focused run: 3 PASS / 4 assertion FAIL / 0 ERROR / 0 SKIP, exit 1.
+See ../CODEX-RV02-ENTRY-REPAIR/REPORT.md and verification.log for the original commands and raw evidence.
+ProtectedBoundary.kt canonical baseline SHA-256: 38ced99224e4a062478886bb5e000dacac1d96b5a2f8b9d21cf43e7382044a97
+
+MODIFIED
+INPUT: local 9e1461789c0196aee24a1fe88b9fdcadcb27f47c, remote d6501ef61218e737d2c7f8c877d99cedd1c74618.
+SOURCE ROOT: 78c25cd4901874b4f336829e4b1e8005ff772a72
+INTELLIGENCE TREE: 30470a3c91081cab7440a699760eaf2ae330ada7
+DOMAIN COMPOSITE TREE: 4b151ff2e29d54086e316c15e42f1e91d188c716, approved from 6964bd7d0111180242447addba378f480b2049eb.
+ProtectedBoundary.kt canonical candidate SHA-256: f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78
+protected-boundary.diff SHA-256: 2dc3047dabe79bb3855338eb4c12ab42157726945ce1f21ea38853e5e8f791a3
+legacy-test-times.diff SHA-256: a089826e3b85c45f6950d42c9a9be50af476efd4b35ed28361d9e07a890fafeb
+ENVIRONMENT: Microsoft Windows NT 10.0.26300.0, Eclipse Temurin 17.0.20.1+1, Gradle 9.3.1, Python 3.14.7, Git 2.49.0.windows.1.
+JAVA_HOME=C:\Users\scarl\.jdks\temurin-17
+GRADLE_USER_HOME=C:\Users\scarl\Documents\Codex\rv2e-g17
+COMMANDS (from ROOT):
+  python EVIDENCE\materialize.py rv02-entry-repair-r03 78c25cd4901874b4f336829e4b1e8005ff772a72 3c842354b197a5f074c419c262d0f1140b28fd67 rv02-validation/r03-green rv02-validation/r03-green.json
+  ROOT\rv02-validation\r03-green\gradlew.bat -p ROOT\rv02-validation\r03-green\modules\intelligence clean test --offline --no-daemon --no-build-cache
+  ROOT\rv02-validation\r03-green\gradlew.bat -p ROOT\rv02-validation\r03-green\modules\domain clean test --offline --no-daemon --no-build-cache
+  python EVIDENCE\verify_junit.py EVIDENCE\junit rv02-entry-repair/docs/evidence/CODEX-RV02-ENTRY-REPAIR rv02-domain-fence/docs/evidence/CODEX-RV02-ENTRY-REPAIR-R02 EVIDENCE\exact-junit-identities.tsv
+  python EVIDENCE\materialize.py verify rv02-validation/r03-green EVIDENCE\composite-manifest.json
+LITERAL OUTPUTS (all exit 0):
+  verified 65 tracked files
+  BUILD SUCCESSFUL in 1m 28s
+  BUILD SUCCESSFUL in 55s
+  DOMAIN 113 PASS / INTELLIGENCE 147 PASS / 124 legacy / 7 focused / 16 R03
+  4 historical failures now PASS / longRunKeepsInvariants PASS / FAIL=0 ERROR=0 SKIP=0
+  verified 65 tracked files
+SETUP (separate precheck): the longer Gradle home could not resolve cached error_prone_annotations-2.27.0.jar offline. Gradle exit 1; no tests. Reused the prior short Gradle home for the completed builds. See setup-long-cache.log.
+
+MUTATIONS
+INPUT: separate materialized copies of source root 78c25cd4901874b4f336829e4b1e8005ff772a72 and Domain tree 4b151ff2e29d54086e316c15e42f1e91d188c716.
+COMMAND A (JAVA_HOME as above, GRADLE_USER_HOME=C:\Users\scarl\Documents\Codex\r3a-g17):
+  python -B EVIDENCE\mutate.py rv02-validation/r03-mutants-a EVIDENCE\mutations-a-retry no-final-watermark no-begin-generation-reconciliation stale-sibling-clears-current no-issuance-fence retry-budget-reset
+COMMAND B (JAVA_HOME and GRADLE_USER_HOME as in MODIFIED):
+  python EVIDENCE\mutate.py rv02-validation/r03-mutants-b EVIDENCE\mutations-b deadline-allows-equality no-deadline-overflow-check untrusted-fault-context accept-missing-provenance cancel-leaves-open
+Each invocation ran test --offline --no-daemon --no-build-cache --tests <exact selected suite>. The exact process command, mutation input hash and expected failed method are in each result.json.
+RESULT: ten Gradle exits 1 with the expected org.opentest4j.AssertionFailedError. Both mutation harnesses exit 0.
+RESULT: verified 65 tracked files after each mutation lane. See mutation-verification.log.
+SETUP A FIRST ATTEMPT: Gradle exit 1 before tests, "Timeout waiting to lock journal cache". No XML. See mutations-a/no-final-watermark/gradle.log. Reused cached artifacts in a separate short Gradle home for the completed A run.
+
+ROLLBACK
+INPUT: independent copy materialized from local candidate source, approved Domain tree unchanged.
+FIRST COMMAND: C:\Program Files\Git\usr\bin\sh.exe EVIDENCE\ROLLBACK.sh ROOT\rv02-validation\r03-rollback
+RESULT: MSYS NtCreateDirectoryObject access error; exit -1073741502.
+FIRST NATIVE ATTEMPT: git -C ROOT\rv02-validation\r03-rollback apply --check --reverse EVIDENCE\protected-boundary.diff
+  git -C ROOT\rv02-validation\r03-rollback apply --reverse EVIDENCE\protected-boundary.diff
+  python EVIDENCE\materialize.py verify rv02-validation/r03-rollback rv02-validation/r03-rollback-expected.json
+RESULT: apply check/apply exits 0; byte check exit 1. Windows Git converted LF to CRLF. See rollback-first-apply.log.
+CORRECTED COMMANDS ON A FRESH COPY (native equivalent of the final script):
+  git -C ROOT\rv02-validation\r03-rollback-exact -c core.autocrlf=false apply --check --reverse EVIDENCE\protected-boundary.diff
+  git -C ROOT\rv02-validation\r03-rollback-exact -c core.autocrlf=false apply --reverse EVIDENCE\protected-boundary.diff
+  python EVIDENCE\materialize.py verify rv02-validation/r03-rollback-exact rv02-validation/r03-rollback-expected.json
+  ROOT\rv02-validation\r03-rollback-exact\gradlew.bat -p ROOT\rv02-validation\r03-rollback-exact\modules\intelligence clean test --offline --no-daemon --no-build-cache
+  python rv02-entry-repair-r03/tools/check_intelligence_results.py EVIDENCE\junit\rollback --profile rv02
+LITERAL OUTPUTS (all exit 0):
+  NATIVE_CHECK_EXIT:0
+  NATIVE_REVERSE_EXIT:0
+  verified 60 tracked files
+  MANIFEST_EXIT:0
+  RESTORED_INTELLIGENCE_FILES=29
+  BUILD SUCCESSFUL in 1m 26s
+  INTELLIGENCE_INVENTORY rv02
+  INTELLIGENCE_RESULT 124 PASS / 0 FAIL / 0 ERROR / 0 SKIP
+The source candidate remains changed. No source, tests, or Domain blob on the candidate was reverted.
+
+LINUX
+R02 exact Domain audit passed on e718ea6539b97a84f97bf9603cadffacc4f3b53f, run 46242078584 job 141280926857.
+R03 Linux composite NOT RUN. The existing RV02 workflow has no R03 branch binding. Local WSL returned Wsl/E_ACCESSDENIED.
+The existing strict shared checker and CI policy were not changed.
+R03 source common CI: documentation 46244337267 SUCCESS; Windows host reproducibility 46244337299 SUCCESS.
+R03 source AURA Bootstrap 46244337306 job 141287962533 FAIL, Build debug APKs, exit 1.
+Literal cause: Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'. Received status code 429 from server: Too Many Requests

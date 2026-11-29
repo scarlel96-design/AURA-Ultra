@@ -1,0 +1,67 @@
+
+Welcome to Gradle 9.3.1!
+
+Here are the highlights of this release:
+ - Test reporting improvements
+ - Error and warning improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/9.3.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:compileKotlin
+> Task :domain:compileJava NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar
+
+> Task :compileKotlin
+w: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r03-mutants-a/modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt:440:22 Condition is always 'true'.
+
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+
+> Task :compileTestKotlin
+w: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r03-mutants-a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/Round08Test.kt:166:60 Unnecessary safe call on a non-null receiver of type 'IntelligenceIntent'.
+
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17
+
+EntryFinalTimeGapTest > laterFinalReadThenEarlierTickAtOrAfterAcceptedAt() FAILED
+    org.opentest4j.AssertionFailedError: expected fail-closed monotonic final time; acceptedAt=2026-11-28T00:10:00Z later=2026-11-28T01:00:00Z earlier=2026-11-28T00:30:00Z actual=PUBLISHED issue=null reason=null value=12.0 generation=1 acceptedGeneration=1 ==> expected: <WITHDRAWN> but was: <PUBLISHED>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+        at app//kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+        at app//kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+        at app//kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+        at app//io.github.scarlel96.aura.intelligence.EntryFinalTimeGapTest.laterFinalReadThenEarlierTickAtOrAfterAcceptedAt(EntryFinalTimeGapTest.kt:57)
+
+1 test completed, 1 failed
+
+> Task :test FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r03-mutants-a/modules/intelligence/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r03-mutants-a/modules/intelligence/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1m 52s
+6 actionable tasks: 6 executed

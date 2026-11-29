@@ -1,0 +1,25 @@
+{
+  "mutation": "accept-missing-provenance",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-b\\gradlew.bat",
+    "-p",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-b\\modules\\intelligence",
+    "test",
+    "--offline",
+    "--no-daemon",
+    "--no-build-cache",
+    "--tests",
+    "io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest"
+  ],
+  "input_sha256": "5e4a8ab92199aa93fcc1a9d0f87e3504e5956712480fceb1f63660b60334ab1b",
+  "exit": 1,
+  "tests": 16,
+  "assertion_failures": [
+    "missingUnknownAndForeignProvenanceFailClosed()"
+  ],
+  "expected": "missingUnknownAndForeignProvenanceFailClosed",
+  "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+}

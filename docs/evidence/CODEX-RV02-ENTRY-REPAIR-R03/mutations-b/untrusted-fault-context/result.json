@@ -1,0 +1,26 @@
+{
+  "mutation": "untrusted-fault-context",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-b\\gradlew.bat",
+    "-p",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-b\\modules\\intelligence",
+    "test",
+    "--offline",
+    "--no-daemon",
+    "--no-build-cache",
+    "--tests",
+    "io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest"
+  ],
+  "input_sha256": "0362b491113588ec10001660dc64de88642199ca0e1261a7b5ff66806ae4a09b",
+  "exit": 1,
+  "tests": 16,
+  "assertion_failures": [
+    "invalidAndReplayedFaultContextsDoNotAlterLatestFence()",
+    "staleFaultReceiptAndContextCannotClearNewGeneration()"
+  ],
+  "expected": "staleFaultReceiptAndContextCannotClearNewGeneration",
+  "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+}

@@ -1,0 +1,70 @@
+{
+  "head": "7501dcfe990c7f16123b8fdc44a90baf7354533b",
+  "matchesR02": true,
+  "count": 9,
+  "files": [
+    {
+      "status": " M",
+      "path": "modules/domain/docs/ASSUMPTIONS.md",
+      "sha256": "6b2818e8ff93c174ed17fe94ebf01a8cbf19557599c816a1ed1c01d930d3550b",
+      "statusMatch": true,
+      "hashMatch": true
+    },
+    {
+      "status": " M",
+      "path": "modules/domain/docs/INTERFACE_CONTRACT.md",
+      "sha256": "d32d626c00144cbece2cb7864329052526b4a571697633d6450e41fa09379766",
+      "statusMatch": true,
+      "hashMatch": true
+    },
+    {
+      "status": " M",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Freshness.kt",
+      "sha256": "2708083d43997b172f151c6eaf4931f0c3a37ba4413536ee7afa7106b004b2b2",
+      "statusMatch": true,
+      "hashMatch": true
+    },
+    {
+      "status": " M",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Observation.kt",
+      "sha256": "fe65175328183da80e7f660eb0d28d13cff7d06573902e82bc1df67d4c2a03aa",
+      "statusMatch": true,
+      "hashMatch": true
+    },
+    {
+      "status": " M",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/RevisionGate.kt",
+      "sha256": "fb4e3eb9644c66c45a7dc22ccced6c6fc352a2c9aa66a3a72851c3a1740fd6b8",
+      "statusMatch": true,
+      "hashMatch": true
+    },
+    {
+      "status": " M",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Validation.kt",
+      "sha256": "e6267284d77324c6c7cdda550c0bf8932cd69c4d4611cad045ba49581d8692d0",
+      "statusMatch": true,
+      "hashMatch": true
+    },
+    {
+      "status": "??",
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt",
+      "sha256": "caba64e157efa9b2a15a08fc85b8883a4bc00a4739be5d2f19bfb788026c166b",
+      "statusMatch": true,
+      "hashMatch": true
+    },
+    {
+      "status": "??",
+      "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/AuthorityContractTest.kt",
+      "sha256": "25ea622ef38be02a29b2feb71cbfe08c9e0ea030a87579661ebe901bcae9118a",
+      "statusMatch": true,
+      "hashMatch": true
+    },
+    {
+      "status": "??",
+      "path": "modules/domain/src/test/kotlin/io/github/scarlel96/aura/domain/PayloadIntegrityTest.kt",
+      "sha256": "e6079b48faefd540bf3bbc2c6500cd833137e570682b93ea0fbc27c54b369426",
+      "statusMatch": true,
+      "hashMatch": true
+    }
+  ]
+}

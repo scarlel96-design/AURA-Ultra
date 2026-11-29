@@ -1,0 +1,22 @@
+diff --git a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt
+index db114555b7933d0c739fe4c8da5764df17ba1bc8..63187b1865d74d86acd7837a5baddc94ce1ed19b 100644
+--- a/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt
++++ b/modules/intelligence/src/test/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundaryTest.kt
+@@ -426,12 +426,13 @@ class ProtectedBoundaryTest {
+         assertNull(rolled.record)
+         assertEquals(generation, coordinator.view(health).generation)
+         assertEquals(AuthorityState.GRANTED, coordinator.view(health).state)
+-        assertEquals(3.0, boundary.read(health, gait, reference()).record?.payload()?.value)
++        assertEquals(3.0, boundary.read(health, gait, expiry()).record?.payload()?.value)
+         val zeroCapability = grant(coordinator, health, pulse)
+-        val explicitZero = open(boundary, zeroCapability, health, pulse, observed(0.0), 1, reference())
++        val freshZero = observed(0.0, receivedAt = expiry(), expiresAt = later())
++        val explicitZero = open(boundary, zeroCapability, health, pulse, freshZero, 1, expiry())
+         assertEquals(ProtectionOutcome.ACCEPTED, explicitZero.outcome)
+-        assertEquals(0.0, boundary.read(health, pulse, reference()).record?.payload()?.value)
+-        assertFalse(boundary.read(health, pulse, reference()).record?.payload()?.value == null)
++        assertEquals(0.0, boundary.read(health, pulse, expiry()).record?.payload()?.value)
++        assertFalse(boundary.read(health, pulse, expiry()).record?.payload()?.value == null)
+     }
+ 
+     @Test

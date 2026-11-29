@@ -1,0 +1,27 @@
+{
+  "mutation": "deadline-allows-equality",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-b\\gradlew.bat",
+    "-p",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\rv02-validation\\r03-mutants-b\\modules\\intelligence",
+    "test",
+    "--offline",
+    "--no-daemon",
+    "--no-build-cache",
+    "--tests",
+    "io.github.scarlel96.aura.intelligence.Rv02ReceiptBoundaryTest"
+  ],
+  "input_sha256": "0767dc9773824c908ee2830855ed35b4c5dfe700c6b32081df84b26d4ca84c42",
+  "exit": 1,
+  "tests": 16,
+  "assertion_failures": [
+    "pendingAtDeadlineWithdrawsWithoutFallingBackToOldPublication()",
+    "deadlineOverflowDoesNotConsumeOrderOrCapability()",
+    "openDeadlineIsFixedAndExpiresAtEqualityDespiteRetries()"
+  ],
+  "expected": "openDeadlineIsFixedAndExpiresAtEqualityDespiteRetries",
+  "source_restored_sha256": "f7f90aef000dc026f776c74367cb025b8d58836211c9e594a4a7594f0c4f3d78"
+}

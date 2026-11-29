@@ -1,0 +1,12 @@
+      0 [main] sh (76576) C:\Program Files\Git\usr\bin\sh.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+POSIX_SCRIPT_EXIT:-1073741502
+NATIVE_CHECK_EXIT:0
+NATIVE_REVERSE_EXIT:0
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair-r03\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R03/materialize.py", line 66, in <module>
+    manifest(json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")), Path(sys.argv[2]))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\rv02-entry-repair-r03\docs\evidence\CODEX-RV02-ENTRY-REPAIR-R03/materialize.py", line 20, in manifest
+    raise ValueError(f"changed bytes: {row['path']}")
+ValueError: changed bytes: modules/intelligence/docs/INTERFACE_CONTRACT.md
+MANIFEST_EXIT:1

@@ -1,0 +1,11 @@
+no-final-watermark	1 tests	1 assertion failures	exit=1	laterFinalReadThenEarlierTickAtOrAfterAcceptedAt
+no-begin-generation-reconciliation	2 tests	1 assertion failures	exit=1	freshBeginAfterDirectRegrantWithOldOpenReceipt
+stale-sibling-clears-current	2 tests	1 assertion failures	exit=1	oldPublishedSiblingCheckKeepsFreshGeneration
+no-issuance-fence	4 tests	1 assertion failures	exit=1	preFaultCapabilityFirstBeginAfterFaultFailsClosed
+retry-budget-reset	16 tests	1 assertion failures	exit=1	sixthFailureIsTerminalAndDoesNotClearExistingPublication
+deadline-allows-equality	16 tests	3 assertion failures	exit=1	openDeadlineIsFixedAndExpiresAtEqualityDespiteRetries
+no-deadline-overflow-check	16 tests	1 assertion failures	exit=1	deadlineOverflowDoesNotConsumeOrderOrCapability
+untrusted-fault-context	16 tests	2 assertion failures	exit=1	staleFaultReceiptAndContextCannotClearNewGeneration
+accept-missing-provenance	16 tests	1 assertion failures	exit=1	missingUnknownAndForeignProvenanceFailClosed
+cancel-leaves-open	16 tests	1 assertion failures	exit=1	cancelledOpenPreservesPublicationAndCancelledPendingWithdraws
+MUTATION_RESULT 10/10 DETECTED / ERROR=0 / SKIP=0

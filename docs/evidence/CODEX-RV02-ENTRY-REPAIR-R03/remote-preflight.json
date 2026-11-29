@@ -1,0 +1,83 @@
+{
+  "refs": {
+    "codex/rv02-domain-fence": "6964bd7d0111180242447addba378f480b2049eb",
+    "codex/rv02-entry-repair": "718ffdbc1a61a6978254156d7d45f0780bcf0fc0",
+    "codex/rv02-entry-repair-r03": "d6501ef61218e737d2c7f8c877d99cedd1c74618",
+    "main": "a1287a24f66722973cd00579165f363ed80da673"
+  },
+  "pr": {
+    "2": {
+      "head": "fc98c3ad5993e131f733a9444b5849e737a49086",
+      "state": "open",
+      "merged": false
+    },
+    "3": {
+      "head": "0c4890ea7f69c6145791d17d51b98c97fed45c1d",
+      "state": "open",
+      "merged": false
+    },
+    "5": {
+      "head": "d847028dc914ebb0acfbf47ff6b83a179d9bf486",
+      "state": "open",
+      "merged": false
+    },
+    "6": {
+      "head": "68f52ebd1914c7045e34f093fd91516c73af116b",
+      "state": "open",
+      "merged": false
+    },
+    "7": {
+      "head": "7501dcfe990c7f16123b8fdc44a90baf7354533b",
+      "state": "open",
+      "merged": false
+    }
+  },
+  "mainRuns": [
+    [
+      "Active documentation budget",
+      46242419046,
+      "completed",
+      "success"
+    ],
+    [
+      "Windows host reproducibility",
+      46242419059,
+      "completed",
+      "success"
+    ],
+    [
+      "AURA Bootstrap",
+      46242419066,
+      "completed",
+      "success"
+    ]
+  ],
+  "r03SourceFirstRuns": [
+    [
+      "Windows host reproducibility",
+      46244337299,
+      "in_progress",
+      null
+    ],
+    [
+      "Active documentation budget",
+      46244337267,
+      "completed",
+      "success"
+    ],
+    [
+      "AURA Bootstrap",
+      46244337306,
+      "in_progress",
+      null
+    ]
+  ],
+  "r02StrictJob": {
+    "sha": "e718ea6539b97a84f97bf9603cadffacc4f3b53f",
+    "run": 46242078584,
+    "job": 141280926857,
+    "result": "success",
+    "domain": 113,
+    "checker": 30
+  }
+}
