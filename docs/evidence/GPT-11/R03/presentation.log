@@ -1,0 +1,19 @@
+PASS missing_baseline
+PASS requested_english
+PASS requested_korean
+PASS effective_unknown
+PASS theme_labels
+PASS quality_labels
+PASS matrix
+PASS all_outcomes
+PASS distinct_notices
+PASS invalid_reasons
+PASS old_decision
+PASS equal_foreign_snapshot
+PASS actual_applied
+PASS actual_conflict
+PASS actual_rejected_session
+PASS actual_invalid_input
+PASS ceiling
+PASS no_mutation
+PRESENTATION_RESULT 18 PASS

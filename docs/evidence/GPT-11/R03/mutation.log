@@ -1,0 +1,18 @@
+MUTANT stale detected exit=1
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt$main$tests$11.invoke(PreferencePresentationTest.kt:26)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt$main$tests$11.invoke(PreferencePresentationTest.kt:26)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt.main(PreferencePresentationTest.kt:35)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt.main(PreferencePresentationTest.kt)
+MUTANT identity detected exit=1
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt$main$tests$12.invoke(PreferencePresentationTest.kt:27)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt$main$tests$12.invoke(PreferencePresentationTest.kt:27)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt.main(PreferencePresentationTest.kt:35)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt.main(PreferencePresentationTest.kt)
+MUTANT runtime detected exit=1
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt$main$tests$4.invoke(PreferencePresentationTest.kt:19)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt$main$tests$4.invoke(PreferencePresentationTest.kt:19)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt.main(PreferencePresentationTest.kt:35)
+	at io.github.scarlel96.aura.configuration.PreferencePresentationTestKt.main(PreferencePresentationTest.kt)
