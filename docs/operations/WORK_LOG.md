@@ -71,3 +71,5 @@
 - CODEX-RV02 R03 b4fc387: Windows 260 PASS·10/10 mutants, 52 XML·65 blob 검수; 독립 Linux e3e9f2d control PASS/2 FAIL. [검수](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R03-REVIEW.md). R04 fault 순서 개선; PARTIAL.
 
 - CODEX-RV02 R04 35df27e: Windows/Linux 각277 PASS·8/8 mutants·67 exact·기존260 식별자 보존. [독립 마감](../evidence/MID-AUDIT/CODEX-RV02-ENTRY-REPAIR-R04-REVIEW.md). Linux 6a9f28c strict SUCCESS, 검사기10/10. 순수 복합 범위 GO; F03/F04/C01·실제 소비자 OPEN.
+
+- GPT09 통합 준비 R01 da7b09e: 7 모듈 분리 컴파일·232 PASS·40 소스/13 로그 exact. [보고](../evidence/MID-AUDIT/GPT09-INTEGRATION-ENTRY/REPORT.md). 실제 통합 PARTIAL; 다음 GPT10 R01 독립 검증 준비.
