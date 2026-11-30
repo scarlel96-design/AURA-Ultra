@@ -1,45 +1,51 @@
-name: GPT12 R12 scoped byte guard and final URI and method validation
+name: GPT12 R13 immutable corpus evidence
 on:
   push:
-    branches: [codex/gpt12-r12-f03-hosted]
+    branches: [codex/gpt12-r13-f03-hosted]
     paths:
       - '.github/workflows/gpt12-r03-candidate.yml'
-      - 'docs/evidence/GPT-12/R12-CODEX-F03/**'
+      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
 permissions:
   contents: read
   actions: read
 jobs:
-  guard:
+  corpus:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 22
     env:
-      R12: docs/evidence/GPT-12/R12-CODEX-F03
+      R13: docs/evidence/GPT-12/R13-CODEX-F03
+      R12_SOURCE: docs/evidence/GPT-12/R12-CODEX-F03
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Retrieve already captured originals
+      - name: Retrieve pinned archived inputs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           umask 077
-          mkdir "$RUNNER_TEMP/r12-input" "$RUNNER_TEMP/r12-output"
-          printf '%s\n' "R12_INPUT=$RUNNER_TEMP/r12-input" "R12_OUTPUT=$RUNNER_TEMP/r12-output" >> "$GITHUB_ENV"
-          gh api "repos/${{ github.repository }}/actions/artifacts/15349222080/zip" > "$RUNNER_TEMP/r12-input/candidate.zip"
-          gh api "repos/${{ github.repository }}/actions/artifacts/15353133725/zip" > "$RUNNER_TEMP/r12-input/codex.zip"
-      - name: Execute guard controls and archive test without Gradle
+          mkdir "$RUNNER_TEMP/r13-input" "$RUNNER_TEMP/r13-corpus"
+          printf '%s\n' "R13_INPUT=$RUNNER_TEMP/r13-input" "R13_OUTPUT=$RUNNER_TEMP/r13-corpus" >> "$GITHUB_ENV"
+          while read -r name id; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r13-input/$name.zip"
+          done <<'EOF'
+          candidate 15349222080
+          codex 15353133725
+          r08 15340799450
+          r05 15333169694
+          EOF
+      - name: Verify approvals and collect only missing already observed inputs
         run: |
           set -euo pipefail
           umask 077
           test -z "${GH_TOKEN-}"
-          python3 -B -m unittest discover -s "$R12" -p test_r12.py -v 2>&1 | tee "$R12_OUTPUT/guard-tests.log"
-          python3 -B "$R12/archived_acceptance.py"
-      - name: Preserve guarded result and original pre-audit archive
+          python3 -B "$R13/projection.py"
+      - name: Preserve quarantined bodies and manifests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: gpt12-r12-final-guard-and-original-retention
-          path: ${{ runner.temp }}/r12-output/
+          name: gpt12-r13-quarantined-exact-corpus
+          path: ${{ runner.temp }}/r13-corpus/
           if-no-files-found: error
           retention-days: 30
