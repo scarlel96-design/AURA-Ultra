@@ -1,0 +1,5 @@
+      0 [main] sh (23984) C:\Program Files\Git\usr\bin\sh.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+ROLLBACK_SH_EXIT=-1073741502
+NATIVE_CHECK_EXIT=0
+NATIVE_REVERSE_EXIT=0
+RESTORED: four R10 source files absent from disposable copy; candidate unchanged

@@ -1,0 +1,108 @@
+{
+  "main": "33c172ff3dc651a3ad1437564e5849417f8d0343",
+  "main_tree": "f1c7656bf73d8047fda0d67dbdf464ec66049502",
+  "r09_submission": "6b065d489a1dbb063b8a5909bb4dcafaad068a48",
+  "approval_commit": "ed7b5f393bca79d530d8e8cb456ba7bade641e98",
+  "approval_blob": "e2660f9bf0a36986f5a549b79254831dd345424c",
+  "r07_audit": "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4",
+  "protected_product_non_audit_tests": {
+    "same": true,
+    "n": 120
+  },
+  "main_ci": [
+    [
+      46329469881,
+      "AURA Bootstrap",
+      "completed",
+      "cancelled"
+    ],
+    [
+      46329469836,
+      "Active documentation budget",
+      "completed",
+      "success"
+    ],
+    [
+      46329469762,
+      "Windows host reproducibility",
+      "completed",
+      "cancelled"
+    ],
+    [
+      46328006097,
+      "AURA Bootstrap",
+      "completed",
+      "cancelled"
+    ],
+    [
+      46328006098,
+      "Windows host reproducibility",
+      "completed",
+      "cancelled"
+    ],
+    [
+      46328006090,
+      "Active documentation budget",
+      "completed",
+      "success"
+    ],
+    [
+      46325849408,
+      "Active documentation budget",
+      "completed",
+      "success"
+    ],
+    [
+      46325849534,
+      "Windows host reproducibility",
+      "completed",
+      "success"
+    ],
+    [
+      46325849403,
+      "AURA Bootstrap",
+      "completed",
+      "success"
+    ]
+  ],
+  "pr_baseline": [
+    [
+      7,
+      "open",
+      "7501dcfe990c7f16123b8fdc44a90baf7354533b"
+    ],
+    [
+      6,
+      "open",
+      "68f52ebd1914c7045e34f093fd91516c73af116b"
+    ],
+    [
+      5,
+      "open",
+      "d847028dc914ebb0acfbf47ff6b83a179d9bf486"
+    ],
+    [
+      3,
+      "open",
+      "0c4890ea7f69c6145791d17d51b98c97fed45c1d"
+    ],
+    [
+      2,
+      "open",
+      "fc98c3ad5993e131f733a9444b5849e737a49086"
+    ]
+  ],
+  "host": {
+    "sha": "2159b55f41088bbb9cf705e143dcf8a167d50e56",
+    "run": 46347396631,
+    "job": 141612823828,
+    "artifacts": [
+      {
+        "id": 15345161525,
+        "size": 1629824,
+        "digest": "sha256:0167bddb175989d41ef83ec99dd4221c29d76644108fa3525fa463c0cb2e7709"
+      }
+    ]
+  },
+  "approval_scope": "two exact vetted checksums in one isolated candidate"
+}

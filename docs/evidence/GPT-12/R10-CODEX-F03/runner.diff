@@ -1,0 +1,605 @@
+diff --git a/docs/evidence/GPT-12/R10-CODEX-F03/approved_poms.py b/docs/evidence/GPT-12/R10-CODEX-F03/approved_poms.py
+new file mode 100644
+index 0000000..104aa32
+--- /dev/null
++++ b/docs/evidence/GPT-12/R10-CODEX-F03/approved_poms.py
+@@ -0,0 +1,109 @@
++"""Add only the two approved hashes to the exact disposable R07 XML."""
++
++import hashlib
++import re
++import xml.etree.ElementTree as ET
++from xml.parsers import expat
++
++APPROVAL = "ed7b5f393bca79d530d8e8cb456ba7bade641e98"
++FROZEN = "11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f"
++NS = "https://schema.gradle.org/dependency-verification"
++T = "{" + NS + "}"
++APPROVED = {
++    ("org.apache.groovy:groovy-bom:4.0.29", "groovy-bom-4.0.29.pom"): (
++        "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9", 27277,
++        "18cefff302dd9d0db04daeda26cf6c418168611f82ae690506c7d3ad10848edf", 848,
++        "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
++    ),
++    ("org.junit:junit-bom:5.13.3", "junit-bom-5.13.3.pom"): (
++        "e3b93e9bb8871969cf11c0e8ff10f507841db1885ca10578e290846f660fd68e", 5669,
++        "69c397bd033242ef85c9723e94259ccdbbde1c8b1635be2a585d4798c1b5f726", 863,
++        "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
++    ),
++}
++SAFE = re.compile(r"[A-Za-z0-9_.+-]+\.pom\Z")
++
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def index(raw):
++    if b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:
++        raise ValueError("XML declarations not permitted")
++    root = ET.fromstring(raw)
++    if (root.tag != T + "verification-metadata"
++            or root.findtext(f"{T}configuration/{T}verify-metadata") != "true"
++            or root.findtext(f"{T}configuration/{T}verify-signatures") != "false"):
++        raise ValueError("Frozen verification settings differ")
++    entries = {}
++    for c in root.findall(f"{T}components/{T}component"):
++        coord = ":".join(c.attrib[k] for k in ("group", "name", "version"))
++        for a in c.findall(T + "artifact"):
++            key = coord, a.attrib["name"]
++            if key in entries or len(a) != 1 or a[0].tag != T + "sha256" or len(a[0]):
++                raise ValueError("Duplicate or unexpected checksum record")
++            sha = a[0].attrib["value"]
++            if not re.fullmatch(r"[a-f0-9]{64}", sha):
++                raise ValueError("Invalid SHA-256 value")
++            entries[key] = sha
++    return entries
++
++
++def insert_exact(raw, expected, additions):
++    if index(raw) != expected or expected.keys() & additions.keys() or not additions:
++        raise ValueError("Unexpected original input or overlap")
++    by_coordinate = {}
++    for (coord, filename), checksum in additions.items():
++        if not SAFE.fullmatch(filename) or not re.fullmatch(r"[a-f0-9]{64}", checksum):
++            raise ValueError("Unsafe literal artifact or digest")
++        by_coordinate.setdefault(coord, []).append((filename, checksum))
++    parser = expat.ParserCreate(namespace_separator="|")
++    stack, edits, placed = [], [], set()
++    path = [NS + "|verification-metadata", NS + "|components", NS + "|component"]
++
++    def enter(name, attrs):
++        key = ":".join(attrs[k] for k in ("group", "name", "version")) if name == path[-1] else None
++        stack.append((name, key))
++
++    def leave(_name):
++        names, coord = [n for n, _ in stack], stack[-1][1]
++        stack.pop()
++        if names != path or coord not in by_coordinate:
++            return
++        if coord in placed:
++            raise ValueError("Ambiguous approved component")
++        placed.add(coord)
++        at = parser.CurrentByteIndex
++        if not raw.startswith(b"</component>", at):
++            raise ValueError("Unexpected preserved XML tag boundary")
++        append = b"".join(
++            (f'<artifact name="{file}"><sha256 value="{sha}" origin="R10 isolated approval {APPROVAL}"/>'
++             f'</artifact>').encode("ascii")
++            for file, sha in sorted(by_coordinate[coord])
++        )
++        edits.append((at, append))
++
++    parser.StartElementHandler, parser.EndElementHandler = enter, leave
++    parser.Parse(raw, True)
++    if placed != set(by_coordinate):
++        raise ValueError("Approved component lacking existing anchor")
++    updated = raw
++    for at, insertion in sorted(edits, reverse=True):
++        updated = updated[:at] + insertion + updated[at:]
++    if index(updated) != expected | additions:
++        raise ValueError("Preserved checksum map does not match")
++    return updated
++
++
++def approved_xml(raw):
++    if digest(raw) != FROZEN:
++        raise ValueError("Frozen R07 XML digest differs")
++    old = index(raw)
++    if len(old) != 357:
++        raise ValueError("Frozen R07 XML count differs")
++    delta = {identity: values[0] for identity, values in APPROVED.items()}
++    updated = insert_exact(raw, old, delta)
++    if len(index(updated)) != 359:
++        raise ValueError("Expected exactly 359 checksum identities")
++    return updated
+diff --git a/docs/evidence/GPT-12/R10-CODEX-F03/isolated_callers.py b/docs/evidence/GPT-12/R10-CODEX-F03/isolated_callers.py
+new file mode 100644
+index 0000000..09573da
+--- /dev/null
++++ b/docs/evidence/GPT-12/R10-CODEX-F03/isolated_callers.py
+@@ -0,0 +1,161 @@
++"""Verify existing isolated callers on a private committed Strict snapshot."""
++
++import hashlib
++import importlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++
++FILES = (
++    "build.gradle.kts", "apps/watchface/build.gradle.kts", "gradle/wrapper/gradle-wrapper.jar",
++    "gradle/wrapper/gradle-wrapper.properties", "gradlew", "gradlew.bat",
++)
++METADATA = "gradle/verification-metadata.xml"
++CALLERS = {
++    "flavor": "check_flavor_isolation",
++    "basic": "check_basic_face_build",
++    "material": "check_signature_material_build",
++}
++JARS = ("wff-validator.jar", "memory-footprint.jar")
++
++
++def sha(p):
++    return hashlib.sha256(p.read_bytes()).hexdigest()
++
++
++def git(env, cwd, *argv):
++    return subprocess.check_output(["git", "-C", str(cwd), *argv], env=env, text=True, timeout=60).strip()
++
++
++def prove(root, items):
++    for relative, expected in items.items():
++        target = root / relative
++        if not target.is_file() or target.is_symlink() or sha(target) != expected:
++            raise ValueError("Isolated input missing or altered: " + relative)
++
++
++def check_callers(gradle, source, work, env, out, locks_init, metadata_sha, run_logged):
++    if sha(work / METADATA) != metadata_sha:
++        raise ValueError("Strict replay changed metadata")
++    locks = [p.relative_to(work).as_posix() for p in sorted(work.rglob("*.lockfile"))]
++    if not locks or any(Path(n).name not in {"gradle.lockfile", "buildscript-gradle.lockfile"} for n in locks):
++        raise ValueError("Strict replay lacks expected lockfiles")
++    required = {name: sha(work / name) for name in (*FILES, METADATA, *locks)}
++    with tempfile.TemporaryDirectory(prefix="aura-r10-callers-") as folder:
++        home = Path(folder)
++        snapshot = home / "snapshot"
++        snapshot.mkdir()
++        tar = home / "source.tar"
++        subprocess.run(["git", "-C", str(source), "archive", "-o", str(tar), "HEAD"],
++                       check=True, timeout=60, env=env)
++        subprocess.run(["tar", "-xf", str(tar), "-C", str(snapshot)], check=True, timeout=60, env=env)
++        for name in required:
++            dest = snapshot / name
++            dest.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copy2(work / name, dest)
++        prove(snapshot, required)
++        child_env = {**env, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
++        git(child_env, snapshot, "init", "-q")
++        git(child_env, snapshot, "-c", "core.autocrlf=false", "add", "-A")
++        git(child_env, snapshot, "-c", "user.name=AURA evidence", "-c", "user.email=audit@example.invalid",
++            "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "commit", "-qm", "Exact strict audit snapshot")
++        scratch_commit = git(child_env, snapshot, "rev-parse", "HEAD")
++        for path, want in required.items():
++            raw = subprocess.check_output(["git", "-C", str(snapshot), "show", f"{scratch_commit}:{path}"],
++                                          env=child_env, timeout=10)
++            if hashlib.sha256(raw).hexdigest() != want:
++                raise ValueError("Private committed input differs: " + path)
++        receipt = {"scratch_commit": scratch_commit, "inputs": required, "locks": locks,
++                   "drivers_unchanged": list(CALLERS.values()), "commands": {}}
++        file = out / "isolated-callers.json"
++
++        def record():
++            file.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++
++        record()
++        (snapshot / ".aura-tools").mkdir(exist_ok=True)
++        for name in JARS:
++            shutil.copy2(work / ".aura-tools" / name, snapshot / ".aura-tools" / name)
++        data = home / "caller-inputs.json"
++        data.write_text(json.dumps({"snapshot": str(snapshot), "required": required,
++                                    "locks": locks, "gradle": str(gradle), "init": str(locks_init)}),
++                        encoding="utf-8")
++        inputs_env = {**child_env, "R10_CALLER_INPUTS": str(data)}
++        regression = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests/unit", "-v"]
++        rc = run_logged(regression, snapshot, inputs_env, out / "candidate-regression.log")
++        receipt["commands"]["candidate-regression"] = rc
++        record()
++        if rc:
++            raise ValueError("Candidate regression failed")
++        for label in CALLERS:
++            argv = [sys.executable, "-B", __file__, label]
++            if label == "material":
++                argv += ["--output", str(out / "isolated-material-apks")]
++            rc = run_logged(argv, snapshot, inputs_env, out / ("isolated-" + label + ".log"))
++            receipt["commands"][label] = rc
++            record()
++            if rc:
++                raise ValueError("Existing isolated caller failed: " + label)
++        prove(snapshot, required)
++        if git(child_env, snapshot, "status", "--porcelain", "--untracked-files=no"):
++            raise ValueError("A caller changed the private committed snapshot")
++        print("GPT12_R10_ISOLATED " + json.dumps(receipt, sort_keys=True), flush=True)
++
++
++def child(label):
++    d = json.loads(Path(os.environ["R10_CALLER_INPUTS"]).read_text())
++    snapshot = Path(d["snapshot"])
++    sys.path.insert(0, str(snapshot / "tools"))
++    case = importlib.import_module(CALLERS[label])
++    from profile_contract import enabled_profiles, debug_tasks
++    copy, run = case.copy_committed_inputs, case.run
++    locked = d["required"]
++    prove(snapshot, locked)
++    seen = False
++
++    def copier(src, root, source, files, directories):
++        exact = tuple(dict.fromkeys((*files, *d["locks"])))
++        count = copy(src, root, source, exact, directories)
++        prove(root, locked)
++        print("R10_ISOLATED_INPUT_EXACT " + json.dumps({"caller": label, "source": source,
++              "paths": sorted(locked), "snapshot_file_count": count}, sort_keys=True), flush=True)
++        return count
++
++    def execute(root, tool, *args, expected=0, timeout=600):
++        nonlocal seen
++        if tool != "build_profiles.py" or args != ("assemble",):
++            return run(root, tool, *args, expected=expected, timeout=timeout)
++        if seen or expected != 0:
++            raise ValueError("Unexpected isolated assembler invocation")
++        seen = True
++        prove(root, {p: v for p, v in locked.items()
++                     if label != "material" or p != "apps/watchface/build.gradle.kts"})
++        # The original Material caller deliberately changes only its disposable PNG config.
++        if label == "material":
++            rel = "apps/watchface/build.gradle.kts"
++            original = (snapshot / rel).read_text(encoding="utf-8")
++            expected_body = original.replace("debug {", "debug {\n            isCrunchPngs = false")
++            if original.count("debug {") != 1 or (root / rel).read_text(encoding="utf-8") != expected_body:
++                raise ValueError("Unexpected disposable Material build configuration")
++        argv = [d["gradle"], "--no-daemon", "--stacktrace", "--console=plain",
++                "--no-configuration-cache", "--no-build-cache", "--dependency-verification=strict",
++                "-I", d["init"], "clean", *debug_tasks(enabled_profiles(root))]
++        print("R10_ISOLATED_GRADLE " + json.dumps({"caller": label, "argv": argv}), flush=True)
++        subprocess.run(argv, cwd=root, timeout=timeout, check=True)
++        prove(root, {p: v for p, v in locked.items()
++                     if label != "material" or p != "apps/watchface/build.gradle.kts"})
++        return ""
++
++    case.copy_committed_inputs, case.run = copier, execute
++    sys.argv = [sys.argv[0], *sys.argv[2:]]
++    case.main()
++    if not seen:
++        raise ValueError("Existing caller did not execute Strict assembler")
++
++
++if __name__ == "__main__":
++    child(sys.argv[1])
+diff --git a/docs/evidence/GPT-12/R10-CODEX-F03/run_r10.py b/docs/evidence/GPT-12/R10-CODEX-F03/run_r10.py
+new file mode 100644
+index 0000000..19b0840
+--- /dev/null
++++ b/docs/evidence/GPT-12/R10-CODEX-F03/run_r10.py
+@@ -0,0 +1,228 @@
++"""Run the frozen candidate once, with only the two reviewer-approved additions."""
++
++import gzip
++import json
++import os
++import re
++import subprocess
++import sys
++import tempfile
++import zipfile
++from pathlib import Path
++
++from approved_poms import APPROVAL, APPROVED, FROZEN, approved_xml, digest, index
++from isolated_callers import check_callers
++
++AUDIT = "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4"
++ARCHIVES = {
++    "r08.zip": (884837, "99400e469daeef70154be2814ca6501a9cc58073e259c7acc63e44f85a9796bb", 44),
++    "r08-signatures.zip": (50751, "b7e96dc71e41c4960501f7433b0c3f4515713a667cfb4d4bf234faecc7a9df22", 19),
++    "r09.zip": (62028, "5083e577a0403e95a7ce082077f6cd272a4c519fc240240ab4b19d21c819f391", 18),
++}
++SENSITIVE = re.compile(rb"https?://[^\s/\"<>]*@|https?://[^\s\"<>]+\?[^\s\"<>]+"
++                       rb"|\b(?:gh[pousr]_|github_pat_|Bearer\s+)[A-Za-z0-9_\-]{9,}"
++                       rb"|-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----", re.I)
++IDENTITY = re.compile(r"^\s*- (?P<file>[^\s]+) \((?P<coordinate>[^()\s]+)\) from repository (?P<repo>.+)$")
++
++
++def write(path, data):
++    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++
++
++def archive(path):
++    size, sha, count = ARCHIVES[path.name]
++    if path.stat().st_size != size or digest(path.read_bytes()) != sha:
++        raise ValueError("Pinned archive bytes differ: " + path.name)
++    z = zipfile.ZipFile(path)
++    if len(z.namelist()) != count or len(set(z.namelist())) != count or z.testzip():
++        z.close()
++        raise ValueError("Pinned archive paths or CRC differ: " + path.name)
++    return z
++
++
++def verify_bom_inputs(bundle):
++    with archive(bundle / "r08.zip") as r08, archive(bundle / "r08-signatures.zip") as sigs, archive(bundle / "r09.zip") as r09:
++        decision = json.loads(r09.read("groovy-signer-receipt.json"))
++        signed = json.loads(sigs.read("signature-receipt.json"))
++        if decision["evidence_status"] != "READY_FOR_FINGERPRINT_REVIEW" or decision["trust_approved"]:
++            raise ValueError("Pinned R09 signer evidence status differs")
++        junit, = [row for row in signed["checks"] if row["case"] == "junit-tag"]
++        if signed["trust_approved"] or junit["status"] != "VALID_PINNED_PROJECT_KEY":
++            raise ValueError("Pinned JUnit signing evidence differs")
++        verified = []
++        for (coord, filename), (sha, size, detached, detached_size, fpr) in APPROVED.items():
++            body = r08.read("bom-direct/" + filename)
++            signature = r08.read("bom-direct/" + filename + ".asc")
++            cache = r08.read("bom-gradle-cache/" + sha + "-" + filename)
++            if len(body) != size or digest(body) != sha or cache != body:
++                raise ValueError("Exact POM/cache mismatch: " + filename)
++            if len(signature) != detached_size or digest(signature) != detached:
++                raise ValueError("Exact detached signature mismatch: " + filename)
++            if filename.startswith("groovy"):
++                if (r09.read(filename) != body or r09.read(filename + ".asc") != signature
++                        or decision["pom_sha256"] != sha or decision["signature_sha256"] != detached):
++                    raise ValueError("R09 and R08 Groovy bytes differ")
++                for source in ("asf-project", "asf-committer"):
++                    row = decision["sources"][source]["published_key_diagnostic"]
++                    if not row["signing_fingerprint"] == row["primary_fingerprint"] == fpr or row["hash_algorithm_id"] != "10":
++                        raise ValueError("Approved Groovy signing fingerprint differs")
++            else:
++                rec, = junit["signature_facts"]["validsig"]
++                if (sigs.read("junit-tag/" + filename) != body or sigs.read("junit-tag/" + filename + ".asc") != signature
++                        or rec["digest_algorithm_id"] != "10"
++                        or not rec["signing_fingerprint"] == rec["primary_fingerprint"] == fpr):
++                    raise ValueError("Approved JUnit signing fingerprint differs")
++            verified.append({"coordinate": coord, "artifact": filename, "sha256": sha, "bytes": size,
++                             "signature_sha256": detached, "signer": fpr})
++        return verified
++
++
++def reconcile_licenses(bundle, known):
++    with archive(bundle / "r09.zip") as r09:
++        raw = r09.read("archived-input-license-ledger.json")
++    if digest(raw) != "ccbcdbc81333b678774a0e74f16394fe0529f381452af637a4543475501730ba":
++        raise ValueError("Prior license/archive ledger differs")
++    ledger = json.loads(raw)
++    rows = ledger["frozen_artifacts"]
++    compared = {(r["coordinate"], r["file"]): r["sha256"] for r in rows}
++    if len(rows) != 357 or compared != known:
++        raise ValueError("Prior license/archive ledger no longer matches the 357 identities")
++    return {"existing_archive_identity_matches": len(compared),
++            "legacy_artifact_license_counts": ledger["legacy_artifact_license_counts"],
++            "legacy_coordinate_license_counts": ledger["legacy_coordinate_license_counts"],
++            "two_pom_declarations": ledger["direct_bom_delta"],
++            "release_notice": "NOT_RUN", "release_sbom": "NOT_RUN",
++            "scope": "EXACT_ARCHIVED_INPUTS_NOT_FINAL_INTEGRATION"}
++
++
++def trace_receipt(folder, known, target_log, out, label, analyzer):
++    raw_output = target_log.read_text(encoding="utf-8", errors="replace") if target_log.exists() else ""
++    focus, diagnostics = set(), []
++    for line in raw_output.splitlines():
++        match = IDENTITY.match(line)
++        if match:
++            focus.add((match["coordinate"], match["file"]))
++        if match or re.search(r"> Task .* (?:FAILED|SKIPPED)|Execution failed for task|"
++                              r"Dependency verification failed|missing from|checksums? (?:are )?missing|BUILD FAILED", line):
++            diagnostics.append("[withheld potential credential]" if SENSITIVE.search(line.encode()) else line)
++    (out / (label + "-failure-excerpt.log")).write_text("\n".join(diagnostics) + "\n", encoding="utf-8")
++    events, acquired = [], []
++    for file in sorted(folder.glob("*.jsonl")):
++        raw = file.read_bytes()
++        trace = {"file": file.name, "sha256": digest(raw), "bytes": len(raw)}
++        events.append(trace)
++        if not SENSITIVE.search(raw):
++            (out / (file.name + ".gz")).write_bytes(gzip.compress(raw, mtime=0))
++            trace["raw_artifact"] = file.name + ".gz"
++        else:
++            trace["raw_artifact"] = "WITHHELD_POTENTIALLY_SENSITIVE"
++        try:
++            lines = raw.decode("utf-8").splitlines()
++            parsed = analyzer.analyze(lines, known)
++            starts, finishes, _p = analyzer.trace_index(lines)
++        except ValueError as err:
++            trace["parse_error"] = str(err)
++            continue
++        trace.update(operations=parsed["operation_count"], progress=parsed["progress_event_count"],
++                     requests=len(parsed["requests"]))
++        write(out / (file.name + ".inventory.json"), parsed)
++        selected = []
++        for r in parsed["requests"]:
++            ident = r["coordinate"], r["artifact"]
++            finish = finishes.get(r["id"], {}).get("result") or {}
++            bytes_read = finish.get("bytesRead") if isinstance(finish, dict) else None
++            hit = (r["list_membership"] == "UNLISTED_IDENTITY" and r["operation_result"] == "FINISHED"
++                   and r["event_kind"] == "start" and not r["sidecar_request"]
++                   and r["registered_route"] and type(bytes_read) is int and bytes_read > 0)
++            if hit:
++                acquired.append((ident, r["route"]))
++            if ident not in focus and ident not in APPROVED and not hit:
++                continue
++            parents = []
++            for i in r["callers"]:
++                name = starts[i]["displayName"]
++                parents.append("[withheld]" if SENSITIVE.search(name.encode()) else name[:420])
++            selected.append({**r, "parent_operations": parents, "bytes_read": bytes_read})
++        trace["focused_requests"] = selected
++    new = [{"coordinate": c, "artifact": f, "route": u} for (c, f), u in sorted(set(acquired))]
++    summary = {"stage": label, "traces": events, "verification_identities": sorted(focus),
++               "observed_new_acquisitions": new, "diagnostics": diagnostics[:48]}
++    write(out / (label + "-trace-summary.json"), summary)
++    print("GPT12_R10_TRACE " + json.dumps(summary, sort_keys=True), flush=True)
++    return bool(events) and all("parse_error" not in e for e in events) and not new
++
++
++def check_tasks(result_log, tasks):
++    lines = result_log.read_text(encoding="utf-8", errors="replace").splitlines()
++    observed = {l.removeprefix("> Task ").strip() for l in lines if l.startswith("> Task ")}
++    return sorted(set(tasks) & observed)
++
++
++def main():
++    source = Path(os.environ["R07_WORKTREE"]).resolve()
++    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip() != AUDIT:
++        raise ValueError("Unexpected original source")
++    sys.path[:0] = [str(source / "docs/evidence/GPT-12/R03/tools"),
++                    str(Path(__file__).resolve().parents[1] / "R08-CODEX-F03")]
++    import coverage_inventory as analyzer
++    import hosted_trace
++    import run_strict
++    out = Path(os.environ["EVIDENCE"])
++    out.mkdir(exist_ok=True)
++    bundle = Path(os.environ["FROZEN_INPUT"])
++    known, vm = hosted_trace.baseline(bundle, out)
++    approved = verify_bom_inputs(bundle)
++    write(out / "r10-archived-licenses.json", reconcile_licenses(bundle, known))
++    extended = approved_xml(vm)
++    final = index(extended)
++    if len(known) != 357 or final != known | {k: v[0] for k, v in APPROVED.items()}:
++        raise ValueError("Unexpected original/delta/final mapping")
++    (out / "verification-metadata.R10-CANDIDATE.xml").write_bytes(extended)
++    receipt = {"approval": APPROVAL, "audit": AUDIT, "original": 357, "unchanged": 357,
++               "added": 2, "removed": 0, "total": 359, "base_sha256": FROZEN,
++               "candidate_sha256": digest(extended), "verify_metadata": True,
++               "verify_signatures": False, "approved_inputs": approved, "production_adoption": False}
++    write(out / "r10-input-receipt.json", receipt)
++    print("GPT12_R10_INPUTS " + json.dumps(receipt, sort_keys=True), flush=True)
++    run_strict.GAPS = run_strict.GAPS | {k: v[0] for k, v in APPROVED.items()}
++    run_strict.prepare = lambda *_args: extended
++    original = run_strict.run_logged
++    stages = set()
++    gradle = None
++
++    def trace_once(argv, cwd, env, path):
++        nonlocal gradle
++        label = path.stem
++        if label in {"write-locks", "strict-pilot"}:
++            if label in stages or "--dependency-verification=strict" not in argv:
++                raise ValueError("Unexpected repeated or non-Strict invocation")
++            stages.add(label)
++            gradle = Path(argv[0])
++            if os.environ.get("GH_TOKEN"):
++                raise ValueError("Artifact token must not reach candidate stage")
++            with tempfile.TemporaryDirectory(prefix="r10-trace-") as tmp:
++                command = [argv[0], "-Dorg.gradle.internal.operations.trace.dir=" + tmp,
++                           "-Dorg.gradle.internal.operations.trace.tree=false", *argv[1:]]
++                write(out / (label + "-command.json"), {"argv": command, "source": AUDIT})
++                rc = original(command, cwd, env, path)
++                known_scope = trace_receipt(Path(tmp), final, path, out, label, analyzer)
++            tasks = run_strict.candidate_tasks()
++            found = check_tasks(path, tasks)
++            write(out / (label + "-task-receipt.json"),
++                  {"expected": tasks, "executed": found, "exit": rc, "stage": label})
++            if not rc and (not known_scope or set(found) != set(tasks)):
++                raise ValueError("Incomplete task/trace coverage or new acquisition; stop")
++            return rc
++        rc = original(argv, cwd, env, path)
++        if not rc and path.name == "build_profiles.py.log":
++            if stages != {"write-locks", "strict-pilot"} or gradle is None:
++                raise ValueError("Isolated callers need successful parent gates")
++            locks_init = source / "docs/evidence/GPT-12/R03/tools/gradle_lock_pilot.init.gradle"
++            check_callers(gradle, source, Path(cwd), env, out, locks_init, digest(extended), original)
++        return rc
++    run_strict.run_logged = trace_once
++    run_strict.main()
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/evidence/GPT-12/R10-CODEX-F03/test_approved_poms.py b/docs/evidence/GPT-12/R10-CODEX-F03/test_approved_poms.py
+new file mode 100644
+index 0000000..d58bc88
+--- /dev/null
++++ b/docs/evidence/GPT-12/R10-CODEX-F03/test_approved_poms.py
+@@ -0,0 +1,83 @@
++import unittest
++from unittest.mock import patch
++
++from approved_poms import APPROVED, NS, approved_xml, digest, index, insert_exact
++from isolated_callers import prove
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++
++def component(group, name, version):
++    return f'<component group="{group}" name="{name}" version="{version}"><artifact name="{name}-{version}.module"><sha256 value="{"1" * 64}"/></artifact></component>'
++
++
++def xml(*members, verify="true", signature="false"):
++    return (f'<verification-metadata xmlns="{NS}"><configuration><verify-metadata>{verify}</verify-metadata>'
++            f'<verify-signatures>{signature}</verify-signatures></configuration><components>'
++            + "\n".join(members) + '</components></verification-metadata>').encode()
++
++
++class ApprovedTest(unittest.TestCase):
++    def setUp(self):
++        self.raw = xml(*(component(*c.split(":")) for c, _ in APPROVED))
++        self.prior = index(self.raw)
++        self.delta = {k: v[0] for k, v in APPROVED.items()}
++
++    def test_additions_preserve_every_original_byte(self):
++        actual = insert_exact(self.raw, self.prior, self.delta)
++        self.assertEqual(index(actual), self.prior | self.delta)
++        recovered = actual
++        for (_, filename), sha in self.delta.items():
++            start = recovered.index(f'<artifact name="{filename}">'.encode())
++            end = recovered.index(b"</artifact>", start) + len(b"</artifact>")
++            self.assertIn(sha.encode(), recovered[start:end])
++            recovered = recovered[:start] + recovered[end:]
++        self.assertEqual(recovered, self.raw)
++
++    def test_existing_mutation_or_overlap_rejected(self):
++        bad = self.raw.replace(b"1" * 64, b"2" * 64, 1)
++        with self.assertRaisesRegex(ValueError, "original input"):
++            insert_exact(bad, self.prior, self.delta)
++        with self.assertRaisesRegex(ValueError, "overlap"):
++            insert_exact(self.raw, self.prior, self.prior)
++
++    def test_names_and_declared_policy_rejected(self):
++        c, _ = next(iter(self.delta))
++        with self.assertRaisesRegex(ValueError, "Unsafe literal"):
++            insert_exact(self.raw, self.prior, {(c, "a\".pom"): "a" * 64})
++        for k, v in (("verify", "false"), ("signature", "true")):
++            with self.subTest(k=k), self.assertRaisesRegex(ValueError, "settings differ"):
++                index(xml(component("g", "a", "v"), **{k: v}))
++
++    def test_frozen_hash_and_count_rejected(self):
++        with self.assertRaisesRegex(ValueError, "digest differs"):
++            approved_xml(self.raw)
++        with patch("approved_poms.FROZEN", digest(self.raw)):
++            with self.assertRaisesRegex(ValueError, "count differs"):
++                approved_xml(self.raw)
++
++    def test_real_shape_357_plus_two(self):
++        raw = xml(*(component(*c.split(":")) for c, _ in APPROVED),
++                  *(component("test.local", "m" + str(i), "1") for i in range(355)))
++        baseline = index(raw)
++        self.assertEqual(len(baseline), 357)
++        with patch("approved_poms.FROZEN", digest(raw)):
++            updated = index(approved_xml(raw))
++        self.assertEqual(updated, baseline | self.delta)
++
++    def test_isolated_pin_refuses_changed_and_missing_files(self):
++        with TemporaryDirectory() as folder:
++            root = Path(folder)
++            target = root / "gradle.lockfile"
++            manifest = {"gradle.lockfile": digest(b"original")}
++            with self.assertRaises(ValueError):
++                prove(root, manifest)
++            target.write_bytes(b"original")
++            prove(root, manifest)
++            target.write_bytes(b"mutated")
++            with self.assertRaises(ValueError):
++                prove(root, manifest)
++
++
++if __name__ == "__main__":
++    unittest.main()

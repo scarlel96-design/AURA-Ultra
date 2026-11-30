@@ -1,0 +1,16 @@
+test_isolated_pin_refuses_changed_and_missing_files (test_approved_poms.ApprovedTest.test_isolated_pin_refuses_changed_and_missing_files) ... FAIL
+
+======================================================================
+FAIL: test_isolated_pin_refuses_changed_and_missing_files (test_approved_poms.ApprovedTest.test_isolated_pin_refuses_changed_and_missing_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r10-f03-scratch\mutant\test_approved_poms.py", line 73, in test_isolated_pin_refuses_changed_and_missing_files
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
+MUTATION_EXIT=1

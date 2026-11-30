@@ -1,0 +1,79 @@
+CODEX-GPT12-R10-F03 | exact isolated Strict evidence
+MAIN=33c172ff3dc651a3ad1437564e5849417f8d0343
+MAIN_TREE=f1c7656bf73d8047fda0d67dbdf464ec66049502
+R09_SUBMISSION=6b065d489a1dbb063b8a5909bb4dcafaad068a48
+LEAD_APPROVAL=ed7b5f393bca79d530d8e8cb456ba7bade641e98
+AUDIT_SOURCE=fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
+BRANCH=codex/gpt12-r10-f03
+HOSTED_BRANCH=codex/gpt12-r10-f03-hosted
+HOSTED_COMMIT=2159b55f41088bbb9cf705e143dcf8a167d50e56
+HOSTED_RUN=46347396631
+HOSTED_JOB=141612823828
+ROOT=C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com
+EVIDENCE=ROOT\gpt12-r10-f03\docs\evidence\GPT-12\R10-CODEX-F03
+SCRATCH=ROOT\gpt12-r10-f03-scratch
+MODIFIED_FILE=EVIDENCE\approved_poms.py
+DIFF_FILE=EVIDENCE\runner.diff
+VERIFICATION_FILE=EVIDENCE\VERIFICATION.txt
+ROLLBACK_SCRIPT=EVIDENCE\ROLLBACK.sh
+4203606f58dea656c9f3e672d46840febcbc288e9a83463cd6b658fbccae5d68 approved_poms.py
+f71efe659f18a10853e09c1645e47f1ae1ef51161fc3f4faecc10a4f3ac8fade run_r10.py
+b7b22cf94b3548a20b2f5a8aa65b089422cf2bd5a9d4661e59b3368652989d6a isolated_callers.py
+c66a3065b6277ef337f67954ae4f815ee6a5508abc15cc847bf57d3231a90d5f test_approved_poms.py
+e6eb538ed122314ed55cd39eda327b9db18697f57880aeea007bd3ebcd8922cf runner.diff
+0b839d3330f6450c8f4e8244409b398fc9f228a7a13612d9af9421c9c2fb54d4 ROLLBACK.sh
+
+BASELINE
+Input: Original R07 XML SHA-256 11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f.
+The pinned R08 Strict write-locks command exited 1. It rejected the two BOM POMs in androidApis.
+R08 raw trace and R09 publisher evidence are reused. R10 does not rerun the unchanged baseline.
+R07 audit source vs current main: 120 product and non-audit-test paths match by Git blob and mode.
+
+MODIFIED (LOCAL)
+python -B -m unittest discover -s EVIDENCE -p test_approved_poms.py -v
+Input: exact approval constants, inert XML covering 357+2, and copy-integrity fixtures.
+Result: Ran 6 tests in 0.038s / OK. Exit 0. See unit-tests.log.
+python -B -m unittest discover -s SCRATCH\mutant -p test_approved_poms.py -k test_isolated_pin_refuses_changed_and_missing_files -v
+Input: only a disposable copy with the isolated snapshot byte check suppressed.
+Result: AssertionError: ValueError not raised; exit 1. See mutation.log. The submitted code remains unchanged.
+
+ROLLBACK
+Input: separate marked SCRATCH\rollback with the four R10 sources.
+"C:\Program Files\Git\usr\bin\sh.exe" EVIDENCE\ROLLBACK.sh SCRATCH\rollback
+Observed Windows shell startup error NtCreateDirectoryObject; exit -1073741502.
+git -C SCRATCH\rollback -c core.autocrlf=false apply --check --reverse EVIDENCE\runner.diff
+git -C SCRATCH\rollback -c core.autocrlf=false apply --reverse EVIDENCE\runner.diff
+Both exit 0. Four R10 paths absent in the disposable copy; candidate source unchanged. See rollback.log.
+
+HOST COMMANDS
+python -B "$R07_WORKTREE/docs/evidence/GPT-12/R03/tools/acquire.py"
+Input: official Gradle archive, detached signatures and pinned publisher keys.
+python -B docs/evidence/GPT-12/R10-CODEX-F03/run_r10.py
+Input: exact historical R05/R07 source and archives, R08 trace/signature and R09 policy evidence.
+Preserve the exact task argv in write-locks-command.json. Use explicit Strict, the original lock and graph init, and one trace directory.
+Only a successful lock run can start clean Strict replay. Original official/caller assertions remain in the audit drivers.
+See hosted-workflow.yml, hosted-job-excerpt.log, and the run's raw artifact for exact inputs and outputs.
+
+HOSTED RESULTS
+Official distribution acquisition and verification exit 0: DISTRIBUTION_GATE VALID_PINNED_SIGNER.
+Generated Wrapper exit 0, VALID_PINNED_SIGNER; Wrapper SHA-256 621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8.
+Actual candidate XML: 357 unchanged / 2 additions / 0 removals / 359 total.
+Candidate XML SHA-256: 2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06.
+The Gradle fixture ran generate/positive/tamper/restored/missing-lock, exits 0/0/1/0/1.
+Official Gradle write-locks exit 0; BUILD SUCCESSFUL in 54s.
+Actual named task lines: 8 Assemble + 8 Lint = 16 executed. Four lock persistence lines.
+Trace guard: 30 positive-byte POM resource reads outside the authorized list; overall host candidate exits 1.
+Literal stop result: ValueError: Incomplete task/trace coverage or new acquisition; stop.
+Gradle did not reject a verification identity in this run. No project lockfile was exported after the stop.
+The fixture-gradle.lockfile is a separate inert fixture, not production lock state.
+Archive 15345161525 SHA-256 0167bddb175989d41ef83ec99dd4221c29d76644108fa3525fa463c0cb2e7709.
+
+READBACK ONLY
+Source d998e8a9398bac99cf61bd5cb44b2c7b4263bec2; run 46347920489; job 141614519244.
+EVIDENCE="$RUNNER_TEMP/r10-readback" python -B docs/evidence/GPT-12/R10-CODEX-F03/readback_r10.py
+Input: the immutable R10 evidence ZIP and the original R08 trace ZIP. No Gradle invocation.
+Result: exit 0. R10 31 ZIP members, R08 44; both unique and CRC-verified.
+The XML copy reversed to original SHA-256 11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f, 357 entries.
+All 30 POM identity/route pairs were also present in R08; all 30 companion module identities are in the R10 list.
+Readback artifact 15344548598, sha256:7340972a5f647d1f4814864e7d71e7b13703a4be1284416dc6e8cf833d13adb6. The full raw trace and command are in archive 15345161525.
+clean replay, graph/lock byte comparison, candidate regression, Flavor/Basic/Material, and official APK checks NOT RUN.

@@ -1,0 +1,52 @@
+name: GPT12 R10 archived evidence readback
+on:
+  push:
+    branches: [codex/gpt12-r10-f03-hosted]
+    paths:
+      - '.github/workflows/gpt12-r03-candidate.yml'
+      - 'docs/evidence/GPT-12/R10-CODEX-F03/readback_r10.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        if: ${{ false }}
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3 # v4.0.3
+        if: ${{ false }}
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
+      - name: Retrieve existing evidence only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          gh api "repos/${{ github.repository }}/actions/artifacts/15345161525/zip" > "$RUNNER_TEMP/r10.zip"
+          gh api "repos/${{ github.repository }}/actions/artifacts/15340799450/zip" > "$RUNNER_TEMP/r08.zip"
+      - name: Verify task and trace receipts without Gradle
+        run: |
+          set -euo pipefail
+          umask 077
+          python -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
+          EVIDENCE="$RUNNER_TEMP/r10-readback" python -B docs/evidence/GPT-12/R10-CODEX-F03/readback_r10.py
+      - name: Preserve archive readback
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gpt12-r10-readback
+          path: ${{ runner.temp }}/r10-readback/
+          if-no-files-found: error
+          retention-days: 30

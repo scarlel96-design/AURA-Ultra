@@ -1,0 +1,380 @@
+{
+  "approved_poms": [
+    {
+      "coordinate": "org.apache.groovy:groovy-bom:4.0.29",
+      "file": "groovy-bom-4.0.29.pom",
+      "sha256": "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9"
+    },
+    {
+      "coordinate": "org.junit:junit-bom:5.13.3",
+      "file": "junit-bom-5.13.3.pom",
+      "sha256": "e3b93e9bb8871969cf11c0e8ff10f507841db1885ca10578e290846f660fd68e"
+    }
+  ],
+  "archive_members_crc_verified": 31,
+  "clean_replay_present": false,
+  "gradle_executed_by_readback": false,
+  "licenses": {
+    "existing_archive_identity_matches": 357,
+    "legacy_artifact_license_counts": {
+      "DECLARED": 236,
+      "NO_DIRECT_DECLARATION": 58,
+      "NO_EXACT_CACHED_POM": 61,
+      "NO_R05_COORDINATE": 2
+    },
+    "legacy_coordinate_license_counts": {
+      "DECLARED": 134,
+      "NO_DIRECT_DECLARATION": 36,
+      "NO_EXACT_CACHED_POM": 32
+    },
+    "release_notice": "NOT_RUN",
+    "release_sbom": "NOT_RUN",
+    "scope": "EXACT_ARCHIVED_INPUTS_NOT_FINAL_INTEGRATION",
+    "two_pom_declarations": [
+      {
+        "coordinate": "org.apache.groovy:groovy-bom:4.0.29",
+        "declarations": [
+          {
+            "name": "The Apache Software License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "file": "groovy-bom-4.0.29.pom",
+        "license_normalized": "Apache-2.0",
+        "sha256": "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9",
+        "trust": "UNREVIEWED",
+        "upstream_notice_git_blob_r08": "d945b2c8c88b494703454b067c5ea8c2124d5143",
+        "verification_listed": false
+      },
+      {
+        "coordinate": "org.junit:junit-bom:5.13.3",
+        "declarations": [
+          {
+            "name": "Eclipse Public License v2.0",
+            "url": "https://www.eclipse.org/legal/epl-v20.html"
+          }
+        ],
+        "file": "junit-bom-5.13.3.pom",
+        "license_normalized": "EPL-2.0",
+        "sha256": "e3b93e9bb8871969cf11c0e8ff10f507841db1885ca10578e290846f660fd68e",
+        "trust": "UNREVIEWED",
+        "upstream_notice_git_blob_r08": "520713de1c3b9bcde051c7c5c707a94c3014572b",
+        "verification_listed": false
+      }
+    ]
+  },
+  "lockfiles_exported": [
+    "fixture-gradle.lockfile"
+  ],
+  "matched_gradle_result_lines": [
+    "Persisted dependency lock state for buildscript of root project 'AURA-Ultra'",
+    "Persisted dependency lock state for buildscript of project ':apps'",
+    "Persisted dependency lock state for project ':apps:watchface'",
+    "Persisted dependency lock state for buildscript of project ':apps:watchface'",
+    "BUILD SUCCESSFUL in 54s"
+  ],
+  "named_tasks_count": 16,
+  "named_tasks_executed": [
+    ":apps:watchface:assembleWff2Debug",
+    ":apps:watchface:assembleWff2Release",
+    ":apps:watchface:assembleWff3Debug",
+    ":apps:watchface:assembleWff3Release",
+    ":apps:watchface:assembleWff4Debug",
+    ":apps:watchface:assembleWff4Release",
+    ":apps:watchface:assembleWff5Debug",
+    ":apps:watchface:assembleWff5Release",
+    ":apps:watchface:lintWff2Debug",
+    ":apps:watchface:lintWff2Release",
+    ":apps:watchface:lintWff3Debug",
+    ":apps:watchface:lintWff3Release",
+    ":apps:watchface:lintWff4Debug",
+    ":apps:watchface:lintWff4Release",
+    ":apps:watchface:lintWff5Debug",
+    ":apps:watchface:lintWff5Release"
+  ],
+  "r08_members_crc_verified": 44,
+  "r08_route_overlap_count": 30,
+  "r10_archive_sha256": "0167bddb175989d41ef83ec99dd4221c29d76644108fa3525fa463c0cb2e7709",
+  "repository_counts": {
+    "dl.google.com": 13,
+    "repo.maven.apache.org": 17
+  },
+  "rollback_copy_xml_sha256": "11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f",
+  "same_coordinate_module_listed_count": 30,
+  "stage": "write-locks",
+  "trace_sha256": "de5165b616e8e5ae85daafea80b9352ac5c50b180bdf8c9181aefd973aca08e9",
+  "unlisted_requests": [
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "jetifier-core-1.0.0-beta10.pom",
+      "bytes_read": 1943,
+      "coordinate": "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 257,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "jetifier-processor-1.0.0-beta10.pom",
+      "bytes_read": 2666,
+      "coordinate": "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 267,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "aapt2-proto-9.5.3-16666295.pom",
+      "bytes_read": 1685,
+      "coordinate": "com.android.tools.build:aapt2-proto:9.5.3-16666295",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 211,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "aaptcompiler-9.5.3.pom",
+      "bytes_read": 2610,
+      "coordinate": "com.android.tools.build:aaptcompiler:9.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 213,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "builder-model-9.5.3.pom",
+      "bytes_read": 1840,
+      "coordinate": "com.android.tools.build:builder-model:9.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 263,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "builder-test-api-9.5.3.pom",
+      "bytes_read": 2223,
+      "coordinate": "com.android.tools.build:builder-test-api:9.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 228,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "builder-9.5.3.pom",
+      "bytes_read": 5310,
+      "coordinate": "com.android.tools.build:builder:9.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 269,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "gradle-api-9.5.3.pom",
+      "bytes_read": 2770,
+      "coordinate": "com.android.tools.build:gradle-api:9.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 271,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "gradle-common-api-9.5.3.pom",
+      "bytes_read": 2106,
+      "coordinate": "com.android.tools.build:gradle-common-api:9.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 434,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "gradle-settings-api-9.5.3.pom",
+      "bytes_read": 1883,
+      "coordinate": "com.android.tools.build:gradle-settings-api:9.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 203,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "gradle-9.5.3.pom",
+      "bytes_read": 9034,
+      "coordinate": "com.android.tools.build:gradle:9.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 143,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "manifest-merger-32.5.3.pom",
+      "bytes_read": 2383,
+      "coordinate": "com.android.tools.build:manifest-merger:32.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 697,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "gradle-work-action-api-32.5.3.pom",
+      "bytes_read": 1733,
+      "coordinate": "com.android.tools.utp:gradle-work-action-api:32.5.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 232,
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "guava-33.8.0-jre.pom",
+      "bytes_read": 9761,
+      "coordinate": "com.google.guava:guava:33.8.0-jre",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 488,
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "groovy-4.0.29.pom",
+      "bytes_read": 24114,
+      "coordinate": "org.apache.groovy:groovy:4.0.29",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 8501,
+      "url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "fus-statistics-gradle-plugin-2.4.21.pom",
+      "bytes_read": 2650,
+      "coordinate": "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 130,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlin-gradle-plugin-api-2.4.21.pom",
+      "bytes_read": 6411,
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.21",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 115,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlin-gradle-plugin-idea-2.4.21.pom",
+      "bytes_read": 2610,
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.21",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 124,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlin-gradle-plugin-2.4.21.pom",
+      "bytes_read": 10837,
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 87,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlin-stdlib-2.2.10.pom",
+      "bytes_read": 2322,
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.2.10",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 8524,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlin-stdlib-2.4.0.pom",
+      "bytes_read": 2299,
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.0",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 8565,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlin-stdlib-2.4.21.pom",
+      "bytes_read": 2301,
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 422,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlinx-coroutines-core-jvm-1.8.0.pom",
+      "bytes_read": 2196,
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 190,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlinx-coroutines-core-jvm-1.9.0.pom",
+      "bytes_read": 2195,
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 781,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "kotlinx-coroutines-core-1.9.0.pom",
+      "bytes_read": 2057,
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 526,
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "jspecify-1.0.1.pom",
+      "bytes_read": 1937,
+      "coordinate": "org.jspecify:jspecify:1.0.1",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 760,
+      "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "junit-platform-commons-1.13.3.pom",
+      "bytes_read": 2853,
+      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 8671,
+      "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "junit-platform-engine-1.13.3.pom",
+      "bytes_read": 3225,
+      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 8649,
+      "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "junit-platform-launcher-1.13.3.pom",
+      "bytes_read": 3049,
+      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 8648,
+      "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.pom"
+    },
+    {
+      "already_observed_in_r08_same_route": true,
+      "artifact": "opentest4j-1.3.0.pom",
+      "bytes_read": 2035,
+      "coordinate": "org.opentest4j:opentest4j:1.3.0",
+      "listed_module_for_same_coordinate": true,
+      "operation_id": 8670,
+      "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom"
+    }
+  ],
+  "verification_rejections": [],
+  "write_locks_exit": 0
+}

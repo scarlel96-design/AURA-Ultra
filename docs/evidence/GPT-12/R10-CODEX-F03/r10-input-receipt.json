@@ -1,0 +1,32 @@
+{
+  "added": 2,
+  "approval": "ed7b5f393bca79d530d8e8cb456ba7bade641e98",
+  "approved_inputs": [
+    {
+      "artifact": "groovy-bom-4.0.29.pom",
+      "bytes": 27277,
+      "coordinate": "org.apache.groovy:groovy-bom:4.0.29",
+      "sha256": "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9",
+      "signature_sha256": "18cefff302dd9d0db04daeda26cf6c418168611f82ae690506c7d3ad10848edf",
+      "signer": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B"
+    },
+    {
+      "artifact": "junit-bom-5.13.3.pom",
+      "bytes": 5669,
+      "coordinate": "org.junit:junit-bom:5.13.3",
+      "sha256": "e3b93e9bb8871969cf11c0e8ff10f507841db1885ca10578e290846f660fd68e",
+      "signature_sha256": "69c397bd033242ef85c9723e94259ccdbbde1c8b1635be2a585d4798c1b5f726",
+      "signer": "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+    }
+  ],
+  "audit": "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4",
+  "base_sha256": "11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f",
+  "candidate_sha256": "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06",
+  "original": 357,
+  "production_adoption": false,
+  "removed": 0,
+  "total": 359,
+  "unchanged": 357,
+  "verify_metadata": true,
+  "verify_signatures": false
+}

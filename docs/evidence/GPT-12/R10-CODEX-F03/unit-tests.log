@@ -1,0 +1,12 @@
+test_additions_preserve_every_original_byte (test_approved_poms.ApprovedTest.test_additions_preserve_every_original_byte) ... ok
+test_existing_mutation_or_overlap_rejected (test_approved_poms.ApprovedTest.test_existing_mutation_or_overlap_rejected) ... ok
+test_frozen_hash_and_count_rejected (test_approved_poms.ApprovedTest.test_frozen_hash_and_count_rejected) ... ok
+test_isolated_pin_refuses_changed_and_missing_files (test_approved_poms.ApprovedTest.test_isolated_pin_refuses_changed_and_missing_files) ... ok
+test_names_and_declared_policy_rejected (test_approved_poms.ApprovedTest.test_names_and_declared_policy_rejected) ... ok
+test_real_shape_357_plus_two (test_approved_poms.ApprovedTest.test_real_shape_357_plus_two) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.038s
+
+OK
+UNIT_EXIT=0
