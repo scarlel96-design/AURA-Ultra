@@ -1,4 +1,4 @@
-name: GPT12 R11 archive review and bounded diagnostic
+name: GPT12 R11 verified variants and bounded diagnostic
 on:
   push:
     branches: [codex/gpt12-r11-f03-hosted]
@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 45
     env:
       R11: docs/evidence/GPT-12/R11-CODEX-F03
+      R10: docs/evidence/GPT-12/R10-CODEX-F03
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -38,6 +39,7 @@ jobs:
             gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r11-bundle/$name.zip"
           done <<'EOF'
           experiment 15353133725
+          verified-review 15353542573
           r05 15333169694
           r07 15335605628
           r08 15340799450
@@ -45,14 +47,14 @@ jobs:
           r09 15343945464
           EOF
           git worktree add --detach "$RUNNER_TEMP/r11-original" fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
-      - name: Verify saved fixture logs and original bytes without rerunning
+      - name: Validate exact frozen reciprocal Kotlin variant metadata
         run: |
           set -euo pipefail
           umask 077
           test -z "${GH_TOKEN-}"
           python -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
           python -B -m unittest discover -s "$R11" -p test_r11.py -v
-          python -B "$R11/readback.py" "$FROZEN_INPUT/experiment.zip" "$FROZEN_INPUT/r08-signatures.zip" "$R11_EXPERIMENT"
+          python -B "$R11/redirect_links.py" "$FROZEN_INPUT/experiment.zip" "$FROZEN_INPUT/verified-review.zip" "$R11_EXPERIMENT" "$R10"
       - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3
         with:
           packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
@@ -72,7 +74,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: gpt12-r11-diagnostic-evidence
+          name: gpt12-r11-variant-and-diagnostic-evidence
           path: |
             ${{ runner.temp }}/r11-diagnostic/
             ${{ runner.temp }}/r11-review/

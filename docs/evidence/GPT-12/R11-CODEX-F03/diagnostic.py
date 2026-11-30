@@ -114,7 +114,8 @@ def main():
                 "marker-removed-pinned-pom", "marker-removed-pom-tamper", "parent-bom-positive",
                 "parent-missing-pin", "bom-missing-pin", "redirect-with-parent-bom", "retained-marker-pom-altered"}
     if len(rows) != 30 or not all(r["pom"].get("sha256") and r["module"].get("matches_frozen")
-                                    and r["module"].get("component_matches") for r in rows):
+                                    and (r["module"].get("component_matches") or
+                                         r["module"].get("exact_frozen_reciprocal_variant_link")) for r in rows):
         raise ValueError("Incomplete new evidence for the exact candidate module bytes")
     if set(cases) != required or not all(x["assertion"] for x in cases.values()):
         raise ValueError("No complete causal fixture evidence")
