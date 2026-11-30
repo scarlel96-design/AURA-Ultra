@@ -1,20 +1,20 @@
-name: GPT12 R13 reopened immutable corpus convergence
+name: GPT12 R14 read-only archive review
 on:
   push:
-    branches: [codex/gpt12-r13-f03-hosted]
+    branches: [codex/gpt12-r14-f03-hosted]
     paths:
       - '.github/workflows/gpt12-r03-candidate.yml'
-      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
+      - 'docs/evidence/GPT-12/R14-CODEX-F03/**'
 permissions:
   contents: read
   actions: read
 jobs:
-  sealed-corpus:
+  archive-readback:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       R13: docs/evidence/GPT-12/R13-CODEX-F03
-      R12_SOURCE: docs/evidence/GPT-12/R12-CODEX-F03
+      R14: docs/evidence/GPT-12/R14-CODEX-F03
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -29,31 +29,34 @@ jobs:
       - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3
         with:
           packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
-      - name: Stage exact corpus parts and neutral evidence
+      - name: Reopen retained GitHub artifacts and exact historical source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           umask 077
-          mkdir "$RUNNER_TEMP/r13-combine-in" "$RUNNER_TEMP/r13-combine-out"
-          printf '%s\n' "R13_INPUT=$RUNNER_TEMP/r13-combine-in" "R13_OUTPUT=$RUNNER_TEMP/r13-combine-out" >> "$GITHUB_ENV"
-          while read -r name id; do
-            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r13-combine-in/$name.zip"
-          done <<'EOF'
-          initial-corpus 15356677543
-          supplement 15357167481
-          compiler 15357525695
-          lab 15358080044
-          EOF
-      - name: Reopen and compare all pinned bodies without Gradle
+          mkdir "$RUNNER_TEMP/r14-archives" "$RUNNER_TEMP/r14-evidence" "$RUNNER_TEMP/r14-source"
+          for id in 15357811193 15356677543 15357167481 15357525695 15349222080 15353133725 15358080044; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r14-archives/$id.zip"
+          done
+          source=fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
+          mkdir -p "$RUNNER_TEMP/r14-source/apps/watchface"
+          for file in settings.gradle.kts build.gradle.kts apps/watchface/build.gradle.kts gradle.properties; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/${{ github.repository }}/contents/$file?ref=$source" > "$RUNNER_TEMP/r14-source/$file"
+          done
+      - name: Compare exact bytes, catalog inputs and inspect existing traces
         run: |
           set -euo pipefail
           test -z "${GH_TOKEN-}"
-          python3 -B "$R13/assemble_quarantine.py"
+          set +e
+          PYTHONPATH="$R13" python3 -B "$R14/archive_review.py" --archives "$RUNNER_TEMP/r14-archives" --r13 "$R13" --r14 "$R14" --product "$RUNNER_TEMP/r14-source" --output "$RUNNER_TEMP/r14-evidence" 2>&1 | tee "$RUNNER_TEMP/r14-evidence/archive-readback.log"
+          status=${PIPESTATUS[0]}
+          printf '%s\n' "$status" > "$RUNNER_TEMP/r14-evidence/exit-code.txt"
+          exit "$status"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: gpt12-r13-assembly-evidence
-          path: ${{ runner.temp }}/r13-combine-out/
+          name: gpt12-r14-archive-readback
+          path: ${{ runner.temp }}/r14-evidence/
           if-no-files-found: error
           retention-days: 30
