@@ -1,17 +1,17 @@
-name: GPT12 R08 archived publisher signatures
+name: GPT12 R09 Groovy signer evidence
 on:
   push:
-    branches: [codex/gpt12-r08-f03-hosted]
+    branches: [codex/gpt12-r09-f03-hosted]
     paths:
       - '.github/workflows/gpt12-r03-candidate.yml'
-      - 'docs/evidence/GPT-12/R08-CODEX-F03/publisher_readback.py'
+      - 'docs/evidence/GPT-12/R09-CODEX-F03/**'
 permissions:
   contents: read
   actions: read
 jobs:
-  readback:
+  evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -28,24 +28,39 @@ jobs:
         if: ${{ false }}
         with:
           packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
-      - name: Retrieve the archived trace by immutable artifact ID
+      - name: Verify policy and signer analyzer tests
+        run: |
+          set -euo pipefail
+          python -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
+          python -B -m unittest discover -s docs/evidence/GPT-12/R09-CODEX-F03 -p 'test_*.py' -v
+      - name: Retrieve exact evidence archives
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           umask 077
-          gh api "repos/${{ github.repository }}/actions/artifacts/15340799450/zip" > "$RUNNER_TEMP/r08-readback.zip"
-      - name: Verify archived signatures without running Gradle
+          gh api "repos/${{ github.repository }}/actions/artifacts/15340799450/zip" > "$RUNNER_TEMP/r09-r08.zip"
+          gh api "repos/${{ github.repository }}/actions/artifacts/15333169694/zip" > "$RUNNER_TEMP/r09-r05.zip"
+          gh api "repos/${{ github.repository }}/actions/artifacts/15335605628/zip" > "$RUNNER_TEMP/r09-r07.zip"
+      - name: Validate the exact Groovy signer and warning scope
+        id: signer
         run: |
           set -euo pipefail
           umask 077
-          python -m unittest discover -s tests/unit -p test_f03_r01.py -v
-          R08_ARTIFACT="$RUNNER_TEMP/r08-readback.zip" EVIDENCE="$RUNNER_TEMP/r08-signatures" python -B docs/evidence/GPT-12/R08-CODEX-F03/publisher_readback.py
-      - name: Preserve readback receipt
+          test -z "${GH_TOKEN-}"
+          R08_TRACE_ARCHIVE="$RUNNER_TEMP/r09-r08.zip" EVIDENCE="$RUNNER_TEMP/r09-groovy" python -B docs/evidence/GPT-12/R09-CODEX-F03/groovy_signer.py
+      - name: Review frozen dependency license evidence
+        if: ${{ !cancelled() && (steps.signer.outcome == 'success' || steps.signer.outcome == 'failure') }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -z "${GH_TOKEN-}"
+          R08_TRACE_ARCHIVE="$RUNNER_TEMP/r09-r08.zip" EVIDENCE="$RUNNER_TEMP/r09-groovy" python -B docs/evidence/GPT-12/R09-CODEX-F03/license_scope.py
+      - name: Preserve immutable R09 evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: gpt12-r08-publisher-signatures
-          path: ${{ runner.temp }}/r08-signatures/
+          name: gpt12-r09-groovy-signer
+          path: ${{ runner.temp }}/r09-groovy/
           if-no-files-found: error
           retention-days: 30
