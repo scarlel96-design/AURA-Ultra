@@ -132,6 +132,17 @@ def archive_scope(original, approvals, candidate_xml):
 def loopback(guard):
     """Expose the exact byte source for isolated verification and neutral fixtures."""
     class Handler(BaseHTTPRequestHandler):
+        def parse_request(self):
+            if not super().parse_request():
+                guard.answer("INVALID", "<invalid>")
+                return False
+            raw = self.requestline.split()
+            if len(raw) != 3 or raw[1] != self.path:
+                guard.answer("INVALID", "<invalid>")
+                self.send_error(404)
+                return False
+            return True
+
         def handle_read(self):
             host, port = self.server.server_address
             code, data, spec = guard.answer(self.command, self.path, range_requested="Range" in self.headers,
@@ -145,6 +156,11 @@ def loopback(guard):
             if self.command != "HEAD" and data:
                 self.wfile.write(data)
         do_GET = do_HEAD = do_POST = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = handle_read
+
+        def __getattr__(self, name):
+            if name.startswith("do_"):
+                return self.handle_read
+            raise AttributeError(name)
 
         def log_message(self, fmt, *args):
             pass

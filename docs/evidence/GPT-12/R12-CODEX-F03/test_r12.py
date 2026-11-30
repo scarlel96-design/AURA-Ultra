@@ -56,7 +56,7 @@ class GuardTests(unittest.TestCase):
             ByteGuard(SPECS + [SPECS[0]], list(BODY.items()))
 
     def test_unexpected_actual_route_and_root_stop_the_whole_run(self):
-        for path in ("/central" + ROOT_PATH + "kotlinx-coroutines-core-1.8.0.module",
+        for path in ("/central" + ROOT_PATH + "kotlinx-coroutines-core-1.8.0.module", "/" + PO,
                      "/central/audit/guard/item/1/item-1.pom?x=y", "/google" + PO[len("/central"):],
                      "/central/missing/artifact/1/artifact-1.module"):
             with self.subTest(path=path):
@@ -68,7 +68,8 @@ class GuardTests(unittest.TestCase):
                     g.reconcile([], [])
 
     def test_range_and_unapproved_method_never_return_bytes(self):
-        for method, headers in [("GET", {"Range": "bytes=0-3"}), ("POST", {}), ("GET", {"Host": "foreign.invalid"})]:
+        for method, headers in [("GET", {"Range": "bytes=0-3"}), ("POST", {}), ("TRACE", {}),
+                                ("GET", {"Host": "foreign.invalid"})]:
             g = guard()
             with loopback(g) as endpoint:
                 self.assertEqual((404, b"", None), get(endpoint, MO, method, headers))

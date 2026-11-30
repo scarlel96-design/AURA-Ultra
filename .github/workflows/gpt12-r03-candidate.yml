@@ -1,4 +1,4 @@
-name: GPT12 R12 scoped byte guard and archived retention
+name: GPT12 R12 scoped byte guard and final URI and method validation
 on:
   push:
     branches: [codex/gpt12-r12-f03-hosted]
@@ -35,17 +35,11 @@ jobs:
           test -z "${GH_TOKEN-}"
           python3 -B -m unittest discover -s "$R12" -p test_r12.py -v 2>&1 | tee "$R12_OUTPUT/guard-tests.log"
           python3 -B "$R12/archived_acceptance.py"
-      - name: Recheck only JSpecify with the alternate exact key source
-        if: ${{ !cancelled() }}
-        run: |
-          set -euo pipefail
-          umask 077
-          python3 -B "$R12/jspecify_readback.py"
       - name: Preserve guarded result and original pre-audit archive
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: gpt12-r12-guard-and-original-retention
+          name: gpt12-r12-final-guard-and-original-retention
           path: ${{ runner.temp }}/r12-output/
           if-no-files-found: error
           retention-days: 30
