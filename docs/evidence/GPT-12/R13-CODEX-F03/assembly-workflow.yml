@@ -1,0 +1,59 @@
+name: GPT12 R13 reopened immutable corpus convergence
+on:
+  push:
+    branches: [codex/gpt12-r13-f03-hosted]
+    paths:
+      - '.github/workflows/gpt12-r03-candidate.yml'
+      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sealed-corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      R13: docs/evidence/GPT-12/R13-CODEX-F03
+      R12_SOURCE: docs/evidence/GPT-12/R12-CODEX-F03
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
+      - name: Stage exact corpus parts and neutral evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/r13-combine-in" "$RUNNER_TEMP/r13-combine-out"
+          printf '%s\n' "R13_INPUT=$RUNNER_TEMP/r13-combine-in" "R13_OUTPUT=$RUNNER_TEMP/r13-combine-out" >> "$GITHUB_ENV"
+          while read -r name id; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r13-combine-in/$name.zip"
+          done <<'EOF'
+          initial-corpus 15356677543
+          supplement 15357167481
+          compiler 15357525695
+          lab 15358080044
+          EOF
+      - name: Reopen and compare all pinned bodies without Gradle
+        run: |
+          set -euo pipefail
+          test -z "${GH_TOKEN-}"
+          python3 -B "$R13/assemble_quarantine.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gpt12-r13-assembly-evidence
+          path: ${{ runner.temp }}/r13-combine-out/
+          if-no-files-found: error
+          retention-days: 30
