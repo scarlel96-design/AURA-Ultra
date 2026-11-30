@@ -1,0 +1,42 @@
+{
+  "actual_original_routes": 363,
+  "availability_only_exact": 25,
+  "exact_miss_candidates": 155,
+  "exact_union": 388,
+  "missing": [
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.0",
+      "file": "kotlin-compiler-embeddable-2.4.0.jar",
+      "historical_request": false,
+      "http_status": 301,
+      "received_sha256": null,
+      "sha256": "c2b25e8c1c93ec416ba4327f5e31eaec0f0c8847241b9353e294b8db9dce564f",
+      "status": "AVAILABILITY_UNVERIFIED",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.0/kotlin-compiler-embeddable-2.4.0.jar"
+    }
+  ],
+  "negative_status_counts": {
+    "200": 0,
+    "301": 0,
+    "302": 0,
+    "404": 155,
+    "410": 0,
+    "None": 0
+  },
+  "opentest4j": {
+    "commit": "214973bfa4e7e9be7d04e623202cc4147c7036d2",
+    "exit": 0,
+    "expected_project_key": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+    "status": [
+      "NEWSIG",
+      "KEY_CONSIDERED",
+      "SIG_ID",
+      "GOODSIG",
+      "VALIDSIG",
+      "TRUST_UNDEFINED"
+    ],
+    "tag": "86fce43ba7149c7763d38e9118941b6c9f055ba7",
+    "tag_valid_exact_key": true
+  },
+  "product_admission": false
+}

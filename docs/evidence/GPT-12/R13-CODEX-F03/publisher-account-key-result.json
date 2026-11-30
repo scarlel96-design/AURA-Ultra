@@ -1,0 +1,24 @@
+{
+  "armor_sha256": "6600ed85b286b30ac73f609d6e805c2543cd36b84c96f3d305ae0ce5340bb015",
+  "keys": [
+    {
+      "fingerprint": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
+      "type": "primary"
+    },
+    {
+      "fingerprint": "BD3A8143BFAF49061DB4A64AB5CB27F94F97173B",
+      "type": "subkey"
+    },
+    {
+      "fingerprint": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+      "type": "primary"
+    },
+    {
+      "fingerprint": "E1B178D4896A4FC443BD1D53FC9BDC25FB378008",
+      "type": "subkey"
+    }
+  ],
+  "scope": "FINGERPRINT_PARSE_ONLY; DETACHED SIGNATURE STATUS REUSED FROM R12",
+  "source": "https://github.com/cpovirk.gpg",
+  "source_representation": "rendered armor reconstructed with LF"
+}

@@ -1,0 +1,92 @@
+{
+  "main": "33c172ff3dc651a3ad1437564e5849417f8d0343",
+  "main_tree": "f1c7656bf73d8047fda0d67dbdf464ec66049502",
+  "lead": "3da9ad94d6f5852850405f57ad986e1cd5d78682",
+  "decision_and_manifest": [
+    [
+      "docs/evidence/GPT-12/R12-CODEX-F03-INDEPENDENT-DECISION.md",
+      "83cad683861bd4efccff1fd8c478f58b265431f5"
+    ],
+    [
+      "docs/evidence/GPT-12/R12-GPT-SCOPED-PUBLISHER-DECISION.json",
+      "0e2c628ae1e55bbcc30807347996ad4f68409fa7"
+    ]
+  ],
+  "r12_submission": "18abf4bfd595fa66cb31b6fb072f3127eb0596ad",
+  "frozen_audit_source": "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4",
+  "gpt_capture_artifact": 15349222080,
+  "required_docs": {
+    "AGENTS.md": "9d99400949a958929d0a28a4364eec70696ce48d",
+    "README.md": "c0339a7fb47c45d3f9c185164c4f2c61b4675936",
+    "docs/STATUS.md": "353cc482f278860dca1e776edf1174cb70c158f8",
+    "docs/MASTER_ARCHITECTURE.md": "c894a3ab041320596e0a66be211fd0764fc69e5f",
+    "docs/REQUIREMENTS.md": "a9aca4f74051dfcdd046c1b4da067f46c3bbcbd9",
+    "docs/QUALITY_GATES.md": "042eb2a45077395860e660df953fb3709efcb906",
+    "docs/operations/RESUME_PROTOCOL.md": "2a45b16d9e095c563894280b41cf1a7aeb0bbcc8",
+    "docs/operations/PROJECT_INVARIANTS.md": "264e712bd8452340f5ea701f7dac42e310631f34",
+    "docs/operations/TASK_RECORD_PROTOCOL.md": "3daa87f44f27ebe9a7bdaf25472ea2d76014480c",
+    "docs/operations/VERIFICATION_PROTOCOL.md": "9ec0620b534e8bf2844c9d85d75c07b5fa1ec63f",
+    "docs/operations/TASK_REPORT_TEMPLATE.md": "0c41239ead91147c2f3afcc4b13934ecd30c82a6",
+    "docs/operations/GPT_EXECUTION_PLAN.md": "6934f78652e67f35bd6cda0456f4bacc4d11bada",
+    "docs/operations/BLOCKERS.md": "a7679cafbe70259ebb7b76ac30f3f3b1bf6f842e",
+    "docs/operations/WORK_LOG.md": "44bc23dd006402e0e2eff7b9fb91311c18af684f",
+    "docs/operations/GPT-12.md": "565f32f8049e345b6eb09acc37e96ab1f171175d",
+    "docs/operations/agent-orders/README.md": "f9668c975d1fdcb68fcf133299a747c99239934b",
+    "docs/operations/agent-orders/CODEX-GPT12-R07-F03.md": "8afcabd07aaea6f95c9afef8db6420fe53cb176c",
+    "docs/work-orders/WO-02.md": "f78d5456e8da12afa9a6e4769035e14d473bd99a",
+    "docs/evidence/MID-AUDIT/F03/PROVENANCE-HANDOFF.md": "3b2ec5f150655afd61ca3a94ee272200c7cae9d8",
+    "settings.gradle.kts": "482f7f092ccf6a6092881d05300381b6550167fa"
+  },
+  "latest_prs": [
+    [
+      7,
+      "7501dcfe990c7f16123b8fdc44a90baf7354533b",
+      "open"
+    ],
+    [
+      6,
+      "68f52ebd1914c7045e34f093fd91516c73af116b",
+      "open"
+    ],
+    [
+      5,
+      "d847028dc914ebb0acfbf47ff6b83a179d9bf486",
+      "open"
+    ],
+    [
+      3,
+      "0c4890ea7f69c6145791d17d51b98c97fed45c1d",
+      "open"
+    ],
+    [
+      2,
+      "fc98c3ad5993e131f733a9444b5849e737a49086",
+      "open"
+    ]
+  ],
+  "r12_ci": [
+    [
+      46373836867,
+      "Active documentation budget",
+      "success"
+    ],
+    [
+      46373836915,
+      "Windows host reproducibility",
+      "success"
+    ],
+    [
+      46373836922,
+      "AURA Bootstrap",
+      "success"
+    ]
+  ],
+  "r13_hosts": {
+    "corpus": "0c70a090b8c03a8d2896ef3d204a8455ef15e665",
+    "probe": "d4b556bec211bd941d4fc1dcaac4f92f85be53e9",
+    "supp": "43c96780b660171c95ba2eb1ad11d476e76f3307",
+    "finalprobe": "7e3b498ce2a0f834deb2582bf4f1bdc40ec1bb22",
+    "confirm": "e9ec94363f53632514357aea3516c13a56aaea85",
+    "assembly": "7cd958ea6ea177a709b7d6bcff67d6b468621cdf"
+  }
+}

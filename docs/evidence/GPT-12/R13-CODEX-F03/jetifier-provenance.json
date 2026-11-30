@@ -1,0 +1,92 @@
+{
+  "aosp_comparisons": [
+    {
+      "decoded_matches_google": true,
+      "decoded_sha256": "26abb4a13927d9062169c504c9e94fe80e9ae3a4f7b5ab8875ab007536a91f5e",
+      "expected": "26abb4a13927d9062169c504c9e94fe80e9ae3a4f7b5ab8875ab007536a91f5e",
+      "http_status": 200,
+      "identity": [
+        "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+        "jetifier-core-1.0.0-beta10.jar"
+      ],
+      "sha256": "d200d919041961835fbb722f748eb3cc926f4f61cfc80313c43e90d2b02bc8b9",
+      "size": 171984,
+      "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.jar?format=TEXT"
+    },
+    {
+      "decoded_matches_google": true,
+      "decoded_sha256": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+      "expected": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+      "http_status": 200,
+      "identity": [
+        "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+        "jetifier-core-1.0.0-beta10.module"
+      ],
+      "sha256": "817ef10bc213d143f5d6df80795d85b4d4f7b149278ac092bf670a3f527b63dc",
+      "size": 4980,
+      "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module?format=TEXT"
+    },
+    {
+      "decoded_matches_google": true,
+      "decoded_sha256": "5c9d42e6b7e35d4d8d02e0a322cf26693b3ec3642b107c8f0be5a721d45a0c6d",
+      "expected": "5c9d42e6b7e35d4d8d02e0a322cf26693b3ec3642b107c8f0be5a721d45a0c6d",
+      "http_status": 200,
+      "identity": [
+        "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+        "jetifier-core-1.0.0-beta10.pom"
+      ],
+      "sha256": "36e64bd00e6be6dd72140653122ff2cfe5e5fff5f0516e1ef496d1d790ac31b3",
+      "size": 2592,
+      "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom?format=TEXT"
+    },
+    {
+      "decoded_matches_google": true,
+      "decoded_sha256": "c5067a7b928237a1271a5e9cb5710e9f80b4973293945bc51e3a4c864ea4bfed",
+      "expected": "c5067a7b928237a1271a5e9cb5710e9f80b4973293945bc51e3a4c864ea4bfed",
+      "http_status": 200,
+      "identity": [
+        "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+        "jetifier-processor-1.0.0-beta10.jar"
+      ],
+      "sha256": "94c2a6006fddcd42dfaabb1f1aa180c00faab3b1ed7f523ee4553cadd0bdd33d",
+      "size": 233424,
+      "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.jar?format=TEXT"
+    },
+    {
+      "decoded_matches_google": true,
+      "decoded_sha256": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+      "expected": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+      "http_status": 200,
+      "identity": [
+        "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+        "jetifier-processor-1.0.0-beta10.module"
+      ],
+      "sha256": "cb2bcc8f5087e266c63e38ba1eee83b1fe9257c2ab433dbc12ec429cce267f3e",
+      "size": 6724,
+      "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module?format=TEXT"
+    },
+    {
+      "decoded_matches_google": true,
+      "decoded_sha256": "33b17f396989404a49174748569bc8edf4e39a62a42a35ce93dca5c0e4ba0842",
+      "expected": "33b17f396989404a49174748569bc8edf4e39a62a42a35ce93dca5c0e4ba0842",
+      "http_status": 200,
+      "identity": [
+        "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+        "jetifier-processor-1.0.0-beta10.pom"
+      ],
+      "sha256": "b775014cd4fcd772229bc81ca9b3b00ed1f8d257f5ffde687a73d8aae4445ba0",
+      "size": 3556,
+      "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom?format=TEXT"
+    }
+  ],
+  "official_index": {
+    "beta10_modules": [
+      "jetifier-core",
+      "jetifier-processor"
+    ],
+    "http_status": 200,
+    "sha256": "3361b6a1b3c36b5e894e402ce9054280b28a7d46cfe262fb06b6ecae2fb5be2a",
+    "size": 699,
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/group-index.xml"
+  }
+}

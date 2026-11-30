@@ -1,0 +1,980 @@
+{
+  "status": "NO_NEW_APPROVALS",
+  "source": "R12 exact published and cache evidence extended by R13 official release sources",
+  "remaining_pairs": 8,
+  "remaining_files": 16,
+  "ready_for_exact_review_pairs": 5,
+  "signing_authority_unresolved_pairs": 3,
+  "files": [
+    {
+      "coordinate": "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+      "publisher_scope_review": "두 정확한 서명 URL은 HTTP 404다. 무서명 예외는 등록하지 않는다. 공식 소스·배포 근거 또는 별도 위험 판정이 필요하다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module",
+          "file": "jetifier-core-1.0.0-beta10.module",
+          "sha256": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+          "bytes": 3734,
+          "frozen_pin": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module.asc",
+            "http_status": 404
+          },
+          "publisher_evidence": [
+            "https://developer.android.com/tools/jetifier",
+            "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom",
+          "file": "jetifier-core-1.0.0-beta10.pom",
+          "sha256": "5c9d42e6b7e35d4d8d02e0a322cf26693b3ec3642b107c8f0be5a721d45a0c6d",
+          "bytes": 1943,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom.asc",
+            "http_status": 404
+          },
+          "publisher_evidence": [
+            "https://developer.android.com/tools/jetifier",
+            "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      },
+      "r13": {
+        "result": "REVIEW_FOR_EXACT_BODY_ACCEPTANCE_NO_SIGNATURE_EXCEPTION",
+        "decision": "WAITING_FOR_LEAD",
+        "method": "GOOGLE_MAVEN_GROUP_INDEX_AND_EXACT_AOSP_PREBUILT_BYTES",
+        "official_source": "https://android.googlesource.com/platform/tools/base/+/e0acba79c57db4d41af75b253c0243ad9c01138f/bazel/maven/artifacts.bzl",
+        "official_index": {
+          "beta10_modules": [
+            "jetifier-core",
+            "jetifier-processor"
+          ],
+          "http_status": 200,
+          "sha256": "3361b6a1b3c36b5e894e402ce9054280b28a7d46cfe262fb06b6ecae2fb5be2a",
+          "size": 699,
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/group-index.xml"
+        },
+        "exact_aosp": [
+          {
+            "decoded_matches_google": true,
+            "decoded_sha256": "26abb4a13927d9062169c504c9e94fe80e9ae3a4f7b5ab8875ab007536a91f5e",
+            "expected": "26abb4a13927d9062169c504c9e94fe80e9ae3a4f7b5ab8875ab007536a91f5e",
+            "http_status": 200,
+            "identity": [
+              "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+              "jetifier-core-1.0.0-beta10.jar"
+            ],
+            "sha256": "d200d919041961835fbb722f748eb3cc926f4f61cfc80313c43e90d2b02bc8b9",
+            "size": 171984,
+            "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.jar?format=TEXT"
+          },
+          {
+            "decoded_matches_google": true,
+            "decoded_sha256": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+            "expected": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+            "http_status": 200,
+            "identity": [
+              "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+              "jetifier-core-1.0.0-beta10.module"
+            ],
+            "sha256": "817ef10bc213d143f5d6df80795d85b4d4f7b149278ac092bf670a3f527b63dc",
+            "size": 4980,
+            "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module?format=TEXT"
+          },
+          {
+            "decoded_matches_google": true,
+            "decoded_sha256": "5c9d42e6b7e35d4d8d02e0a322cf26693b3ec3642b107c8f0be5a721d45a0c6d",
+            "expected": "5c9d42e6b7e35d4d8d02e0a322cf26693b3ec3642b107c8f0be5a721d45a0c6d",
+            "http_status": 200,
+            "identity": [
+              "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+              "jetifier-core-1.0.0-beta10.pom"
+            ],
+            "sha256": "36e64bd00e6be6dd72140653122ff2cfe5e5fff5f0516e1ef496d1d790ac31b3",
+            "size": 2592,
+            "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom?format=TEXT"
+          }
+        ]
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "publisher_scope_review": "두 정확한 서명 URL은 HTTP 404다. 무서명 예외는 등록하지 않는다. 공식 소스·배포 근거 또는 별도 위험 판정이 필요하다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module",
+          "file": "jetifier-processor-1.0.0-beta10.module",
+          "sha256": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+          "bytes": 5041,
+          "frozen_pin": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module.asc",
+            "http_status": 404
+          },
+          "publisher_evidence": [
+            "https://developer.android.com/tools/jetifier",
+            "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom",
+          "file": "jetifier-processor-1.0.0-beta10.pom",
+          "sha256": "33b17f396989404a49174748569bc8edf4e39a62a42a35ce93dca5c0e4ba0842",
+          "bytes": 2666,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom.asc",
+            "http_status": 404
+          },
+          "publisher_evidence": [
+            "https://developer.android.com/tools/jetifier",
+            "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      },
+      "r13": {
+        "result": "REVIEW_FOR_EXACT_BODY_ACCEPTANCE_NO_SIGNATURE_EXCEPTION",
+        "decision": "WAITING_FOR_LEAD",
+        "method": "GOOGLE_MAVEN_GROUP_INDEX_AND_EXACT_AOSP_PREBUILT_BYTES",
+        "official_source": "https://android.googlesource.com/platform/tools/base/+/e0acba79c57db4d41af75b253c0243ad9c01138f/bazel/maven/artifacts.bzl",
+        "official_index": {
+          "beta10_modules": [
+            "jetifier-core",
+            "jetifier-processor"
+          ],
+          "http_status": 200,
+          "sha256": "3361b6a1b3c36b5e894e402ce9054280b28a7d46cfe262fb06b6ecae2fb5be2a",
+          "size": 699,
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/group-index.xml"
+        },
+        "exact_aosp": [
+          {
+            "decoded_matches_google": true,
+            "decoded_sha256": "c5067a7b928237a1271a5e9cb5710e9f80b4973293945bc51e3a4c864ea4bfed",
+            "expected": "c5067a7b928237a1271a5e9cb5710e9f80b4973293945bc51e3a4c864ea4bfed",
+            "http_status": 200,
+            "identity": [
+              "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+              "jetifier-processor-1.0.0-beta10.jar"
+            ],
+            "sha256": "94c2a6006fddcd42dfaabb1f1aa180c00faab3b1ed7f523ee4553cadd0bdd33d",
+            "size": 233424,
+            "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.jar?format=TEXT"
+          },
+          {
+            "decoded_matches_google": true,
+            "decoded_sha256": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+            "expected": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+            "http_status": 200,
+            "identity": [
+              "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+              "jetifier-processor-1.0.0-beta10.module"
+            ],
+            "sha256": "cb2bcc8f5087e266c63e38ba1eee83b1fe9257c2ab433dbc12ec429cce267f3e",
+            "size": 6724,
+            "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module?format=TEXT"
+          },
+          {
+            "decoded_matches_google": true,
+            "decoded_sha256": "33b17f396989404a49174748569bc8edf4e39a62a42a35ce93dca5c0e4ba0842",
+            "expected": "33b17f396989404a49174748569bc8edf4e39a62a42a35ce93dca5c0e4ba0842",
+            "http_status": 200,
+            "identity": [
+              "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+              "jetifier-processor-1.0.0-beta10.pom"
+            ],
+            "sha256": "b775014cd4fcd772229bc81ca9b3b00ed1f8d257f5ffde687a73d8aae4445ba0",
+            "size": 3556,
+            "url": "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom?format=TEXT"
+          }
+        ]
+      }
+    },
+    {
+      "coordinate": "com.google.guava:guava:33.8.0-jre",
+      "publisher_scope_review": "정확한 Guava POM 해시는 R05와 일치한다. AndroidX의 고정 소비자 설정이 지문을 뒷받침한다. 배포자 차원의 승인과 폐기 확인은 별도다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [],
+      "parent": [
+        {
+          "artifactId": "guava-parent",
+          "groupId": "com.google.guava",
+          "version": "33.8.0-jre"
+        }
+      ],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.module",
+          "file": "guava-33.8.0-jre.module",
+          "sha256": "31d65d81581d214d074c3f09bb182a5b5293b1fbec275497972902288e9c638c",
+          "bytes": 7121,
+          "frozen_pin": "31d65d81581d214d074c3f09bb182a5b5293b1fbec275497972902288e9c638c",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.module.asc",
+            "http_status": 200,
+            "sha256": "11270930e306a052c69a4e130ce586171b17422170120936d5941351dd27c353",
+            "issuer_fingerprints_claimed": [
+              "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+            ],
+            "key_ids_claimed": [
+              "F6D4A1D411E9D1AE"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "com.google.guava__guava__33.8.0-jre.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+          },
+          "publisher_evidence": [
+            "https://android.googlesource.com/platform/frameworks/support/+/e40b1c92b7caf8f4a090cc5ce3a29c273beb4bb4/gradle/verification-metadata.xml",
+            "PINNED_ANDROIDX_CONSUMER_CORROBORATION"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom",
+          "file": "guava-33.8.0-jre.pom",
+          "sha256": "92a296728dc8d3c32193fdeb7f0a1e744384f1234ab71d306523f97a9d0cd51b",
+          "bytes": 9761,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom.asc",
+            "http_status": 200,
+            "sha256": "c6a9d34365520cdf8ee2e544247841dcee9901adb29dd17cead7d6ffb8cd778d",
+            "issuer_fingerprints_claimed": [
+              "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+            ],
+            "key_ids_claimed": [
+              "F6D4A1D411E9D1AE"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "com.google.guava__guava__33.8.0-jre.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+          },
+          "publisher_evidence": [
+            "https://android.googlesource.com/platform/frameworks/support/+/e40b1c92b7caf8f4a090cc5ce3a29c273beb4bb4/gradle/verification-metadata.xml",
+            "PINNED_ANDROIDX_CONSUMER_CORROBORATION"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      },
+      "r13": {
+        "result": "REVIEW_FOR_EXACT_BODY_ACCEPTANCE",
+        "decision": "WAITING_FOR_LEAD",
+        "method": "UPSTREAM_RELEASE_PUBLISHER_ACCOUNT_ADVERTISES_EXACT_FULL_FINGERPRINT",
+        "official_source": "https://github.com/google/guava/releases/tag/v33.8.0",
+        "tag": "309d377f8178f54af3e2cf893c3c4d2014e537c5",
+        "publisher": "cpovirk",
+        "account_keys": {
+          "armor_sha256": "6600ed85b286b30ac73f609d6e805c2543cd36b84c96f3d305ae0ce5340bb015",
+          "keys": [
+            {
+              "fingerprint": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
+              "type": "primary"
+            },
+            {
+              "fingerprint": "BD3A8143BFAF49061DB4A64AB5CB27F94F97173B",
+              "type": "subkey"
+            },
+            {
+              "fingerprint": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+              "type": "primary"
+            },
+            {
+              "fingerprint": "E1B178D4896A4FC443BD1D53FC9BDC25FB378008",
+              "type": "subkey"
+            }
+          ],
+          "scope": "FINGERPRINT_PARSE_ONLY; DETACHED SIGNATURE STATUS REUSED FROM R12",
+          "source": "https://github.com/cpovirk.gpg",
+          "source_representation": "rendered armor reconstructed with LF"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "publisher_scope_review": "서명 서브키와 기본키를 확인했다. 키서버는 키 발견 근거다. 프로젝트가 공개한 서명 권한과 폐기 상태의 독립 근거를 추가한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [
+        {
+          "artifactId": "kotlinx-coroutines-bom",
+          "groupId": "org.jetbrains.kotlinx",
+          "scope": "import",
+          "type": "pom",
+          "version": "1.8.0"
+        }
+      ],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module",
+          "file": "kotlinx-coroutines-core-jvm-1.8.0.module",
+          "sha256": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228",
+          "bytes": 4278,
+          "frozen_pin": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module.asc",
+            "http_status": 200,
+            "sha256": "4f8a62884fb843e32cb9ad196d2ba6902c644d6c662d2575d4fdd7ed244c4f29",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core-jvm__1.8.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
+          "file": "kotlinx-coroutines-core-jvm-1.8.0.pom",
+          "sha256": "a5633abd53467ceb91622d81f2e982080877145e0b76e1b75788715434885d0b",
+          "bytes": 2196,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom.asc",
+            "http_status": 200,
+            "sha256": "2ee4bbb2dcfeb1bf2bfbe61750e872d1738098ea0312b5a351c84393fb18abed",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core-jvm__1.8.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      },
+      "r13": {
+        "result": "FIRST_PARTY_SIGNING_AUTHORITY_UNRESOLVED",
+        "decision": "WAITING_FOR_LEAD",
+        "method": "OFFICIAL_RELEASE_AND_REUSED_VALID_SIGNATURES; NO_AUTHORITATIVE_RELEASE_KEY_BINDING",
+        "official_source": "https://github.com/Kotlin/kotlinx.coroutines/releases/tag/1.8.0",
+        "tag": "8c516f5ab1fcc39629d2838489598135eedd7b80",
+        "publisher": "dkhalanskyjb",
+        "consumer_evidence": "https://android.googlesource.com/platform/frameworks/support/+/33b500b18a25c665782d6794f09fcbc1039d4c14/gradle/verification-metadata.xml"
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "publisher_scope_review": "서명 서브키와 기본키를 확인했다. 키서버는 키 발견 근거다. 프로젝트가 공개한 서명 권한과 폐기 상태의 독립 근거를 추가한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [
+        {
+          "artifactId": "kotlinx-coroutines-bom",
+          "groupId": "org.jetbrains.kotlinx",
+          "scope": "import",
+          "type": "pom",
+          "version": "1.9.0"
+        }
+      ],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module",
+          "file": "kotlinx-coroutines-core-jvm-1.9.0.module",
+          "sha256": "b321a899e40d3ce345707aa2cfda9983ad0dcc69fea74a9b8bf906a16c1cf8a9",
+          "bytes": 4438,
+          "frozen_pin": "b321a899e40d3ce345707aa2cfda9983ad0dcc69fea74a9b8bf906a16c1cf8a9",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module.asc",
+            "http_status": 200,
+            "sha256": "e8e4e08f00f15ec36fca8714978c1887f99338b7465715a387c7b1f2cf7a4810",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core-jvm__1.9.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom",
+          "file": "kotlinx-coroutines-core-jvm-1.9.0.pom",
+          "sha256": "19c4889941b3aa098bd57cc64f02f9adacc654d571a12a956de4b5bb148c6499",
+          "bytes": 2195,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom.asc",
+            "http_status": 200,
+            "sha256": "0ed1c5bdbb413168b0a4dd6a144a9b36ce6d684df6c766ff5a66c23e1b23d0f7",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core-jvm__1.9.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      },
+      "r13": {
+        "result": "FIRST_PARTY_SIGNING_AUTHORITY_UNRESOLVED",
+        "decision": "WAITING_FOR_LEAD",
+        "method": "OFFICIAL_RELEASE_AND_REUSED_VALID_SIGNATURES; NO_AUTHORITATIVE_RELEASE_KEY_BINDING",
+        "official_source": "https://github.com/Kotlin/kotlinx.coroutines/releases/tag/1.9.0",
+        "tag": "d8d6f8f37978b8e202d93b34f23f101df9c5724d",
+        "publisher": "dkhalanskyjb",
+        "consumer_evidence": "https://android.googlesource.com/platform/frameworks/support/+/33b500b18a25c665782d6794f09fcbc1039d4c14/gradle/verification-metadata.xml"
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "publisher_scope_review": "서명 서브키와 기본키를 확인했다. 키서버는 키 발견 근거다. 프로젝트가 공개한 서명 권한과 폐기 상태의 독립 근거를 추가한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [
+        {
+          "artifactId": "kotlinx-coroutines-bom",
+          "groupId": "org.jetbrains.kotlinx",
+          "scope": "import",
+          "type": "pom",
+          "version": "1.9.0"
+        }
+      ],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module",
+          "file": "kotlinx-coroutines-core-1.9.0.module",
+          "sha256": "ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca",
+          "bytes": 45570,
+          "frozen_pin": "ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module.asc",
+            "http_status": 200,
+            "sha256": "326588c269bd2df0a849a9ab689473937d72402dee336b9cab4773c6380fb8da",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core__1.9.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom",
+          "file": "kotlinx-coroutines-core-1.9.0.pom",
+          "sha256": "770f2793d05e2b027b9c799938ec1d2d4ef141ce5819c780c32c3995cadb0a47",
+          "bytes": 2057,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom.asc",
+            "http_status": 200,
+            "sha256": "6a4086e60be2f02c786f2250b603f43af8febe9f51622afc6f30520bae307bf3",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core__1.9.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      },
+      "r13": {
+        "result": "FIRST_PARTY_SIGNING_AUTHORITY_UNRESOLVED",
+        "decision": "WAITING_FOR_LEAD",
+        "method": "OFFICIAL_RELEASE_AND_REUSED_VALID_SIGNATURES; NO_AUTHORITATIVE_RELEASE_KEY_BINDING",
+        "official_source": "https://github.com/Kotlin/kotlinx.coroutines/releases/tag/1.9.0",
+        "tag": "d8d6f8f37978b8e202d93b34f23f101df9c5724d",
+        "publisher": "dkhalanskyjb",
+        "consumer_evidence": "https://android.googlesource.com/platform/frameworks/support/+/33b500b18a25c665782d6794f09fcbc1039d4c14/gradle/verification-metadata.xml"
+      }
+    },
+    {
+      "coordinate": "org.jspecify:jspecify:1.0.1",
+      "publisher_scope_review": "대체 키서버에서 동일한 전체 지문을 가져오자 양쪽 실제 서명이 일치했다. 공식 프로젝트에 공개된 16자리 ID는 과거 릴리스용이다. 이번 버전 범위는 미확정이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module",
+          "file": "jspecify-1.0.1.module",
+          "sha256": "6835d6ac762a99c85e6c3ba6c942be2c6997aaec98f07dedfe9917dae22bda96",
+          "bytes": 2657,
+          "frozen_pin": "6835d6ac762a99c85e6c3ba6c942be2c6997aaec98f07dedfe9917dae22bda96",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module.asc",
+            "http_status": 200,
+            "sha256": "fa6181684dbf49a6ae35dfab6d2b1d2637d7b826dc7c638ebf670a96e5c428f2",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "BAC30622339994C4"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "ERRSIG",
+              "NO_PUBKEY",
+              "FAILURE"
+            ],
+            "digest_algorithm": null,
+            "exit": 2,
+            "key_expiry_diagnostic": false,
+            "log": "org.jspecify__jspecify__1.0.1.module.gpg.log",
+            "matched_crypto": false,
+            "primary": null,
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": null
+          },
+          "alternate_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "matched_crypto": true,
+            "primary": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "41CD49B4EF5876F9E9F691DABAC30622339994C4"
+          },
+          "publisher_evidence": [
+            "https://github.com/jspecify/jspecify/releases",
+            "PROJECT_PUBLICATION_OF_SHORT_ID; FULL_RELEASE_KEY_SCOPE_UNCONFIRMED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom",
+          "file": "jspecify-1.0.1.pom",
+          "sha256": "55b38bf1a7b1d8ea518cf2f4f3ae9aaa236e61bbf0b6bd31ffb49753a059dd5e",
+          "bytes": 1937,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom.asc",
+            "http_status": 200,
+            "sha256": "6cd35685a44eb51189de34a52f9ab2dd1f4eef04d2046851e6c71df3f3b6d051",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "BAC30622339994C4"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "ERRSIG",
+              "NO_PUBKEY",
+              "FAILURE"
+            ],
+            "digest_algorithm": null,
+            "exit": 2,
+            "key_expiry_diagnostic": false,
+            "log": "org.jspecify__jspecify__1.0.1.pom.gpg.log",
+            "matched_crypto": false,
+            "primary": null,
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": null
+          },
+          "alternate_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "matched_crypto": true,
+            "primary": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "41CD49B4EF5876F9E9F691DABAC30622339994C4"
+          },
+          "publisher_evidence": [
+            "https://github.com/jspecify/jspecify/releases",
+            "PROJECT_PUBLICATION_OF_SHORT_ID; FULL_RELEASE_KEY_SCOPE_UNCONFIRMED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      },
+      "r13": {
+        "result": "REVIEW_FOR_EXACT_BODY_ACCEPTANCE",
+        "decision": "WAITING_FOR_LEAD",
+        "method": "UPSTREAM_RELEASE_PUBLISHER_ACCOUNT_ADVERTISES_EXACT_FULL_FINGERPRINT",
+        "official_source": "https://github.com/jspecify/jspecify/releases/tag/v1.0.1",
+        "tag": "ce9bec0b8895f424d999d31e3a1bd33694ee4c0c",
+        "publisher": "cpovirk",
+        "account_keys": {
+          "armor_sha256": "6600ed85b286b30ac73f609d6e805c2543cd36b84c96f3d305ae0ce5340bb015",
+          "keys": [
+            {
+              "fingerprint": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
+              "type": "primary"
+            },
+            {
+              "fingerprint": "BD3A8143BFAF49061DB4A64AB5CB27F94F97173B",
+              "type": "subkey"
+            },
+            {
+              "fingerprint": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+              "type": "primary"
+            },
+            {
+              "fingerprint": "E1B178D4896A4FC443BD1D53FC9BDC25FB378008",
+              "type": "subkey"
+            }
+          ],
+          "scope": "FINGERPRINT_PARSE_ONLY; DETACHED SIGNATURE STATUS REUSED FROM R12",
+          "source": "https://github.com/cpovirk.gpg",
+          "source_representation": "rendered armor reconstructed with LF"
+        }
+      }
+    },
+    {
+      "coordinate": "org.opentest4j:opentest4j:1.3.0",
+      "publisher_scope_review": "JUnit 공식 태그 키로 양쪽 서명이 검증됐다. 동일 키가 OpenTest4J 1.3.0에도 권한을 가진다는 배포자 근거는 추가 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.module",
+          "file": "opentest4j-1.3.0.module",
+          "sha256": "48bf1d6c8b5dc94f74652bd17900f654deb714350248cf5e8fca27b9090c8e0d",
+          "bytes": 3461,
+          "frozen_pin": "48bf1d6c8b5dc94f74652bd17900f654deb714350248cf5e8fca27b9090c8e0d",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.module.asc",
+            "http_status": 200,
+            "sha256": "349f68053a81ac041ea405b773beec8527b3cf462e887aeedbbcf4403729b983",
+            "issuer_fingerprints_claimed": [
+              "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+            ],
+            "key_ids_claimed": [
+              "85911F425EC61B51"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.opentest4j__opentest4j__1.3.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+          },
+          "publisher_evidence": [
+            "https://raw.githubusercontent.com/junit-team/junit-framework/9e8abddfcf3f0eb960658fca6f5b27b4d148ebe6/KEYS",
+            "JUNIT_RELEASE_KEY; OPENTEST4J_SCOPE_UNCONFIRMED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom",
+          "file": "opentest4j-1.3.0.pom",
+          "sha256": "9bf7cffc410f3e8372c2522578df9ca56d9d43bd937e30948706c232a943b355",
+          "bytes": 2035,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom.asc",
+            "http_status": 200,
+            "sha256": "4e8aa465d17188e41ae3c6a1d3d35a505277305e35cea00d3b8ab58e4a6275bb",
+            "issuer_fingerprints_claimed": [
+              "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+            ],
+            "key_ids_claimed": [
+              "85911F425EC61B51"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.opentest4j__opentest4j__1.3.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+          },
+          "publisher_evidence": [
+            "https://raw.githubusercontent.com/junit-team/junit-framework/9e8abddfcf3f0eb960658fca6f5b27b4d148ebe6/KEYS",
+            "JUNIT_RELEASE_KEY; OPENTEST4J_SCOPE_UNCONFIRMED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      },
+      "r13": {
+        "result": "REVIEW_FOR_EXACT_BODY_ACCEPTANCE",
+        "decision": "WAITING_FOR_LEAD",
+        "method": "EXACT_UPSTREAM_RELEASE_TAG_VERIFIED_WITH_MAVEN_SIGNING_FINGERPRINT",
+        "official_source": "https://github.com/ota4j-team/opentest4j/releases/tag/r1.3.0",
+        "signed_tag": {
+          "commit": "214973bfa4e7e9be7d04e623202cc4147c7036d2",
+          "exit": 0,
+          "expected_project_key": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+          "status": [
+            "NEWSIG",
+            "KEY_CONSIDERED",
+            "SIG_ID",
+            "GOODSIG",
+            "VALIDSIG",
+            "TRUST_UNDEFINED"
+          ],
+          "tag": "86fce43ba7149c7763d38e9118941b6c9f055ba7",
+          "tag_valid_exact_key": true
+        }
+      }
+    }
+  ],
+  "full_release_notice": "OPEN",
+  "full_release_sbom": "OPEN"
+}

@@ -1,0 +1,2008 @@
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/.gitattributes b/docs/evidence/GPT-12/R13-CODEX-F03/.gitattributes
+new file mode 100644
+index 0000000..33a2f80
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/.gitattributes
+@@ -0,0 +1,9 @@
++*.py text eol=lf
++*.sh text eol=lf
++*.md text eol=lf
++*.yml text eol=lf
++*.json -text
++*.log -text
++*.diff -text
++*.txt text eol=lf
++*.asc -text
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/account_keys.py b/docs/evidence/GPT-12/R13-CODEX-F03/account_keys.py
+new file mode 100644
+index 0000000..f5a3c3c
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/account_keys.py
+@@ -0,0 +1,73 @@
++"""Identify v4 fingerprints in the published release-account public keys."""
++
++import base64
++import hashlib
++import json
++from pathlib import Path
++import sys
++
++
++def packets(raw):
++    i = 0
++    while i < len(raw):
++        head = raw[i]
++        i += 1
++        if not head & 0x80:
++            raise ValueError("Invalid packet marker")
++        if head & 0x40:
++            tag, first = head & 0x3f, raw[i]
++            i += 1
++            if first < 192:
++                size = first
++            elif first < 224:
++                size = ((first - 192) << 8) + raw[i] + 192
++                i += 1
++            elif first == 255:
++                size = int.from_bytes(raw[i:i + 4], "big")
++                i += 4
++            else:
++                raise ValueError("Unexpected partial length")
++        else:
++            tag = (head >> 2) & 0x0f
++            mode = head & 3
++            if mode == 3:
++                raise ValueError("Unexpected indeterminate length")
++            size = int.from_bytes(raw[i:i + (1 << mode)], "big")
++            i += 1 << mode
++        data = raw[i:i + size]
++        if len(data) != size:
++            raise ValueError("Truncated packet")
++        i += size
++        yield tag, data
++
++
++def inspect(path):
++    text = path.read_text(encoding="ascii").splitlines()
++    if text[0] != "-----BEGIN PGP PUBLIC KEY BLOCK-----" or text[-1] != "-----END PGP PUBLIC KEY BLOCK-----":
++        raise ValueError("Incorrect public armor")
++    rows = [s for s in text[1:-1] if s and ":" not in s]
++    if not rows or not rows[-1].startswith("="):
++        raise ValueError("Missing armor CRC")
++    raw = base64.b64decode("".join(rows[:-1]), validate=True)
++    expected = int.from_bytes(base64.b64decode(rows[-1][1:], validate=True), "big")
++    crc = 0xb704ce
++    for b in raw:
++        crc ^= b << 16
++        for _ in range(8):
++            crc = (crc << 1) ^ (0x1864cfb if crc & 0x800000 else 0)
++    if crc != expected:
++        raise ValueError("Armored key CRC differs")
++    keys = []
++    for tag, data in packets(raw):
++        if tag in {6, 14}:
++            if not data or data[0] != 4 or len(data) > 65535:
++                raise ValueError("Unexpected OpenPGP key version")
++            fp = hashlib.sha1(b"\x99" + len(data).to_bytes(2, "big") + data).hexdigest().upper()
++            keys.append({"type": "primary" if tag == 6 else "subkey", "fingerprint": fp})
++    return {"source": "https://github.com/cpovirk.gpg", "source_representation": "rendered armor reconstructed with LF",
++            "armor_sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "keys": keys,
++            "scope": "FINGERPRINT_PARSE_ONLY; DETACHED SIGNATURE STATUS REUSED FROM R12"}
++
++
++if __name__ == "__main__":
++    print(json.dumps(inspect(Path(sys.argv[1])), sort_keys=True))
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/compiler_exact.py b/docs/evidence/GPT-12/R13-CODEX-F03/compiler_exact.py
+new file mode 100644
+index 0000000..d26caec
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/compiler_exact.py
+@@ -0,0 +1,68 @@
++"""Acquire the one remaining pinned body through its corroborated publisher route."""
++
++import hashlib
++import json
++import os
++from pathlib import Path
++from urllib.error import HTTPError
++from urllib.parse import urlsplit
++from urllib.request import Request, build_opener
++
++from projection import DirectOnly, save
++
++
++NAME = "kotlin-compiler-embeddable-2.4.0.jar"
++MAVEN = "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.0/" + NAME
++GITHUB = "https://github.com/JetBrains/kotlin/releases/download/v2.4.0/" + NAME
++EXPECTED = "c2b25e8c1c93ec416ba4327f5e31eaec0f0c8847241b9353e294b8db9dce564f"
++SIZE = 60351320
++
++
++def open_direct(url):
++    return build_opener(DirectOnly()).open(Request(url, headers={
++        "Accept-Encoding": "identity", "User-Agent": "AURA-F03-exact-body/1"}), timeout=25)
++
++
++def redirect_only(url):
++    try:
++        with open_direct(url):
++            raise ValueError("Expected corroborated publisher redirect")
++    except HTTPError as err:
++        if err.code not in {301, 302, 303, 307, 308}:
++            raise ValueError(f"Unexpected response HTTP {err.code}") from None
++        return err.code, err.headers.get("Location", "")
++
++
++def main(out):
++    receipt = {"original_url": MAVEN, "official_asset": GITHUB, "expected_sha256": EXPECTED,
++               "expected_bytes": SIZE, "historical_gradle_read": False, "status": "PENDING"}
++    try:
++        code, destination = redirect_only(MAVEN)
++        receipt["maven_status"] = code
++        if destination != GITHUB:
++            raise ValueError("Original route did not redirect to the exact published asset")
++        code, asset = redirect_only(GITHUB)
++        p = urlsplit(asset)
++        receipt.update(github_status=code, asset_host=p.hostname)
++        if p.scheme != "https" or p.netloc != "release-assets.githubusercontent.com" or p.fragment:
++            raise ValueError("Unexpected release asset delivery host")
++        try:
++            with open_direct(asset) as response:
++                if response.status != 200 or response.headers.get("Content-Encoding", "identity") != "identity":
++                    raise ValueError("Unexpected release asset response")
++                raw = response.read(SIZE + 1)
++        except (HTTPError, OSError):
++            raise ValueError("Corroborated asset delivery failed") from None
++        if len(raw) != SIZE or hashlib.sha256(raw).hexdigest() != EXPECTED:
++            raise ValueError("Exact asset bytes differ")
++        dest = out / "quarantine/central/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.0" / NAME
++        dest.parent.mkdir(parents=True, exist_ok=True)
++        dest.write_bytes(raw)
++        receipt["status"] = "EXACT_AVAILABILITY_ONLY"
++    finally:
++        save(out / "compiler-exact.json", receipt)
++        print("GPT12_R13_COMPILER " + json.dumps(receipt, sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main(Path(os.environ["R13_OUTPUT"]))
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/consumer-confirm-workflow.yml b/docs/evidence/GPT-12/R13-CODEX-F03/consumer-confirm-workflow.yml
+new file mode 100644
+index 0000000..5ad616a
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/consumer-confirm-workflow.yml
+@@ -0,0 +1,57 @@
++name: GPT12 R13 actual isolated Gradle consumer with protected writable project directory
++on:
++  push:
++    branches: [codex/gpt12-r13-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  fixture:
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    env:
++      R13: docs/evidence/GPT-12/R13-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++          fetch-depth: 0
++      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
++        with:
++          distribution: temurin
++          java-version: '17'
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
++        with:
++          python-version: '3.12'
++      - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3
++        with:
++          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
++      - name: Verify signed Gradle release
++        run: |
++          set -euo pipefail
++          mkdir "$RUNNER_TEMP/r13-lab-out"
++          git worktree add --detach "$RUNNER_TEMP/r13-original" fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
++          printf '%s\n' "R13_OUTPUT=$RUNNER_TEMP/r13-lab-out" "SIGNED_INPUT=$RUNNER_TEMP/r13-signed" "GRADLE_EXTRACTED=$RUNNER_TEMP/r13-runtime/gradle-9.9.3" >> "$GITHUB_ENV"
++          EVIDENCE="$RUNNER_TEMP/r13-lab-out" SIGNED_INPUT="$RUNNER_TEMP/r13-signed" python3 -B "$RUNNER_TEMP/r13-original/docs/evidence/GPT-12/R03/tools/acquire.py"
++          unzip -q "$RUNNER_TEMP/r13-signed/gradle-9.9.3-bin.zip" -d "$RUNNER_TEMP/r13-runtime"
++      - name: Test fail-closed input and evidence contracts
++        run: |
++          set -euo pipefail
++          python3 -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
++          python3 -B -m unittest discover -s "$R13" -p test_guard.py -v 2>&1 | tee "$R13_OUTPUT/guard-tests.log"
++      - name: Run actual Gradle under loopback-only network and unprivileged UID
++        if: ${{ !cancelled() }}
++        run: |
++          set -euo pipefail
++          sudo -n unshare --net -- env -i "PATH=$JAVA_HOME/bin:/usr/bin:/bin" "JAVA_HOME=$JAVA_HOME" "R13_OUTPUT=$R13_OUTPUT" "SIGNED_INPUT=$SIGNED_INPUT" "GRADLE_EXTRACTED=$GRADLE_EXTRACTED" "PROBE_UID=$(id -u)" "PROBE_GID=$(id -g)" "HOST_NETNS=$(readlink /proc/self/ns/net)" sh -c 'umask 022; ip link set lo up; exec python3 -B "$1"' sh "$R13/gradle_probe.py"
++      - name: Preserve genuine process, trace and service evidence
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r13-final-neutral-gradle-evidence
++          path: ${{ runner.temp }}/r13-lab-out/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/corpus-workflow.yml b/docs/evidence/GPT-12/R13-CODEX-F03/corpus-workflow.yml
+new file mode 100644
+index 0000000..9763c0a
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/corpus-workflow.yml
+@@ -0,0 +1,51 @@
++name: GPT12 R13 immutable corpus evidence
++on:
++  push:
++    branches: [codex/gpt12-r13-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  corpus:
++    runs-on: ubuntu-latest
++    timeout-minutes: 22
++    env:
++      R13: docs/evidence/GPT-12/R13-CODEX-F03
++      R12_SOURCE: docs/evidence/GPT-12/R12-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++      - name: Retrieve pinned archived inputs
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r13-input" "$RUNNER_TEMP/r13-corpus"
++          printf '%s\n' "R13_INPUT=$RUNNER_TEMP/r13-input" "R13_OUTPUT=$RUNNER_TEMP/r13-corpus" >> "$GITHUB_ENV"
++          while read -r name id; do
++            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r13-input/$name.zip"
++          done <<'EOF'
++          candidate 15349222080
++          codex 15353133725
++          r08 15340799450
++          r05 15333169694
++          EOF
++      - name: Verify approvals and collect only missing already observed inputs
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python3 -B "$R13/projection.py"
++      - name: Preserve quarantined bodies and manifests
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r13-quarantined-exact-corpus
++          path: ${{ runner.temp }}/r13-corpus/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/final-probe-workflow.yml b/docs/evidence/GPT-12/R13-CODEX-F03/final-probe-workflow.yml
+new file mode 100644
+index 0000000..5e92444
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/final-probe-workflow.yml
+@@ -0,0 +1,61 @@
++name: GPT12 R13 actual isolated Gradle consumer and exact publisher asset
++on:
++  push:
++    branches: [codex/gpt12-r13-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  fixture:
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    env:
++      R13: docs/evidence/GPT-12/R13-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++          fetch-depth: 0
++      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
++        with:
++          distribution: temurin
++          java-version: '17'
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
++        with:
++          python-version: '3.12'
++      - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3
++        with:
++          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
++      - name: Verify signed Gradle release
++        run: |
++          set -euo pipefail
++          mkdir "$RUNNER_TEMP/r13-lab-out"
++          git worktree add --detach "$RUNNER_TEMP/r13-original" fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
++          printf '%s\n' "R13_OUTPUT=$RUNNER_TEMP/r13-lab-out" "SIGNED_INPUT=$RUNNER_TEMP/r13-signed" "GRADLE_EXTRACTED=$RUNNER_TEMP/r13-runtime/gradle-9.9.3" >> "$GITHUB_ENV"
++          EVIDENCE="$RUNNER_TEMP/r13-lab-out" SIGNED_INPUT="$RUNNER_TEMP/r13-signed" python3 -B "$RUNNER_TEMP/r13-original/docs/evidence/GPT-12/R03/tools/acquire.py"
++          unzip -q "$RUNNER_TEMP/r13-signed/gradle-9.9.3-bin.zip" -d "$RUNNER_TEMP/r13-runtime"
++      - name: Acquire the final exact publisher asset before isolation
++        run: |
++          set -euo pipefail
++          python3 -B "$R13/compiler_exact.py"
++      - name: Test fail-closed input and evidence contracts
++        run: |
++          set -euo pipefail
++          python3 -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
++          python3 -B -m unittest discover -s "$R13" -p test_guard.py -v 2>&1 | tee "$R13_OUTPUT/guard-tests.log"
++      - name: Run actual Gradle under loopback-only network and unprivileged UID
++        if: ${{ !cancelled() }}
++        run: |
++          set -euo pipefail
++          sudo -n unshare --net -- env -i "PATH=$JAVA_HOME/bin:/usr/bin:/bin" "JAVA_HOME=$JAVA_HOME" "R13_OUTPUT=$R13_OUTPUT" "SIGNED_INPUT=$SIGNED_INPUT" "GRADLE_EXTRACTED=$GRADLE_EXTRACTED" "PROBE_UID=$(id -u)" "PROBE_GID=$(id -g)" "HOST_NETNS=$(readlink /proc/self/ns/net)" sh -c 'umask 022; ip link set lo up; exec python3 -B "$1"' sh "$R13/gradle_probe.py"
++      - name: Preserve genuine process, trace and service evidence
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r13-confirmed-probe-and-gap
++          path: ${{ runner.temp }}/r13-lab-out/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/gradle_probe.py b/docs/evidence/GPT-12/R13-CODEX-F03/gradle_probe.py
+new file mode 100644
+index 0000000..b552549
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/gradle_probe.py
+@@ -0,0 +1,238 @@
++"""Run an inert Gradle probe inside a loopback-only Linux network namespace."""
++
++import io
++import json
++import os
++from pathlib import Path
++import socket
++import subprocess
++from tempfile import TemporaryDirectory
++import zipfile
++
++from projection import load, save, sha
++from sealed_guard import SealedGuard, service
++
++
++DIST = "4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
++CONTEXT = {"settings-impl": "SETTINGS", "project-impl": "PLUGIN", "classpath-only": "BUILDSCRIPT",
++           "detached-only": "DETACHED", "task-only": "TASK"}
++GROUP = "audit.bound"
++
++
++def pom(group, name, inner=""):
++    return (f'<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>'
++            f"<groupId>{group}</groupId><artifactId>{name}</artifactId><version>1</version>{inner}</project>").encode()
++
++
++def jar(content):
++    buf = io.BytesIO()
++    with zipfile.ZipFile(buf, "w") as z:
++        for name, data in content.items():
++            z.writestr(name, data)
++    return buf.getvalue()
++
++
++def prepare(temp, gradle):
++    src = temp / "Observe.java"
++    src.write_text("""package audit.bound;
++import org.gradle.api.Plugin;
++import org.gradle.api.Project;
++public final class Observe implements Plugin<Object> {
++    public void apply(Object target) {
++        System.out.println("R13_CONSUMED " + (target instanceof Project ? "PLUGIN" : "SETTINGS"));
++    }
++}
++""", encoding="utf8")
++    classes = temp / "classes"
++    classes.mkdir()
++    subprocess.run(["javac", "-cp", f"{gradle}/lib/*:{gradle}/lib/plugins/*", "-d", str(classes), str(src)],
++                   check=True, timeout=25)
++    plugin = (classes / "audit/bound/Observe.class").read_bytes()
++    bodies, artifacts, required = {}, {}, set()
++    routes = {}
++
++    def add(group, name, ext, data, need=True):
++        filename = f"{name}-1.{ext}"
++        path = f"/central/{group.replace('.', '/')}/{name}/1/{filename}"
++        bodies[path] = data
++        artifacts[path] = group, name, filename
++        if need:
++            required.add(path)
++        return path
++
++    negatives = []
++    for plugin_id, artifact in [("audit.guard.settings", "settings-impl"), ("audit.guard.project", "project-impl")]:
++        marker = plugin_id + ".gradle.plugin"
++        dependency = f"<packaging>pom</packaging><dependencies><dependency><groupId>{GROUP}</groupId>" \
++                     f"<artifactId>{artifact}</artifactId><version>1</version></dependency></dependencies>"
++        marker_path = add(plugin_id, marker, "pom", pom(plugin_id, marker, dependency))
++        for method in ("HEAD", "GET"):
++            negatives.append((method, marker_path.replace("/central/", "/google/", 1), 404,
++                              "Fixture: marker only published in central"))
++            negatives.append((method, marker_path.removesuffix(".pom") + ".jar", 404,
++                              "Fixture: Maven marker has pom packaging and no JAR; observed Settings probe"))
++        routes[plugin_id] = marker_path
++        project_pom = add(GROUP, artifact, "pom", pom(GROUP, artifact))
++        for method in ("HEAD", "GET"):
++            negatives.append((method, project_pom.replace("/central/", "/google/", 1), 404,
++                              "Fixture: implementation only published in central"))
++        add(GROUP, artifact, "jar", jar({"audit/bound/Observe.class": plugin,
++                "META-INF/gradle-plugins/" + plugin_id + ".properties": b"implementation-class=audit.bound.Observe\n"}))
++    for n in ("classpath-only", "detached-only", "task-only", "never-requested"):
++        add(GROUP, n, "pom", pom(GROUP, n), need=n != "never-requested")
++        add(GROUP, n, "jar", jar({"inert.txt": n.encode()}), need=n != "never-requested")
++    guard = SealedGuard([(p, sha(v)) for p, v in bodies.items()], bodies.items(), negatives, required)
++    return guard, bodies, artifacts
++
++
++def scripts(work, endpoint, nonce, bodies, artifacts):
++    repo = f'{endpoint}/{nonce}'
++    maven = lambda tag: f'maven {{ url = uri("{repo}/{tag}"); allowInsecureProtocol = true }}'
++    (work / "settings.gradle").write_text(f"""
++pluginManagement {{ repositories {{ {maven('google')}; {maven('central')} }} }}
++plugins {{ id 'audit.guard.settings' version '1' }}
++rootProject.name = 'r13-inert'
++dependencyResolutionManagement {{
++    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
++    repositories {{ {maven('central')} }}
++}}
++""", encoding="utf8")
++    (work / "build.gradle").write_text(f"""
++buildscript {{
++    repositories {{ {maven('central')} }}
++    dependencies {{ classpath 'audit.bound:classpath-only:1' }}
++}}
++plugins {{ id 'audit.guard.project' version '1' }}
++def taskInput = configurations.create('taskInput') {{ canBeResolved = true; canBeConsumed = false }}
++dependencies.add('taskInput', 'audit.bound:task-only:1')
++tasks.register('observe') {{
++    doLast {{
++        assert buildscript.configurations.classpath.files.any {{ it.name == 'classpath-only-1.jar' }}
++        println 'R13_CONSUMED BUILDSCRIPT'
++        def d = configurations.detachedConfiguration(dependencies.create('audit.bound:detached-only:1'))
++        assert d.singleFile.name == 'detached-only-1.jar'
++        println 'R13_CONSUMED DETACHED'
++        assert taskInput.singleFile.name == 'task-only-1.jar'
++        println 'R13_CONSUMED TASK'
++        try {{
++            def s = new Socket()
++            s.connect(new InetSocketAddress('192.0.2.1', 443), 1000)
++            s.close()
++        }} catch (java.net.SocketException expected) {{
++            println ('R13_EGRESS_DENIED ' + expected.class.simpleName + ': ' + expected.message)
++            return
++        }}
++        throw new GradleException('Fixture egress was not blocked by the namespace')
++    }}
++}}
++""", encoding="utf8")
++    out = work / "gradle"
++    out.mkdir()
++    grouped = {}
++    for path, raw in bodies.items():
++        group, name, filename = artifacts[path]
++        grouped.setdefault((group, name), {})[filename] = sha(raw)
++    xml = ['<verification-metadata xmlns="https://schema.gradle.org/dependency-verification">',
++           "<configuration><verify-metadata>true</verify-metadata><verify-signatures>false</verify-signatures></configuration>",
++           "<components>"]
++    for (group, name), files in sorted(grouped.items()):
++        xml.append(f'<component group="{group}" name="{name}" version="1">')
++        for n, digest in files.items():
++            xml.append(f'<artifact name="{n}"><sha256 value="{digest}"/></artifact>')
++        xml.append("</component>")
++    (out / "verification-metadata.xml").write_text("\n".join(xml + ["</components></verification-metadata>"]), encoding="utf8")
++
++
++def check_namespace():
++    current = os.readlink("/proc/self/ns/net")
++    if os.geteuid() != 0 or current == os.environ["HOST_NETNS"]:
++        raise ValueError("Execution is not under a separate privileged supervisor namespace")
++    links = load(subprocess.check_output(["ip", "-j", "link", "show"]))
++    routes = load(subprocess.check_output(["ip", "-j", "route", "show"]))
++    if [x["ifname"] for x in links] != ["lo"] or routes:
++        raise ValueError("Non-loopback interface or external route exists")
++    with socket.socket() as s:
++        s.settimeout(1)
++        status = s.connect_ex(("192.0.2.1", 443))
++    if not status:
++        raise ValueError("Isolation control reached outside namespace")
++    return {"namespace": current, "original": os.environ["HOST_NETNS"], "interfaces": ["lo"],
++            "external_routes": routes, "socket_errno": status}
++
++
++def main():
++    evidence = Path(os.environ["R13_OUTPUT"])
++    signed, gradle = Path(os.environ["SIGNED_INPUT"]), Path(os.environ["GRADLE_EXTRACTED"])
++    signing = load((evidence / "result.json").read_bytes())
++    if (sha((signed / "gradle-9.9.3-bin.zip").read_bytes()) != DIST
++            or signing.get("distribution_signature") != "VALID_PINNED_SIGNER"
++            or signing.get("negative_signature") != "REJECTED"):
++        raise ValueError("No verified Gradle")
++    isolation = check_namespace()
++    uid, gid = int(os.environ["PROBE_UID"]), int(os.environ["PROBE_GID"])
++    if uid == 0 or gid == 0:
++        raise ValueError("Gradle consumer must be unprivileged")
++    with TemporaryDirectory(prefix="r13-protected-") as td:
++        temp = Path(td)
++        temp.chmod(0o711)
++        work, private = temp / "project", temp / "consumer"
++        work.mkdir(mode=0o755)
++        # Gradle 9.9.3 needs a writable project directory. The sticky bit protects root-owned inputs.
++        os.chown(work, 0, gid)
++        work.chmod(0o1775)
++        private.mkdir(mode=0o700)
++        os.chown(private, uid, gid)
++        guard, bodies, artifacts = prepare(temp, gradle)
++        trace_folder = private / "trace"
++        trace_folder.mkdir()
++        os.chown(trace_folder, uid, gid)
++        log = evidence / "neutral-gradle.log"
++        env = {"PATH": "/usr/bin:/bin", "JAVA_HOME": os.environ["JAVA_HOME"], "HOME": str(private),
++               "GRADLE_USER_HOME": str(private / "gradle-home"), "LANG": "C.UTF-8"}
++        with service(guard) as endpoint:
++            scripts(work, endpoint, guard.session, bodies, artifacts)
++            argv = [str(gradle / "bin/gradle"), "-Dorg.gradle.internal.operations.trace.dir=" + str(trace_folder),
++                    "-Dorg.gradle.internal.operations.trace.tree=false", "-p", str(work), "--project-cache-dir",
++                    str(private / "project-cache"), "--no-daemon", "--no-parallel", "--console=plain",
++                    "--no-build-cache", "--no-configuration-cache", "--dependency-verification=strict", "observe"]
++            with log.open("wb") as stream:
++                proc = subprocess.Popen(argv, cwd=work, env=env, user=uid, group=gid,
++                                        extra_groups=[], stdout=stream, stderr=subprocess.STDOUT)
++                rc = proc.wait(timeout=180)
++        save(evidence / "neutral-attempt.json", {"exit": rc, "pid": proc.pid, "argv": argv,
++            "isolation": isolation, "events": guard._events})
++        attempts = sorted(trace_folder.glob("*.jsonl"))
++        if len(attempts) == 1 and attempts[0].is_file():
++            (evidence / "neutral-trace.jsonl").write_bytes(attempts[0].read_bytes())
++        logs = log.read_text(encoding="utf8")
++        print("GPT12_R13_NEUTRAL_PROCESS " + json.dumps({"exit": rc, "isolation": isolation,
++              "log_tail": logs.splitlines()[-50:], "events": guard._events}, sort_keys=True), flush=True)
++        if rc:
++            raise ValueError("Neutral Gradle assertion did not pass; preserve raw evidence")
++        observed = [v.split()[-1] for v in logs.splitlines() if v.startswith("R13_CONSUMED ")]
++        if set(observed) != set(CONTEXT.values()) or "R13_EGRESS_DENIED " not in logs:
++            raise ValueError("Missing actual consumer-path or JVM egress evidence")
++        traces = sorted(trace_folder.glob("*.jsonl"))
++        trace, = traces
++        raw = trace.read_bytes()
++        cached = []
++        home = private / "gradle-home" / "caches" / "modules-2" / "files-2.1"
++        for path, (group, name, filename) in artifacts.items():
++            for record in (home / group / name / "1").glob("*/" + filename):
++                if record.resolve() != record.absolute():
++                    raise ValueError("Aliased cache entry")
++                cached.append((path, record.read_bytes()))
++        receipt = guard.finalize(trace=raw, cache=cached, process={"exit": rc, "pid": proc.pid, "argv": argv},
++                                 expected_endpoint=endpoint)
++        guard.validate(receipt)
++        result = {"isolation": isolation, "contexts": observed, "command_exit": rc,
++                  "enumerated_misses": sum(e["reason"] == "ENUMERATED_MISS" for e in receipt["body"]["events"]),
++                  "used": len(receipt["body"]["used"]), "available": len(receipt["body"]["available"]),
++                  "trace_sha256": receipt["body"]["trace_sha256"], "product_executed": False}
++        save(evidence / "neutral-sealed-receipt.json", receipt)
++        save(evidence / "neutral-summary.json", result)
++        print("GPT12_R13_PROBE " + json.dumps(result, sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/lead-approval.json b/docs/evidence/GPT-12/R13-CODEX-F03/lead-approval.json
+new file mode 100644
+index 0000000..0e2c628
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/lead-approval.json
+@@ -0,0 +1,446 @@
++{
++  "scope": "EXACT_FILE_PUBLISHER_EVIDENCE_ONLY; NO PRODUCT TRUST ADOPTION OR REPLAY AUTHORIZATION",
++  "source_submission": "18abf4bfd595fa66cb31b6fb072f3127eb0596ad",
++  "prior_decision": "d4f4622de2c2c76d38bc5a9ee5dc64e6f1d89370",
++  "candidate_sha256": "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06",
++  "observation_utc": "2026-11-30T07:25:00Z",
++  "canonical_crypto_tuple_sha256": "292518eb916c8cd67b912532ac79541df88eb268b224a4004c9cd95a6269e604",
++  "new_scoped_files": 36,
++  "prior_scoped_files": 8,
++  "total_scoped_files": 44,
++  "remaining_pairs": 8,
++  "approved": [
++    {
++      "coordinate": "com.android.tools.build:aapt2-proto:9.5.3-16666295",
++      "kind": "module",
++      "file": "aapt2-proto-9.5.3-16666295.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.module",
++      "bytes": 3768,
++      "sha256": "904aa734a65ef9218f6577afb355d7bae8df70b825d603c1aa06624d7b2173b7",
++      "signature_sha256": "5e70e740dc08bf7f8861ec7d3465ece0e8db711172289cd6db8470f4ed21db30",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:aapt2-proto:9.5.3-16666295",
++      "kind": "pom",
++      "file": "aapt2-proto-9.5.3-16666295.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.pom",
++      "bytes": 1685,
++      "sha256": "d62cf7f2ab98c76b6339cab2cc5b558ba965dc7adb9cf79ea2a14ae79e3f62b8",
++      "signature_sha256": "842272d4a5f666ecb25467fbdc6435d81d2b427bccf607b044540b53a190e65c",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:aaptcompiler:9.5.3",
++      "kind": "module",
++      "file": "aaptcompiler-9.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.module",
++      "bytes": 4751,
++      "sha256": "eb737effe604a0ee7a6c925a394b55ac365915947e18ca606d855d72cd2dcdf4",
++      "signature_sha256": "8c7269efff690eb620bdf930d9b6c76ad7b26aaacfe7da906bd6a58367817aa2",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:aaptcompiler:9.5.3",
++      "kind": "pom",
++      "file": "aaptcompiler-9.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.pom",
++      "bytes": 2610,
++      "sha256": "29de953753043bedb5f762c9e1c85aca273e3384862bf5c0bd1f98b85bb7f084",
++      "signature_sha256": "66be4de9f0623c0056dd1178cbc99f2c12f8d70ac219ac5bc532511a78f5ba87",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:builder-model:9.5.3",
++      "kind": "module",
++      "file": "builder-model-9.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.module",
++      "bytes": 4083,
++      "sha256": "5ea21e0dd11733943ac11970a36f169e52e48fe692201b214558c786087e9e74",
++      "signature_sha256": "f9acf22ce10919e0209f12dfde91453a2fea6eabc1a47dec735dfad614145f34",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:builder-model:9.5.3",
++      "kind": "pom",
++      "file": "builder-model-9.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.pom",
++      "bytes": 1840,
++      "sha256": "7844c82bb42d091dba2926ca3952baa937379cbcdd598ce0c9392c366b29aaa3",
++      "signature_sha256": "a8a1d7a3146547efc5597b5e5c00ed6ddcd3d8da1dca0393fe08335c88c7f977",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:builder-test-api:9.5.3",
++      "kind": "module",
++      "file": "builder-test-api-9.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.module",
++      "bytes": 4208,
++      "sha256": "af53d9718f6b8b7e325d0bc29b6cb30700e022afb6285954417000dc7f4a69a2",
++      "signature_sha256": "5278742a8c97bc061827f5bccaf6bacc1fc9b0209a5f0e02585ffc257ebc44e4",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:builder-test-api:9.5.3",
++      "kind": "pom",
++      "file": "builder-test-api-9.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.pom",
++      "bytes": 2223,
++      "sha256": "183462a95eba1bcb2270a216ffddb1af07e1b0fc3413ce939483aec9d6b2c88a",
++      "signature_sha256": "080b4bc41aa9f5baa5b13f2ceae5312a96961a563cf7b327a0b19908c690b693",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:builder:9.5.3",
++      "kind": "module",
++      "file": "builder-9.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.module",
++      "bytes": 8013,
++      "sha256": "d43fa89635880e76ae945e21f7b7ced26739608fa1565d14242b1c79a7e2cdf7",
++      "signature_sha256": "23b66383079d1d057223e15432648c54d20d1aefd7896d2a91e45dab5afe6431",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:builder:9.5.3",
++      "kind": "pom",
++      "file": "builder-9.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.pom",
++      "bytes": 5310,
++      "sha256": "6bfe048504e8cc37b587c2162cab6285e3c30c5c823be0505af1e0083feeb214",
++      "signature_sha256": "321026623eda7ecc00539e501abf3fa43d927e4b46b1677b54803f16c24665c5",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:gradle-api:9.5.3",
++      "kind": "module",
++      "file": "gradle-api-9.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.module",
++      "bytes": 5424,
++      "sha256": "775f584b72265711537f08747f8dafb6f65b291c2ecbb9980fafab05938a2f55",
++      "signature_sha256": "fb22395d818afa79da488971340648f079f4d420014d001ddbdc4633eb505260",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:gradle-api:9.5.3",
++      "kind": "pom",
++      "file": "gradle-api-9.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.pom",
++      "bytes": 2770,
++      "sha256": "94f986f4dbd21b9e54a2cf0531557fd1b5f9ce18767e7eb21091a1d92d56cc14",
++      "signature_sha256": "2c3f44ff77b2bd147176495a2cd546c4e94876a7413fc19a5d1e61cc45d3a40b",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:gradle-common-api:9.5.3",
++      "kind": "module",
++      "file": "gradle-common-api-9.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.module",
++      "bytes": 4721,
++      "sha256": "1a0e579dd67919d6e1841c920e5349a814a68fb9b5318279ab8efe84a7a8af12",
++      "signature_sha256": "81222b40011ca36afe8c043cca3b52cf454a0d4d53a4b513a5f2f7e52dd0c99b",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:gradle-common-api:9.5.3",
++      "kind": "pom",
++      "file": "gradle-common-api-9.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.pom",
++      "bytes": 2106,
++      "sha256": "cef6bcd66633738d0fbfeb57029c18921d1f2f9dbb53b20c78c8c02d8c0583c6",
++      "signature_sha256": "81fee290e8f8027970268377327f6cd868177bbd59ed524198eb68a5f8003a55",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:gradle-settings-api:9.5.3",
++      "kind": "module",
++      "file": "gradle-settings-api-9.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.module",
++      "bytes": 4348,
++      "sha256": "b6e5b767e7a586b408230db821485d94296cdc516e33415eaca876b57c7e125c",
++      "signature_sha256": "45e452b447451df3d3e8cc67b5652d506cdcecc1b2a9c954d35dc815aa7a4a66",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:gradle-settings-api:9.5.3",
++      "kind": "pom",
++      "file": "gradle-settings-api-9.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.pom",
++      "bytes": 1883,
++      "sha256": "19ac08d413f9eec08f07dac0f7aa091a2eae271b7e09acce60ad40266209b2ff",
++      "signature_sha256": "1d17c2d13c1ef7da0c2e8337f0bcae3a3b415bc37db691d3d6c11412b6d47411",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:gradle:9.5.3",
++      "kind": "module",
++      "file": "gradle-9.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.module",
++      "bytes": 11102,
++      "sha256": "db3d5b05c656ec40396effe1293298e2b13104e316c4bcb6a19dbafad8c86d05",
++      "signature_sha256": "8bf8385caf325d5931a31db87965c89485cd1ab84eafb6419566985ab7135f30",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:gradle:9.5.3",
++      "kind": "pom",
++      "file": "gradle-9.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.pom",
++      "bytes": 9034,
++      "sha256": "dee29ade82bed203dd7f111adf611cf5f4748df1bf7d26738bb4ddc6a017770c",
++      "signature_sha256": "7ce2de9fd70a07bf55d012e3b987e596360b6363853f4bb4dbd961a6544afc97",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:manifest-merger:32.5.3",
++      "kind": "module",
++      "file": "manifest-merger-32.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.module",
++      "bytes": 4587,
++      "sha256": "ac4062cebf685202522c749440aa5df28dd56b5c7dc36d962095f9556250c16b",
++      "signature_sha256": "6ff3b700293878bc5d39476a47ef3ea672125b0c6845ce7eda3e455ef2b2f6ea",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.build:manifest-merger:32.5.3",
++      "kind": "pom",
++      "file": "manifest-merger-32.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.pom",
++      "bytes": 2383,
++      "sha256": "8ad814ba34cf7ce4002f9ff7f28ff664ca3a41f53d6ddbb62622ab7d0e44be00",
++      "signature_sha256": "9229bdccfcdb348572aca358297963fa81cd23d4b4525271fe066806a42e76d6",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.utp:gradle-work-action-api:32.5.3",
++      "kind": "module",
++      "file": "gradle-work-action-api-32.5.3.module",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.module",
++      "bytes": 4201,
++      "sha256": "0bedc2947dae72ebdf8c0efa5346a03e467b8e1c79c6798e1fdcba1c7feca98d",
++      "signature_sha256": "edf2b9b61c241eee025f82dfd9ac9f8778586fe48e911d3f7a07e139da152e78",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "com.android.tools.utp:gradle-work-action-api:32.5.3",
++      "kind": "pom",
++      "file": "gradle-work-action-api-32.5.3.pom",
++      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.pom",
++      "bytes": 1733,
++      "sha256": "898821b5a06468e9f82a0b379623c6737e56fd07ab68bb8d6a3ef204bb521791",
++      "signature_sha256": "cf12cc29d036c370a207ca2047d5ceb5dcbed0c736e3665dece926667d1261c1",
++      "signer": "0E225917414670F4442C250DFD533C07C264648F",
++      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21",
++      "kind": "module",
++      "file": "fus-statistics-gradle-plugin-2.4.21.module",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.module",
++      "bytes": 63119,
++      "sha256": "3090b4e873054cdc29991ae94c92fa45afb4c145d460441d803baf6ef165bbb8",
++      "signature_sha256": "80f255281954f68fb0878dccb8267977cd09412cc6c00172677f6d618f4fe7ca",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21",
++      "kind": "pom",
++      "file": "fus-statistics-gradle-plugin-2.4.21.pom",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom",
++      "bytes": 2650,
++      "sha256": "6e131e024c5977503b7ff1f20ac433f3332a50342965dbaa251ff60fd038da56",
++      "signature_sha256": "b409238a9b971b5109d7bc1cb5e78e900be49291162d5fe6d52dc5d367f574d0",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.21",
++      "kind": "module",
++      "file": "kotlin-gradle-plugin-api-2.4.21.module",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.module",
++      "bytes": 142600,
++      "sha256": "b8ae1c9ee5976145d4fd7925012e5699e2df5df7fe9613bac41d59404a58e815",
++      "signature_sha256": "a396377f3e95695c5510d3ec29dc632d88880692ac78ec4ee84e1f17815d7b24",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.21",
++      "kind": "pom",
++      "file": "kotlin-gradle-plugin-api-2.4.21.pom",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.pom",
++      "bytes": 6411,
++      "sha256": "2a77ea45c21e6ce06ace9f25116d989e90908da44eb701ff7eda7dbcdba7b219",
++      "signature_sha256": "34eb830f586fac3041ff20c11c4c313d5c48fcd21ffbcb0e86ea88715cd137bc",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.21",
++      "kind": "module",
++      "file": "kotlin-gradle-plugin-idea-2.4.21.module",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.module",
++      "bytes": 7553,
++      "sha256": "ddd2bb8f319a7c468ba2fb5a404b795c69e066bd5ad2d565b47b86fa2a337606",
++      "signature_sha256": "8244f728847578483113a0f16d97b12b51776c407118e6d897743b8c6b00830d",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.21",
++      "kind": "pom",
++      "file": "kotlin-gradle-plugin-idea-2.4.21.pom",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.pom",
++      "bytes": 2610,
++      "sha256": "7cdd69b45d786ec097ba7b946cdbc7d5a736486f3f5a7a18f431ae86cc872230",
++      "signature_sha256": "aa01477d789f7fff0f6cfa1fa4bf2563977df7f5b9effab0b381def62fcdcb6a",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21",
++      "kind": "module",
++      "file": "kotlin-gradle-plugin-2.4.21.module",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.module",
++      "bytes": 160053,
++      "sha256": "a412aecabbb40c7ed2fad5311d0114d4ca0e3a9690658ad3c4caed619e400d94",
++      "signature_sha256": "8f9b7786c5645f95f3b321d3328aad98f6ab090f3255fe0eb0760b954c06412c",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21",
++      "kind": "pom",
++      "file": "kotlin-gradle-plugin-2.4.21.pom",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom",
++      "bytes": 10837,
++      "sha256": "21389e11c74edc552b0615bbcb96d2473dced92617eaab596d8d7557918f6e17",
++      "signature_sha256": "60a43911bef544f15f624e2de871ef69b83e1bcc842ddeb66101bdf9fe18b260",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.2.10",
++      "kind": "module",
++      "file": "kotlin-stdlib-2.2.10.module",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.module",
++      "bytes": 12430,
++      "sha256": "db78df08283591cb67c8b9d2796109eb52b6088d4dfe102b545f20118249713f",
++      "signature_sha256": "77a27a0873e2674eee23f0ec5afb1081974582ef72b8f67901c60dcede85e095",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.2.10",
++      "kind": "pom",
++      "file": "kotlin-stdlib-2.2.10.pom",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom",
++      "bytes": 2322,
++      "sha256": "454ba507a3d36b4ac253df6df96f8739bd26ea19df3f332b10b13f2c5715f787",
++      "signature_sha256": "ee70b3c49657c9d90a6e95c4fb439609d1696e6a0080ec8edbcc8c247539f937",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.0",
++      "kind": "module",
++      "file": "kotlin-stdlib-2.4.0.module",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.module",
++      "bytes": 12389,
++      "sha256": "c24a47dcbd9295d776f443be41d77ac245309601ed053711dee2b0254be02db6",
++      "signature_sha256": "bfc2cb63ba90224d6f398ffde58ac112f849cbd05086b357c09db317a9148409",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.0",
++      "kind": "pom",
++      "file": "kotlin-stdlib-2.4.0.pom",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.pom",
++      "bytes": 2299,
++      "sha256": "8194ff79a9ee24a7fa3f74a6b179c04a1859de8b987a4f0983056e59451721de",
++      "signature_sha256": "d1509679aa59c1540e579c7e1e3b7050be7c53c07a1d743ce27619880e1a1987",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
++      "kind": "module",
++      "file": "kotlin-stdlib-2.4.21.module",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module",
++      "bytes": 12431,
++      "sha256": "03b0df67c0cd74a948a45c5b03c4bbcfb31ab9b9879fb380adf7c187b6594b7f",
++      "signature_sha256": "046675c61e37e7e9281965d34625ca12e193a00dd1587ff0522322f1f49c9791",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    },
++    {
++      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
++      "kind": "pom",
++      "file": "kotlin-stdlib-2.4.21.pom",
++      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom",
++      "bytes": 2301,
++      "sha256": "b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07",
++      "signature_sha256": "b61bddfd9024babd454f883d9c922aa44cc52f3b7141d81cc9126b07d077960f",
++      "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++      "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
++      "decision": "SCOPED_PUBLISHER_EVIDENCE_ACCEPTED_FOR_GUARD_ONLY"
++    }
++  ]
++}
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/prior-approval.json b/docs/evidence/GPT-12/R13-CODEX-F03/prior-approval.json
+new file mode 100644
+index 0000000..7ab7019
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/prior-approval.json
+@@ -0,0 +1,62 @@
++{
++  "authority": "d4f4622de2c2c76d38bc5a9ee5dc64e6f1d89370",
++  "approved": [
++    {
++      "coordinate": "org.apache.groovy:groovy:4.0.29",
++      "file": "groovy-4.0.29.pom",
++      "sha256": "0b8acbf9063b27e6cc7cda1654311d42cba3b4cf034e7ae1487e1ad962f92eb8",
++      "signature_sha256": "a93ae100494fde772052b73c065aa2bf2e762941945b857d12536bea834deb3c",
++      "path": "/central/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.pom"
++    },
++    {
++      "coordinate": "org.apache.groovy:groovy:4.0.29",
++      "file": "groovy-4.0.29.module",
++      "sha256": "e7af04464263212199236dd8f136a2ef56662654ff9125fe3573f1968b147738",
++      "signature_sha256": "9c2ecee39dba142f02763e7ae98e1066e6bc0030a447d43b08d0e0877909c63d",
++      "path": "/central/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.module"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
++      "file": "junit-platform-commons-1.13.3.pom",
++      "sha256": "f03cdd06bbd0521aa5c25236d2202ea7871a3a66a3c0570340534e444369c972",
++      "signature_sha256": "7562f482be45a4c56fd2cc92dde1a29d2617839c98a0e3c0856119ff3db5be73",
++      "path": "/central/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.pom"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
++      "file": "junit-platform-commons-1.13.3.module",
++      "sha256": "326272269a0ad533b3f6d52584c70f6bc1345d1676c60c643b522018e5cebdd3",
++      "signature_sha256": "ef2d8c28618fe9bce07a7ada424b628240a3836c01b87fbf0ec2d7f8bd6f7625",
++      "path": "/central/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.module"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
++      "file": "junit-platform-engine-1.13.3.pom",
++      "sha256": "cec4c6b6f113630c355bcf9893796d802a24978bf4001b785c528e59e16667cb",
++      "signature_sha256": "a4364c4e4d03313c09f2b120e9792700e07c287f66380c37502280615c6ebb6e",
++      "path": "/central/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.pom"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
++      "file": "junit-platform-engine-1.13.3.module",
++      "sha256": "390b98b8ed53279938c7e4f82fbfac2e4b2790ab3b38f2a38d11bea23e86ac6e",
++      "signature_sha256": "c777b3903c6d378bae8673dc28527dc95a10465f893c9447165ec17e44861b1a",
++      "path": "/central/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.module"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
++      "file": "junit-platform-launcher-1.13.3.pom",
++      "sha256": "a3523b5e06878527e4463d19ed2dc9b47a38a42d5dedd4c27cb22ef25c5c3a6d",
++      "signature_sha256": "65e7f92e64f28c372ed28fad88e9fa4febbbe75c21acdba26955b79a6433f26f",
++      "path": "/central/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.pom"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
++      "file": "junit-platform-launcher-1.13.3.module",
++      "sha256": "059ad95e6701dcf4e81a9f648b5ba10565394c3cb9af96c57c6daf72913e28dd",
++      "signature_sha256": "a98bfdcd70a7c8dd7e1a2f56353213d3cdc5a411fb1a8d2745da196470c60061",
++      "path": "/central/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.module"
++    }
++  ],
++  "scope": "Evidence acceptance only. Not release or full candidate service approval."
++}
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/probe-workflow.yml b/docs/evidence/GPT-12/R13-CODEX-F03/probe-workflow.yml
+new file mode 100644
+index 0000000..a6378f2
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/probe-workflow.yml
+@@ -0,0 +1,48 @@
++name: GPT12 R13 actual isolated Gradle consumer probe
++on:
++  push:
++    branches: [codex/gpt12-r13-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
++permissions:
++  contents: read
++jobs:
++  fixture:
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    env:
++      R13: docs/evidence/GPT-12/R13-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++          fetch-depth: 0
++      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
++        with:
++          distribution: temurin
++          java-version: '17'
++      - name: Verify signed Gradle release
++        run: |
++          set -euo pipefail
++          mkdir "$RUNNER_TEMP/r13-lab-out"
++          git worktree add --detach "$RUNNER_TEMP/r13-original" fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
++          printf '%s\n' "R13_OUTPUT=$RUNNER_TEMP/r13-lab-out" "SIGNED_INPUT=$RUNNER_TEMP/r13-signed" "GRADLE_EXTRACTED=$RUNNER_TEMP/r13-runtime/gradle-9.9.3" >> "$GITHUB_ENV"
++          EVIDENCE="$RUNNER_TEMP/r13-lab-out" SIGNED_INPUT="$RUNNER_TEMP/r13-signed" python3 -B "$RUNNER_TEMP/r13-original/docs/evidence/GPT-12/R03/tools/acquire.py"
++          unzip -q "$RUNNER_TEMP/r13-signed/gradle-9.9.3-bin.zip" -d "$RUNNER_TEMP/r13-runtime"
++      - name: Test fail-closed input and evidence contracts
++        run: |
++          set -euo pipefail
++          python3 -B -m unittest discover -s "$R13" -p test_guard.py -v 2>&1 | tee "$R13_OUTPUT/guard-tests.log"
++      - name: Run actual Gradle under loopback-only network and unprivileged UID
++        run: |
++          set -euo pipefail
++          sudo -n unshare --net -- env -i "PATH=$JAVA_HOME/bin:/usr/bin:/bin" "JAVA_HOME=$JAVA_HOME" "R13_OUTPUT=$R13_OUTPUT" "SIGNED_INPUT=$SIGNED_INPUT" "GRADLE_EXTRACTED=$GRADLE_EXTRACTED" "PROBE_UID=$(id -u)" "PROBE_GID=$(id -g)" "HOST_NETNS=$(readlink /proc/self/ns/net)" sh -c 'umask 022; ip link set lo up; exec python3 -B "$1"' sh "$R13/gradle_probe.py"
++      - name: Preserve genuine process, trace and service evidence
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r13-isolated-neutral-gradle
++          path: ${{ runner.temp }}/r13-lab-out/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/projection.py b/docs/evidence/GPT-12/R13-CODEX-F03/projection.py
+new file mode 100644
+index 0000000..1339535
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/projection.py
+@@ -0,0 +1,297 @@
++"""Build a quarantined exact-input corpus. Never promote it or run Gradle."""
++
++import base64
++from collections import Counter, defaultdict
++from concurrent.futures import ThreadPoolExecutor
++import gzip
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import re
++import sys
++from urllib.error import HTTPError
++from urllib.request import HTTPRedirectHandler, Request, build_opener
++import zipfile
++
++
++ARCHIVES = {
++    "candidate.zip": ("704297e765687bb041b0954f76a586be0130ad10ca2debfb290f69e0fe2410c8", 143),
++    "codex.zip": ("b49ea22c0e47130d1683fe659590683f4271a509e4ac7c958973c1bec0717cce", 305),
++    "r08.zip": ("99400e469daeef70154be2814ca6501a9cc58073e259c7acc63e44f85a9796bb", 44),
++    "r05.zip": ("4a55b7091ef98250a0d5cfc1fecb415e10221d81f840bbc4a582ac3ba3eb9598", 63),
++}
++NEW_PIN = "1ad705548de7e8b7b2081ec0feefafadae9745c1061a921dffccf865176f626d"
++PRIOR_PIN = "f7de1bf5a668364aefdf759971d6ae95a87b2b630fbe3946e2cf75ade3ca290b"
++ROOT_18 = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0"
++REPOSITORIES = {"google": "https://dl.google.com/dl/android/maven2/",
++                "central": "https://repo.maven.apache.org/maven2/"}
++PART = r"[A-Za-z0-9_][A-Za-z0-9_.+~-]*"
++PATH = re.compile(r"/(?:google|central)(?:/" + PART + r")+")
++JETIFIER_INDEX = REPOSITORIES["google"] + "com/android/tools/build/jetifier/group-index.xml"
++JETIFIER_SOURCE = "https://android.googlesource.com/platform/prebuilts/tools/+/refs/tags/studio-2026.1.1/common/m2/repository/"
++
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def save(path, data):
++    path.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n", encoding="utf8")
++
++
++def load(raw):
++    def check(pairs):
++        result = {}
++        for k, v in pairs:
++            if k in result:
++                raise ValueError("Duplicate JSON field")
++            result[k] = v
++        return result
++    return json.loads(raw, object_pairs_hook=check)
++
++
++def open_archive(path):
++    expected, count = ARCHIVES[path.name]
++    raw = path.read_bytes()
++    if sha(raw) != expected:
++        raise ValueError("Archive hash differs: " + path.name)
++    z = zipfile.ZipFile(io.BytesIO(raw))
++    if len(z.namelist()) != count or len(set(z.namelist())) != count or z.testzip():
++        raise ValueError("Archive CRC or inventory differs: " + path.name)
++    return z
++
++
++def route(url):
++    for kind, base in REPOSITORIES.items():
++        if url.startswith(base):
++            p = "/" + kind + "/" + url.removeprefix(base)
++            if PATH.fullmatch(p) and ".." not in p:
++                return p
++    return None
++
++
++def identity(path):
++    bits = path.split("/")[2:]
++    if len(bits) < 4:
++        return None
++    return ".".join(bits[:-3]) + ":" + bits[-3] + ":" + bits[-2], bits[-1]
++
++
++def rows_of_trace(raw):
++    starts, stops = {}, {}
++    for line in raw.splitlines():
++        event = load(line)
++        key = event["id"]
++        target = starts if "startTime" in event else stops if "endTime" in event else None
++        if target is not None:
++            if key in target:
++                raise ValueError("Duplicate trace operation")
++            target[key] = event
++    if starts.keys() != stops.keys():
++        raise ValueError("Incomplete trace")
++    found, untouched = defaultdict(dict), {}
++    misses = {}
++    for op, st in starts.items():
++        if st["startTime"] > stops[op]["endTime"]:
++            raise ValueError("Reverse trace operation")
++        detail = st.get("details") or {}
++        url = detail.get("location")
++        value = stops[op].get("result") or {}
++        if not isinstance(url, str) or not isinstance(value, dict):
++            continue
++        path = route(url)
++        length = value.get("bytesRead")
++        klass = st.get("detailsClassName", "")
++        if path and identity(path):
++            if type(length) is int and length > 0:
++                found[identity(path)].setdefault(url, set()).add(length)
++            elif value or stops[op].get("failure"):
++                code = value.get("statusCode") or value.get("status")
++                if code in (404, 410) or value.get("missing") is True or "failure" in stops[op]:
++                    misses.setdefault((url, klass), []).append({"id": op, "missing": value.get("missing"), "status": code})
++        elif type(length) is int and length > 0:
++            safe_host = url.split("/")[2].split("@")[-1].split("?")[0] if "/" in url else "<non-http>"
++            untouched[safe_host] = untouched.get(safe_host, 0) + 1
++    return found, [{"url": u, "operation_kind": k, "observations": r}
++                   for (u, k), r in sorted(misses.items())], untouched, len(starts)
++
++
++class DirectOnly(HTTPRedirectHandler):
++    def redirect_request(self, req, fp, code, msg, headers, newurl):
++        return None
++
++
++def request(url, max_bytes):
++    details = {"url": url}
++    try:
++        req = Request(url, headers={"Accept-Encoding": "identity", "User-Agent": "AURA-F03-evidence/1"})
++        with build_opener(DirectOnly()).open(req, timeout=16) as response:
++            details["http_status"] = response.status
++            if response.headers.get("Content-Encoding", "identity").lower() != "identity":
++                return None, {**details, "status": "Unexpected encoding"}
++            raw = response.read(max_bytes + 1)
++            if not raw or len(raw) > max_bytes:
++                return None, {**details, "status": "Empty or oversized response"}
++            return raw, {**details, "size": len(raw), "sha256": sha(raw)}
++    except HTTPError as error:
++        return None, {**details, "http_status": error.code}
++    except (OSError, ValueError) as error:
++        return None, {**details, "status": type(error).__name__}
++
++
++def approval_rows(src, codex, candidates, pins):
++    entries = {}
++    for filename, expected, count in [("lead-approval.json", NEW_PIN, 36), ("prior-approval.json", PRIOR_PIN, 8)]:
++        body = (src / filename).read_bytes()
++        if sha(body) != expected:
++            raise ValueError("Pin for lead manifest differs: " + filename)
++        rows = load(body)["approved"]
++        if len(rows) != count:
++            raise ValueError("Wrong approval count")
++        for row in rows:
++            key = (row["coordinate"], row["file"])
++            path = "official-bytes/" + key[0].replace(":", "/") + "/" + key[1]
++            if (key in entries or key not in candidates or sha(codex.read(path)) != row["sha256"]
++                    or sha(codex.read(path + ".asc")) != row["signature_sha256"]):
++                raise ValueError("Approved exact original differs")
++            meta = candidates[key][0]
++            if row.get("bytes", meta["bytes"]) != meta["bytes"] or row.get("url", meta["url"]) != meta["url"]:
++                raise ValueError("Approved route or length differs")
++            if pins.get(key) != (row["sha256"] if key[1].endswith(".module") else None):
++                raise ValueError("Approved frozen identity differs")
++            entries[key] = (filename, expected)
++    return entries
++
++
++def main(bundle, out, r12):
++    sys.path.insert(0, str(r12))
++    from audit_inputs import xml_pins, label_match
++    src = Path(__file__).resolve().parent
++    with open_archive(bundle / "candidate.zip") as cand, open_archive(bundle / "codex.zip") as codex, \
++         open_archive(bundle / "r08.zip") as old, open_archive(bundle / "r05.zip") as r05:
++        xml = cand.read("pre-gate/verification-metadata.xml")
++        pins = xml_pins(xml)
++        original = load(cand.read("pre-gate/capture-receipt.json"))
++        gaps = load(codex.read("metadata-ledger.json"))
++        cached = {r["coordinate"]: r for r in original["metadata_cache"]}
++        candidates = {}
++        for row in gaps:
++            co = row["coordinate"]
++            for k in ("pom", "module"):
++                meta = row[k]
++                key = co, meta["path"]
++                copy, = cached[co][k]["copies"]
++                raw = codex.read("official-bytes/" + co.replace(":", "/") + "/" + key[1])
++                label = copy["cache_sha1_directory"]
++                from_cache = cand.read("pre-gate/cache/" + co.replace(":", "__") + "/" + label + "/" + key[1])
++                if key in candidates or raw != from_cache or not label_match(from_cache, label) or sha(raw) != meta["sha256"]:
++                    raise ValueError("Codex archived comparison failed")
++                candidates[key] = meta, raw
++        if len(candidates) != 60:
++            raise ValueError("Metadata scope differs")
++        approved = approval_rows(src, codex, candidates, pins)
++        summary = load(cand.read("write-locks-trace-summary.json"))
++        trace, = summary["traces"]
++        raw = gzip.decompress(cand.read(trace["raw_artifact"]))
++        if sha(raw) != "d88e4136baaa77cfbdde24eecf75db37810ceddd0bd67d240a7faaed93c481be":
++            raise ValueError("Original trace differs")
++        found, misses, other, operations = rows_of_trace(raw)
++        wanted = pins | {key: r[0]["sha256"] for key, r in candidates.items() if key[1].endswith(".pom")}
++        if len(wanted) != 389 or any(k[0] == ROOT_18 for k in wanted):
++            raise ValueError("Wrong projection")
++        if any(k[0] == ROOT_18 for k in found):
++            raise ValueError("Previously unobserved root acquired")
++        # Reuse exact known distribution bodies whenever an archive contains them.
++        cached_by_sha = {}
++        basenames = {k[1] for k in wanted}
++        for name, z in [("R08", old), ("R05", r05)]:
++            for n in z.namelist():
++                if n.rsplit("/", 1)[-1] in basenames and z.getinfo(n).file_size <= 160000000:
++                    data = z.read(n)
++                    cached_by_sha[sha(data)] = (name + ":" + n, data)
++
++        def acquire(entry):
++            key, expected = entry
++            seen = found.get(key, {})
++            urls = sorted(seen)
++            if key in candidates and candidates[key][0]["url"] not in urls:
++                raise ValueError("Archived route not in original trace")
++            record = {"coordinate": key[0], "file": key[1], "sha256": expected,
++                      "candidate_pin": key in pins, "scope_acceptance": key in approved,
++                      "routes": urls, "sources": []}
++            for url in urls:
++                previous = candidates.get(key)
++                if previous and previous[0]["url"] == url:
++                    data, note = previous[1], {"source": "CODEX_AND_GPT_ARCHIVE"}
++                elif expected in cached_by_sha and len(urls) == 1:
++                    note, data = cached_by_sha[expected]
++                    note = {"source": note}
++                else:
++                    data, note = request(url, min(max(seen[url]), 160000000))
++                    note["source"] = "ONE_DIRECT_REQUEST"
++                note["url"] = url
++                if data and sha(data) == expected and len(data) in seen[url]:
++                    where = "quarantine" + route(url)
++                    f = out / where
++                    f.parent.mkdir(parents=True, exist_ok=True)
++                    with f.open("xb") as output:
++                        output.write(data)
++                    note.update(path=where, content_status="EXACT", bytes=len(data))
++                elif data:
++                    note["content_status"] = "MISMATCH"
++                else:
++                    note["content_status"] = "UNAVAILABLE"
++                record["sources"].append(note)
++            return record
++
++        with ThreadPoolExecutor(max_workers=6) as pool:
++            ledger = list(pool.map(acquire, sorted(wanted.items())))
++        exact = {i["coordinate"] + "/" + i["file"] for i in ledger
++                 if i["sources"] and all(s["content_status"] == "EXACT" for s in i["sources"])}
++        report = {"status": "QUARANTINED_EVIDENCE_ONLY", "exact_identities": len(exact),
++                  "total_identities": len(wanted), "scoped_approved_files": len(approved),
++                  "pinned_xml": len(pins), "original_trace_operations": operations,
++                  "missing_or_differing": [{"id": i["coordinate"] + "/" + i["file"], "sources": i["sources"]}
++                        for i in ledger if i["coordinate"] + "/" + i["file"] not in exact],
++                  "other_positive_hosts": other, "negative_candidates": len(misses),
++                  "negative_with_explicit_404_or_410": sum(any(x["status"] in (404, 410) for x in r["observations"]) for r in misses),
++                  "admitted_product": False, "approval_required": 16}
++        save(out / "projection.json", ledger)
++        save(out / "negative-observations-not-admitted.json", misses)
++        save(out / "projection-summary.json", report)
++        (out / "verification-metadata.359.xml").write_bytes(xml)
++        print("GPT12_R13_PROJECTION " + json.dumps(report, sort_keys=True), flush=True)
++        # Jetifier: verify repository index and first-party source/prebuilt provenance separately.
++        data, index = request(JETIFIER_INDEX, 262144)
++        if data:
++            (out / "google-jetifier-group.xml").write_bytes(data)
++            import xml.etree.ElementTree as ET
++            root = ET.fromstring(data)
++            index["beta10_modules"] = [n.tag for n in root if "1.0.0-beta10" in n.attrib.get("versions", "").split(",")]
++        jetifier = {"official_index": index, "aosp_comparisons": []}
++        for row in ledger:
++            if not row["coordinate"].startswith("com.android.tools.build.jetifier:"):
++                continue
++            key = row["coordinate"], row["file"]
++            matching = next((s for s in row["sources"] if s.get("content_status") == "EXACT"), None)
++            if matching is None or not row["file"].endswith((".pom", ".module", ".jar")):
++                continue
++            module_path = route(matching["url"]).removeprefix("/google/")
++            direct, receipt = request(JETIFIER_SOURCE + module_path + "?format=TEXT", 15000000)
++            if direct:
++                try:
++                    decoded = base64.b64decode(b"".join(direct.split()), validate=True)
++                    receipt["decoded_matches_google"] = sha(decoded) == row["sha256"]
++                    receipt["decoded_sha256"] = sha(decoded)
++                    (out / ("aosp-" + row["file"])).write_bytes(decoded)
++                except ValueError as error:
++                    receipt["error"] = type(error).__name__
++            jetifier["aosp_comparisons"].append({"identity": list(key), "expected": row["sha256"], **receipt})
++        save(out / "jetifier-provenance.json", jetifier)
++        print("GPT12_R13_JETIFIER " + json.dumps(jetifier, sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main(Path(os.environ["R13_INPUT"]), Path(os.environ["R13_OUTPUT"]), Path(os.environ["R12_SOURCE"]))
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/sealed_guard.py b/docs/evidence/GPT-12/R13-CODEX-F03/sealed_guard.py
+new file mode 100644
+index 0000000..039e89f
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/sealed_guard.py
+@@ -0,0 +1,198 @@
++"""Serve admitted immutable input and bind observations to a closed supervisor session."""
++
++from collections import Counter
++from contextlib import contextmanager
++import hashlib
++import hmac
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++import json
++import re
++import secrets
++from threading import Lock, Thread
++from types import MappingProxyType
++from urllib.parse import urlsplit
++
++from projection import PATH, load, sha
++
++
++ROOT_ROUTE = "/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.8.0/"
++
++
++class SealedGuard:
++    def __init__(self, admitted, originals, expected_negative, required):
++        keys, bodies, negatives = {}, {}, {}
++        for path, digest in admitted:
++            if not self.valid(path) or path in keys or not re.fullmatch("[0-9a-f]{64}", digest):
++                raise ValueError("Duplicate or invalid admission")
++            keys[path] = digest
++        for path, value in originals:
++            raw = bytes(value)
++            if path in bodies or path not in keys or not raw or sha(raw) != keys[path]:
++                raise ValueError("Duplicate, unexpected, or altered original body")
++            bodies[path] = raw
++        for method, path, status, provenance in expected_negative:
++            key = method, path
++            if (method not in {"HEAD", "GET"} or not self.valid(path) or path in keys or key in negatives
++                    or status not in {404, 410} or not provenance):
++                raise ValueError("Unjustified exact miss rule")
++            negatives[key] = status, provenance
++        if not keys or keys.keys() != bodies.keys() or not set(required) <= keys.keys():
++            raise ValueError("Missing original body or required route")
++        self._bodies = MappingProxyType(bodies)
++        self._negative = MappingProxyType(negatives)
++        self.required = frozenset(required)
++        self.session = secrets.token_hex(16)
++        self._auth_key = secrets.token_bytes(32)
++        self._lock = Lock()
++        self._events = []
++        self._closed = False
++        self._denied = False
++        self._final = None
++
++    @staticmethod
++    def valid(path):
++        return bool(PATH.fullmatch(path)) and ".." not in path and ROOT_ROUTE not in path
++
++    def lookup(self, method, target, is_exact=True):
++        with self._lock:
++            prefix = "/" + self.session
++            path = target[len(prefix):] if target.startswith(prefix + "/") else ""
++            if self._closed:
++                status, reason, data = 410, "AFTER_CLOSE", b""
++                self._denied = True
++            elif not is_exact or method not in {"HEAD", "GET"} or not self.valid(path):
++                status, reason, data = 403, "UNEXPECTED_ROUTE", b""
++                self._denied = True
++            elif self._denied:
++                status, reason, data = 409, "POISONED", b""
++            elif path in self._bodies:
++                status, reason, data = 200, "EXACT_BODY", self._bodies[path]
++            elif (method, path) in self._negative:
++                status, _ = self._negative[method, path]
++                reason, data = "ENUMERATED_MISS", b""
++            else:
++                status, reason, data = 403, "UNAPPROVED_INPUT", b""
++                self._denied = True
++            self._events.append({"seq": len(self._events) + 1, "session": self.session, "method": method,
++                                 "path": path if self.valid(path) else "<invalid>", "status": status, "reason": reason,
++                                 "sha256": sha(data) if data else None, "bytes": len(data) if method == "GET" else 0})
++            return status, data
++
++    def close(self):
++        with self._lock:
++            self._closed = True
++
++    def _tag(self, data):
++        return hmac.new(self._auth_key, json.dumps(data, sort_keys=True, separators=(",", ":")).encode(),
++                        hashlib.sha256).hexdigest()
++
++    def finalize(self, *, trace, cache, process, expected_endpoint):
++        """Read exact raw trace, compare actual cache bytes, and seal a one-use receipt."""
++        with self._lock:
++            if not self._closed or self._denied or self._final or process["exit"] != 0:
++                raise ValueError("Open, denied, failed or previously sealed session")
++            received = self._trace(trace, expected_endpoint)
++            sent = Counter((e["path"], e["bytes"]) for e in self._events
++                           if e["status"] == 200 and e["method"] == "GET")
++            if sent != received:
++                raise ValueError("Trusted HTTP service and Gradle trace disagree")
++            used = {p for p, n in sent}
++            if not self.required <= used:
++                raise ValueError("Required consumed path missing")
++            seen = set()
++            for path, body in cache:
++                if path in seen or path not in used or body != self._bodies[path]:
++                    raise ValueError("Unexpected, duplicate, or altered cache input")
++                seen.add(path)
++            if seen != used:
++                raise ValueError("Consumed artifact missing from actual cache evidence")
++            result = {"session": self.session, "pid": process["pid"], "argv": process["argv"],
++                      "trace_sha256": sha(trace), "used": sorted(used), "available": sorted(self._bodies),
++                      "events": list(self._events), "result": "PASS"}
++            tag = self._tag(result)
++            self._final = (self.session, len(self._events), tag)
++            return {"body": result, "seal": tag}
++
++    def validate(self, receipt):
++        with self._lock:
++            if (self._denied or not self._final or self._final[1] != len(self._events)
++                    or receipt["body"]["session"] != self.session
++                    or not hmac.compare_digest(self._tag(receipt["body"]), self._final[2])
++                    or not hmac.compare_digest(receipt["seal"], self._final[2])):
++                raise ValueError("Forged or stale sealed evidence")
++
++    def _trace(self, trace, endpoint):
++        starts, ends = {}, {}
++        for raw in trace.splitlines():
++            event = load(raw)
++            key = event["id"]
++            selected = starts if "startTime" in event else ends if "endTime" in event else None
++            if selected is not None:
++                if key in selected:
++                    raise ValueError("Repeated trace id")
++                selected[key] = event
++        if not starts or starts.keys() != ends.keys():
++            raise ValueError("Incomplete raw Gradle trace")
++        count = Counter()
++        for op, start in starts.items():
++            finish = ends[op]
++            if start["startTime"] > finish["endTime"]:
++                raise ValueError("Trace timestamps disagree")
++            u = (start.get("details") or {}).get("location")
++            value = (finish.get("result") or {}).get("bytesRead")
++            if isinstance(u, str) and type(value) is int and value > 0:
++                if not u.startswith(endpoint + "/" + self.session + "/"):
++                    raise ValueError("Trace reached a source outside the verified session")
++                path = u.removeprefix(endpoint + "/" + self.session)
++                if path not in self._bodies or value != len(self._bodies[path]):
++                    raise ValueError("Unexpected exact trace path or size")
++                count[path, value] += 1
++        return count
++
++
++@contextmanager
++def service(guard):
++    class Handler(BaseHTTPRequestHandler):
++        def setup(self):
++            self.request.settimeout(4)
++            super().setup()
++
++        def parse_request(self):
++            if not super().parse_request():
++                guard.lookup("INVALID", "", False)
++                return False
++            return True
++
++        def handle_read(self):
++            host, port = self.server.server_address
++            parts = self.requestline.split()
++            valid = (len(parts) == 3 and parts[1] == self.path and
++                     self.headers.get_all("Host") == [f"{host}:{port}"] and not self.headers.get("Range"))
++            rc, data = guard.lookup(self.command, self.path, valid)
++            self.send_response(rc)
++            self.send_header("Content-Length", str(len(data)))
++            self.send_header("Content-Type", "application/octet-stream")
++            self.end_headers()
++            if self.command == "GET" and data:
++                self.wfile.write(data)
++
++        def __getattr__(self, name):
++            if name.startswith("do_"):
++                return self.handle_read
++            raise AttributeError(name)
++
++        def log_message(self, fmt, *args):
++            pass
++
++    class JoinedServer(ThreadingHTTPServer):
++        daemon_threads = False
++
++    with JoinedServer(("127.0.0.1", 0), Handler) as server:
++        worker = Thread(target=server.serve_forever, daemon=True)
++        worker.start()
++        try:
++            yield f"http://127.0.0.1:{server.server_port}"
++        finally:
++            guard.close()
++            server.shutdown()
++            worker.join()
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/supplement-workflow.yml b/docs/evidence/GPT-12/R13-CODEX-F03/supplement-workflow.yml
+new file mode 100644
+index 0000000..8b07675
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/supplement-workflow.yml
+@@ -0,0 +1,47 @@
++name: GPT12 R13 availability and exact miss readback
++on:
++  push:
++    branches: [codex/gpt12-r13-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  readback:
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    env:
++      R13: docs/evidence/GPT-12/R13-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++      - name: Stage exact existing archives
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r13-input" "$RUNNER_TEMP/r13-supplement"
++          printf '%s\n' "R13_INPUT=$RUNNER_TEMP/r13-input" "R13_OUTPUT=$RUNNER_TEMP/r13-supplement" >> "$GITHUB_ENV"
++          while read -r name id; do
++            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r13-input/$name.zip"
++          done <<'EOF'
++          initial-corpus 15356677543
++          probe1 15356538628
++          r08-signatures 15341482549
++          EOF
++      - name: Verify pinned availability and archive receipt without Gradle
++        run: |
++          set -euo pipefail
++          test -z "${GH_TOKEN-}"
++          python3 -B "$R13/supplement.py"
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        if: always()
++        with:
++          name: gpt12-r13-availability-and-miss-evidence
++          path: ${{ runner.temp }}/r13-supplement/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/supplement.py b/docs/evidence/GPT-12/R13-CODEX-F03/supplement.py
+new file mode 100644
+index 0000000..60089aa
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/supplement.py
+@@ -0,0 +1,150 @@
++"""Complete availability-only pinned bodies and qualify unchanged exact misses."""
++
++from collections import defaultdict
++from concurrent.futures import ThreadPoolExecutor
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++from urllib.error import HTTPError
++from urllib.request import Request, build_opener
++import zipfile
++
++from projection import DirectOnly, REPOSITORIES, load, request, route, save, sha
++
++
++CORPUS = "284c3d0cb585953b7ac0ec0bdad94a7c73ec74915ae313a9cc8c8106bbe57d00"
++FAILED_PROBE = "43231935faeadca75d0e14cef1dd54fd160fa5bf48a9d16f4aea155ee8e70e00"
++
++
++def zip_match(path, expected):
++    with path.open("rb") as stream:
++        if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
++            raise ValueError("Frozen archive differs: " + path.name)
++    z = zipfile.ZipFile(path)
++    if len(z.namelist()) != len(set(z.namelist())) or z.testzip():
++        raise ValueError("Frozen archive integrity differs")
++    return z
++
++
++def verified_tag(output, bundle):
++    tag = load(Path(__file__).with_name("opentest4j-tag.json").read_bytes())
++    if tag["tag_sha"] != "86fce43ba7149c7763d38e9118941b6c9f055ba7" or not tag["github_signature_state"]:
++        raise ValueError("Unexpected upstream tag")
++    with zip_match(bundle / "r08-signatures.zip", "b7e96dc71e41c4960501f7433b0c3f4515713a667cfb4d4bf234faecc7a9df22") as z:
++        keys = z.read("junit-tag/published-keys.asc")
++    if sha(keys) != "fcb938a928b643fb76985f9ce3634d9dad170dfe6c1b276e920844822538d5f7":
++        raise ValueError("Upstream key bytes differ")
++    with tempfile.TemporaryDirectory(prefix="r13-upstream-tag-") as tmp:
++        home = Path(tmp)
++        body, sig = home / "payload", home / "signature"
++        body.write_bytes(tag["payload"].encode())
++        sig.write_bytes(tag["signature"].encode())
++        gpg = ["gpg", "--no-options", "--batch", "--no-auto-key-retrieve", "--homedir", tmp]
++        subprocess.run([*gpg, "--import"], input=keys, check=True, capture_output=True, timeout=15)
++        proc = subprocess.run([*gpg, "--status-fd", "1", "--verify", str(sig), str(body)], text=True,
++                              capture_output=True, timeout=15)
++        (output / "opentest4j-tag.gpg.log").write_text(proc.stdout, encoding="utf8")
++    statuses = [l.split() for l in proc.stdout.splitlines() if l.startswith("[GNUPG:]")]
++    valid = [l for l in statuses if l[1] == "VALIDSIG"]
++    denied = {"BADSIG", "REVKEYSIG", "EXPSIG", "EXPKEYSIG", "ERRSIG"}
++    fp = "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
++    return {"tag": tag["tag_sha"], "commit": tag["target_hash"], "exit": proc.returncode,
++            "expected_project_key": fp, "status": [s[1] for s in statuses],
++            "tag_valid_exact_key": bool(proc.returncode == 0 and len(valid) == 1 and not any(l[1] in denied for l in statuses)
++                                        and valid[0][2] == valid[0][-1] == fp)}
++
++
++def main(bundle, out):
++    with zip_match(bundle / "probe1.zip", FAILED_PROBE) as z:
++        s = z.read("neutral-gradle.log")
++        (out / "first-neutral-gradle.log").write_bytes(s)
++        a = z.read("neutral-attempt.json")
++        (out / "first-neutral-attempt.json").write_bytes(a)
++        print("GPT12_R13_FIRST_FAILURE " + json.dumps({"tail": s.decode().splitlines()[-60:],
++              "events": load(a)["events"]}, sort_keys=True), flush=True)
++    with zip_match(bundle / "initial-corpus.zip", CORPUS) as z:
++        rows = load(z.read("projection.json"))
++        misses = load(z.read("negative-observations-not-admitted.json"))
++        good = set()
++        parents = defaultdict(set)
++        indexes = set()
++        for row in rows:
++            key = row["coordinate"] + "/" + row["file"]
++            if key in indexes:
++                raise ValueError("Duplicate corpus identity")
++            indexes.add(key)
++            for src in row["sources"]:
++                if src.get("content_status") == "EXACT":
++                    body = z.read(src["path"])
++                    if sha(body) != row["sha256"]:
++                        raise ValueError("Original corpus member drift")
++                    parents[row["coordinate"]].add(src["url"].split("/")[2])
++            if row["sources"] and all(x.get("content_status") == "EXACT" for x in row["sources"]):
++                good.add(key)
++        if len(good) != 363 or len(rows) != 389:
++            raise ValueError("Unexpected corpus scope")
++
++    def do_available(row):
++        co, name, digest = row["coordinate"], row["file"], row["sha256"]
++        realms = parents[co]
++        record = {"coordinate": co, "file": name, "sha256": digest,
++                  "historical_request": False, "status": "AVAILABILITY_UNVERIFIED"}
++        if len(realms) != 1:
++            return {**record, "reason": "NO_UNAMBIGUOUS_SAME_COORDINATE_ROUTE"}
++        g, a, v = co.split(":")
++        base, = [base for base in REPOSITORIES.values() if base.split("/")[2] in realms]
++        url = base + g.replace(".", "/") + "/" + a + "/" + v + "/" + name
++        path = route(url)
++        if not path:
++            raise ValueError("Invalid pinned availability path")
++        body, ev = request(url, 160000000)
++        if body and sha(body) == digest:
++            dst = out / ("quarantine" + path)
++            dst.parent.mkdir(parents=True, exist_ok=True)
++            dst.write_bytes(body)
++            return {**record, **ev, "status": "EXACT_AVAILABILITY_ONLY", "artifact_path": "quarantine" + path}
++        ev["received_sha256"] = ev.pop("sha256", None)
++        return {**ev, **record}
++
++    def do_negative(entry):
++        url, kind = entry["url"], entry["operation_kind"]
++        method = "HEAD" if ("Metadata" in kind or "ResourceMetaData" in kind) else "GET" if "ReadOperationDetails" in kind else None
++        record = {**entry, "method": method, "classification": "REVIEW_REQUIRED"}
++        if not (method and route(url)):
++            return record
++        try:
++            with build_opener(DirectOnly()).open(Request(url, method=method, headers={
++                    "User-Agent": "AURA-F03-negative-evidence/1", "Accept-Encoding": "identity"}), timeout=10) as resp:
++                record["current_http"] = resp.status
++        except HTTPError as err:
++            record["current_http"] = err.code
++        except OSError as err:
++            record["error"] = type(err).__name__
++        old_missing = any(x["missing"] is True or x["status"] in {404, 410} for x in entry["observations"])
++        if old_missing and record.get("current_http") in {404, 410}:
++            record["classification"] = "EXACT_MISS_CANDIDATE_NOT_ADMITTED"
++        return record
++
++    with ThreadPoolExecutor(max_workers=8) as pool:
++        additional = list(pool.map(do_available, [r for r in rows if r["coordinate"] + "/" + r["file"] not in good]))
++        negatives = list(pool.map(do_negative, misses))
++    tag = verified_tag(out, bundle)
++    save(out / "availability-26.json", additional)
++    save(out / "reviewed-negative-candidates.json", negatives)
++    save(out / "opentest4j-tag-verification.json", tag)
++    extra = sum(row["status"] == "EXACT_AVAILABILITY_ONLY" for row in additional)
++    result = {"actual_original_routes": len(good), "availability_only_exact": extra, "exact_union": len(good) + extra,
++              "missing": [r for r in additional if r["status"] != "EXACT_AVAILABILITY_ONLY"],
++              "negative_status_counts": {str(code): sum(r.get("current_http") == code for r in negatives)
++                   for code in (None, 200, 301, 302, 404, 410)},
++              "exact_miss_candidates": sum(r["classification"] == "EXACT_MISS_CANDIDATE_NOT_ADMITTED" for r in negatives),
++              "opentest4j": tag, "product_admission": False}
++    save(out / "corpus-reconciliation.json", result)
++    print("GPT12_R13_SUPPLEMENT " + json.dumps(result, sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main(Path(os.environ["R13_INPUT"]), Path(os.environ["R13_OUTPUT"]))
+diff --git a/docs/evidence/GPT-12/R13-CODEX-F03/test_guard.py b/docs/evidence/GPT-12/R13-CODEX-F03/test_guard.py
+new file mode 100644
+index 0000000..8f74635
+--- /dev/null
++++ b/docs/evidence/GPT-12/R13-CODEX-F03/test_guard.py
+@@ -0,0 +1,113 @@
++"""Negative controls for the guarded repository and closed-session evidence."""
++
++import json
++import unittest
++
++from projection import sha
++from sealed_guard import SealedGuard, ROOT_ROUTE
++
++
++KNOWN = "/central/audit/guard/m/1/m-1.pom"
++UNUSED = "/central/audit/guard/n/1/n-1.pom"
++KNOWN_MISS = "/google/audit/guard/m/1/m-1.pom"
++BODIES = {KNOWN: b"example input", UNUSED: b"available but unnecessary"}
++ENDPOINT = "http://127.0.0.1:12345"
++
++
++def guard():
++    return SealedGuard([(p, sha(v)) for p, v in BODIES.items()], BODIES.items(),
++                       [("GET", KNOWN_MISS, 404, "fixture publisher evidence")], [KNOWN])
++
++
++def raw(g, path=KNOWN, size=None):
++    return b"\n".join(json.dumps(x).encode() for x in [
++        dict(id=1, startTime=1, details={"location": ENDPOINT + "/" + g.session + path}),
++        dict(id=1, endTime=2, result={"bytesRead": len(BODIES[KNOWN]) if size is None else size})])
++
++
++def use(g, method="GET", path=KNOWN):
++    return g.lookup(method, "/" + g.session + path)
++
++
++def final(g, trace=None, cache=None):
++    return g.finalize(trace=trace if trace is not None else raw(g),
++                      cache=cache if cache is not None else [(KNOWN, BODIES[KNOWN])],
++                      process={"exit": 0, "pid": 4321, "argv": ["fixture"]}, expected_endpoint=ENDPOINT)
++
++
++class GuardTests(unittest.TestCase):
++    def test_expected_miss_allows_fallback_and_available_can_be_unused(self):
++        g = guard()
++        self.assertEqual((404, b""), use(g, path=KNOWN_MISS))
++        self.assertEqual((200, BODIES[KNOWN]), use(g))
++        g.close()
++        result = final(g)
++        g.validate(result)
++        self.assertEqual([KNOWN], result["body"]["used"])
++        self.assertIn(UNUSED, result["body"]["available"])
++
++    def test_unknown_method_and_wrong_origin_miss_poison_session(self):
++        for method, path in (("HEAD", KNOWN_MISS), ("GET", "/google/audit/guard/other/1/other-1.pom"),
++                             ("GET", "/central" + ROOT_ROUTE + "kotlinx-coroutines-core-1.8.0.module")):
++            g = guard()
++            self.assertEqual((403, b""), use(g, method, path))
++            self.assertEqual((409, b""), use(g))
++            g.close()
++            with self.assertRaises(ValueError):
++                final(g)
++
++    def test_missing_duplicate_and_altered_inputs(self):
++        manifest = [(p, sha(v)) for p, v in BODIES.items()]
++        for candidate in ([(KNOWN, BODIES[KNOWN])], [(KNOWN, b"altered"), (UNUSED, BODIES[UNUSED])],
++                          list(BODIES.items()) + [(KNOWN, BODIES[KNOWN])]):
++            with self.assertRaises(ValueError):
++                SealedGuard(manifest, candidate, [], [KNOWN])
++        with self.assertRaises(ValueError):
++            SealedGuard(manifest, BODIES.items(), [("GET", KNOWN_MISS, 404, "")], [])
++
++    def test_post_close_lookup_never_serves_and_invalidates_seal(self):
++        g = guard()
++        use(g)
++        g.close()
++        receipt = final(g)
++        self.assertEqual((410, b""), use(g))
++        with self.assertRaises(ValueError):
++            g.validate(receipt)
++        with self.assertRaises(ValueError):
++            final(g)
++
++    def test_forged_receipt_and_cross_session_rejected(self):
++        g = guard()
++        use(g)
++        g.close()
++        receipt = final(g)
++        g.validate(receipt)
++        for other in ({**receipt, "seal": "0" * 64}, {**receipt, "body": {**receipt["body"], "pid": 9}}):
++            with self.assertRaises(ValueError):
++                g.validate(other)
++        h = guard()
++        use(h)
++        h.close()
++        final(h)
++        with self.assertRaises(ValueError):
++            h.validate(receipt)
++
++    def test_raw_trace_and_cache_must_match_independent_server_events(self):
++        g = guard()
++        use(g)
++        g.close()
++        for trace in (b"", raw(g, size=1), raw(g).replace(ENDPOINT.encode(), b"http://192.0.2.1"),
++                      raw(g) + b"\n" + raw(g)):
++            with self.assertRaises(ValueError):
++                final(g, trace=trace)
++        for cache in ([], [(KNOWN, b"altered")], [(KNOWN, BODIES[KNOWN])] * 2):
++            with self.assertRaises(ValueError):
++                final(g, cache=cache)
++        h = guard()
++        h.close()
++        with self.assertRaises(ValueError):
++            final(h)
++
++
++if __name__ == "__main__":
++    unittest.main()

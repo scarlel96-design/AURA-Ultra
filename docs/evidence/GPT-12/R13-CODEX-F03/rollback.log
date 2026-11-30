@@ -1,0 +1,4 @@
+git apply --check --reverse exit=0
+git apply --reverse exit=0
+R13 guard absent in rollback copy.
+The submitted guard remains unchanged at SHA-256 161be48418c00e66f64ebbf1cc175f53d742067d9a817dc74bf5380b9a8143b5

@@ -1,0 +1,47 @@
+name: GPT12 R13 availability and exact miss readback
+on:
+  push:
+    branches: [codex/gpt12-r13-f03-hosted]
+    paths:
+      - '.github/workflows/gpt12-r03-candidate.yml'
+      - 'docs/evidence/GPT-12/R13-CODEX-F03/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      R13: docs/evidence/GPT-12/R13-CODEX-F03
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Stage exact existing archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/r13-input" "$RUNNER_TEMP/r13-supplement"
+          printf '%s\n' "R13_INPUT=$RUNNER_TEMP/r13-input" "R13_OUTPUT=$RUNNER_TEMP/r13-supplement" >> "$GITHUB_ENV"
+          while read -r name id; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r13-input/$name.zip"
+          done <<'EOF'
+          initial-corpus 15356677543
+          probe1 15356538628
+          r08-signatures 15341482549
+          EOF
+      - name: Verify pinned availability and archive receipt without Gradle
+        run: |
+          set -euo pipefail
+          test -z "${GH_TOKEN-}"
+          python3 -B "$R13/supplement.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gpt12-r13-availability-and-miss-evidence
+          path: ${{ runner.temp }}/r13-supplement/
+          if-no-files-found: error
+          retention-days: 30

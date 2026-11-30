@@ -1,0 +1,24 @@
+{
+  "available": 14,
+  "command_exit": 0,
+  "contexts": [
+    "SETTINGS",
+    "PLUGIN",
+    "BUILDSCRIPT",
+    "DETACHED",
+    "TASK"
+  ],
+  "enumerated_misses": 8,
+  "isolation": {
+    "external_routes": [],
+    "interfaces": [
+      "lo"
+    ],
+    "namespace": "net:[4026532250]",
+    "original": "net:[4026531833]",
+    "socket_errno": 101
+  },
+  "product_executed": false,
+  "trace_sha256": "69d8b8bc562c9ce761ad2142d8658ae9e9be0b62e997c55deacf315b469e343c",
+  "used": 12
+}

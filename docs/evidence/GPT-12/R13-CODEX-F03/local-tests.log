@@ -1,0 +1,11 @@
+test_expected_miss_allows_fallback_and_available_can_be_unused (test_guard.GuardTests.test_expected_miss_allows_fallback_and_available_can_be_unused) ... ok
+test_forged_receipt_and_cross_session_rejected (test_guard.GuardTests.test_forged_receipt_and_cross_session_rejected) ... ok
+test_missing_duplicate_and_altered_inputs (test_guard.GuardTests.test_missing_duplicate_and_altered_inputs) ... ok
+test_post_close_lookup_never_serves_and_invalidates_seal (test_guard.GuardTests.test_post_close_lookup_never_serves_and_invalidates_seal) ... ok
+test_raw_trace_and_cache_must_match_independent_server_events (test_guard.GuardTests.test_raw_trace_and_cache_must_match_independent_server_events) ... ok
+test_unknown_method_and_wrong_origin_miss_poison_session (test_guard.GuardTests.test_unknown_method_and_wrong_origin_miss_poison_session) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

@@ -1,0 +1,5 @@
+2026-11-30T08:01:39.0817224Z Ran 10 tests in 0.005s
+2026-11-30T08:01:39.0817941Z OK
+2026-11-30T08:01:39.2936650Z Ran 6 tests in 0.002s
+2026-11-30T08:01:39.2937292Z OK
+2026-11-30T08:01:50.8769678Z GPT12_R13_PROBE {"available": 14, "command_exit": 0, "contexts": ["SETTINGS", "PLUGIN", "BUILDSCRIPT", "DETACHED", "TASK"], "enumerated_misses": 8, "isolation": {"external_routes": [], "interfaces": ["lo"], "namespace": "net:[4026532250]", "original": "net:[4026531833]", "socket_errno": 101}, "product_executed": false, "trace_sha256": "69d8b8bc562c9ce761ad2142d8658ae9e9be0b62e997c55deacf315b469e343c", "used": 12}

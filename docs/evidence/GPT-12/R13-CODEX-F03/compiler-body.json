@@ -1,0 +1,11 @@
+{
+  "asset_host": "release-assets.githubusercontent.com",
+  "expected_bytes": 60351320,
+  "expected_sha256": "c2b25e8c1c93ec416ba4327f5e31eaec0f0c8847241b9353e294b8db9dce564f",
+  "github_status": 302,
+  "historical_gradle_read": false,
+  "maven_status": 301,
+  "official_asset": "https://github.com/JetBrains/kotlin/releases/download/v2.4.0/kotlin-compiler-embeddable-2.4.0.jar",
+  "original_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.0/kotlin-compiler-embeddable-2.4.0.jar",
+  "status": "EXACT_AVAILABILITY_ONLY"
+}

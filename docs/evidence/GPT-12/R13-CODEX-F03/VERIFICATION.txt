@@ -1,0 +1,64 @@
+CODEX-GPT12-R13-F03 | observed commands and immutable receipts
+BRANCH=codex/gpt12-r13-f03
+MAIN=33c172ff3dc651a3ad1437564e5849417f8d0343
+LEAD=3da9ad94d6f5852850405f57ad986e1cd5d78682
+MODIFIED_FILE=sealed_guard.py
+DIFF_FILE=runner.diff
+VERIFICATION_FILE=VERIFICATION.txt
+ROLLBACK_SCRIPT=ROLLBACK.sh
+
+BASELINE
+The previously accepted original product write-locks command is in artifact15349222080.
+Its original argv is in write-locks-command.json. Product command exit0 and 16 named tasks.
+Initial fixture state before R13: R12 scoped HTTP guard had 8 exact served files; no Gradle.
+R13 did not run the prior diagnostic or repeat the old redirection fixture.
+
+MODIFIED
+python -B -m unittest discover -s docs/evidence/GPT-12/R13-CODEX-F03 -p test_guard.py -v
+Input: inert approved and missing routes, mutable-body controls and archived-style raw trace.
+Local output: Ran 6 tests in 0.002s / OK. Exit0.
+python -B docs/evidence/GPT-12/R13-CODEX-F03/account_keys.py publisher-account-keys.asc
+Input: published cpovirk account armor from the web, reconstructed from 53 displayed lines with LF.
+Result exit0: CRC verified; four fingerprints, with BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE and 41CD49B4EF5876F9E9F691DABAC30622339994C4 as v4 primaries.
+Local GPG binary startup failed with exit -1073741502; the separate tag crypto check ran on Linux.
+
+python3 -B docs/evidence/GPT-12/R13-CODEX-F03/projection.py
+Input: official historical ZIPs 15349222080, 15353133725, 15340799450, 15333169694 and exact approval manifests.
+Result exit0: frozen359; proposed389; 44 reviewed bodies/signatures match; 363 exact observed bodies; Jetifier AOSP6 match.
+Run 46376789215/job141706077223, artifact15356677543, SHA-256 284c3d0cb585953b7ac0ec0bdad94a7c73ec74915ae313a9cc8c8106bbe57d00.
+python3 -B docs/evidence/GPT-12/R13-CODEX-F03/supplement.py
+Input: projection, original neutral attempt, archived official key bundle.
+Result exit0: 25 availability-only bodies; 155 exact method/URL observed misses confirm HTTP404; signed OpenTest4J tag exit0 exact fingerprint.
+Run 46377583590/job141708640220, artifact15357167481, SHA-256 23475de56bc18072cc3fbd1bf26f3c847f5aa7032fb575763c88ee4f317d7600.
+python3 -B docs/evidence/GPT-12/R13-CODEX-F03/compiler_exact.py
+Result exit0: official Maven301, publisher GitHub302, final exact 60,351,320 bytes.
+Run 46377850927/job141709535953, artifact15357525695, SHA-256 8e44cf02579c1fcd860b8852fad49b3eee4a4af8bfe5552c635ced68e746c2b8.
+sudo -n unshare --net -- env -i ... python3 -B docs/evidence/GPT-12/R13-CODEX-F03/gradle_probe.py
+Exact launch is in consumer-confirm-workflow.yml; exact Gradle argv is in neutral-sealed-receipt.json.
+Input: official signed Gradle9.9.3, fresh home, inert Maven fixture, protected status namespace.
+First neutral exception marker JAR exact missing path blocked; second neutral command exit1, unwritable fixture directory.
+Final neutral command exit0: SETTINGS PLUGIN BUILDSCRIPT DETACHED TASK; eight exact 404s, 12 used, 14 available.
+JVM logs: R13_EGRESS_DENIED SocketException: Network is unreachable. Linux network errno101.
+Original trace SHA-256 69d8b8bc562c9ce761ad2142d8658ae9e9be0b62e997c55deacf315b469e343c.
+Existing workflow policy 10/10 and new control tests 6/6 in final hosted execution.
+Run46378180690/job141710600815, artifact15358080044, SHA-256 e12d7dfe5932ca6f296d83827db4bf1538d70170a97db2648a7b1db7dbba13a9.
+python3 -B docs/evidence/GPT-12/R13-CODEX-F03/assemble_quarantine.py
+Input: three exact corpus archives and successful protected Gradle archive.
+Result exit0: 389 bodies reopened, 363 originally observed, 26 exact availability only, 44 scoped, 16 pending, 155 exact miss candidates.
+Run46378536945/job141711787036, artifact15357811193, SHA-256 bd59b8c54c2081b93cd3e7458f4ac9064341eb74612a7be3ab97a126558cc7fd.
+
+NEGATIVE CONTROL
+python -B -m unittest discover -s MUTANT -p test_guard.py -k test_missing_duplicate_and_altered_inputs -v
+Input: a separate code copy that omits only the candidate body digest check.
+Result exit1, AssertionError: ValueError not raised. Actual submitted source unchanged.
+
+ROLLBACK
+git -C COPY -c core.autocrlf=false apply --check --reverse runner.diff
+git -C COPY -c core.autocrlf=false apply --reverse runner.diff
+Input: separate marked copy with exact code diff applied.
+Both commands exit0. Submitted guard remains unchanged; the copy no longer has it.
+The executable POSIX script runs both checked commands.
+
+PRODUCT
+Strict clean replay, frozen four lock bytes and 87 graphs comparison against a new invocation, 16 tasks,
+official APK checks, isolated callers, and product regression: NOT RUN. Product NO-GO.

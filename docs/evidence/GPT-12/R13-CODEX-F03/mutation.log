@@ -1,0 +1,16 @@
+test_missing_duplicate_and_altered_inputs (test_guard.GuardTests.test_missing_duplicate_and_altered_inputs) ... FAIL
+
+======================================================================
+FAIL: test_missing_duplicate_and_altered_inputs (test_guard.GuardTests.test_missing_duplicate_and_altered_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r13-f03-scratch\mutant\test_guard.py", line 63, in test_missing_duplicate_and_altered_inputs
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+exit=1
