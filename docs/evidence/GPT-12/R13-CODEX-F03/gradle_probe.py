@@ -69,6 +69,8 @@ public final class Observe implements Plugin<Object> {
         for method in ("HEAD", "GET"):
             negatives.append((method, marker_path.replace("/central/", "/google/", 1), 404,
                               "Fixture: marker only published in central"))
+            negatives.append((method, marker_path.removesuffix(".pom") + ".jar", 404,
+                              "Fixture: Maven marker has pom packaging and no JAR; observed Settings probe"))
         routes[plugin_id] = marker_path
         project_pom = add(GROUP, artifact, "pom", pom(GROUP, artifact))
         for method in ("HEAD", "GET"):
@@ -196,16 +198,20 @@ def main():
                 rc = proc.wait(timeout=180)
         save(evidence / "neutral-attempt.json", {"exit": rc, "pid": proc.pid, "argv": argv,
             "isolation": isolation, "events": guard._events})
+        attempts = sorted(trace_folder.glob("*.jsonl"))
+        if len(attempts) == 1 and attempts[0].is_file():
+            (evidence / "neutral-trace.jsonl").write_bytes(attempts[0].read_bytes())
+        logs = log.read_text(encoding="utf8")
+        print("GPT12_R13_NEUTRAL_PROCESS " + json.dumps({"exit": rc, "isolation": isolation,
+              "log_tail": logs.splitlines()[-50:], "events": guard._events}, sort_keys=True), flush=True)
         if rc:
             raise ValueError("Neutral Gradle assertion did not pass; preserve raw evidence")
-        logs = log.read_text(encoding="utf8")
         observed = [v.split()[-1] for v in logs.splitlines() if v.startswith("R13_CONSUMED ")]
         if set(observed) != set(CONTEXT.values()) or "R13_EGRESS_DENIED " not in logs:
             raise ValueError("Missing actual consumer-path or JVM egress evidence")
         traces = sorted(trace_folder.glob("*.jsonl"))
         trace, = traces
         raw = trace.read_bytes()
-        (evidence / "neutral-trace.jsonl").write_bytes(raw)
         cached = []
         home = private / "gradle-home" / "caches" / "modules-2" / "files-2.1"
         for path, (group, name, filename) in artifacts.items():
