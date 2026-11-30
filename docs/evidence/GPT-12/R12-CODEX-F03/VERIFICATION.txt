@@ -1,0 +1,56 @@
+CODEX-GPT12-R12-F03 / recorded commands and evidence
+BRANCH=codex/gpt12-r12-f03
+BASELINE_MAIN=33c172ff3dc651a3ad1437564e5849417f8d0343
+BASELINE_DECISION=d4f4622de2c2c76d38bc5a9ee5dc64e6f1d89370
+BASELINE_RECONCILIATION=f4f21e2b64efd2c5ade880195f1cd6df904f6b70
+ORIGINAL_FROZEN_XML_SHA256=2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06
+MODIFIED_FILE=byte_guard.py
+DIFF_FILE=runner.diff
+VERIFICATION_FILE=VERIFICATION.txt
+ROLLBACK_SCRIPT=ROLLBACK.sh
+
+BASELINE
+Prior GPT direct diagnostic: run46358666463/job141648582363, artifact15349222080.
+Exact original argv: write-locks-command.json inside that archive.
+Input: exact frozen359 XML, signed Gradle/Wrapper, JDK17/SDK37, baseline isolated source.
+Original Gradle exit0, 16 named Assemble/Lint tasks; original audit BLOCKED.
+Original four lock files, three graph parts and eight APK bodies preserved.
+The R12 task did not rerun that invocation or any R11 redirection fixture.
+
+MODIFIED
+python3 -B docs/evidence/GPT-12/R12-CODEX-F03/audit_inputs.py
+Input: original ZIPs 15349222080, 15353133725, 15347996102, 15341482549, 15354276207.
+Result: exit0, 60 exact metadata comparisons, 23 POM and 23 Module pending crypto matches.
+Run46372389382/job141691989628, artifact15355485635, SHA-256 c72fdd1fcd3234953c991302759720a951dfa0e3ab16191c331fd9f8f3ec0284.
+python3 -B -m unittest discover -s docs/evidence/GPT-12/R12-CODEX-F03 -p test_r12.py -v
+Result: Linux exit0, Ran 9 tests in 4.086s / OK. Local Windows exit1, loopback ConnectionResetError WinError10054; see unit-test.log.
+python3 -B docs/evidence/GPT-12/R12-CODEX-F03/archived_acceptance.py
+Input: exact prior Codex archive, original GPT capture, lead approved eight files.
+Result: exit0; 8 exact HTTP body comparisons; original 4 locks, 3 graphs, 8 APK bodies identically retained.
+Controlled audit after archival: BLOCKED. Product replay: NOT_RUN.
+python3 -B docs/evidence/GPT-12/R12-CODEX-F03/jspecify_readback.py
+Result: exit0; alternate exact public key imported; SHA512 cryptographic checks exit0 for both original bodies.
+Run46372956592/job141693814427, artifact15355411739, SHA-256 87a380f1f93b4c8f1df457f4b390eaf28d28df556a368315ed5d3d7523bbd09f.
+No additional trust entry or candidate XML change.
+
+FINAL ROUTE AND METHOD CHANGE
+Source c81f787e3e892f5e19cef45723702d64d476887b; hosted run46373494730/job141695535120.
+Input: the same archived candidate and eight exact previously accepted files.
+The revised guard rejects URI aliases and unknown HTTP methods.
+python3 -B -m unittest discover -s docs/evidence/GPT-12/R12-CODEX-F03 -p test_r12.py -v
+Output: Ran 9 tests in 5.036s / OK, exit0.
+python3 -B docs/evidence/GPT-12/R12-CODEX-F03/archived_acceptance.py
+Result: exit0, wire exact8, APK bodies8, locks4, graphs3. Controlled audit BLOCKED; Gradle NOT RUN.
+Artifact15355805787, 85916 bytes, SHA-256 46ba9d1b247ccabfa0c6acdbb3d2fdf4eea70c31e74914199e2ff44330372fec.
+
+FAULT INJECTION
+python -B -m unittest discover -s MUTANT -p test_r12.py -k test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving -v
+Input: disposable guard copy with only the digest check omitted.
+Result: AssertionError: ValueError not raised. Ran 1 test, exit1. Tested candidate copy unchanged.
+
+ROLLBACK
+git -C COPY -c core.autocrlf=false apply --check --reverse runner.diff
+git -C COPY -c core.autocrlf=false apply --reverse runner.diff
+Input: a separate marked copy with runner.diff applied. Each command exited0.
+Guard source absent in rollback copy; unchanged in the review candidate.
+The executable POSIX script runs the two checked commands against a marked copy.

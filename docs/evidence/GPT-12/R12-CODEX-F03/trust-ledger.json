@@ -1,0 +1,2985 @@
+{
+  "authority": "d4f4622de2c2c76d38bc5a9ee5dc64e6f1d89370",
+  "frozen_candidate_sha256": "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06",
+  "candidate_pins": 359,
+  "changed_candidate_pins": 0,
+  "new_approvals": 0,
+  "comparison": "60/60 exact across the two direct intakes and archived GPT cache; effective selection not claimed.",
+  "archive_artifact": 15349222080,
+  "crypto_artifact": 15355485635,
+  "acceptance_artifact": 15355411739,
+  "final_guard_artifact": 15355805787,
+  "remaining_coordinates": 26,
+  "remaining_files": 52,
+  "matched_crypto_after_alternate": 48,
+  "unavailable_signatures": 4,
+  "scoped_previously_accepted": [
+    {
+      "coordinate": "org.apache.groovy:groovy:4.0.29",
+      "file": "groovy-4.0.29.pom",
+      "sha256": "0b8acbf9063b27e6cc7cda1654311d42cba3b4cf034e7ae1487e1ad962f92eb8",
+      "signature_sha256": "a93ae100494fde772052b73c065aa2bf2e762941945b857d12536bea834deb3c",
+      "path": "/central/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.pom"
+    },
+    {
+      "coordinate": "org.apache.groovy:groovy:4.0.29",
+      "file": "groovy-4.0.29.module",
+      "sha256": "e7af04464263212199236dd8f136a2ef56662654ff9125fe3573f1968b147738",
+      "signature_sha256": "9c2ecee39dba142f02763e7ae98e1066e6bc0030a447d43b08d0e0877909c63d",
+      "path": "/central/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.module"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
+      "file": "junit-platform-commons-1.13.3.pom",
+      "sha256": "f03cdd06bbd0521aa5c25236d2202ea7871a3a66a3c0570340534e444369c972",
+      "signature_sha256": "7562f482be45a4c56fd2cc92dde1a29d2617839c98a0e3c0856119ff3db5be73",
+      "path": "/central/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.pom"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
+      "file": "junit-platform-commons-1.13.3.module",
+      "sha256": "326272269a0ad533b3f6d52584c70f6bc1345d1676c60c643b522018e5cebdd3",
+      "signature_sha256": "ef2d8c28618fe9bce07a7ada424b628240a3836c01b87fbf0ec2d7f8bd6f7625",
+      "path": "/central/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.module"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
+      "file": "junit-platform-engine-1.13.3.pom",
+      "sha256": "cec4c6b6f113630c355bcf9893796d802a24978bf4001b785c528e59e16667cb",
+      "signature_sha256": "a4364c4e4d03313c09f2b120e9792700e07c287f66380c37502280615c6ebb6e",
+      "path": "/central/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.pom"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
+      "file": "junit-platform-engine-1.13.3.module",
+      "sha256": "390b98b8ed53279938c7e4f82fbfac2e4b2790ab3b38f2a38d11bea23e86ac6e",
+      "signature_sha256": "c777b3903c6d378bae8673dc28527dc95a10465f893c9447165ec17e44861b1a",
+      "path": "/central/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.module"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
+      "file": "junit-platform-launcher-1.13.3.pom",
+      "sha256": "a3523b5e06878527e4463d19ed2dc9b47a38a42d5dedd4c27cb22ef25c5c3a6d",
+      "signature_sha256": "65e7f92e64f28c372ed28fad88e9fa4febbbe75c21acdba26955b79a6433f26f",
+      "path": "/central/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.pom"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
+      "file": "junit-platform-launcher-1.13.3.module",
+      "sha256": "059ad95e6701dcf4e81a9f648b5ba10565394c3cb9af96c57c6daf72913e28dd",
+      "signature_sha256": "a98bfdcd70a7c8dd7e1a2f56353213d3cdc5a411fb1a8d2745da196470c60061",
+      "path": "/central/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.module"
+    }
+  ],
+  "root_1_8": {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0",
+    "artifact": "kotlinx-coroutines-core-1.8.0.module",
+    "sha256": "144eecd5365de3e30d7b46226c058051e39955b5c189e31fa4c7cffb99d620ba",
+    "status": "LINK_TARGET_NOT_OBSERVED_IN_TWO_PINNED_RUNS; ANY_NEW_USE_BLOCKS"
+  },
+  "pending": [
+    {
+      "coordinate": "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+      "publisher_scope_review": "두 정확한 서명 URL은 HTTP 404다. 무서명 예외는 등록하지 않는다. 공식 소스·배포 근거 또는 별도 위험 판정이 필요하다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module",
+          "file": "jetifier-core-1.0.0-beta10.module",
+          "sha256": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+          "bytes": 3734,
+          "frozen_pin": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module.asc",
+            "http_status": 404
+          },
+          "publisher_evidence": [
+            "https://developer.android.com/tools/jetifier",
+            "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom",
+          "file": "jetifier-core-1.0.0-beta10.pom",
+          "sha256": "5c9d42e6b7e35d4d8d02e0a322cf26693b3ec3642b107c8f0be5a721d45a0c6d",
+          "bytes": 1943,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom.asc",
+            "http_status": 404
+          },
+          "publisher_evidence": [
+            "https://developer.android.com/tools/jetifier",
+            "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "publisher_scope_review": "두 정확한 서명 URL은 HTTP 404다. 무서명 예외는 등록하지 않는다. 공식 소스·배포 근거 또는 별도 위험 판정이 필요하다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module",
+          "file": "jetifier-processor-1.0.0-beta10.module",
+          "sha256": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+          "bytes": 5041,
+          "frozen_pin": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module.asc",
+            "http_status": 404
+          },
+          "publisher_evidence": [
+            "https://developer.android.com/tools/jetifier",
+            "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom",
+          "file": "jetifier-processor-1.0.0-beta10.pom",
+          "sha256": "33b17f396989404a49174748569bc8edf4e39a62a42a35ce93dca5c0e4ba0842",
+          "bytes": 2666,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom.asc",
+            "http_status": 404
+          },
+          "publisher_evidence": [
+            "https://developer.android.com/tools/jetifier",
+            "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:aapt2-proto:9.5.3-16666295",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.module",
+          "file": "aapt2-proto-9.5.3-16666295.module",
+          "sha256": "904aa734a65ef9218f6577afb355d7bae8df70b825d603c1aa06624d7b2173b7",
+          "bytes": 3768,
+          "frozen_pin": "904aa734a65ef9218f6577afb355d7bae8df70b825d603c1aa06624d7b2173b7",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.module.asc",
+            "http_status": 200,
+            "sha256": "5e70e740dc08bf7f8861ec7d3465ece0e8db711172289cd6db8470f4ed21db30",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__aapt2-proto__9.5.3-16666295.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.pom",
+          "file": "aapt2-proto-9.5.3-16666295.pom",
+          "sha256": "d62cf7f2ab98c76b6339cab2cc5b558ba965dc7adb9cf79ea2a14ae79e3f62b8",
+          "bytes": 1685,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.pom.asc",
+            "http_status": 200,
+            "sha256": "842272d4a5f666ecb25467fbdc6435d81d2b427bccf607b044540b53a190e65c",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__aapt2-proto__9.5.3-16666295.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:aaptcompiler:9.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.module",
+          "file": "aaptcompiler-9.5.3.module",
+          "sha256": "eb737effe604a0ee7a6c925a394b55ac365915947e18ca606d855d72cd2dcdf4",
+          "bytes": 4751,
+          "frozen_pin": "eb737effe604a0ee7a6c925a394b55ac365915947e18ca606d855d72cd2dcdf4",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "8c7269efff690eb620bdf930d9b6c76ad7b26aaacfe7da906bd6a58367817aa2",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__aaptcompiler__9.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.pom",
+          "file": "aaptcompiler-9.5.3.pom",
+          "sha256": "29de953753043bedb5f762c9e1c85aca273e3384862bf5c0bd1f98b85bb7f084",
+          "bytes": 2610,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "66be4de9f0623c0056dd1178cbc99f2c12f8d70ac219ac5bc532511a78f5ba87",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__aaptcompiler__9.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:builder-model:9.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.module",
+          "file": "builder-model-9.5.3.module",
+          "sha256": "5ea21e0dd11733943ac11970a36f169e52e48fe692201b214558c786087e9e74",
+          "bytes": 4083,
+          "frozen_pin": "5ea21e0dd11733943ac11970a36f169e52e48fe692201b214558c786087e9e74",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "f9acf22ce10919e0209f12dfde91453a2fea6eabc1a47dec735dfad614145f34",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__builder-model__9.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.pom",
+          "file": "builder-model-9.5.3.pom",
+          "sha256": "7844c82bb42d091dba2926ca3952baa937379cbcdd598ce0c9392c366b29aaa3",
+          "bytes": 1840,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "a8a1d7a3146547efc5597b5e5c00ed6ddcd3d8da1dca0393fe08335c88c7f977",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__builder-model__9.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:builder-test-api:9.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.module",
+          "file": "builder-test-api-9.5.3.module",
+          "sha256": "af53d9718f6b8b7e325d0bc29b6cb30700e022afb6285954417000dc7f4a69a2",
+          "bytes": 4208,
+          "frozen_pin": "af53d9718f6b8b7e325d0bc29b6cb30700e022afb6285954417000dc7f4a69a2",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "5278742a8c97bc061827f5bccaf6bacc1fc9b0209a5f0e02585ffc257ebc44e4",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__builder-test-api__9.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.pom",
+          "file": "builder-test-api-9.5.3.pom",
+          "sha256": "183462a95eba1bcb2270a216ffddb1af07e1b0fc3413ce939483aec9d6b2c88a",
+          "bytes": 2223,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "080b4bc41aa9f5baa5b13f2ceae5312a96961a563cf7b327a0b19908c690b693",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__builder-test-api__9.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:builder:9.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.module",
+          "file": "builder-9.5.3.module",
+          "sha256": "d43fa89635880e76ae945e21f7b7ced26739608fa1565d14242b1c79a7e2cdf7",
+          "bytes": 8013,
+          "frozen_pin": "d43fa89635880e76ae945e21f7b7ced26739608fa1565d14242b1c79a7e2cdf7",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "23b66383079d1d057223e15432648c54d20d1aefd7896d2a91e45dab5afe6431",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__builder__9.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.pom",
+          "file": "builder-9.5.3.pom",
+          "sha256": "6bfe048504e8cc37b587c2162cab6285e3c30c5c823be0505af1e0083feeb214",
+          "bytes": 5310,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "321026623eda7ecc00539e501abf3fa43d927e4b46b1677b54803f16c24665c5",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__builder__9.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-api:9.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.module",
+          "file": "gradle-api-9.5.3.module",
+          "sha256": "775f584b72265711537f08747f8dafb6f65b291c2ecbb9980fafab05938a2f55",
+          "bytes": 5424,
+          "frozen_pin": "775f584b72265711537f08747f8dafb6f65b291c2ecbb9980fafab05938a2f55",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "fb22395d818afa79da488971340648f079f4d420014d001ddbdc4633eb505260",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__gradle-api__9.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.pom",
+          "file": "gradle-api-9.5.3.pom",
+          "sha256": "94f986f4dbd21b9e54a2cf0531557fd1b5f9ce18767e7eb21091a1d92d56cc14",
+          "bytes": 2770,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "2c3f44ff77b2bd147176495a2cd546c4e94876a7413fc19a5d1e61cc45d3a40b",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__gradle-api__9.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-common-api:9.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.module",
+          "file": "gradle-common-api-9.5.3.module",
+          "sha256": "1a0e579dd67919d6e1841c920e5349a814a68fb9b5318279ab8efe84a7a8af12",
+          "bytes": 4721,
+          "frozen_pin": "1a0e579dd67919d6e1841c920e5349a814a68fb9b5318279ab8efe84a7a8af12",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "81222b40011ca36afe8c043cca3b52cf454a0d4d53a4b513a5f2f7e52dd0c99b",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__gradle-common-api__9.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.pom",
+          "file": "gradle-common-api-9.5.3.pom",
+          "sha256": "cef6bcd66633738d0fbfeb57029c18921d1f2f9dbb53b20c78c8c02d8c0583c6",
+          "bytes": 2106,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "81fee290e8f8027970268377327f6cd868177bbd59ed524198eb68a5f8003a55",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__gradle-common-api__9.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-settings-api:9.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.module",
+          "file": "gradle-settings-api-9.5.3.module",
+          "sha256": "b6e5b767e7a586b408230db821485d94296cdc516e33415eaca876b57c7e125c",
+          "bytes": 4348,
+          "frozen_pin": "b6e5b767e7a586b408230db821485d94296cdc516e33415eaca876b57c7e125c",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "45e452b447451df3d3e8cc67b5652d506cdcecc1b2a9c954d35dc815aa7a4a66",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__gradle-settings-api__9.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.pom",
+          "file": "gradle-settings-api-9.5.3.pom",
+          "sha256": "19ac08d413f9eec08f07dac0f7aa091a2eae271b7e09acce60ad40266209b2ff",
+          "bytes": 1883,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "1d17c2d13c1ef7da0c2e8337f0bcae3a3b415bc37db691d3d6c11412b6d47411",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__gradle-settings-api__9.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle:9.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.module",
+          "file": "gradle-9.5.3.module",
+          "sha256": "db3d5b05c656ec40396effe1293298e2b13104e316c4bcb6a19dbafad8c86d05",
+          "bytes": 11102,
+          "frozen_pin": "db3d5b05c656ec40396effe1293298e2b13104e316c4bcb6a19dbafad8c86d05",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "8bf8385caf325d5931a31db87965c89485cd1ab84eafb6419566985ab7135f30",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__gradle__9.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.pom",
+          "file": "gradle-9.5.3.pom",
+          "sha256": "dee29ade82bed203dd7f111adf611cf5f4748df1bf7d26738bb4ddc6a017770c",
+          "bytes": 9034,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "7ce2de9fd70a07bf55d012e3b987e596360b6363853f4bb4dbd961a6544afc97",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__gradle__9.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.build:manifest-merger:32.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.module",
+          "file": "manifest-merger-32.5.3.module",
+          "sha256": "ac4062cebf685202522c749440aa5df28dd56b5c7dc36d962095f9556250c16b",
+          "bytes": 4587,
+          "frozen_pin": "ac4062cebf685202522c749440aa5df28dd56b5c7dc36d962095f9556250c16b",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "6ff3b700293878bc5d39476a47ef3ea672125b0c6845ce7eda3e455ef2b2f6ea",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__manifest-merger__32.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.pom",
+          "file": "manifest-merger-32.5.3.pom",
+          "sha256": "8ad814ba34cf7ce4002f9ff7f28ff664ca3a41f53d6ddbb62622ab7d0e44be00",
+          "bytes": 2383,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "9229bdccfcdb348572aca358297963fa81cd23d4b4525271fe066806a42e76d6",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.build__manifest-merger__32.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.android.tools.utp:gradle-work-action-api:32.5.3",
+      "publisher_scope_review": "Google 공식 Linux 게시자 키에서 실제 서명 서브키와 기본키를 대조했다. Maven 배포 범위와 KEYEXPIRED가 실제 서명 키에 해당하는지 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.module",
+          "file": "gradle-work-action-api-32.5.3.module",
+          "sha256": "0bedc2947dae72ebdf8c0efa5346a03e467b8e1c79c6798e1fdcba1c7feca98d",
+          "bytes": 4201,
+          "frozen_pin": "0bedc2947dae72ebdf8c0efa5346a03e467b8e1c79c6798e1fdcba1c7feca98d",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.module.asc",
+            "http_status": 200,
+            "sha256": "edf2b9b61c241eee025f82dfd9ac9f8778586fe48e911d3f7a07e139da152e78",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.utp__gradle-work-action-api__32.5.3.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.pom",
+          "file": "gradle-work-action-api-32.5.3.pom",
+          "sha256": "898821b5a06468e9f82a0b379623c6737e56fd07ab68bb8d6a3ef204bb521791",
+          "bytes": 1733,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.pom.asc",
+            "http_status": 200,
+            "sha256": "cf12cc29d036c370a207ca2047d5ceb5dcbed0c736e3665dece926667d1261c1",
+            "issuer_fingerprints_claimed": [
+              "0E225917414670F4442C250DFD533C07C264648F"
+            ],
+            "key_ids_claimed": [
+              "FD533C07C264648F"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEYEXPIRED",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": true,
+            "log": "com.android.tools.utp__gradle-work-action-api__32.5.3.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          "publisher_evidence": [
+            "https://www.google.com/linuxrepositories/",
+            "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "com.google.guava:guava:33.8.0-jre",
+      "publisher_scope_review": "정확한 Guava POM 해시는 R05와 일치한다. AndroidX의 고정 소비자 설정이 지문을 뒷받침한다. 배포자 차원의 승인과 폐기 확인은 별도다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [],
+      "parent": [
+        {
+          "artifactId": "guava-parent",
+          "groupId": "com.google.guava",
+          "version": "33.8.0-jre"
+        }
+      ],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.module",
+          "file": "guava-33.8.0-jre.module",
+          "sha256": "31d65d81581d214d074c3f09bb182a5b5293b1fbec275497972902288e9c638c",
+          "bytes": 7121,
+          "frozen_pin": "31d65d81581d214d074c3f09bb182a5b5293b1fbec275497972902288e9c638c",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.module.asc",
+            "http_status": 200,
+            "sha256": "11270930e306a052c69a4e130ce586171b17422170120936d5941351dd27c353",
+            "issuer_fingerprints_claimed": [
+              "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+            ],
+            "key_ids_claimed": [
+              "F6D4A1D411E9D1AE"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "com.google.guava__guava__33.8.0-jre.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+          },
+          "publisher_evidence": [
+            "https://android.googlesource.com/platform/frameworks/support/+/e40b1c92b7caf8f4a090cc5ce3a29c273beb4bb4/gradle/verification-metadata.xml",
+            "PINNED_ANDROIDX_CONSUMER_CORROBORATION"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom",
+          "file": "guava-33.8.0-jre.pom",
+          "sha256": "92a296728dc8d3c32193fdeb7f0a1e744384f1234ab71d306523f97a9d0cd51b",
+          "bytes": 9761,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom.asc",
+            "http_status": 200,
+            "sha256": "c6a9d34365520cdf8ee2e544247841dcee9901adb29dd17cead7d6ffb8cd778d",
+            "issuer_fingerprints_claimed": [
+              "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+            ],
+            "key_ids_claimed": [
+              "F6D4A1D411E9D1AE"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "com.google.guava__guava__33.8.0-jre.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+          },
+          "publisher_evidence": [
+            "https://android.googlesource.com/platform/frameworks/support/+/e40b1c92b7caf8f4a090cc5ce3a29c273beb4bb4/gradle/verification-metadata.xml",
+            "PINNED_ANDROIDX_CONSUMER_CORROBORATION"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21",
+      "publisher_scope_review": "실제 서명 서브키 6F538074CCEBF35F28AF9B066A0975F8B1127B83의 GnuPG 기본키는 JetBrains가 Maven Central용으로 공개한 2FBA29D08D2E25EE84C132C30729A0AFF8999A87와 일치한다. 아티팩트별 총괄 승인 전이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "Apache-2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.module",
+          "file": "fus-statistics-gradle-plugin-2.4.21.module",
+          "sha256": "3090b4e873054cdc29991ae94c92fa45afb4c145d460441d803baf6ef165bbb8",
+          "bytes": 63119,
+          "frozen_pin": "3090b4e873054cdc29991ae94c92fa45afb4c145d460441d803baf6ef165bbb8",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.module.asc",
+            "http_status": 200,
+            "sha256": "80f255281954f68fb0878dccb8267977cd09412cc6c00172677f6d618f4fe7ca",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__fus-statistics-gradle-plugin__2.4.21.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom",
+          "file": "fus-statistics-gradle-plugin-2.4.21.pom",
+          "sha256": "6e131e024c5977503b7ff1f20ac433f3332a50342965dbaa251ff60fd038da56",
+          "bytes": 2650,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom.asc",
+            "http_status": 200,
+            "sha256": "b409238a9b971b5109d7bc1cb5e78e900be49291162d5fe6d52dc5d367f574d0",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__fus-statistics-gradle-plugin__2.4.21.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.21",
+      "publisher_scope_review": "실제 서명 서브키 6F538074CCEBF35F28AF9B066A0975F8B1127B83의 GnuPG 기본키는 JetBrains가 Maven Central용으로 공개한 2FBA29D08D2E25EE84C132C30729A0AFF8999A87와 일치한다. 아티팩트별 총괄 승인 전이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "Apache-2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [
+        {
+          "artifactId": "kotlin-gradle-plugins-bom",
+          "groupId": "org.jetbrains.kotlin",
+          "scope": "import",
+          "type": "pom",
+          "version": "2.4.21"
+        }
+      ],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.module",
+          "file": "kotlin-gradle-plugin-api-2.4.21.module",
+          "sha256": "b8ae1c9ee5976145d4fd7925012e5699e2df5df7fe9613bac41d59404a58e815",
+          "bytes": 142600,
+          "frozen_pin": "b8ae1c9ee5976145d4fd7925012e5699e2df5df7fe9613bac41d59404a58e815",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.module.asc",
+            "http_status": 200,
+            "sha256": "a396377f3e95695c5510d3ec29dc632d88880692ac78ec4ee84e1f17815d7b24",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-gradle-plugin-api__2.4.21.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.pom",
+          "file": "kotlin-gradle-plugin-api-2.4.21.pom",
+          "sha256": "2a77ea45c21e6ce06ace9f25116d989e90908da44eb701ff7eda7dbcdba7b219",
+          "bytes": 6411,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.pom.asc",
+            "http_status": 200,
+            "sha256": "34eb830f586fac3041ff20c11c4c313d5c48fcd21ffbcb0e86ea88715cd137bc",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-gradle-plugin-api__2.4.21.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.21",
+      "publisher_scope_review": "실제 서명 서브키 6F538074CCEBF35F28AF9B066A0975F8B1127B83의 GnuPG 기본키는 JetBrains가 Maven Central용으로 공개한 2FBA29D08D2E25EE84C132C30729A0AFF8999A87와 일치한다. 아티팩트별 총괄 승인 전이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "Apache-2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.module",
+          "file": "kotlin-gradle-plugin-idea-2.4.21.module",
+          "sha256": "ddd2bb8f319a7c468ba2fb5a404b795c69e066bd5ad2d565b47b86fa2a337606",
+          "bytes": 7553,
+          "frozen_pin": "ddd2bb8f319a7c468ba2fb5a404b795c69e066bd5ad2d565b47b86fa2a337606",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.module.asc",
+            "http_status": 200,
+            "sha256": "8244f728847578483113a0f16d97b12b51776c407118e6d897743b8c6b00830d",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-gradle-plugin-idea__2.4.21.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.pom",
+          "file": "kotlin-gradle-plugin-idea-2.4.21.pom",
+          "sha256": "7cdd69b45d786ec097ba7b946cdbc7d5a736486f3f5a7a18f431ae86cc872230",
+          "bytes": 2610,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.pom.asc",
+            "http_status": 200,
+            "sha256": "aa01477d789f7fff0f6cfa1fa4bf2563977df7f5b9effab0b381def62fcdcb6a",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-gradle-plugin-idea__2.4.21.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21",
+      "publisher_scope_review": "실제 서명 서브키 6F538074CCEBF35F28AF9B066A0975F8B1127B83의 GnuPG 기본키는 JetBrains가 Maven Central용으로 공개한 2FBA29D08D2E25EE84C132C30729A0AFF8999A87와 일치한다. 아티팩트별 총괄 승인 전이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "Apache-2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [
+        {
+          "artifactId": "kotlin-gradle-plugins-bom",
+          "groupId": "org.jetbrains.kotlin",
+          "scope": "import",
+          "type": "pom",
+          "version": "2.4.21"
+        }
+      ],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.module",
+          "file": "kotlin-gradle-plugin-2.4.21.module",
+          "sha256": "a412aecabbb40c7ed2fad5311d0114d4ca0e3a9690658ad3c4caed619e400d94",
+          "bytes": 160053,
+          "frozen_pin": "a412aecabbb40c7ed2fad5311d0114d4ca0e3a9690658ad3c4caed619e400d94",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.module.asc",
+            "http_status": 200,
+            "sha256": "8f9b7786c5645f95f3b321d3328aad98f6ab090f3255fe0eb0760b954c06412c",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-gradle-plugin__2.4.21.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom",
+          "file": "kotlin-gradle-plugin-2.4.21.pom",
+          "sha256": "21389e11c74edc552b0615bbcb96d2473dced92617eaab596d8d7557918f6e17",
+          "bytes": 10837,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom.asc",
+            "http_status": 200,
+            "sha256": "60a43911bef544f15f624e2de871ef69b83e1bcc842ddeb66101bdf9fe18b260",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-gradle-plugin__2.4.21.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.2.10",
+      "publisher_scope_review": "실제 서명 서브키 6F538074CCEBF35F28AF9B066A0975F8B1127B83의 GnuPG 기본키는 JetBrains가 Maven Central용으로 공개한 2FBA29D08D2E25EE84C132C30729A0AFF8999A87와 일치한다. 아티팩트별 총괄 승인 전이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.module",
+          "file": "kotlin-stdlib-2.2.10.module",
+          "sha256": "db78df08283591cb67c8b9d2796109eb52b6088d4dfe102b545f20118249713f",
+          "bytes": 12430,
+          "frozen_pin": "db78df08283591cb67c8b9d2796109eb52b6088d4dfe102b545f20118249713f",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.module.asc",
+            "http_status": 200,
+            "sha256": "77a27a0873e2674eee23f0ec5afb1081974582ef72b8f67901c60dcede85e095",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-stdlib__2.2.10.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom",
+          "file": "kotlin-stdlib-2.2.10.pom",
+          "sha256": "454ba507a3d36b4ac253df6df96f8739bd26ea19df3f332b10b13f2c5715f787",
+          "bytes": 2322,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom.asc",
+            "http_status": 200,
+            "sha256": "ee70b3c49657c9d90a6e95c4fb439609d1696e6a0080ec8edbcc8c247539f937",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-stdlib__2.2.10.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.0",
+      "publisher_scope_review": "실제 서명 서브키 6F538074CCEBF35F28AF9B066A0975F8B1127B83의 GnuPG 기본키는 JetBrains가 Maven Central용으로 공개한 2FBA29D08D2E25EE84C132C30729A0AFF8999A87와 일치한다. 아티팩트별 총괄 승인 전이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "Apache-2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.module",
+          "file": "kotlin-stdlib-2.4.0.module",
+          "sha256": "c24a47dcbd9295d776f443be41d77ac245309601ed053711dee2b0254be02db6",
+          "bytes": 12389,
+          "frozen_pin": "c24a47dcbd9295d776f443be41d77ac245309601ed053711dee2b0254be02db6",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.module.asc",
+            "http_status": 200,
+            "sha256": "bfc2cb63ba90224d6f398ffde58ac112f849cbd05086b357c09db317a9148409",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-stdlib__2.4.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.pom",
+          "file": "kotlin-stdlib-2.4.0.pom",
+          "sha256": "8194ff79a9ee24a7fa3f74a6b179c04a1859de8b987a4f0983056e59451721de",
+          "bytes": 2299,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.pom.asc",
+            "http_status": 200,
+            "sha256": "d1509679aa59c1540e579c7e1e3b7050be7c53c07a1d743ce27619880e1a1987",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-stdlib__2.4.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+      "publisher_scope_review": "실제 서명 서브키 6F538074CCEBF35F28AF9B066A0975F8B1127B83의 GnuPG 기본키는 JetBrains가 Maven Central용으로 공개한 2FBA29D08D2E25EE84C132C30729A0AFF8999A87와 일치한다. 아티팩트별 총괄 승인 전이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "Apache-2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module",
+          "file": "kotlin-stdlib-2.4.21.module",
+          "sha256": "03b0df67c0cd74a948a45c5b03c4bbcfb31ab9b9879fb380adf7c187b6594b7f",
+          "bytes": 12431,
+          "frozen_pin": "03b0df67c0cd74a948a45c5b03c4bbcfb31ab9b9879fb380adf7c187b6594b7f",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module.asc",
+            "http_status": 200,
+            "sha256": "046675c61e37e7e9281965d34625ca12e193a00dd1587ff0522322f1f49c9791",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-stdlib__2.4.21.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom",
+          "file": "kotlin-stdlib-2.4.21.pom",
+          "sha256": "b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07",
+          "bytes": 2301,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom.asc",
+            "http_status": 200,
+            "sha256": "b61bddfd9024babd454f883d9c922aa44cc52f3b7141d81cc9126b07d077960f",
+            "issuer_fingerprints_claimed": [
+              "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+            ],
+            "key_ids_claimed": [
+              "6A0975F8B1127B83"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlin__kotlin-stdlib__2.4.21.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "2FBA29D08D2E25EE84C132C30729A0AFF8999A87",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+          },
+          "publisher_evidence": [
+            "https://kotlinlang.org/docs/security.html",
+            "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "publisher_scope_review": "서명 서브키와 기본키를 확인했다. 키서버는 키 발견 근거다. 프로젝트가 공개한 서명 권한과 폐기 상태의 독립 근거를 추가한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [
+        {
+          "artifactId": "kotlinx-coroutines-bom",
+          "groupId": "org.jetbrains.kotlinx",
+          "scope": "import",
+          "type": "pom",
+          "version": "1.8.0"
+        }
+      ],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module",
+          "file": "kotlinx-coroutines-core-jvm-1.8.0.module",
+          "sha256": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228",
+          "bytes": 4278,
+          "frozen_pin": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module.asc",
+            "http_status": 200,
+            "sha256": "4f8a62884fb843e32cb9ad196d2ba6902c644d6c662d2575d4fdd7ed244c4f29",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core-jvm__1.8.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
+          "file": "kotlinx-coroutines-core-jvm-1.8.0.pom",
+          "sha256": "a5633abd53467ceb91622d81f2e982080877145e0b76e1b75788715434885d0b",
+          "bytes": 2196,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom.asc",
+            "http_status": 200,
+            "sha256": "2ee4bbb2dcfeb1bf2bfbe61750e872d1738098ea0312b5a351c84393fb18abed",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core-jvm__1.8.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "publisher_scope_review": "서명 서브키와 기본키를 확인했다. 키서버는 키 발견 근거다. 프로젝트가 공개한 서명 권한과 폐기 상태의 독립 근거를 추가한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [
+        {
+          "artifactId": "kotlinx-coroutines-bom",
+          "groupId": "org.jetbrains.kotlinx",
+          "scope": "import",
+          "type": "pom",
+          "version": "1.9.0"
+        }
+      ],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module",
+          "file": "kotlinx-coroutines-core-jvm-1.9.0.module",
+          "sha256": "b321a899e40d3ce345707aa2cfda9983ad0dcc69fea74a9b8bf906a16c1cf8a9",
+          "bytes": 4438,
+          "frozen_pin": "b321a899e40d3ce345707aa2cfda9983ad0dcc69fea74a9b8bf906a16c1cf8a9",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module.asc",
+            "http_status": 200,
+            "sha256": "e8e4e08f00f15ec36fca8714978c1887f99338b7465715a387c7b1f2cf7a4810",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core-jvm__1.9.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom",
+          "file": "kotlinx-coroutines-core-jvm-1.9.0.pom",
+          "sha256": "19c4889941b3aa098bd57cc64f02f9adacc654d571a12a956de4b5bb148c6499",
+          "bytes": 2195,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom.asc",
+            "http_status": 200,
+            "sha256": "0ed1c5bdbb413168b0a4dd6a144a9b36ce6d684df6c766ff5a66c23e1b23d0f7",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core-jvm__1.9.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "publisher_scope_review": "서명 서브키와 기본키를 확인했다. 키서버는 키 발견 근거다. 프로젝트가 공개한 서명 권한과 폐기 상태의 독립 근거를 추가한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "distribution": "repo",
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [
+        {
+          "artifactId": "kotlinx-coroutines-bom",
+          "groupId": "org.jetbrains.kotlinx",
+          "scope": "import",
+          "type": "pom",
+          "version": "1.9.0"
+        }
+      ],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module",
+          "file": "kotlinx-coroutines-core-1.9.0.module",
+          "sha256": "ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca",
+          "bytes": 45570,
+          "frozen_pin": "ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module.asc",
+            "http_status": 200,
+            "sha256": "326588c269bd2df0a849a9ab689473937d72402dee336b9cab4773c6380fb8da",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core__1.9.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom",
+          "file": "kotlinx-coroutines-core-1.9.0.pom",
+          "sha256": "770f2793d05e2b027b9c799938ec1d2d4ef141ce5819c780c32c3995cadb0a47",
+          "bytes": 2057,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom.asc",
+            "http_status": 200,
+            "sha256": "6a4086e60be2f02c786f2250b603f43af8febe9f51622afc6f30520bae307bf3",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "3D5839A2262CBBFB"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "KEY_CONSIDERED",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.jetbrains.kotlinx__kotlinx-coroutines-core__1.9.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "BC900CD2FC9A9D906ECBA48BE3822B59020A349D",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB"
+          },
+          "publisher_evidence": [
+            "https://github.com/Kotlin/kotlinx.coroutines",
+            "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.jspecify:jspecify:1.0.1",
+      "publisher_scope_review": "대체 키서버에서 동일한 전체 지문을 가져오자 양쪽 실제 서명이 일치했다. 공식 프로젝트에 공개된 16자리 ID는 과거 릴리스용이다. 이번 버전 범위는 미확정이다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module",
+          "file": "jspecify-1.0.1.module",
+          "sha256": "6835d6ac762a99c85e6c3ba6c942be2c6997aaec98f07dedfe9917dae22bda96",
+          "bytes": 2657,
+          "frozen_pin": "6835d6ac762a99c85e6c3ba6c942be2c6997aaec98f07dedfe9917dae22bda96",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module.asc",
+            "http_status": 200,
+            "sha256": "fa6181684dbf49a6ae35dfab6d2b1d2637d7b826dc7c638ebf670a96e5c428f2",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "BAC30622339994C4"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "ERRSIG",
+              "NO_PUBKEY",
+              "FAILURE"
+            ],
+            "digest_algorithm": null,
+            "exit": 2,
+            "key_expiry_diagnostic": false,
+            "log": "org.jspecify__jspecify__1.0.1.module.gpg.log",
+            "matched_crypto": false,
+            "primary": null,
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": null
+          },
+          "alternate_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "matched_crypto": true,
+            "primary": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "41CD49B4EF5876F9E9F691DABAC30622339994C4"
+          },
+          "publisher_evidence": [
+            "https://github.com/jspecify/jspecify/releases",
+            "PROJECT_PUBLICATION_OF_SHORT_ID; FULL_RELEASE_KEY_SCOPE_UNCONFIRMED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom",
+          "file": "jspecify-1.0.1.pom",
+          "sha256": "55b38bf1a7b1d8ea518cf2f4f3ae9aaa236e61bbf0b6bd31ffb49753a059dd5e",
+          "bytes": 1937,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom.asc",
+            "http_status": 200,
+            "sha256": "6cd35685a44eb51189de34a52f9ab2dd1f4eef04d2046851e6c71df3f3b6d051",
+            "issuer_fingerprints_claimed": [],
+            "key_ids_claimed": [
+              "BAC30622339994C4"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "ERRSIG",
+              "NO_PUBKEY",
+              "FAILURE"
+            ],
+            "digest_algorithm": null,
+            "exit": 2,
+            "key_expiry_diagnostic": false,
+            "log": "org.jspecify__jspecify__1.0.1.pom.gpg.log",
+            "matched_crypto": false,
+            "primary": null,
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": null
+          },
+          "alternate_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "10",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "matched_crypto": true,
+            "primary": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "41CD49B4EF5876F9E9F691DABAC30622339994C4"
+          },
+          "publisher_evidence": [
+            "https://github.com/jspecify/jspecify/releases",
+            "PROJECT_PUBLICATION_OF_SHORT_ID; FULL_RELEASE_KEY_SCOPE_UNCONFIRMED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    },
+    {
+      "coordinate": "org.opentest4j:opentest4j:1.3.0",
+      "publisher_scope_review": "JUnit 공식 태그 키로 양쪽 서명이 검증됐다. 동일 키가 OpenTest4J 1.3.0에도 권한을 가진다는 배포자 근거는 추가 검토한다.",
+      "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
+      "license": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "parent": [],
+      "bom_imports": [],
+      "files": {
+        "module": {
+          "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.module",
+          "file": "opentest4j-1.3.0.module",
+          "sha256": "48bf1d6c8b5dc94f74652bd17900f654deb714350248cf5e8fca27b9090c8e0d",
+          "bytes": 3461,
+          "frozen_pin": "48bf1d6c8b5dc94f74652bd17900f654deb714350248cf5e8fca27b9090c8e0d",
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.module.asc",
+            "http_status": 200,
+            "sha256": "349f68053a81ac041ea405b773beec8527b3cf462e887aeedbbcf4403729b983",
+            "issuer_fingerprints_claimed": [
+              "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+            ],
+            "key_ids_claimed": [
+              "85911F425EC61B51"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.opentest4j__opentest4j__1.3.0.module.gpg.log",
+            "matched_crypto": true,
+            "primary": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+          },
+          "publisher_evidence": [
+            "https://raw.githubusercontent.com/junit-team/junit-framework/9e8abddfcf3f0eb960658fca6f5b27b4d148ebe6/KEYS",
+            "JUNIT_RELEASE_KEY; OPENTEST4J_SCOPE_UNCONFIRMED"
+          ],
+          "decision": "PENDING_LEAD"
+        },
+        "pom": {
+          "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom",
+          "file": "opentest4j-1.3.0.pom",
+          "sha256": "9bf7cffc410f3e8372c2522578df9ca56d9d43bd937e30948706c232a943b355",
+          "bytes": 2035,
+          "frozen_pin": null,
+          "historical_cache_exacts": 1,
+          "signature": {
+            "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom.asc",
+            "http_status": 200,
+            "sha256": "4e8aa465d17188e41ae3c6a1d3d35a505277305e35cea00d3b8ab58e4a6275bb",
+            "issuer_fingerprints_claimed": [
+              "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+            ],
+            "key_ids_claimed": [
+              "85911F425EC61B51"
+            ]
+          },
+          "original_signature_check": {
+            "codes": [
+              "NEWSIG",
+              "KEY_CONSIDERED",
+              "SIG_ID",
+              "GOODSIG",
+              "VALIDSIG",
+              "TRUST_UNDEFINED"
+            ],
+            "digest_algorithm": "8",
+            "exit": 0,
+            "key_expiry_diagnostic": false,
+            "log": "org.opentest4j__opentest4j__1.3.0.pom.gpg.log",
+            "matched_crypto": true,
+            "primary": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+            "signer": "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+          },
+          "publisher_evidence": [
+            "https://raw.githubusercontent.com/junit-team/junit-framework/9e8abddfcf3f0eb960658fca6f5b27b4d148ebe6/KEYS",
+            "JUNIT_RELEASE_KEY; OPENTEST4J_SCOPE_UNCONFIRMED"
+          ],
+          "decision": "PENDING_LEAD"
+        }
+      }
+    }
+  ],
+  "keys": {
+    "coroutines": {
+      "bytes": 14553,
+      "http_status": 200,
+      "import_exit": 0,
+      "sha256": "3bb5d5537b7969635f2e8eb5ca918c34cdcf4382d5ab06bda7bdeecb8ed13690",
+      "url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3D5839A2262CBBFB"
+    },
+    "google": {
+      "bytes": 19640,
+      "http_status": 200,
+      "import_exit": 0,
+      "sha256": "54dea5f6c2a26091578cf52a999cebc6b64df478d37ad4dce96376b711e3b27c",
+      "url": "https://dl.google.com/linux/linux_signing_key.pub"
+    },
+    "guava": {
+      "bytes": 1813,
+      "http_status": 200,
+      "import_exit": 0,
+      "sha256": "78213bb9504338999bc712b5d1641d3eb33891db9d70ad51c3c940813d00fbe2",
+      "url": "https://keys.openpgp.org/vks/v1/by-fingerprint/BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+    },
+    "jspecify": {
+      "bytes": 1301,
+      "http_status": 200,
+      "import_exit": 0,
+      "sha256": "386d9c342c734a28295c29f3404068e109028c480bb8f105079edf1330207567",
+      "url": "https://keys.openpgp.org/vks/v1/by-fingerprint/41CD49B4EF5876F9E9F691DABAC30622339994C4"
+    },
+    "junit": {
+      "archive_member": "junit-tag/published-keys.asc",
+      "bytes": 3833,
+      "import_exit": 0,
+      "sha256": "fcb938a928b643fb76985f9ce3634d9dad170dfe6c1b276e920844822538d5f7"
+    },
+    "kotlin": {
+      "bytes": 12819,
+      "http_status": 200,
+      "import_exit": 0,
+      "sha256": "dd4e4696a9cea1c666733a72d9a136b2375980bfcb4167d90634e82ba7719e50",
+      "url": "https://keys.openpgp.org/vks/v1/by-fingerprint/6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+    }
+  },
+  "alternate_jspecify": {
+    "decision": "PENDING_LEAD",
+    "files": {
+      "module": {
+        "codes": [
+          "NEWSIG",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "TRUST_UNDEFINED"
+        ],
+        "digest_algorithm": "10",
+        "exit": 0,
+        "key_expiry_diagnostic": false,
+        "matched_crypto": true,
+        "primary": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+        "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+        "signer": "41CD49B4EF5876F9E9F691DABAC30622339994C4"
+      },
+      "pom": {
+        "codes": [
+          "NEWSIG",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "TRUST_UNDEFINED"
+        ],
+        "digest_algorithm": "10",
+        "exit": 0,
+        "key_expiry_diagnostic": false,
+        "matched_crypto": true,
+        "primary": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
+        "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
+        "signer": "41CD49B4EF5876F9E9F691DABAC30622339994C4"
+      }
+    },
+    "key": {
+      "bytes": 1728,
+      "http_status": 200,
+      "import_exit": 0,
+      "sha256": "1510fed5d183c08192fb42589219038e69b8f8202536a369bb898134fbb836a8",
+      "url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x41CD49B4EF5876F9E9F691DABAC30622339994C4"
+    },
+    "publisher_link": "https://github.com/jspecify/jspecify/releases",
+    "publisher_scope": "SHORT_ID_HISTORICAL_RELEASE_ONLY"
+  },
+  "coverage": {
+    "scope": "POM/module only. Full 359 rows, release licenses, NOTICE and SBOM remain open.",
+    "direct_license": 29,
+    "guava_parent": "https://raw.githubusercontent.com/google/guava/v33.8.0/pom.xml"
+  }
+}

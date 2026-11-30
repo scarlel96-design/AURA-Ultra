@@ -1,0 +1,132 @@
+test_cache_and_trace_proof_are_mandatory (test_r12.GuardTests.test_cache_and_trace_proof_are_mandatory) ... ok
+test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving (test_r12.GuardTests.test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving) ... ok
+test_linked_root_rejected_in_each_evidence_channel (test_r12.GuardTests.test_linked_root_rejected_in_each_evidence_channel) ... ok
+test_range_and_unapproved_method_never_return_bytes (test_r12.GuardTests.test_range_and_unapproved_method_never_return_bytes) ... ERROR
+test_real_transport_matches_exact_checked_bytes (test_r12.GuardTests.test_real_transport_matches_exact_checked_bytes) ... ERROR
+test_unexpected_actual_route_and_root_stop_the_whole_run (test_r12.GuardTests.test_unexpected_actual_route_and_root_stop_the_whole_run) ... 
+  test_unexpected_actual_route_and_root_stop_the_whole_run (test_r12.GuardTests.test_unexpected_actual_route_and_root_stop_the_whole_run) (path='/central/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.8.0/kotlinx-coroutines-core-1.8.0.module') ... ERROR
+  test_unexpected_actual_route_and_root_stop_the_whole_run (test_r12.GuardTests.test_unexpected_actual_route_and_root_stop_the_whole_run) (path='/google/audit/guard/item/1/item-1.pom') ... ERROR
+  test_unexpected_actual_route_and_root_stop_the_whole_run (test_r12.GuardTests.test_unexpected_actual_route_and_root_stop_the_whole_run) (path='/central/missing/artifact/1/artifact-1.module') ... ERROR
+test_unpinned_approval_manifest_and_noncanonical_cache_label (test_r12.GuardTests.test_unpinned_approval_manifest_and_noncanonical_cache_label) ... ok
+test_missing_unexpected_and_corrupted_outputs_never_pass (test_r12.RetentionTests.test_missing_unexpected_and_corrupted_outputs_never_pass) ... ok
+test_preserve_original_outputs_before_audit_failure (test_r12.RetentionTests.test_preserve_original_outputs_before_audit_failure) ... ok
+
+======================================================================
+ERROR: test_range_and_unapproved_method_never_return_bytes (test_r12.GuardTests.test_range_and_unapproved_method_never_return_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 74, in test_range_and_unapproved_method_never_return_bytes
+    self.assertEqual((404, b"", None), get(endpoint, MO, method, headers))
+                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 32, in get
+    response = with_connection.getresponse()
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] ���� ������ ���� ȣ��Ʈ�� ���� ������ ������ϴ�
+
+======================================================================
+ERROR: test_real_transport_matches_exact_checked_bytes (test_r12.GuardTests.test_real_transport_matches_exact_checked_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 46, in test_real_transport_matches_exact_checked_bytes
+    self.assertEqual((200, expected, sha(expected)), get(endpoint, path))
+                                                     ~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 32, in get
+    response = with_connection.getresponse()
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] ���� ������ ���� ȣ��Ʈ�� ���� ������ ������ϴ�
+
+======================================================================
+ERROR: test_unexpected_actual_route_and_root_stop_the_whole_run (test_r12.GuardTests.test_unexpected_actual_route_and_root_stop_the_whole_run) (path='/central/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.8.0/kotlinx-coroutines-core-1.8.0.module')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 66, in test_unexpected_actual_route_and_root_stop_the_whole_run
+    self.assertEqual(409, get(endpoint, PO)[0])
+                          ~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 32, in get
+    response = with_connection.getresponse()
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] ���� ������ ���� ȣ��Ʈ�� ���� ������ ������ϴ�
+
+======================================================================
+ERROR: test_unexpected_actual_route_and_root_stop_the_whole_run (test_r12.GuardTests.test_unexpected_actual_route_and_root_stop_the_whole_run) (path='/google/audit/guard/item/1/item-1.pom')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 65, in test_unexpected_actual_route_and_root_stop_the_whole_run
+    self.assertEqual(404, get(endpoint, path)[0])
+                          ~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 32, in get
+    response = with_connection.getresponse()
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] ���� ������ ���� ȣ��Ʈ�� ���� ������ ������ϴ�
+
+======================================================================
+ERROR: test_unexpected_actual_route_and_root_stop_the_whole_run (test_r12.GuardTests.test_unexpected_actual_route_and_root_stop_the_whole_run) (path='/central/missing/artifact/1/artifact-1.module')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 65, in test_unexpected_actual_route_and_root_stop_the_whole_run
+    self.assertEqual(404, get(endpoint, path)[0])
+                          ~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03\docs\evidence\GPT-12\R12-CODEX-F03\test_r12.py", line 32, in get
+    response = with_connection.getresponse()
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] ���� ������ ���� ȣ��Ʈ�� ���� ������ ������ϴ�
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.651s
+
+FAILED (errors=5)

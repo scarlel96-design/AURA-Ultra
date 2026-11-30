@@ -1,0 +1,4 @@
+git apply --check --reverse exit=0
+git apply --reverse exit=0
+R12 byte guard absent in rollback copy.
+The submitted guard remains identical to tested SHA-256 0039ddc3f39672441cd7667e5109a9ade970be0d0d84ce4ce2cf11f4f17db6da

@@ -1,0 +1,17 @@
+test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving (test_r12.GuardTests.test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving) ... 
+  test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving (test_r12.GuardTests.test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving) (bodies=[('/central/audit/guard/item/1/item-1.pom', b'altered'), ('/central/audit/guard/item/1/item-1.module', b'original inert Module')]) ... FAIL
+
+======================================================================
+FAIL: test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving (test_r12.GuardTests.test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving) (bodies=[('/central/audit/guard/item/1/item-1.pom', b'altered'), ('/central/audit/guard/item/1/item-1.module', b'original inert Module')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r12-f03-scratch\mutant-final\test_r12.py", line 53, in test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving
+    with self.subTest(bodies=bodies), self.assertRaises(ValueError):
+                                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+exit=1

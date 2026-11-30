@@ -1,0 +1,69 @@
+{
+  "locks": {
+    "apps/buildscript-gradle.lockfile": {
+      "bytes": 184,
+      "sha256": "e4a6c3491a87c07fba697ac1da0e01cc29dde400f5d3a08031a0c7b46961f9f9"
+    },
+    "apps/watchface/buildscript-gradle.lockfile": {
+      "bytes": 184,
+      "sha256": "e4a6c3491a87c07fba697ac1da0e01cc29dde400f5d3a08031a0c7b46961f9f9"
+    },
+    "apps/watchface/gradle.lockfile": {
+      "bytes": 10308,
+      "sha256": "f5d96650ca353023efd3c177221e53bd0b3f9ddd512868eba8f0dc65d91db66c"
+    },
+    "buildscript-gradle.lockfile": {
+      "bytes": 6017,
+      "sha256": "30bca244cb0958ac903d3acb8e8ec110268daf6ff88e820c477a00cf72684886"
+    }
+  },
+  "apks": {
+    "apps/watchface/build/outputs/apk/wff2/debug/watchface-wff2-debug.apk": {
+      "bytes": 59401,
+      "sha256": "d8a434a395b2111226ea498d00623667691425e5da3ac1d6c8e4eae48ccf9bba"
+    },
+    "apps/watchface/build/outputs/apk/wff2/release/watchface-wff2-release-unsigned.apk": {
+      "bytes": 6755,
+      "sha256": "d3d2718894eb72cd1fa7fb53a3ba9b93c4ff76a98764c81d60d89c6b060d4996"
+    },
+    "apps/watchface/build/outputs/apk/wff3/debug/watchface-wff3-debug.apk": {
+      "bytes": 59401,
+      "sha256": "6a0a07caab1eeec5756744c4171cc8c0ed33ba187174606f293ff5ab5a0b3e97"
+    },
+    "apps/watchface/build/outputs/apk/wff3/release/watchface-wff3-release-unsigned.apk": {
+      "bytes": 6755,
+      "sha256": "a16b00e9d4d11264defb3f3aa388932d52e67fcada73afe0bccd0253cbf0d9da"
+    },
+    "apps/watchface/build/outputs/apk/wff4/debug/watchface-wff4-debug.apk": {
+      "bytes": 59401,
+      "sha256": "d94a4ef4876f7e7b5a409b13e1084ca71a8bc4f81c94cd8f9df32ebd1554ae1d"
+    },
+    "apps/watchface/build/outputs/apk/wff4/release/watchface-wff4-release-unsigned.apk": {
+      "bytes": 6755,
+      "sha256": "6793d78e8e460c9f66d1c3dc2bb1de549f7685c22aa30e14d93b9b5648f0966f"
+    },
+    "apps/watchface/build/outputs/apk/wff5/debug/watchface-wff5-debug.apk": {
+      "bytes": 59397,
+      "sha256": "7ae17b517340c295b50d089f57d2f3f5bb881ac1f3d25e59db272a8a0e721d09"
+    },
+    "apps/watchface/build/outputs/apk/wff5/release/watchface-wff5-release-unsigned.apk": {
+      "bytes": 6755,
+      "sha256": "5a8497d97807517e91044c4578d783e88af7856e534114d17baada25159af0d1"
+    }
+  },
+  "graphs": {
+    "Og.json": {
+      "bytes": 7145,
+      "sha256": "8165294b036a8fcdb747990f418f5c609efdf118d582cd44ee3438437d8b59cb"
+    },
+    "OmFwcHM.json": {
+      "bytes": 321,
+      "sha256": "c2c6be9c1b45285d3b7c75c31de2c7d6e16084508ea60cc4821d476a4567a8a7"
+    },
+    "OmFwcHM6d2F0Y2hmYWNl.json": {
+      "bytes": 33791,
+      "sha256": "1038d87eca3441b66d7daa5f3df68d1344e6f71d571c88ed99e23fb97c497ed7"
+    }
+  },
+  "original_artifact": 15349222080
+}

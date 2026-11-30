@@ -1,0 +1,1208 @@
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/.gitattributes b/docs/evidence/GPT-12/R12-CODEX-F03/.gitattributes
+new file mode 100644
+index 0000000..f483786
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/.gitattributes
+@@ -0,0 +1,8 @@
++*.py text eol=lf
++*.sh text eol=lf
++*.md text eol=lf
++*.yml text eol=lf
++*.json -text
++*.log -text
++*.diff -text
++*.txt text eol=lf
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/archived_acceptance.py b/docs/evidence/GPT-12/R12-CODEX-F03/archived_acceptance.py
+new file mode 100644
+index 0000000..95e5773
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/archived_acceptance.py
+@@ -0,0 +1,98 @@
++"""Exercise actual archived inputs over loopback and retain original build outputs."""
++
++import http.client
++import os
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from urllib.parse import urlsplit
++
++from audit_inputs import archive, artifact_inventory, checked_record, dump, load, sha
++from byte_guard import archive_scope, clean_replay_status, loopback
++from retention import APKS, LOCKS, snapshot
++
++
++def send(endpoint, path):
++    u = urlsplit(endpoint)
++    connection = http.client.HTTPConnection(u.hostname, u.port, timeout=4)
++    try:
++        connection.request("GET", path)
++        response = connection.getresponse()
++        if response.status != 200:
++            raise ValueError("Scoped response rejected")
++        return response.read(), response.getheader("X-Aura-Verified-SHA256")
++    finally:
++        connection.close()
++
++
++def unpack(z, member, target):
++    target.parent.mkdir(parents=True, exist_ok=True)
++    raw = z.read(member)
++    with target.open("xb") as f:
++        f.write(raw)
++    return raw
++
++
++def main(inputs, out):
++    with archive(inputs / "candidate.zip") as z, TemporaryDirectory(prefix="r12-outputs-") as td:
++        root = Path(td)
++        work = root / "project"
++        graphs = root / "graphs"
++        xml = unpack(z, "pre-gate/verification-metadata.xml", work / "gradle/verification-metadata.xml")
++        approvals = Path(__file__).with_name("scoped-approval.json").read_bytes()
++        guard = archive_scope(inputs / "codex.zip", approvals, xml)
++        receipt = load(z.read("pre-gate/capture-receipt.json"))
++        products = artifact_inventory(z, receipt)
++        if set(products["locks"]) != LOCKS or set(products["apks"]) != APKS:
++            raise ValueError("Archived product path inventory differs")
++        archived_copies = []
++        sizes = []
++        cache = {r["coordinate"]: r for r in receipt["metadata_cache"]}
++        with loopback(guard) as endpoint:
++            for path, spec in guard.routes.items():
++                expected = cache[spec.coordinate]["module" if spec.file.endswith(".module") else "pom"]
++                index, = expected["copies"]
++                file = "pre-gate/cache/" + spec.coordinate.replace(":", "__") + "/" + index["cache_sha1_directory"] + "/" + spec.file
++                cached = z.read(file)
++                checked_record(cached, index)
++                wire, declared = send(endpoint, path)
++                if wire != cached or sha(wire) != spec.sha256 or declared != spec.sha256:
++                    raise ValueError("Served bytes differ")
++                archived_copies.append((path, cached))
++                sizes.append((path, len(wire)))
++        verified = guard.reconcile(sizes, archived_copies)
++        for path in LOCKS:
++            unpack(z, "pre-gate/locks/" + path, work / path)
++        for path in APKS:
++            unpack(z, "pre-gate/apks/" + path, work / path)
++        for n, claim in receipt["graphs"].items():
++            if n != Path(n).name:
++                raise ValueError("Not a graph base name")
++            checked_record(unpack(z, "pre-gate/graphs/" + n, graphs / n), claim)
++        log = root / "write-locks.log"
++        raw_log = unpack(z, "pre-gate/write-locks.log", log)
++        checked_record(raw_log, receipt["raw_log"])
++        command = load(z.read("write-locks-command.json"))
++
++        def blocked(_):
++            raise ValueError("Controlled R12 blocked audit after saving original R11 bytes")
++
++        result = snapshot(work, graphs, log, out / "archive-retention", argv=command["argv"],
++                          command_exit=receipt["command_exit"], graph_names=receipt["graphs"],
++                          expected_lock_hashes={path: data["sha256"] for path, data in products["locks"].items()},
++                          audit=blocked)
++        if result["audit_status"] != "BLOCKED" or result["evidence_capture_status"] != "COMPLETE":
++            raise ValueError("Archive retention did not complete before audit")
++        if result["locks"] != products["locks"] or result["apks"] != products["apks"]:
++            raise ValueError("Preserved original bytes differ")
++        guard_result = {"approved_http_body_byte_matches": len(verified), "served": verified,
++                        "artifact_source": 15349222080, "apks": result["apks"], "locks": result["locks"],
++                        "graphs": result["graphs"], "archive_capture_status": result["evidence_capture_status"],
++                        "controlled_audit_status": result["audit_status"], "gradle_executed": False,
++                        "transport_consumer": "HTTP_CLIENT_SCOPED_ARCHIVE_TEST", **clean_replay_status()}
++        dump(out / "guard-and-retention-result.json", guard_result)
++        import json
++        print("GPT12_R12_GUARD " + json.dumps(guard_result, sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main(Path(os.environ["R12_INPUT"]), Path(os.environ["R12_OUTPUT"]))
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/audit_inputs.py b/docs/evidence/GPT-12/R12-CODEX-F03/audit_inputs.py
+new file mode 100644
+index 0000000..31f3442
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/audit_inputs.py
+@@ -0,0 +1,319 @@
++"""Reconcile exact archived metadata and build outputs without running Gradle."""
++
++from collections import Counter
++import hashlib
++import io
++import json
++from pathlib import Path, PurePosixPath
++import re
++import os
++import subprocess
++import tempfile
++from urllib.error import HTTPError
++from urllib.request import HTTPRedirectHandler, Request, build_opener
++import xml.etree.ElementTree as ET
++import zipfile
++
++
++ARCHIVES = {
++    "candidate.zip": ("704297e765687bb041b0954f76a586be0130ad10ca2debfb290f69e0fe2410c8", 143),
++    "codex.zip": ("b49ea22c0e47130d1683fe659590683f4271a509e4ac7c958973c1bec0717cce", 305),
++    "gpt-intake.zip": ("806f8c314857edcbb23c0935c479b13f4386900bd06506bc4fdf36be43e96697", 118),
++    "r08-signatures.zip": ("b7e96dc71e41c4960501f7433b0c3f4515713a667cfb4d4bf234faecc7a9df22", 19),
++    "root-link.zip": ("2eac53d14255f88b67b76be95619073213b1b138134485d4798c1e2fe638446b", 5),
++}
++XML_PIN = "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06"
++LEAD = "d4f4622de2c2c76d38bc5a9ee5dc64e6f1d89370"
++KEY_URLS = {
++    "google": "https://dl.google.com/linux/linux_signing_key.pub",
++    "kotlin": "https://keys.openpgp.org/vks/v1/by-fingerprint/6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++    "guava": "https://keys.openpgp.org/vks/v1/by-fingerprint/BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
++    "jspecify": "https://keys.openpgp.org/vks/v1/by-fingerprint/41CD49B4EF5876F9E9F691DABAC30622339994C4",
++    "coroutines": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3D5839A2262CBBFB",
++}
++PINNED_R08 = {
++    "junit": ("junit-tag/published-keys.asc", "fcb938a928b643fb76985f9ce3634d9dad170dfe6c1b276e920844822538d5f7"),
++}
++SIGNER = {
++    "google": "0E225917414670F4442C250DFD533C07C264648F",
++    "kotlin": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
++    "guava": "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE",
++    "jspecify": "41CD49B4EF5876F9E9F691DABAC30622339994C4",
++    "coroutines": "3D5839A2262CBBFB",
++    "junit": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
++}
++PUBLISHER_EVIDENCE = {
++    "google": ("https://www.google.com/linuxrepositories/", "GOOGLE_OFFICIAL_LINUX_KEY; MAVEN_SCOPE_REVIEW_REQUIRED"),
++    "kotlin": ("https://kotlinlang.org/docs/security.html", "PUBLISHED_FINGERPRINT_DIFFERS; ANDROIDX_CONSUMER_CORROBORATION_ONLY"),
++    "guava": ("https://android.googlesource.com/platform/frameworks/support/+/e40b1c92b7caf8f4a090cc5ce3a29c273beb4bb4/gradle/verification-metadata.xml", "PINNED_ANDROIDX_CONSUMER_CORROBORATION"),
++    "jspecify": ("https://github.com/jspecify/jspecify/releases", "PROJECT_PUBLICATION_OF_SHORT_ID; FULL_RELEASE_KEY_SCOPE_UNCONFIRMED"),
++    "coroutines": ("https://github.com/Kotlin/kotlinx.coroutines", "PROJECT_SOURCE_ONLY; KEYSERVER_IS_DISCOVERY"),
++    "junit": ("https://raw.githubusercontent.com/junit-team/junit-framework/9e8abddfcf3f0eb960658fca6f5b27b4d148ebe6/KEYS", "JUNIT_RELEASE_KEY; OPENTEST4J_SCOPE_UNCONFIRMED"),
++}
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def dump(path, data):
++    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++
++
++def unique(pairs):
++    d = {}
++    for key, value in pairs:
++        if key in d:
++            raise ValueError("Duplicate JSON key: " + key)
++        d[key] = value
++    return d
++
++
++def load(raw):
++    return json.loads(raw, object_pairs_hook=unique)
++
++
++def safe_member(name):
++    p = PurePosixPath(name)
++    return (not p.is_absolute() and not {"..", "."} & set(name.split("/")) and "\\" not in name
++            and ":" not in name and not any(ord(x) < 32 for x in name))
++
++
++def archive(path):
++    pin, count = ARCHIVES[path.name]
++    body = path.read_bytes()
++    if sha(body) != pin:
++        raise ValueError("Original archive differs: " + path.name)
++    z = zipfile.ZipFile(io.BytesIO(body))
++    names = z.namelist()
++    if len(names) != count or len(set(names)) != count or not all(map(safe_member, names)) or z.testzip():
++        z.close()
++        raise ValueError("Invalid archive members: " + path.name)
++    return z
++
++
++def xml_pins(raw):
++    if sha(raw) != XML_PIN:
++        raise ValueError("Verification XML differs")
++    n = {"v": "https://schema.gradle.org/dependency-verification"}
++    tree = ET.fromstring(raw)
++    if tree.findtext("v:configuration/v:verify-metadata", namespaces=n) != "true":
++        raise ValueError("Metadata verification differs")
++    pins = {}
++    for c in tree.findall("v:components/v:component", n):
++        key = ":".join(c.attrib[k] for k in ("group", "name", "version"))
++        for f in c.findall("v:artifact", n):
++            node, = f.findall("v:sha256", n)
++            ident = key, f.attrib["name"]
++            if ident in pins:
++                raise ValueError("Duplicate pin")
++            pins[ident] = node.attrib["value"]
++    if len(pins) != 359:
++        raise ValueError("Expected exact 359 identities")
++    return pins
++
++
++def label_match(raw, label):
++    digest = hashlib.sha1(raw).hexdigest()  # Cache path shape, not the trust digest.
++    return label in {digest, digest.lstrip("0") or "0"}
++
++
++def checked_record(body, expected):
++    if expected["sha256"] != sha(body) or expected["bytes"] != len(body):
++        raise ValueError("File bytes differ from receipt")
++    return {"bytes": len(body), "sha256": sha(body)}
++
++
++class NoRedirect(HTTPRedirectHandler):
++    def redirect_request(self, req, fp, code, msg, headers, newurl):
++        return None
++
++
++def key_from_url(url):
++    request = Request(url, headers={"User-Agent": "AURA-R12-signature-review/1", "Accept-Encoding": "identity"})
++    try:
++        with build_opener(NoRedirect()).open(request, timeout=12) as response:
++            data = response.read(262145)
++            if len(data) > 262144 or b"-----BEGIN PGP PUBLIC KEY BLOCK-----" not in data:
++                return None, {"url": url, "http_status": response.status, "result": "NO_VALID_ARMOR"}
++            return data, {"url": url, "http_status": response.status, "sha256": sha(data), "bytes": len(data)}
++    except HTTPError as error:
++        return None, {"url": url, "http_status": error.code}
++    except (OSError, ValueError) as error:
++        return None, {"url": url, "error": type(error).__name__}
++
++
++def family(coordinate):
++    for prefix, group in [("com.android.", "google"), ("com.google.guava:", "guava"),
++                          ("org.jetbrains.kotlin:", "kotlin"), ("org.jetbrains.kotlinx:", "coroutines"),
++                          ("org.jspecify:", "jspecify"), ("org.opentest4j:", "junit")]:
++        if coordinate.startswith(prefix):
++            return group
++    raise ValueError("Unexpected pending signer family")
++
++
++def verify_signature(home, group, raw, detached):
++    gpg = ["gpg", "--no-options", "--batch", "--no-auto-key-retrieve", "--homedir", str(home)]
++    body, sig = home / "file", home / "signature"
++    body.write_bytes(raw)
++    sig.write_bytes(detached)
++    proc = subprocess.run([*gpg, "--status-fd", "1", "--verify", str(sig), str(body)],
++                          text=True, capture_output=True, timeout=20)
++    status = [x.split() for x in proc.stdout.splitlines() if x.startswith("[GNUPG:] ")]
++    codes = [x[1] for x in status]
++    valid = [x for x in status if x[1] == "VALIDSIG"]
++    signer = valid[0][2] if len(valid) == 1 else None
++    primary = valid[0][-1] if len(valid) == 1 else None
++    alg = valid[0][9] if len(valid) == 1 else None
++    denied = {"KEYREVOKED", "REVKEYSIG", "EXPKEYSIG", "EXPSIG", "SIGEXPIRED", "BADSIG", "ERRSIG"}
++    token = SIGNER[group]
++    matched = (proc.returncode == 0 and signer is not None and signer.endswith(token)
++               and alg in {"8", "9", "10"} and not set(codes) & denied)
++    if group == "google":
++        matched = matched and primary == "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
++    return {"exit": proc.returncode, "codes": codes, "signer": signer, "primary": primary,
++            "digest_algorithm": alg, "matched_crypto": matched,
++            "revocation": "STATUS_AS_OF_RETRIEVED_KEY_ONLY",
++            "key_expiry_diagnostic": "KEYEXPIRED" in codes}, proc.stdout
++
++
++def gpg_setup(output, bundle, home, group):
++    if group in PINNED_R08:
++        member, pin = PINNED_R08[group]
++        data = bundle.read(member)
++        if sha(data) != pin:
++            raise ValueError("Publisher key archive mismatch")
++        info = {"archive_member": member, "sha256": pin, "bytes": len(data)}
++    else:
++        data, info = key_from_url(KEY_URLS[group])
++    if data:
++        key = output / (group + ".asc")
++        key.write_bytes(data)
++        proc = subprocess.run(["gpg", "--no-options", "--batch", "--homedir", str(home), "--import", str(key)],
++                             capture_output=True, timeout=20)
++        info["import_exit"] = proc.returncode
++        if proc.returncode != 0:
++            info["status"] = "KEY_IMPORTED_FAILED"
++    return info
++
++
++def artifact_inventory(candidate, rec):
++    locks = {}
++    for name in candidate.namelist():
++        if name.startswith("pre-gate/locks/"):
++            path = name.removeprefix("pre-gate/locks/")
++            body = candidate.read(name)
++            locks[path] = {"bytes": len(body), "sha256": sha(body)}
++            if b"org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0=" in body:
++                raise ValueError("Unexpected 1.8.0 root in archived lock")
++    apks = {}
++    for path, spec in rec["apks"].items():
++        body = candidate.read("pre-gate/apks/" + path)
++        apks[path] = checked_record(body, spec)
++        with zipfile.ZipFile(io.BytesIO(body)) as apk:
++            names = apk.namelist()
++            if len(set(names)) != len(names) or not all(map(safe_member, names)) or apk.testzip():
++                raise ValueError("APK archive content invalid")
++    if len(locks) != 4 or len(apks) != 8:
++        raise ValueError("Unexpected lock or APK count")
++    return {"locks": locks, "apks": apks}
++
++
++def main(inputs, output):
++    approval = load(Path(__file__).with_name("scoped-approval.json").read_bytes())
++    if approval["authority"] != LEAD or len(approval["approved"]) != 8:
++        raise ValueError("Missing lead acceptance")
++    accepted = {(r["coordinate"], r["file"]): r for r in approval["approved"]}
++    raw_out = output / "publisher"
++    raw_out.mkdir()
++    with archive(inputs / "candidate.zip") as candidate, archive(inputs / "codex.zip") as codex, \
++         archive(inputs / "gpt-intake.zip") as intake, archive(inputs / "r08-signatures.zip") as keys, \
++         archive(inputs / "root-link.zip") as root_link, tempfile.TemporaryDirectory(prefix="r12-gpg-") as temp:
++        rec = load(candidate.read("pre-gate/capture-receipt.json"))
++        pins = xml_pins(candidate.read("pre-gate/verification-metadata.xml"))
++        cache = {x["coordinate"]: x for x in rec["metadata_cache"]}
++        source = {x["coordinate"]: x for x in load(intake.read("intake.json"))["rows"]}
++        base = load(codex.read("metadata-ledger.json"))
++        if len(base) != 30 or len(cache) != 30 or len(source) != 30 or len(accepted) != 8:
++            raise ValueError("Archive identities differ")
++        entries, key_record, seen, cache_paths = [], {}, set(), set()
++        for row in base:
++            coordinate = row["coordinate"]
++            item = {"coordinate": coordinate, "metadata_role": "OBSERVED_PAIRED_READ; FINAL_SOURCE_UNPROVEN",
++                    "license": row["pom"].get("licenses_declared", []), "parent": row["pom"].get("parent", []),
++                    "bom_imports": row["pom"].get("bom_imports", []), "files": {}}
++            prefix = "official-bytes/" + coordinate.replace(":", "/") + "/"
++            for kind in ("pom", "module"):
++                desc, sig = row[kind], row[kind + "_signature"]
++                name = desc["path"]
++                raw = codex.read(prefix + name)
++                claim = source[coordinate][kind]
++                if claim["url"] != desc["url"] or raw != intake.read(coordinate.replace(":", "__") + "/" + name):
++                    raise ValueError("Official downloads differ")
++                checked_record(raw, desc)
++                checked_record(raw, claim)
++                copy, = cache[coordinate][kind]["copies"]
++                label = copy["cache_sha1_directory"]
++                path = "pre-gate/cache/" + coordinate.replace(":", "__") + "/" + label + "/" + name
++                used = candidate.read(path)
++                cache_paths.add(path)
++                if not label_match(used, label) or raw != used:
++                    raise ValueError("Historical cache byte mismatch")
++                checked_record(used, copy)
++                pin = pins.get((coordinate, name))
++                if pin != (sha(raw) if kind == "module" else None):
++                    raise ValueError("359 verification membership differs")
++                details = {"url": desc["url"], "file": name, **checked_record(raw, desc),
++                           "frozen_pin": pin, "historical_cache_exacts": 1,
++                           "signature": sig, "decision": "PENDING_LEAD"}
++                if (coordinate, name) in accepted:
++                    exact = accepted[coordinate, name]
++                    detachable = codex.read(prefix + sig["path"])
++                    if exact["sha256"] != sha(raw) or exact["signature_sha256"] != sha(detachable):
++                        raise ValueError("Scoped previously accepted bytes differ")
++                    seen.add((coordinate, name))
++                    details["decision"] = "SCOPED_R11_ACCEPTANCE"
++                elif "path" in sig:
++                    group = family(coordinate)
++                    home = Path(temp) / group
++                    if group not in key_record:
++                        home.mkdir(mode=0o700)
++                        key_record[group] = gpg_setup(raw_out, keys, home, group)
++                    detached = codex.read(prefix + sig["path"])
++                    checked_record(detached, sig)
++                    proof, stdout = verify_signature(home, group, raw, detached)
++                    log_name = coordinate.replace(":", "__") + "." + kind + ".gpg.log"
++                    (raw_out / log_name).write_text(stdout, encoding="utf-8")
++                    details["verification"] = {**proof, "log": log_name}
++                    details["publisher_evidence"] = list(PUBLISHER_EVIDENCE[group])
++                else:
++                    details["publisher_evidence"] = ["https://developer.android.com/tools/jetifier",
++                                                      "EXACT_SIGNATURE_URL_404; NO_UNSIGNED_EXCEPTION"]
++                item["files"][kind] = details
++            entries.append(item)
++        if seen != set(accepted) or len(cache_paths) != 60 or cache_paths != {
++                n for n in candidate.namelist() if n.startswith("pre-gate/cache/")}:
++            raise ValueError("Unexpected cache copy or acceptance count")
++        root_member, = [n for n in root_link.namelist() if n.endswith("/kotlinx-coroutines-core-1.8.0.module")]
++        root_data = root_link.read(root_member)
++        root_sha = "144eecd5365de3e30d7b46226c058051e39955b5c189e31fa4c7cffb99d620ba"
++        if sha(root_data) != root_sha or any(k[0] == "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0" for k in pins):
++            raise ValueError("Unexpected archived root state")
++        outputs = artifact_inventory(candidate, rec)
++        dump(output / "candidate-artifacts.json", outputs)
++        dump(output / "publisher-keys.json", key_record)
++        dump(output / "trust-ledger.json", {"approval": LEAD, "xml_sha256": XML_PIN,
++            "root_1_8": {"sha256": root_sha, "observed": False,
++                         "status": "LINK_TARGET_NOT_OBSERVED_IN_TWO_PINNED_RUNS; NEW USE BLOCKS"},
++            "entries": entries, "unresolved": {"release_NOTICE": "OPEN", "release_SBOM": "OPEN",
++                                                "full_359_provenance": "OPEN"}})
++        for item in entries:
++            print("GPT12_R12_TRUST " + json.dumps(item, sort_keys=True), flush=True)
++        print("GPT12_R12_ARCHIVES " + json.dumps({**outputs, "keys": key_record,
++            "crypto_matches_pending": dict(Counter(kind for row in entries for kind, r in row["files"].items()
++                if r.get("verification", {}).get("matched_crypto"))), "comparisons": 60, "new_approvals": 0},
++            sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main(Path(os.environ["R12_INPUT"]), Path(os.environ["R12_OUTPUT"]))
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/byte_guard.py b/docs/evidence/GPT-12/R12-CODEX-F03/byte_guard.py
+new file mode 100644
+index 0000000..8617772
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/byte_guard.py
+@@ -0,0 +1,183 @@
++"""Serve only admitted original bytes. Never fetch upstream or launch Gradle."""
++
++from contextlib import contextmanager
++from dataclasses import dataclass
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from pathlib import Path
++import re
++from threading import Lock, Thread
++from types import MappingProxyType
++
++from audit_inputs import LEAD, archive, load, sha, xml_pins
++
++
++ROOT_18 = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0"
++ROOT_PATH = "/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.8.0/"
++APPROVAL_PIN = "f7de1bf5a668364aefdf759971d6ae95a87b2b630fbe3946e2cf75ade3ca290b"
++PATH = re.compile(r"/(?:central|google)(?:/[A-Za-z0-9_][A-Za-z0-9_.+~-]*)+")
++HEX = re.compile(r"[0-9a-f]{64}")
++
++
++def repository_path(path):
++    return bool(PATH.fullmatch(path)) and not any(".." in token for token in path.split("/"))
++
++
++@dataclass(frozen=True, slots=True)
++class Approved:
++    coordinate: str
++    file: str
++    path: str
++    sha256: str
++
++
++def approval_entries(raw, expected):
++    if sha(raw) != expected:
++        raise ValueError("Untrusted approval manifest")
++    item = load(raw)
++    if item["authority"] != LEAD:
++        raise ValueError("Wrong lead acceptance")
++    return [Approved(x["coordinate"], x["file"], x["path"], x["sha256"]) for x in item["approved"]]
++
++
++class ByteGuard:
++    """Bind approved path/hash pairs to immutable bytes before serving requests."""
++
++    def __init__(self, approved, bodies):
++        routes, keys = {}, set()
++        for spec in approved:
++            g, name, ver = spec.coordinate.split(":")
++            identity = spec.coordinate, spec.file
++            expected = f"/{g.replace('.', '/')}/{name}/{ver}/{spec.file}"
++            if (identity in keys or spec.path in routes or spec.coordinate == ROOT_18 or ROOT_PATH in spec.path
++                    or not repository_path(spec.path) or not spec.path.endswith(expected)
++                    or not spec.file.startswith(f"{name}-{ver}.") or not HEX.fullmatch(spec.sha256)):
++                raise ValueError("Duplicate or invalid admitted identity: " + spec.path)
++            routes[spec.path] = spec
++            keys.add(identity)
++        candidate = {}
++        for path, body in bodies:
++            if path in candidate or path not in routes:
++                raise ValueError("Duplicate or unexpected byte input: " + path)
++            raw = bytes(body)
++            if not raw or sha(raw) != routes[path].sha256:
++                raise ValueError("Wrong body digest: " + path)
++            candidate[path] = raw
++        if not routes or candidate.keys() != routes.keys():
++            raise ValueError("Missing admitted byte input")
++        self.routes = MappingProxyType(routes)
++        self._bodies = MappingProxyType(candidate)
++        self._events = []
++        self._failure = False
++        self._lock = Lock()
++
++    def events(self):
++        with self._lock:
++            return [dict(x) for x in self._events]
++
++    def answer(self, method, target, *, range_requested=False, host_valid=True):
++        with self._lock:
++            spec = self.routes.get(target)
++            if (not host_valid or method not in {"GET", "HEAD"} or not repository_path(target) or range_requested
++                    or spec is None or ROOT_PATH in target):
++                self._failure = True
++                self._events.append({"method": method, "path": target if repository_path(target) else "<invalid>",
++                                     "served": False, "reason": "UNEXPECTED_OR_LINKED_ROOT_INPUT"})
++                return 404, b"", None
++            if self._failure:
++                return 409, b"", None
++            # Return the same immutable bytes whose SHA-256 was checked at startup.
++            body = self._bodies[target]
++            self._events.append({"method": method, "path": target, "served": True, "sha256": spec.sha256,
++                                 "bytes": len(body), "coordinate": spec.coordinate})
++            return 200, body, spec
++
++    def reconcile(self, trace, cache):
++        """Require exact route/byte evidence and exactly one matching cache copy."""
++        with self._lock:
++            if self._failure:
++                raise ValueError("Denied request must block the entire run")
++            served = {r["path"] for r in self._events if r["served"] and r["method"] == "GET"}
++        observed = {}
++        for path, size in trace:
++            if path not in self.routes or size != len(self._bodies[path]):
++                raise ValueError("Unexpected trace route or body length: " + path)
++            observed[path] = self.routes[path].sha256
++        cache_checked = {}
++        for path, raw in cache:
++            if path in cache_checked or path not in self.routes or raw != self._bodies[path]:
++                raise ValueError("Duplicate or nonmatching cache body: " + path)
++            cache_checked[path] = sha(raw)
++        if set(self.routes) != served or served != set(observed) or observed != cache_checked:
++            raise ValueError("Unproven service, trace, or cache coverage")
++        return observed
++
++
++def archive_scope(original, approvals, candidate_xml):
++    """Load the eight accepted files. Refuse unreviewed and nonmatching data."""
++    pins = xml_pins(candidate_xml)
++    entries = approval_entries(approvals, APPROVAL_PIN)
++    if len(entries) != 8:
++        raise ValueError("Expected eight scoped approvals")
++    with archive(original) as z:
++        bodies = []
++        for x in entries:
++            if pins.get((x.coordinate, x.file)) != (x.sha256 if x.file.endswith(".module") else None):
++                raise ValueError("359 candidate membership changed")
++            raw = z.read("official-bytes/" + x.coordinate.replace(":", "/") + "/" + x.file)
++            bodies.append((x.path, raw))
++    return ByteGuard(entries, bodies)
++
++
++@contextmanager
++def loopback(guard):
++    """Expose the exact byte source for isolated verification and neutral fixtures."""
++    class Handler(BaseHTTPRequestHandler):
++        def parse_request(self):
++            if not super().parse_request():
++                guard.answer("INVALID", "<invalid>")
++                return False
++            raw = self.requestline.split()
++            if len(raw) != 3 or raw[1] != self.path:
++                guard.answer("INVALID", "<invalid>")
++                self.send_error(404)
++                return False
++            return True
++
++        def handle_read(self):
++            host, port = self.server.server_address
++            code, data, spec = guard.answer(self.command, self.path, range_requested="Range" in self.headers,
++                                            host_valid=self.headers.get_all("Host") == [f"{host}:{port}"])
++            self.send_response(code)
++            self.send_header("Content-Length", str(len(data)))
++            self.send_header("Content-Type", "application/octet-stream")
++            if spec:
++                self.send_header("X-Aura-Verified-SHA256", spec.sha256)
++            self.end_headers()
++            if self.command != "HEAD" and data:
++                self.wfile.write(data)
++        do_GET = do_HEAD = do_POST = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = handle_read
++
++        def __getattr__(self, name):
++            if name.startswith("do_"):
++                return self.handle_read
++            raise AttributeError(name)
++
++        def log_message(self, fmt, *args):
++            pass
++
++    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
++        worker = Thread(target=server.serve_forever, daemon=True)
++        worker.start()
++        try:
++            yield f"http://127.0.0.1:{server.server_port}"
++        finally:
++            server.shutdown()
++            worker.join()
++
++
++def clean_replay_status():
++    # The archived evidence does not contain a fully approved repository projection.
++    # Do not start Gradle with this eight-file scoped service.
++    return {"command_status": "NOT_RUN", "evidence_capture_status": "PARTIAL",
++            "audit_status": "PENDING_EXACT_APPROVAL_AND_CONSUMER_ISOLATION",
++            "promotion_status": "HOLD"}
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/final-guard-workflow.yml b/docs/evidence/GPT-12/R12-CODEX-F03/final-guard-workflow.yml
+new file mode 100644
+index 0000000..58a9506
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/final-guard-workflow.yml
+@@ -0,0 +1,45 @@
++name: GPT12 R12 scoped byte guard and final URI and method validation
++on:
++  push:
++    branches: [codex/gpt12-r12-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R12-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  guard:
++    runs-on: ubuntu-latest
++    timeout-minutes: 8
++    env:
++      R12: docs/evidence/GPT-12/R12-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++      - name: Retrieve already captured originals
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r12-input" "$RUNNER_TEMP/r12-output"
++          printf '%s\n' "R12_INPUT=$RUNNER_TEMP/r12-input" "R12_OUTPUT=$RUNNER_TEMP/r12-output" >> "$GITHUB_ENV"
++          gh api "repos/${{ github.repository }}/actions/artifacts/15349222080/zip" > "$RUNNER_TEMP/r12-input/candidate.zip"
++          gh api "repos/${{ github.repository }}/actions/artifacts/15353133725/zip" > "$RUNNER_TEMP/r12-input/codex.zip"
++      - name: Execute guard controls and archive test without Gradle
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python3 -B -m unittest discover -s "$R12" -p test_r12.py -v 2>&1 | tee "$R12_OUTPUT/guard-tests.log"
++          python3 -B "$R12/archived_acceptance.py"
++      - name: Preserve guarded result and original pre-audit archive
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r12-final-guard-and-original-retention
++          path: ${{ runner.temp }}/r12-output/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/guard-workflow.yml b/docs/evidence/GPT-12/R12-CODEX-F03/guard-workflow.yml
+new file mode 100644
+index 0000000..3aa4271
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/guard-workflow.yml
+@@ -0,0 +1,51 @@
++name: GPT12 R12 scoped byte guard and archived retention
++on:
++  push:
++    branches: [codex/gpt12-r12-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R12-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  guard:
++    runs-on: ubuntu-latest
++    timeout-minutes: 8
++    env:
++      R12: docs/evidence/GPT-12/R12-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++      - name: Retrieve already captured originals
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r12-input" "$RUNNER_TEMP/r12-output"
++          printf '%s\n' "R12_INPUT=$RUNNER_TEMP/r12-input" "R12_OUTPUT=$RUNNER_TEMP/r12-output" >> "$GITHUB_ENV"
++          gh api "repos/${{ github.repository }}/actions/artifacts/15349222080/zip" > "$RUNNER_TEMP/r12-input/candidate.zip"
++          gh api "repos/${{ github.repository }}/actions/artifacts/15353133725/zip" > "$RUNNER_TEMP/r12-input/codex.zip"
++      - name: Execute guard controls and archive test without Gradle
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python3 -B -m unittest discover -s "$R12" -p test_r12.py -v 2>&1 | tee "$R12_OUTPUT/guard-tests.log"
++          python3 -B "$R12/archived_acceptance.py"
++      - name: Recheck only JSpecify with the alternate exact key source
++        if: ${{ !cancelled() }}
++        run: |
++          set -euo pipefail
++          umask 077
++          python3 -B "$R12/jspecify_readback.py"
++      - name: Preserve guarded result and original pre-audit archive
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r12-guard-and-original-retention
++          path: ${{ runner.temp }}/r12-output/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/hosted-workflow.yml b/docs/evidence/GPT-12/R12-CODEX-F03/hosted-workflow.yml
+new file mode 100644
+index 0000000..2746fc5
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/hosted-workflow.yml
+@@ -0,0 +1,51 @@
++name: GPT12 R12 archived bytes and publisher review
++on:
++  push:
++    branches: [codex/gpt12-r12-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R12-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  archives:
++    runs-on: ubuntu-latest
++    timeout-minutes: 12
++    env:
++      R12: docs/evidence/GPT-12/R12-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++      - name: Retrieve exact existing archives
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r12-input" "$RUNNER_TEMP/r12-output"
++          printf '%s\n' "R12_INPUT=$RUNNER_TEMP/r12-input" "R12_OUTPUT=$RUNNER_TEMP/r12-output" >> "$GITHUB_ENV"
++          while read -r name id; do
++            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r12-input/$name.zip"
++          done <<'EOF'
++          candidate 15349222080
++          codex 15353133725
++          gpt-intake 15347996102
++          r08-signatures 15341482549
++          root-link 15354276207
++          EOF
++      - name: Verify exact published and cached bytes, compare outputs, inspect signatures
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python3 -B "$R12/audit_inputs.py"
++      - name: Preserve raw status and archive receipts
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r12-archives-and-publisher-status
++          path: ${{ runner.temp }}/r12-output/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/jspecify_readback.py b/docs/evidence/GPT-12/R12-CODEX-F03/jspecify_readback.py
+new file mode 100644
+index 0000000..350a53e
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/jspecify_readback.py
+@@ -0,0 +1,40 @@
++"""Follow up only the NO_PUBKEY result with an alternate exact fingerprint lookup."""
++
++import os
++from pathlib import Path
++import subprocess
++from tempfile import TemporaryDirectory
++
++from audit_inputs import archive, checked_record, dump, key_from_url, load, verify_signature
++
++
++def main(inputs, out):
++    url = "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x41CD49B4EF5876F9E9F691DABAC30622339994C4"
++    raw, key = key_from_url(url)
++    info = {"key": key, "files": {}, "decision": "PENDING_LEAD",
++            "publisher_link": "https://github.com/jspecify/jspecify/releases",
++            "publisher_scope": "SHORT_ID_HISTORICAL_RELEASE_ONLY"}
++    if raw:
++        (out / "jspecify-alternate-source.asc").write_bytes(raw)
++        with archive(inputs / "codex.zip") as bundle, TemporaryDirectory(prefix="r12-jspecify-") as directory:
++            home = Path(directory)
++            proc = subprocess.run(["gpg", "--no-options", "--batch", "--homedir", directory, "--import"],
++                                  input=raw, capture_output=True, timeout=20)
++            info["key"]["import_exit"] = proc.returncode
++            row, = [x for x in load(bundle.read("metadata-ledger.json")) if x["coordinate"] == "org.jspecify:jspecify:1.0.1"]
++            prefix = "official-bytes/org.jspecify/jspecify/1.0.1/"
++            for k in ("pom", "module"):
++                p, s = row[k], row[k + "_signature"]
++                body, detached = bundle.read(prefix + p["path"]), bundle.read(prefix + s["path"])
++                checked_record(body, p)
++                checked_record(detached, s)
++                result, status = verify_signature(home, "jspecify", body, detached)
++                (out / (k + "-jspecify-alternate.gpg.log")).write_text(status, encoding="utf-8")
++                info["files"][k] = result
++    dump(out / "jspecify-readback.json", info)
++    import json
++    print("GPT12_R12_JSPECIFY " + json.dumps(info, sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main(Path(os.environ["R12_INPUT"]), Path(os.environ["R12_OUTPUT"]))
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/retention.py b/docs/evidence/GPT-12/R12-CODEX-F03/retention.py
+new file mode 100644
+index 0000000..f286a3b
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/retention.py
+@@ -0,0 +1,112 @@
++"""Retain the exact project locks and original APK bytes before deciding the audit."""
++
++import io
++from pathlib import Path
++import zipfile
++
++from audit_inputs import dump, load, safe_member, sha, xml_pins
++from byte_guard import ROOT_18, ROOT_PATH
++
++
++LOCKS = frozenset({"buildscript-gradle.lockfile", "apps/buildscript-gradle.lockfile",
++                   "apps/watchface/buildscript-gradle.lockfile", "apps/watchface/gradle.lockfile"})
++APK_ROOT = "apps/watchface/build/outputs/apk"
++APKS = frozenset(f"{APK_ROOT}/wff{version}/{kind}/watchface-wff{version}-{suffix}.apk"
++                 for version in range(2, 6) for kind, suffix in
++                 (("debug", "debug"), ("release", "release-unsigned")))
++
++
++def copy_checked(root, out, name, limit):
++    if not safe_member(name):
++        raise ValueError("Invalid evidence path")
++    file = root / name
++    if not file.is_file() or file.resolve() != file.absolute() or file.stat().st_size > limit:
++        raise ValueError("Missing, aliased or oversized evidence file: " + name)
++    with file.open("rb") as handle:
++        raw = handle.read(limit + 1)
++    if not raw or len(raw) > limit:
++        raise ValueError("Empty or oversized evidence file: " + name)
++    target = out / name
++    target.parent.mkdir(parents=True, exist_ok=True)
++    with target.open("xb") as handle:
++        handle.write(raw)
++    if target.read_bytes() != raw:
++        raise ValueError("Evidence readback differs: " + name)
++    return raw, {"bytes": len(raw), "sha256": sha(raw)}
++
++
++def archive_apk(raw):
++    with zipfile.ZipFile(io.BytesIO(raw)) as apk:
++        entries = apk.namelist()
++        if not entries or len(set(entries)) != len(entries) or not all(map(safe_member, entries)) or apk.testzip():
++            raise ValueError("Invalid APK archive")
++
++
++def require_no_new_root(*, lock_bodies, graph_bodies, trace_routes, cache_coordinates):
++    identity = ROOT_18.encode()
++    if (any(line.startswith(identity + b"=") for raw in lock_bodies for line in raw.splitlines())
++            or any(identity in raw for raw in graph_bodies)
++            or any(ROOT_PATH in route for route in trace_routes)
++            or ROOT_18 in cache_coordinates):
++        raise ValueError("Previously unobserved root is now an input")
++
++
++def snapshot(work, graphs, command_log, out, *, argv, command_exit, graph_names, expected_lock_hashes,
++             audit):
++    """Capture first, then invoke the auditor. Keep independent outcome fields."""
++    out.mkdir()
++    result = {"argv": argv, "command_exit": command_exit,
++              "command_status": "PASS" if command_exit == 0 else "FAIL" if command_exit is not None else "NOT_RUN",
++              "evidence_capture_status": "PARTIAL", "audit_status": "PENDING", "promotion_status": "HOLD",
++              "locks": {}, "apks": {}, "graphs": {}, "errors": []}
++    result_file = out / "capture-receipt.json"
++    dump(result_file, result)
++    try:
++        errors = result["errors"]
++        seen = {p.relative_to(work).as_posix() for p in work.rglob("*.lockfile") if p.is_file() or p.is_symlink()}
++        if seen != LOCKS or set(expected_lock_hashes) != LOCKS:
++            errors.append("Lock path inventory differs")
++        actual_apks = {p.relative_to(work).as_posix() for p in (work / APK_ROOT).rglob("*.apk")}
++        if actual_apks != APKS:
++            errors.append("APK path inventory differs")
++        if set(graph_names) != {p.name for p in graphs.iterdir() if p.suffix == ".json"} or len(graph_names) != 3:
++            errors.append("Graph path inventory differs")
++        sets = [(work, out / "locks", LOCKS, "locks", 10000000), (work, out / "apks", APKS, "apks", 50000000),
++                (graphs, out / "graphs", set(graph_names), "graphs", 20000000)]
++        for source, dest, names, label, limit in sets:
++            for name in sorted(names):
++                try:
++                    raw, record = copy_checked(source, dest, name, limit)
++                    result[label][name] = record
++                    if label == "locks" and record["sha256"] != expected_lock_hashes.get(name):
++                        errors.append("Lock bytes differ: " + name)
++                    if label == "apks":
++                        archive_apk(raw)
++                    if label == "graphs":
++                        load(raw)
++                except (OSError, ValueError, zipfile.BadZipFile) as error:
++                    errors.append(f"{label}/{name}: {error}")
++        for source, name, label, limit in [(command_log.parent, command_log.name, "raw_log", 20000000),
++                (work, "gradle/verification-metadata.xml", "verification_xml", 2000000)]:
++            try:
++                raw, rec = copy_checked(source, out / label, name, limit)
++                if label == "verification_xml":
++                    xml_pins(raw)
++                result[label] = rec
++            except (OSError, ValueError) as error:
++                errors.append(str(error))
++        result["evidence_capture_status"] = "COMPLETE" if not errors else "PARTIAL"
++        dump(result_file, result)
++        if errors or command_exit != 0:
++            result["audit_status"] = "BLOCKED_CAPTURE_OR_COMMAND"
++        else:
++            try:
++                audit(out)
++            except (OSError, ValueError) as error:
++                result["audit_status"] = "BLOCKED"
++                errors.append(str(error))
++            else:
++                result["audit_status"] = "PASS"
++        return result
++    finally:
++        dump(result_file, result)
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/scoped-approval.json b/docs/evidence/GPT-12/R12-CODEX-F03/scoped-approval.json
+new file mode 100644
+index 0000000..7ab7019
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/scoped-approval.json
+@@ -0,0 +1,62 @@
++{
++  "authority": "d4f4622de2c2c76d38bc5a9ee5dc64e6f1d89370",
++  "approved": [
++    {
++      "coordinate": "org.apache.groovy:groovy:4.0.29",
++      "file": "groovy-4.0.29.pom",
++      "sha256": "0b8acbf9063b27e6cc7cda1654311d42cba3b4cf034e7ae1487e1ad962f92eb8",
++      "signature_sha256": "a93ae100494fde772052b73c065aa2bf2e762941945b857d12536bea834deb3c",
++      "path": "/central/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.pom"
++    },
++    {
++      "coordinate": "org.apache.groovy:groovy:4.0.29",
++      "file": "groovy-4.0.29.module",
++      "sha256": "e7af04464263212199236dd8f136a2ef56662654ff9125fe3573f1968b147738",
++      "signature_sha256": "9c2ecee39dba142f02763e7ae98e1066e6bc0030a447d43b08d0e0877909c63d",
++      "path": "/central/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.module"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
++      "file": "junit-platform-commons-1.13.3.pom",
++      "sha256": "f03cdd06bbd0521aa5c25236d2202ea7871a3a66a3c0570340534e444369c972",
++      "signature_sha256": "7562f482be45a4c56fd2cc92dde1a29d2617839c98a0e3c0856119ff3db5be73",
++      "path": "/central/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.pom"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
++      "file": "junit-platform-commons-1.13.3.module",
++      "sha256": "326272269a0ad533b3f6d52584c70f6bc1345d1676c60c643b522018e5cebdd3",
++      "signature_sha256": "ef2d8c28618fe9bce07a7ada424b628240a3836c01b87fbf0ec2d7f8bd6f7625",
++      "path": "/central/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.module"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
++      "file": "junit-platform-engine-1.13.3.pom",
++      "sha256": "cec4c6b6f113630c355bcf9893796d802a24978bf4001b785c528e59e16667cb",
++      "signature_sha256": "a4364c4e4d03313c09f2b120e9792700e07c287f66380c37502280615c6ebb6e",
++      "path": "/central/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.pom"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
++      "file": "junit-platform-engine-1.13.3.module",
++      "sha256": "390b98b8ed53279938c7e4f82fbfac2e4b2790ab3b38f2a38d11bea23e86ac6e",
++      "signature_sha256": "c777b3903c6d378bae8673dc28527dc95a10465f893c9447165ec17e44861b1a",
++      "path": "/central/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.module"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
++      "file": "junit-platform-launcher-1.13.3.pom",
++      "sha256": "a3523b5e06878527e4463d19ed2dc9b47a38a42d5dedd4c27cb22ef25c5c3a6d",
++      "signature_sha256": "65e7f92e64f28c372ed28fad88e9fa4febbbe75c21acdba26955b79a6433f26f",
++      "path": "/central/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.pom"
++    },
++    {
++      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
++      "file": "junit-platform-launcher-1.13.3.module",
++      "sha256": "059ad95e6701dcf4e81a9f648b5ba10565394c3cb9af96c57c6daf72913e28dd",
++      "signature_sha256": "a98bfdcd70a7c8dd7e1a2f56353213d3cdc5a411fb1a8d2745da196470c60061",
++      "path": "/central/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.module"
++    }
++  ],
++  "scope": "Evidence acceptance only. Not release or full candidate service approval."
++}
+diff --git a/docs/evidence/GPT-12/R12-CODEX-F03/test_r12.py b/docs/evidence/GPT-12/R12-CODEX-F03/test_r12.py
+new file mode 100644
+index 0000000..1fc9b08
+--- /dev/null
++++ b/docs/evidence/GPT-12/R12-CODEX-F03/test_r12.py
+@@ -0,0 +1,173 @@
++"""Exercise the byte boundary and the evidence recorder without a product build."""
++
++import hashlib
++import http.client
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++from unittest.mock import patch
++from urllib.parse import urlsplit
++import zipfile
++
++from audit_inputs import label_match, sha
++from byte_guard import Approved, ByteGuard, ROOT_18, ROOT_PATH, approval_entries, loopback
++from retention import APKS, LOCKS, require_no_new_root, snapshot
++
++
++PO = "/central/audit/guard/item/1/item-1.pom"
++MO = "/central/audit/guard/item/1/item-1.module"
++BODY = {PO: b"original inert POM", MO: b"original inert Module"}
++SPECS = [Approved("audit.guard:item:1", path.rsplit("/", 1)[-1], path, sha(raw)) for path, raw in BODY.items()]
++
++
++def guard():
++    return ByteGuard(SPECS, list(BODY.items()))
++
++
++def get(base, path, method="GET", headers=None):
++    parts = urlsplit(base)
++    with_connection = http.client.HTTPConnection(parts.hostname, parts.port, timeout=3)
++    try:
++        with_connection.request(method, path, headers=headers or {})
++        response = with_connection.getresponse()
++        return response.status, response.read(), response.getheader("X-Aura-Verified-SHA256")
++    finally:
++        with_connection.close()
++
++
++class GuardTests(unittest.TestCase):
++    def test_real_transport_matches_exact_checked_bytes(self):
++        buffers = [(path, bytearray(raw)) for path, raw in BODY.items()]
++        g = ByteGuard(SPECS, buffers)
++        buffers[0][1][:] = b"mutated after admission"
++        with loopback(g) as endpoint:
++            self.assertEqual((200, b"", SPECS[0].sha256), get(endpoint, PO, "HEAD"))
++            for path, expected in BODY.items():
++                self.assertEqual((200, expected, sha(expected)), get(endpoint, path))
++        self.assertEqual({p: sha(b) for p, b in BODY.items()}, g.reconcile(
++            [(p, len(data)) for p, data in BODY.items()], list(BODY.items())))
++
++    def test_inputs_missing_duplicate_altered_and_unexpected_stop_before_serving(self):
++        for bodies in [[(PO, BODY[PO])], [(PO, BODY[PO]), (PO, BODY[PO]), (MO, BODY[MO])],
++                       [(PO, b"altered"), (MO, BODY[MO])], [*BODY.items(), ("/central/a/b/c", b"unexpected")]]:
++            with self.subTest(bodies=bodies), self.assertRaises(ValueError):
++                ByteGuard(SPECS, bodies)
++        with self.assertRaisesRegex(ValueError, "Duplicate"):
++            ByteGuard(SPECS + [SPECS[0]], list(BODY.items()))
++
++    def test_unexpected_actual_route_and_root_stop_the_whole_run(self):
++        for path in ("/central" + ROOT_PATH + "kotlinx-coroutines-core-1.8.0.module", "/" + PO,
++                     "/central/audit/guard/item/1/item-1.pom?x=y", "/google" + PO[len("/central"):],
++                     "/central/missing/artifact/1/artifact-1.module"):
++            with self.subTest(path=path):
++                g = guard()
++                with loopback(g) as endpoint:
++                    self.assertEqual(404, get(endpoint, path)[0])
++                    self.assertEqual(409, get(endpoint, PO)[0])
++                with self.assertRaisesRegex(ValueError, "Denied"):
++                    g.reconcile([], [])
++
++    def test_range_and_unapproved_method_never_return_bytes(self):
++        for method, headers in [("GET", {"Range": "bytes=0-3"}), ("POST", {}), ("TRACE", {}),
++                                ("GET", {"Host": "foreign.invalid"})]:
++            g = guard()
++            with loopback(g) as endpoint:
++                self.assertEqual((404, b"", None), get(endpoint, MO, method, headers))
++            self.assertFalse(g.events()[0]["served"])
++
++    def test_cache_and_trace_proof_are_mandatory(self):
++        tr = [(p, len(b)) for p, b in BODY.items()]
++        c = list(BODY.items())
++        g = guard()
++        for path in BODY:
++            g.answer("GET", path)
++        for trace, cache in [(tr[:-1], c), (tr + [(PO, 7)], c), (tr, c[:1]), (tr, c + c[:1]),
++                             (tr, [(PO, b"wrong"), (MO, BODY[MO])]), (tr, c + [("/central/extra", b"x")])]:
++            with self.subTest(trace=trace, cache=cache), self.assertRaises(ValueError):
++                g.reconcile(trace, cache)
++        h = guard()
++        for p in BODY:
++            h.answer("HEAD", p)
++        with self.assertRaisesRegex(ValueError, "Unproven"):
++            h.reconcile(tr, c)
++
++    def test_linked_root_rejected_in_each_evidence_channel(self):
++        clear = dict(lock_bodies=[b"org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0=runtimeClasspath"],
++                     graph_bodies=[], trace_routes=[], cache_coordinates=[])
++        require_no_new_root(**clear)
++        for delta in (dict(lock_bodies=[ROOT_18.encode() + b"=compile"]),
++                      dict(graph_bodies=[ROOT_18.encode()]),
++                      dict(trace_routes=["/central" + ROOT_PATH + "root.module"]),
++                      dict(cache_coordinates=[ROOT_18])):
++            with self.subTest(delta=delta), self.assertRaisesRegex(ValueError, "Previously unobserved root"):
++                require_no_new_root(**(clear | delta))
++
++    def test_unpinned_approval_manifest_and_noncanonical_cache_label(self):
++        with self.assertRaisesRegex(ValueError, "Untrusted approval manifest"):
++            approval_entries(b"{}", "0" * 64)
++        n = next(f"bytes-{i}".encode() for i in range(128) if hashlib.sha1(f"bytes-{i}".encode()).hexdigest().startswith("0"))
++        h = hashlib.sha1(n).hexdigest()
++        self.assertTrue(label_match(n, h))
++        self.assertTrue(label_match(n, h.lstrip("0")))
++        for bad in (None, h.upper(), "0" + h, h[2:], " " + h):
++            self.assertFalse(label_match(n, bad))
++
++
++class RetentionTests(unittest.TestCase):
++    def sample(self, root):
++        work, graphs, out = root / "work", root / "parts", root / "archive"
++        graphs.mkdir()
++        spec = {}
++        for name in LOCKS:
++            f = work / name
++            f.parent.mkdir(parents=True, exist_ok=True)
++            f.write_bytes(b"original lock")
++            spec[name] = sha(f.read_bytes())
++        for name in APKS:
++            f = work / name
++            f.parent.mkdir(parents=True, exist_ok=True)
++            with zipfile.ZipFile(f, "w") as apk:
++                apk.writestr("fixture", b"inert bytes")
++        for name in ("root.json", "apps.json", "watchface.json"):
++            (graphs / name).write_bytes(b"{}")
++        xm = work / "gradle"
++        xm.mkdir()
++        (xm / "verification-metadata.xml").write_bytes(b"neutral test XML")
++        log = root / "raw.log"
++        log.write_bytes(b"raw Gradle fixture event")
++        return work, graphs, log, out, spec
++
++    def test_preserve_original_outputs_before_audit_failure(self):
++        with TemporaryDirectory() as temp:
++            work, graphs, log, out, spec = self.sample(Path(temp))
++            def deny(receipt):
++                for name in APKS | LOCKS:
++                    tag = "apks" if name in APKS else "locks"
++                    self.assertEqual((work / name).read_bytes(), (receipt / tag / name).read_bytes())
++                raise ValueError("Audit blocked after capture")
++            with patch("retention.xml_pins", return_value={}):
++                r = snapshot(work, graphs, log, out, argv=["neutral"], command_exit=0,
++                             graph_names=[v.name for v in graphs.iterdir()], expected_lock_hashes=spec, audit=deny)
++            self.assertEqual(("PASS", "COMPLETE", "BLOCKED", "HOLD"),
++                             tuple(r[k] for k in ("command_status", "evidence_capture_status", "audit_status", "promotion_status")))
++            self.assertEqual(log.read_bytes(), (out / "raw_log" / log.name).read_bytes())
++
++    def test_missing_unexpected_and_corrupted_outputs_never_pass(self):
++        with TemporaryDirectory() as temp:
++            work, graphs, log, out, spec = self.sample(Path(temp))
++            (work / sorted(LOCKS)[0]).unlink()
++            (work / sorted(LOCKS)[1]).write_bytes(b"altered")
++            (work / "unknown.lockfile").write_bytes(b"unknown")
++            (work / sorted(APKS)[0]).write_bytes(b"not an APK")
++            with patch("retention.xml_pins", return_value={}):
++                r = snapshot(work, graphs, log, out, argv=["neutral"], command_exit=0,
++                             graph_names=[v.name for v in graphs.iterdir()], expected_lock_hashes=spec,
++                             audit=lambda _: self.fail("Invalid data reached the audit"))
++            self.assertEqual("PARTIAL", r["evidence_capture_status"])
++            self.assertEqual("BLOCKED_CAPTURE_OR_COMMAND", r["audit_status"])
++            for expected in ("Lock path inventory differs", "Lock bytes differ", "File is not a zip file"):
++                self.assertTrue(any(expected in e for e in r["errors"]))
++
++
++if __name__ == "__main__":
++    unittest.main()
