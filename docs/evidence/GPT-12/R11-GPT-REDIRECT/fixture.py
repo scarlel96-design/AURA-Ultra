@@ -79,7 +79,7 @@ def original():
             "dependencies": [{"group": GROUP, "module": "moduledep", "version": {"requires": "1"}}],
             "files": [{"name": "probe-1.jar", "url": "probe-1.jar", "size": len(data),
                        "sha256": digest(data), "sha512": hashlib.sha512(data).hexdigest()}]}]
-    }, sort_keys=True) + "\n").encode()
+    }) + "\n").encode()
     return result
 
 def metadata(files, pin_pom):
