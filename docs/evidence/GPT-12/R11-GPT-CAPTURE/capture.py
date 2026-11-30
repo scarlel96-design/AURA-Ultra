@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import stat
@@ -54,6 +55,14 @@ def intake():
     if len(result) != 30:
         raise ValueError("Intake count mismatch")
     return result
+def cache_label_matches(data, label):
+    """Accept Gradle's full or canonical unpadded SHA-1 directory label."""
+    if not isinstance(label, str) or not re.fullmatch(r"[0-9a-f]{1,40}", label):
+        return False
+    digest = hashlib.sha1(data).hexdigest()
+    return label in (digest, digest.lstrip("0") or "0")
+
+
 def collect_cache(cache, coord, name, expected, dest):
     g, a, v = coord.split(":")
     if any(not x or "/" in x or "\\" in x or x in (".", "..") for x in (g,a,v,name)):
@@ -69,7 +78,7 @@ def collect_cache(cache, coord, name, expected, dest):
                 raise ValueError("Cache body too large")
             item = copy_file(path, dest / path.parent.name / name, 2_000_000)
             item.update({"cache_sha1_directory": path.parent.name,
-                         "sha1_directory_match": hashlib.sha1(data).hexdigest() == path.parent.name,
+                         "sha1_directory_match": cache_label_matches(data, path.parent.name),
                          "authoritative_bytes_match": data == expected if expected is not None else None})
             matches.append(item)
     return {"artifact": name, "copies": matches,
