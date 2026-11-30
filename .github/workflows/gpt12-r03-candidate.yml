@@ -1,10 +1,10 @@
-name: GPT12 R08 archived trace readback
+name: GPT12 R08 archived publisher signatures
 on:
   push:
     branches: [codex/gpt12-r08-f03-hosted]
     paths:
       - '.github/workflows/gpt12-r03-candidate.yml'
-      - 'docs/evidence/GPT-12/R08-CODEX-F03/hosted_readback.py'
+      - 'docs/evidence/GPT-12/R08-CODEX-F03/publisher_readback.py'
 permissions:
   contents: read
   actions: read
@@ -35,18 +35,17 @@ jobs:
           set -euo pipefail
           umask 077
           gh api "repos/${{ github.repository }}/actions/artifacts/15340799450/zip" > "$RUNNER_TEMP/r08-readback.zip"
-      - name: Verify archived bytes and trace without running Gradle
+      - name: Verify archived signatures without running Gradle
         run: |
           set -euo pipefail
           umask 077
-          mkdir "$RUNNER_TEMP/r08-readback"
           python -m unittest discover -s tests/unit -p test_f03_r01.py -v
-          R08_ARTIFACT="$RUNNER_TEMP/r08-readback.zip" python -B docs/evidence/GPT-12/R08-CODEX-F03/hosted_readback.py | tee "$RUNNER_TEMP/r08-readback/readback.log"
+          R08_ARTIFACT="$RUNNER_TEMP/r08-readback.zip" EVIDENCE="$RUNNER_TEMP/r08-signatures" python -B docs/evidence/GPT-12/R08-CODEX-F03/publisher_readback.py
       - name: Preserve readback receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: gpt12-r08-readback
-          path: ${{ runner.temp }}/r08-readback/
+          name: gpt12-r08-publisher-signatures
+          path: ${{ runner.temp }}/r08-signatures/
           if-no-files-found: error
           retention-days: 30
