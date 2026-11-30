@@ -1,0 +1,23 @@
+test_actual_cache_positive_bytes_and_forged_or_extra_bytes (test_r15.ExecutionAndEvidenceControls.test_actual_cache_positive_bytes_and_forged_or_extra_bytes) ... ok
+test_availability_only_is_quarantined_and_exact_holds_require_review (test_r15.ExecutionAndEvidenceControls.test_availability_only_is_quarantined_and_exact_holds_require_review) ... ok
+test_capture_retains_log_and_trace_on_failed_inert_process (test_r15.ExecutionAndEvidenceControls.test_capture_retains_log_and_trace_on_failed_inert_process) ... ok
+test_child_command_exposes_only_fixed_mounts_and_strict_task_set (test_r15.ExecutionAndEvidenceControls.test_child_command_exposes_only_fixed_mounts_and_strict_task_set) ... ok
+test_fake_pid_or_foreign_namespace_rejected (test_r15.ExecutionAndEvidenceControls.test_fake_pid_or_foreign_namespace_rejected) ... ok
+test_notice_scanner_keeps_nested_name_and_exact_digest (test_r15.ExecutionAndEvidenceControls.test_notice_scanner_keeps_nested_name_and_exact_digest) ... ok
+test_reject_hardlinked_cache_bytes (test_r15.ExecutionAndEvidenceControls.test_reject_hardlinked_cache_bytes) ... skipped 'Local Windows host denied native hardlink creation'
+test_same_grant_cannot_claim_two_replays (test_r15.ExecutionAndEvidenceControls.test_same_grant_cannot_claim_two_replays) ... ok
+test_two_link_stat_rejected_before_file_read (test_r15.ExecutionAndEvidenceControls.test_two_link_stat_rejected_before_file_read) ... ok
+test_windows_or_nonisolated_host_does_not_pass_guard (test_r15.ExecutionAndEvidenceControls.test_windows_or_nonisolated_host_does_not_pass_guard) ... ok
+test_exact_held_set_cannot_be_omitted_or_changed (test_r15.PolicyControls.test_exact_held_set_cannot_be_omitted_or_changed) ... ok
+test_missing_and_changed_lock_or_xml_never_pass (test_r15.PolicyControls.test_missing_and_changed_lock_or_xml_never_pass) ... ok
+test_reject_caller_authorization_argument_and_ambient_grant (test_r15.PolicyControls.test_reject_caller_authorization_argument_and_ambient_grant) ... ok
+test_reject_no_grant_before_process_or_input (test_r15.PolicyControls.test_reject_no_grant_before_process_or_input) ... ok
+test_reject_substituted_held_bytes_and_new_unobserved_root (test_r15.PolicyControls.test_reject_substituted_held_bytes_and_new_unobserved_root) ... ok
+test_status_never_claims_product_execution (test_r15.PolicyControls.test_status_never_claims_product_execution) ... ok
+test_unmodified_helpers_load_and_substituted_code_fails_before_load (test_r15.PolicyControls.test_unmodified_helpers_load_and_substituted_code_fails_before_load) ... ok
+test_verify_exact_bytes_and_reject_changed_or_duplicate_archives (test_r15.PolicyControls.test_verify_exact_bytes_and_reject_changed_or_duplicate_archives) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.481s
+
+OK (skipped=1)

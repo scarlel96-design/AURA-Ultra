@@ -1,0 +1,43 @@
+CODEX-GPT12-R15-F03
+Branch: codex/gpt12-r15-f03 [skip ci]
+Main: 33c172ff3dc651a3ad1437564e5849417f8d0343
+Lead: edd08c8f724a12e400943d5fc2797ce4f5621533
+Product source: fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
+Environment: Windows, PowerShell, CPython 3.14.7, Git 2.49.0.windows.1.
+Change: immutable inputs, sandbox and process capture, trace/cache/output reconciliation.
+MODIFIED_FILE: replay.py, inputs.py, evidence.py, sandbox_entry.py, license_scope.py
+DIFF_FILE: runner.diff
+VERIFICATION_FILE: VERIFICATION.txt
+ROLLBACK_FILE: ROLLBACK.sh (Git mode 100755)
+
+BASELINE
+Input: current R15 hold configuration with no replay grant.
+Command: python -I -B gpt12-r15-f03/docs/evidence/GPT-12/R15-CODEX-F03/replay.py status
+Exit 0. Literal output includes "authorization": "HOLD", "product_gradle": "NOT_RUN".
+Raw: baseline.log. Counts printed by status are expectations, not R15 runtime observations.
+
+MODIFIED
+Input: new R15 fixture controls and exact retained R13/R14 helper scripts.
+Set R15_FIXTURE_ROOT to the current workspace and PYTHONUTF8=1 before discovery.
+Command: python -B -m unittest discover -s gpt12-r15-f03/docs/evidence/GPT-12/R15-CODEX-F03 -p test_r15.py -v
+Exit 0. Literal output: Ran 18 tests in 0.481s; OK (skipped=1).
+Raw: modified.log. Windows denied native hardlink creation. Linked-file rejection passed using a stat fixture.
+Initial test exit 1: native hardlink creation returned WinError 5. Raw: initial-test.log.
+No-approval command: python -I -B gpt12-r15-f03/docs/evidence/GPT-12/R15-CODEX-F03/replay.py execute
+Exit 3. Literal output: R15 HOLD: No reviewed product replay grant. Raw: approval-denied.log.
+Host check: wsl --list --quiet. Exit -1. Literal error ID: Wsl/E_ACCESSDENIED.
+
+ROLLBACK
+Input: marked scratch copy with nine staged files and an exact R14 baseline report.
+Commands: git -C <copy> apply --check --reverse <R15>/runner.diff
+          git -C <copy> apply --reverse <R15>/runner.diff
+Both exited 0. Output: REVERSE_CHECK=0 REVERSE_APPLY=0 REMAINING_IMPLEMENTATION_FILES=0.
+Baseline SHA-256 after rollback: 9aefa86c965790ab98a75b398f592b2e008985ced0cd83fc607d7092603fc553.
+Raw: rollback.log. Candidate files remain present. Shell wrapper is executable in Git; shell invocation is NOT RUN.
+
+REUSED EVIDENCE
+R14 independent decision accepted seven ZIP hashes, the 389-body ledger, 54 exact approvals, 155 GET 404 paths,
+four locks and 359 XML pins. Do not attribute that execution to R15.
+R15 reused exact helper bytes and fixed input references. Full corpus restaging was NOT RUN.
+The Linux rootfs and host tool digests are not approved. No Linux namespace test, Gradle execution,
+APK revalidation, or fresh release SBOM.
