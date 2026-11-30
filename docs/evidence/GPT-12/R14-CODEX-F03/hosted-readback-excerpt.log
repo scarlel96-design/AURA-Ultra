@@ -1,0 +1,11 @@
+2026-11-30T11:58:12.4213759Z Complete job name: archive-readback
+2026-11-30T11:58:21.6008859Z for id in 15357811193 15356677543 15357167481 15357525695 15349222080 15353133725 15358080044; do
+2026-11-30T11:58:21.6009260Z   gh api "repos/scarlel96-design/AURA-Ultra/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r14-archives/$id.zip"
+2026-11-30T11:58:21.6011031Z   gh api -H 'Accept: application/vnd.github.raw+json' "repos/scarlel96-design/AURA-Ultra/contents/$file?ref=$source" > "$RUNNER_TEMP/r14-source/$file"
+2026-11-30T11:58:35.0268060Z PYTHONPATH="$R13" python3 -B "$R14/archive_review.py" --archives "$RUNNER_TEMP/r14-archives" --r13 "$R13" --r14 "$R14" --product "$RUNNER_TEMP/r14-source" --output "$RUNNER_TEMP/r14-evidence" 2>&1 | tee "$RUNNER_TEMP/r14-evidence/archive-readback.log"
+2026-11-30T11:58:35.0268630Z status=${PIPESTATUS[0]}
+2026-11-30T11:58:35.0268860Z printf '%s\n' "$status" > "$RUNNER_TEMP/r14-evidence/exit-code.txt"
+2026-11-30T11:58:35.0269080Z exit "$status"
+2026-11-30T11:58:40.8782196Z SHA256 digest of uploaded artifact zip is edbae6578e3d838a80424beecedbedbee0270025b6b25226706c3a3f44aae2f7
+2026-11-30T11:58:41.3212953Z Artifact gpt12-r14-archive-readback.zip successfully finalized. Artifact ID 15375458547
+2026-11-30T11:58:41.3213657Z Artifact gpt12-r14-archive-readback has been successfully uploaded! Final size is 65568 bytes. Artifact ID is 15375458547

@@ -1,0 +1,57 @@
+CODEX-GPT12-R14-F03
+Branch: codex/gpt12-r14-f03. Main was read at 33c172ff3dc651a3ad1437564e5849417f8d0343.
+Product input source: fa74ed550565fef3d8d3aa11457d8cea0fdedfa4.
+Local context: Windows, PowerShell, CPython 3.14.7, repo workspace.
+Change: project exact Settings, Plugin Management and buildscript repositories onto one loopback session.
+Change: validate original start, end, parent, progress, session and exact HTTP observations.
+Change: reopen the exact dependency corpus and preserved lock/XML files. Emit an input ledger.
+
+MODIFIED_FILE: product_entry.py, session_entry.py, trace_guard.py, archive_review.py, historical_scripts.py, test_r14.py
+DIFF_FILE: runner.diff
+VERIFICATION_FILE: VERIFICATION.txt
+ROLLBACK_FILE: ROLLBACK.sh (Git mode 100755)
+
+BASELINE
+Input: R13 original test_guard.py and its local synthetic inputs.
+Command: python -B -m unittest discover -s gpt12-r13-f03/docs/evidence/GPT-12/R13-CODEX-F03 -p test_guard.py -v
+Literal result: Ran 6 tests in 0.002s; OK.
+Process exit: 0. Raw output: baseline.log.
+
+MODIFIED
+Input: four exact historical build source files; inert trace/body fixtures; real local loopback test.
+Environment: PYTHONPATH=gpt12-r13-f03/docs/evidence/GPT-12/R13-CODEX-F03; R14_PRODUCT_SOURCE=gpt12-r14-f03-scratch/product.
+Command: python -B -m unittest discover -s gpt12-r14-f03/docs/evidence/GPT-12/R14-CODEX-F03 -p test_r14.py -v
+Literal result: Ran 11 tests in 0.573s; OK.
+Process exit: 0. Raw output: modified.log.
+The initial HTTP/1.0 control showed WinError 10054. The first two transport attempts exited 1.
+Files: modified-first-failure.log, modified-transport-recheck.log. The R14 handler uses HTTP/1.1.
+
+ROLLBACK
+Input: isolated marked copy with the six changed implementation/test files and runner.diff.
+Attempt: C:/Program Files/Git/bin/bash.exe <R14>/ROLLBACK.sh <marked-copy> <R14>/runner.diff
+Literal result: NtCreateDirectoryObject ... 0xC0000022. Exit -1073741502. Raw output: rollback.log.
+Native command: git -C <marked-copy> apply --check --reverse <R14>/runner.diff
+Native command: git -C <marked-copy> apply --reverse <R14>/runner.diff
+Literal result: REVERSE_CHECK=0 REVERSE_APPLY=0 REMAINING_IMPLEMENTATION_FILES=0.
+Raw output: rollback-native.log.
+Restored behavior command: python -B -m unittest discover -s gpt12-r13-f03/docs/evidence/GPT-12/R13-CODEX-F03 -p test_guard.py -v
+Restored behavior: Ran 6 tests in 0.002s; OK. Exit 0. Raw output: restored.log.
+The original R13 code and preserved lock/XML bytes were not changed.
+
+HOSTED READBACK
+Host: GitHub ubuntu-latest; exact submission f2aa57a93c1c586c77c464654c699675ce82b760.
+Run: 46414113524. Job: 141832307457. Artifact: 15375458547.
+Archive SHA-256 (GitHub upload log): edbae6578e3d838a80424beecedbedbee0270025b6b25226706c3a3f44aae2f7.
+Command: PYTHONPATH="$R13" python3 -B "$R14/archive_review.py" --archives "$RUNNER_TEMP/r14-archives" --r13 "$R13" --r14 "$R14" --product "$RUNNER_TEMP/r14-source" --output "$RUNNER_TEMP/r14-evidence"
+Exit: 0 from the checked shell pipeline. The output archive contains its exit-code file.
+The job confirmed: 389 corpus paths; 155 exact GET 404 paths; 54 approvals; 359 XML pins; 4 lock files.
+Raw evidence: exact-readback.json, input-inventory.json, trace-readback.json, inert-product-scripts.
+R14 product Strict process exit: NOT RUN. R14 independent overall result: NOT RUN.
+Common Bootstrap auto-run 46414113651 finished. It is outside the R14 readback result.
+Cancel command: gh run cancel 46414113651 --repo scarlel96-design/AURA-Ultra
+Cancel literal result: error connecting to api.github.com. Exit 1.
+
+RISK
+Six Coroutines POM/Module originals lack first-party signer authority. Do not admit them.
+Product process/trace linkage, OS network and cache boundaries, Portal fallback, and full product consumption are open.
+The input catalog is not a complete distribution notice review or release SBOM.

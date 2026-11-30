@@ -1,0 +1,54 @@
+{
+  "main": "33c172ff3dc651a3ad1437564e5849417f8d0343",
+  "main_tree": "f1c7656bf73d8047fda0d67dbdf464ec66049502",
+  "r13_submission": "c21d1a79d02f48faafbba62c4f5ab34117555de8",
+  "decision": "edace50fcb32118374035cff1ad0061be5ea91db",
+  "required_documents": [
+    "AGENTS.md",
+    "README.md",
+    "docs/STATUS.md",
+    "docs/MASTER_ARCHITECTURE.md",
+    "docs/REQUIREMENTS.md",
+    "docs/QUALITY_GATES.md",
+    "docs/operations/RESUME_PROTOCOL.md",
+    "docs/operations/PROJECT_INVARIANTS.md",
+    "docs/operations/TASK_RECORD_PROTOCOL.md",
+    "docs/operations/VERIFICATION_PROTOCOL.md",
+    "docs/operations/TASK_REPORT_TEMPLATE.md",
+    "docs/operations/GPT_EXECUTION_PLAN.md",
+    "docs/operations/BLOCKERS.md",
+    "docs/operations/WORK_LOG.md",
+    "docs/operations/GPT-12.md",
+    "docs/operations/agent-orders/README.md",
+    "docs/operations/agent-orders/CODEX-GPT12-R07-F03.md",
+    "docs/work-orders/WO-02.md",
+    "docs/evidence/MID-AUDIT/F03/PROVENANCE-HANDOFF.md"
+  ],
+  "pr_snapshots": [
+    {
+      "number": 7,
+      "state": "open",
+      "sha": "7501dcfe990c7f16123b8fdc44a90baf7354533b"
+    },
+    {
+      "number": 6,
+      "state": "open",
+      "sha": "68f52ebd1914c7045e34f093fd91516c73af116b"
+    },
+    {
+      "number": 5,
+      "state": "open",
+      "sha": "d847028dc914ebb0acfbf47ff6b83a179d9bf486"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "sha": "0c4890ea7f69c6145791d17d51b98c97fed45c1d"
+    },
+    {
+      "number": 2,
+      "state": "open",
+      "sha": "fc98c3ad5993e131f733a9444b5849e737a49086"
+    }
+  ]
+}

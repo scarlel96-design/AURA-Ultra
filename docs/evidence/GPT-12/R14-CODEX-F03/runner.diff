@@ -1,0 +1,782 @@
+diff --git a/docs/evidence/GPT-12/R14-CODEX-F03/archive_review.py b/docs/evidence/GPT-12/R14-CODEX-F03/archive_review.py
+new file mode 100644
+index 0000000..f11b8a1
+--- /dev/null
++++ b/docs/evidence/GPT-12/R14-CODEX-F03/archive_review.py
+@@ -0,0 +1,226 @@
++"""Reopen exact R13 inputs and produce R14 read-only evidence."""
++
++import argparse
++from collections import Counter, defaultdict
++from contextlib import ExitStack
++import gzip
++import io
++from pathlib import Path
++import xml.etree.ElementTree as ET
++import zipfile
++
++from product_entry import BASE, XML, original_files, project, write_copy
++from projection import identity, load, route, save, sha
++from supplement import zip_match
++from trace_guard import checked, event_reads, lifecycle, session_reads
++
++
++ARCHIVES = {
++    15357811193: "bd59b8c54c2081b93cd3e7458f4ac9064341eb74612a7be3ab97a126558cc7fd",
++    15356677543: "284c3d0cb585953b7ac0ec0bdad94a7c73ec74915ae313a9cc8c8106bbe57d00",
++    15357167481: "23475de56bc18072cc3fbd1bf26f3c847f5aa7032fb575763c88ee4f317d7600",
++    15357525695: "8e44cf02579c1fcd860b8852fad49b3eee4a4af8bfe5552c635ced68e746c2b8",
++    15349222080: "704297e765687bb041b0954f76a586be0130ad10ca2debfb290f69e0fe2410c8",
++    15353133725: "b49ea22c0e47130d1683fe659590683f4271a509e4ac7c958973c1bec0717cce",
++    15358080044: "e12d7dfe5932ca6f296d83827db4bf1538d70170a97db2648a7b1db7dbba13a9",
++}
++INDEX = "87987100d10afb477555ff3c3b10474f8e873b54f191883e90e7890fd0925130"
++COROUTINE = "org.jetbrains.kotlinx:kotlinx-coroutines-core"
++OPEN = {COROUTINE + x for x in (":1.9.0", "-jvm:1.8.0", "-jvm:1.9.0")}
++SCOPE = {
++    "prior-approval.json": ("f7de1bf5a668364aefdf759971d6ae95a87b2b630fbe3946e2cf75ade3ca290b", 8),
++    "lead-approval.json": ("1ad705548de7e8b7b2081ec0feefafadae9745c1061a921dffccf865176f626d", 36),
++    "lead-r14.json": ("3c2d959c02e4fc06ae291a6c09479d04a52aaf4409cb7a7ad6f445bf38d341b6", 10),
++}
++
++
++def xml_entries(raw):
++    checked(sha(raw) == XML, "Frozen verification XML differs")
++    ns = "{https://schema.gradle.org/dependency-verification}"
++    tree = ET.fromstring(raw)
++    config = tree.find(ns + "configuration")
++    checked(config.findtext(ns + "verify-metadata") == "true" and
++            config.findtext(ns + "verify-signatures") == "false", "Frozen Gradle policy differs")
++    pins = {}
++    for node in tree.findall(f"{ns}components/{ns}component"):
++        coord = ":".join(node.attrib[k] for k in ("group", "name", "version"))
++        for artifact in node.findall(ns + "artifact"):
++            key = coord, artifact.attrib["name"]
++            pin, = artifact.findall(ns + "sha256")
++            checked(key not in pins, "Duplicate verification XML entry")
++            pins[key] = pin.attrib["value"]
++    checked(len(pins) == 359, "Verification XML count differs")
++    return pins
++
++
++def reopen(archives, r13, r14):
++    raw = archives[15357811193].read("sealed-body-inventory.json")
++    checked(sha(raw) == INDEX, "Frozen inventory differs")
++    index = load(raw)
++    paths, bodies, rows, misses = set(), {}, {}, {}
++    for row in index["bodies"]:
++        key = row["coordinate"], row["file"]
++        source, = row["sources"]
++        path = source["route"]
++        checked(key not in rows and path not in paths and route(source["source_url"]) == path
++                and identity(path) == key and source["member"] == "quarantine" + path
++                and key[0] != COROUTINE + ":1.8.0", "Invalid or repeated corpus identity")
++        data = archives[source["artifact"]].read(source["member"])
++        checked(len(data) == source["bytes"] and sha(data) == row["sha256"] == source["sha256"],
++                "Immutable archive body differs")
++        rows[key], bodies[path] = row, data
++        paths.add(path)
++    for entry in index["proposed_exact_misses_not_admitted"]:
++        path = entry["route"]
++        checked(entry["method"] == "GET" and entry["status"] == 404 and path not in paths
++                and path not in misses and route(entry["source_url"]) == path
++                and entry["original_operations"], "Invalid exact 404 route")
++        misses[path] = entry
++    checked(len(rows) == 389 and len(misses) == 155, "Frozen corpus or miss count differs")
++    staged = original_files(archives[15349222080])
++    pins = xml_entries(staged["gradle/verification-metadata.xml"])
++    checked(all(row["frozen_pin"] == (pins.get(key) == row["sha256"]) for key, row in rows.items())
++            and pins.keys() <= rows.keys(), "Frozen verification XML does not match corpus")
++    extra = rows.keys() - pins.keys()
++    checked(len(extra) == 30 and all(k[1].endswith(".pom") for k in extra), "Redirect POM set differs")
++    approved = {}
++    codex = archives[15353133725]
++    for name, (digest, count) in SCOPE.items():
++        data = ((r14 if count == 10 else r13) / name).read_bytes()
++        checked(sha(data) == digest, "Exact approval manifest differs: " + name)
++        approvals = load(data)["approved"]
++        checked(len(approvals) == count, "Approval count differs")
++        for item in approvals:
++            key = item["coordinate"], item["file"]
++            checked(key not in approved and key[0] not in OPEN, "Duplicate or unresolved approval")
++            source, = rows[key]["sources"]
++            checked(item.get("path", source["route"]) == source["route"]
++                    and item.get("url", source["source_url"]) == source["source_url"]
++                    and item.get("bytes", source["bytes"]) == source["bytes"]
++                    and item["sha256"] == source["sha256"], "Exact lead approval differs from corpus")
++            member = "official-bytes/" + key[0].replace(":", "/") + "/" + key[1]
++            original = codex.read(member)
++            checked(original == bodies[source["route"]], "Approved published original differs from corpus")
++            if item.get("signature_sha256") is not None:
++                checked(sha(codex.read(member + ".asc")) == item["signature_sha256"],
++                        "Approved signature original differs")
++            else:
++                checked(count == 10 and key[0].startswith("com.android.tools.build.jetifier:")
++                        and archives[15356677543].read("aosp-" + key[1]) == original,
++                        "Approved Jetifier distribution bytes differ")
++            approved[key] = item
++    held = {k for k in rows if k[0] in OPEN and k[1].endswith((".pom", ".module"))}
++    checked(len(approved) == 54 and len(held) == 6 and not held & approved.keys()
++            and extra - approved.keys() == held & extra, "Trust inventory differs")
++    return index, rows, bodies, misses, staged, approved, held
++
++
++def trace_review(archives, rows, misses):
++    candidate = archives[15349222080]
++    record, = load(candidate.read("write-locks-trace-summary.json"))["traces"]
++    raw = gzip.decompress(candidate.read(record["raw_artifact"]))
++    checked(len(raw) == record["bytes"] and sha(raw) ==
++            "d88e4136baaa77cfbdde24eecf75db37810ceddd0bd67d240a7faaed93c481be", "Product trace bytes differ")
++    starts, ends, progresses = lifecycle(raw)
++    checked((len(starts), len(ends), len(progresses)) == (11581, 11581, 170572), "Product trace counts differ")
++    for item in misses.values():
++        for op in item["original_operations"]:
++            checked((starts[op].get("details") or {}).get("location") == item["source_url"],
++                    "Original GET miss route differs")
++    lab = archives[15358080044]
++    raw = lab.read("neutral-trace.jsonl")
++    checked(sha(raw) == "69d8b8bc562c9ce761ad2142d8658ae9e9be0b62e997c55deacf315b469e343c", "Neutral trace bytes differ")
++    receipt = load(lab.read("neutral-sealed-receipt.json"))["body"]
++    start, end, progress = lifecycle(raw)
++    checked((len(start), len(end), len(progress)) == (244, 244, 72), "Neutral trace counts differ")
++    session = receipt["session"]
++    positive = [e for e in receipt["events"] if e["method"] == "GET" and e["status"] == 200]
++    endpoints = {v.split("/" + session + "/", 1)[0] for s in start.values()
++                 if isinstance(v := (s.get("details") or {}).get("location"), str)
++                 and v.startswith("http:")}
++    endpoint, = endpoints
++    actual = session_reads(start, end, endpoint, session, {e["path"]: e["bytes"] for e in positive})
++    checked(sum(actual.values()) == 12 and len(receipt["events"]) == 20 and
++            actual == event_reads(receipt["events"], session, historical_fixture=True), "Historical neutral receipt differs")
++    return {"product": [len(starts), len(ends), len(progresses)], "neutral": [len(start), len(end), len(progress)],
++            "neutral_positive_requests": 12, "historical_hmac_recomputed": False}
++
++
++def notices(raw):
++    with zipfile.ZipFile(io.BytesIO(raw)) as bundle:
++        result = {}
++        for item in bundle.infolist():
++            leaf = item.filename.lower().rsplit("/", 1)[-1]
++            if not leaf.startswith(("notice", "license", "copying", "third-party")) or item.is_dir():
++                continue
++            checked(item.file_size <= 2_000_000 and item.filename not in result, "Invalid notice entry")
++            result[item.filename] = sha(bundle.read(item))
++        return result
++
++
++def input_inventory(rows, bodies, approved, held):
++    licenses, parents = {}, {}
++    for key, row in rows.items():
++        if not key[1].endswith(".pom"):
++            continue
++        source, = row["sources"]
++        body = bodies[source["route"]]
++        checked(b"<!DOCTYPE" not in body.upper() and b"<!ENTITY" not in body.upper(), "Unexpected POM XML declaration")
++        root = ET.fromstring(body)
++        for element in root.iter():
++            element.tag = element.tag.rsplit("}", 1)[-1]
++        parent = root.find("parent")
++        if parent is not None:
++            parents[key[0]] = ":".join(parent.findtext(t, "") for t in ("groupId", "artifactId", "version"))
++        licenses[key[0]] = [{"name": x.findtext("name"), "url": x.findtext("url")}
++                            for x in root.findall("licenses/license") if x.findtext("name")]
++    def lineage(coord):
++        seen = set()
++        while coord and coord not in seen:
++            if licenses.get(coord):
++                return coord, licenses[coord]
++            seen.add(coord)
++            coord = parents.get(coord)
++        return None, []
++    results = []
++    for key, row in rows.items():
++        source, = row["sources"]
++        origin, license_rows = lineage(key[0])
++        name = key[1]
++        bundle_notes = notices(bodies[source["route"]]) if name.endswith((".jar", ".aar", ".zip")) else None
++        results.append({"coordinate": key[0], "file": name, "sha256": row["sha256"], "source": source,
++                        "historical_gradle_pin": row["frozen_pin"], "exact_lead_approval": key in approved,
++                        "publisher_hold": key in held, "license_source": origin, "declared_licenses": license_rows,
++                        "notice_and_license_members": bundle_notes})
++    return {"scope": "PRE-EXECUTION_INPUT_INVENTORY_NOT_RELEASE_SBOM", "files": results,
++            "counts": {"files": len(results), "declared_license_evidence": sum(bool(x["declared_licenses"]) for x in results),
++                       "no_declared_license_found": sum(not x["declared_licenses"] for x in results),
++                       "embedded_notices_or_licenses": sum(bool(x["notice_and_license_members"]) for x in results)}}
++
++
++def main(args):
++    out = args.output
++    with ExitStack() as stack:
++        archives = {i: stack.enter_context(zip_match(args.archives / f"{i}.zip", digest))
++                    for i, digest in ARCHIVES.items()}
++        index, rows, bodies, misses, staged, approvals, held = reopen(archives, args.r13, args.r14)
++        save(out / "exact-readback.json", {"archive_sha256": ARCHIVES, "bodies": len(bodies), "GET_404": len(misses),
++             "approved": sorted(approvals), "locked_pending": sorted(held),
++             "locks_and_xml": {p: {"sha256": sha(v), "bytes": len(v)} for p, v in staged.items()},
++             "product_gradle": "NOT_RUN"})
++        save(out / "input-inventory.json", input_inventory(rows, bodies, approvals, held))
++        save(out / "trace-readback.json", trace_review(archives, rows, misses))
++        if args.product:
++            from historical_scripts import candidate_scripts, CANDIDATE_PINS
++            base = {name: (args.product / name).read_bytes() for name in BASE}
++            candidate = candidate_scripts(base)
++            # This port and session are inert. No service or launcher is created.
++            sample = project(base, candidate, CANDIDATE_PINS, "http://127.0.0.1:1", "d" * 32)
++            write_copy(out / "inert-product-scripts", {**sample, **staged})
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    for option in ("archives", "r13", "r14", "output", "product"):
++        parser.add_argument("--" + option, type=Path, required=option != "product")
++    main(parser.parse_args())
+diff --git a/docs/evidence/GPT-12/R14-CODEX-F03/historical_scripts.py b/docs/evidence/GPT-12/R14-CODEX-F03/historical_scripts.py
+new file mode 100644
+index 0000000..9ab07e2
+--- /dev/null
++++ b/docs/evidence/GPT-12/R14-CODEX-F03/historical_scripts.py
+@@ -0,0 +1,36 @@
++"""Reconstruct two historical candidate scripts from the pinned R03 inputs."""
++
++from trace_guard import checked
++
++
++CANDIDATE_PINS = {
++    "build.gradle.kts": "a60c33967a1e73fba71885abc0d2736c155b0ebed3349a95e019ded4941090d8",
++    "apps/watchface/build.gradle.kts": "41468ae456fdb00541506c8f02dd9b0553ac534f1233dbd534a5e880ea23062e",
++}
++COMMON = (
++    "org.bouncycastle:bcprov-jdk18on:1.87",
++    "org.bouncycastle:bcpkix-jdk18on:1.87",
++    "org.bouncycastle:bcutil-jdk18on:1.87",
++    "com.google.guava:guava:33.8.0-jre",
++    "org.apache.commons:commons-lang3:3.18.0",
++)
++ROOT_TARGETS = COMMON + ("org.bitbucket.b_c:jose4j:0.9.6", "org.jdom:jdom2:2.0.6.1")
++LINT_TARGETS = COMMON + ("org.apache.httpcomponents:httpclient:4.5.14", "org.apache.httpcomponents:httpmime:4.5.14")
++
++
++def candidate_scripts(base):
++    root, wff = "build.gradle.kts", "apps/watchface/build.gradle.kts"
++    before_root, before_wff = base[root].decode(), base[wff].decode()
++    version = 'id("com.android.application") version "9.1.1"'
++    checked(before_root.count(version) == 1 and before_wff.count("android {\n") == 1, "Historical transform anchor")
++    root_body = ('buildscript {\n    repositories {\n        google()\n        mavenCentral()\n    }\n'
++                 '    dependencies {\n        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")\n'
++                 '        constraints {\n' + "".join('            add("classpath", "' + c + '")\n' for c in ROOT_TARGETS)
++                 + '        }\n    }\n}\n\n'
++                 + before_root.replace(version, 'id("com.android.application") version "9.5.3"'))
++    wff_body = (before_wff.replace("android {\n", "android {\n    enableKotlin = false\n", 1)
++                + '\nval r05Lint = configurations.getByName("androidLintTool")\n'
++                'check(r05Lint.isCanBeDeclared) { "androidLintTool does not allow declarations" }\n'
++                'dependencies {\n    constraints {\n'
++                + "".join('        add("androidLintTool", "' + c + '")\n' for c in LINT_TARGETS) + '    }\n}\n')
++    return {root: root_body.encode(), wff: wff_body.encode()}
+diff --git a/docs/evidence/GPT-12/R14-CODEX-F03/product_entry.py b/docs/evidence/GPT-12/R14-CODEX-F03/product_entry.py
+new file mode 100644
+index 0000000..85096c4
+--- /dev/null
++++ b/docs/evidence/GPT-12/R14-CODEX-F03/product_entry.py
+@@ -0,0 +1,93 @@
++"""Project the exact historical WFF candidate onto the guard. Never start Gradle."""
++
++import hashlib
++from pathlib import Path
++import re
++
++from projection import sha
++from trace_guard import checked, endpoint_prefix
++
++
++SOURCE = "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4"
++BASE = {
++    "settings.gradle.kts": "482f7f092ccf6a6092881d05300381b6550167fa",
++    "build.gradle.kts": "568d21129f918b80c5803b61b34c156c9d9805d5",
++    "apps/watchface/build.gradle.kts": "679c0f0ab5c63d440531bf836b4c96dff4549c88",
++    "gradle.properties": "3cdd395c19dba1c59027888f903ccf89d6737f05",
++}
++LOCKS = {
++    "apps/buildscript-gradle.lockfile": "e4a6c3491a87c07fba697ac1da0e01cc29dde400f5d3a08031a0c7b46961f9f9",
++    "apps/watchface/buildscript-gradle.lockfile": "e4a6c3491a87c07fba697ac1da0e01cc29dde400f5d3a08031a0c7b46961f9f9",
++    "apps/watchface/gradle.lockfile": "f5d96650ca353023efd3c177221e53bd0b3f9ddd512868eba8f0dc65d91db66c",
++    "buildscript-gradle.lockfile": "30bca244cb0958ac903d3acb8e8ec110268daf6ff88e820c477a00cf72684886",
++}
++XML = "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06"
++CONSUMERS = {
++    "pluginManagement.repositories": ["google", "central", "blocked-portal"],
++    "dependencyResolutionManagement.repositories": ["google", "central"],
++    "root.buildscript.repositories": ["google", "central"],
++    "detached_and_task_project_resolution": "dependencyResolutionManagement",
++}
++
++
++def git_blob(raw):
++    header = f"blob {len(raw)}\0".encode()
++    return hashlib.sha1(header + raw, usedforsecurity=False).hexdigest()
++
++
++def original_files(candidate_zip):
++    result = {}
++    for path, digest in LOCKS.items():
++        data = candidate_zip.read("pre-gate/locks/" + path)
++        checked(sha(data) == digest, "Lock bytes differ: " + path)
++        result[path] = data
++    raw = candidate_zip.read("pre-gate/verification-metadata.xml")
++    checked(sha(raw) == XML, "Verification XML bytes differ")
++    result["gradle/verification-metadata.xml"] = raw
++    return result
++
++
++def project(base, candidate, candidate_pins, endpoint, session):
++    """Check historical source and generated bytes before replacing repository calls."""
++    checked(base.keys() == BASE.keys(), "Unexpected historical build input list")
++    for path, data in base.items():
++        checked(git_blob(data) == BASE[path], "Historical source blob differs: " + path)
++    root, wff = "build.gradle.kts", "apps/watchface/build.gradle.kts"
++    checked(candidate.keys() == candidate_pins.keys() == {root, wff}, "Expected both historical candidate scripts")
++    for path, body in candidate.items():
++        checked(sha(body) == candidate_pins[path], "Historical candidate script bytes differ: " + path)
++    prefix = endpoint_prefix(endpoint, session)
++    settings = base["settings.gradle.kts"].decode()
++    root_text, wff_text = candidate[root].decode(), candidate[wff].decode()
++    repo_call = re.compile(r"(?m)^( +)(google|mavenCentral|gradlePluginPortal)\(\)$")
++    names = {"google": "google", "mavenCentral": "central", "gradlePluginPortal": "blocked-portal"}
++
++    def replace(text, expected):
++        checked(repo_call.findall(text) == [("        ", name) for name in expected],
++                "Known repository call set or order differs")
++        return repo_call.sub(lambda m: m[1] + "maven { url = uri(\"" + prefix + "/" + names[m[2]]
++                             + "\"); isAllowInsecureProtocol = true }", text)
++
++    checked(settings.count("repositories {") == 2 and
++            settings.count("RepositoriesMode.FAIL_ON_PROJECT_REPOS") == 1 and
++            settings.count('include(":apps:watchface")') == 1, "Unexpected product settings scope")
++    checked(root_text.startswith("buildscript {\n    repositories {") and
++            root_text.count("repositories {") == 1 and
++            not re.search(r"\brepositories\b", wff_text), "Unexpected candidate repository scope")
++    for text in (settings, root_text, wff_text):
++        checked(not re.search(r"https?://|\bmavenLocal\b|\bincludeBuild\b|\bflatDir\b|\bivy\b|\bmaven\s*\{", text),
++                "An alternate repository or included build is present")
++    bound_settings = replace(settings, ["google", "mavenCentral", "gradlePluginPortal", "google", "mavenCentral"])
++    bound_root = replace(root_text, ["google", "mavenCentral"])
++    return {**base, "settings.gradle.kts": bound_settings.encode(), root: bound_root.encode(), wff: candidate[wff]}
++
++
++def write_copy(output, files):
++    """Write a new evidence-only directory. Preserve every input byte."""
++    output.mkdir()
++    for name, raw in files.items():
++        path = output / name
++        path.parent.mkdir(parents=True, exist_ok=True)
++        with path.open("xb") as stream:
++            stream.write(raw)
++        checked(path.read_bytes() == raw, "Projection readback differs: " + name)
+diff --git a/docs/evidence/GPT-12/R14-CODEX-F03/session_entry.py b/docs/evidence/GPT-12/R14-CODEX-F03/session_entry.py
+new file mode 100644
+index 0000000..03b4dd9
+--- /dev/null
++++ b/docs/evidence/GPT-12/R14-CODEX-F03/session_entry.py
+@@ -0,0 +1,101 @@
++"""Bind an isolated product projection to one in-memory repository session."""
++
++from contextlib import contextmanager
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from threading import Thread
++
++from product_entry import project, write_copy
++from projection import sha
++from trace_guard import ProductGuard, checked
++
++
++@contextmanager
++def serve(guard):
++    class Handler(BaseHTTPRequestHandler):
++        protocol_version = "HTTP/1.1"
++
++        def setup(self):
++            self.request.settimeout(4)
++            super().setup()
++
++        def parse_request(self):
++            if not super().parse_request():
++                guard.lookup("INVALID", "", False)
++                return False
++            return True
++
++        def handle_expect_100(self):
++            self.close_connection = True
++            guard.lookup("INVALID", "", False)
++            self.send_error(417)
++            return False
++
++        def handle_read(self):
++            host, port = self.server.server_address
++            parts = self.requestline.split()
++            valid = (len(parts) == 3 and parts[1] == self.path
++                     and self.headers.get_all("Host") == [f"{host}:{port}"]
++                     and not self.headers.get_all("Range")
++                     and not self.headers.get_all("Transfer-Encoding")
++                     and self.headers.get_all("Content-Length") in (None, ["0"]))
++            status, data = guard.lookup(self.command, self.path, valid)
++            if not valid:
++                self.close_connection = True
++            self.send_response(status)
++            self.send_header("Content-Length", str(len(data)))
++            self.send_header("Content-Type", "application/octet-stream")
++            self.end_headers()
++            if self.command == "GET" and data:
++                self.wfile.write(data)
++
++        def __getattr__(self, name):
++            if name.startswith("do_"):
++                return self.handle_read
++            raise AttributeError(name)
++
++        def log_message(self, fmt, *args):
++            pass
++
++    class JoinedServer(ThreadingHTTPServer):
++        daemon_threads = False
++
++        def handle_error(self, request, client_address):
++            # A client can reset a socket after it receives a complete response.
++            import sys
++            if not isinstance(sys.exception(), ConnectionResetError):
++                super().handle_error(request, client_address)
++
++    with JoinedServer(("127.0.0.1", 0), Handler) as server:
++        worker = Thread(target=server.serve_forever, daemon=True)
++        worker.start()
++        try:
++            yield f"http://127.0.0.1:{server.server_port}"
++        finally:
++            guard.close()
++            server.shutdown()
++            worker.join()
++
++
++@contextmanager
++def stage_entry(*, output, base, candidate, candidate_pins, exact_files, body_records, misses, held):
++    """Prepare a closed-by-default product entry. Do not start a build."""
++    physical = {}
++    admitted, originals = [], []
++    for path, expected, raw in body_records:
++        checked(path not in physical and sha(raw) == expected, "Repeated or altered product input")
++        physical[path] = expected
++        if path not in held:
++            admitted.append((path, expected))
++            originals.append((path, raw))
++    checked(set(held) <= physical.keys(), "Held metadata is not present in quarantine")
++    negative = []
++    for method, path, status, evidence in misses:
++        checked(method == "GET" and status == 404 and path not in physical, "Invalid approved miss")
++        negative.append((method, path, status, evidence))
++    checked(not (set(base) | set(candidate)) & exact_files.keys(), "Exact files overlap product scripts")
++    guard = ProductGuard(admitted, originals, negative, required=[])
++    with serve(guard) as endpoint:
++        files = project(base, candidate, candidate_pins, endpoint, guard.session)
++        write_copy(output, {**files, **exact_files})
++        yield {"guard": guard, "endpoint": endpoint, "session": guard.session, "product_execution": "NOT_RUN",
++               "production_ready": False, "held_count": len(held)}
+diff --git a/docs/evidence/GPT-12/R14-CODEX-F03/test_r14.py b/docs/evidence/GPT-12/R14-CODEX-F03/test_r14.py
+new file mode 100644
+index 0000000..a759b9f
+--- /dev/null
++++ b/docs/evidence/GPT-12/R14-CODEX-F03/test_r14.py
+@@ -0,0 +1,170 @@
++"""Check R14 controls without Gradle or external network access."""
++
++from http.client import HTTPConnection
++import json
++import os
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++from urllib.parse import urlsplit
++
++from historical_scripts import CANDIDATE_PINS, candidate_scripts
++from product_entry import BASE, git_blob, project, write_copy
++from projection import sha
++from session_entry import stage_entry
++from trace_guard import ProductGuard, event_reads, lifecycle, session_reads
++
++
++ENDPOINT = "http://127.0.0.1:19801"
++BODY = b"held-or-approved-test-data"
++GOOD = "/central/test/a/1/a-1.pom"
++MISS = "/google/test/a/1/a-1.pom"
++
++
++def guard():
++    return ProductGuard([(GOOD, sha(BODY))], [(GOOD, BODY)], [("GET", MISS, 404, "test fixture")], [GOOD])
++
++
++def fixture(g):
++    return [
++        {"id": 1, "startTime": 1},
++        {"id": 2, "parentId": 1, "startTime": 2, "details": {"location": f"{ENDPOINT}/{g.session}{GOOD}"}},
++        {"id": 2, "parentId": 1, "time": 3},
++        {"id": 2, "parentId": 1, "endTime": 4, "result": {"bytesRead": len(BODY)}},
++        {"id": 1, "endTime": 5},
++    ]
++
++
++def raw(rows):
++    return b"\n".join(json.dumps(x).encode() for x in rows)
++
++
++class TraceControls(unittest.TestCase):
++    def test_nested_progress_and_exact_process_receipt(self):
++        g = guard()
++        for path, result in ((MISS, (404, b"")), (GOOD, (200, BODY))):
++            self.assertEqual(g.lookup("GET", "/" + g.session + path), result)
++        g.close()
++        r = g.finalize(trace=raw(fixture(g)), cache=[(GOOD, BODY)], expected_endpoint=ENDPOINT,
++                       process={"exit": 0, "pid": 7, "argv": ["inert-test"]})
++        self.assertEqual(r["body"]["used"], [GOOD])
++        g.validate(r)
++
++    def test_reject_parent_cycle_and_unknown_parent(self):
++        for parent in (2, 90, 3):
++            with self.subTest(parent=parent):
++                rows = fixture(guard())
++                rows[1]["parentId"] = rows[2]["parentId"] = rows[3]["parentId"] = parent
++                rows += [{"id": 3, "parentId": 2, "startTime": 1}, {"id": 3, "endTime": 6}]
++                with self.assertRaisesRegex(ValueError, "parent"):
++                    lifecycle(raw(rows))
++
++    def test_reject_orphan_progress_and_out_of_bounds_time(self):
++        for mutation in ({"id": 10}, {"time": 9}, {"parentId": 10}):
++            with self.subTest(mutation=mutation):
++                rows = fixture(guard())
++                rows[2].update(mutation)
++                with self.assertRaisesRegex(ValueError, "[Pp]rogress"):
++                    lifecycle(raw(rows))
++
++    def test_reject_duplicate_ids_keys_and_phases(self):
++        rows = fixture(guard())
++        for data in (raw(rows + [rows[0]]), b'{"id":1,"id":2,"time":1}', raw([{**rows[0], "time": 2}, *rows[1:]])):
++            with self.subTest(data=data[:60]), self.assertRaises(ValueError):
++                lifecycle(data)
++
++    def test_reject_wrong_session_even_for_zero_bytes(self):
++        for size in (0, len(BODY)):
++            g = guard()
++            rows = fixture(g)
++            rows[1]["details"]["location"] = f"{ENDPOINT}/{'0' * 32}{GOOD}"
++            rows[3]["result"]["bytesRead"] = size
++            starts, ends, _ = lifecycle(raw(rows))
++            with self.assertRaisesRegex(ValueError, "unbound"):
++                session_reads(starts, ends, ENDPOINT, g.session, {GOOD: len(BODY)})
++
++    def test_reject_other_http_host_and_unexpected_route(self):
++        for url in (f"http://example.invalid/{'a' * 32}{GOOD}", f"{ENDPOINT}/{'a' * 32}{GOOD}?wrong=1"):
++            rows = fixture(guard())
++            rows[1]["details"]["location"] = url
++            starts, ends, _ = lifecycle(raw(rows))
++            with self.assertRaises(ValueError):
++                session_reads(starts, ends, ENDPOINT, "a" * 32, {GOOD: len(BODY)})
++
++    def test_reject_transplanted_http_evidence_and_head_miss(self):
++        g = guard()
++        g.lookup("GET", "/" + g.session + GOOD)
++        record = g._events[0]
++        for mutation in ({"session": "0" * 32}, {"seq": 2},
++                         {"method": "HEAD", "status": 404, "reason": "ENUMERATED_MISS"}):
++            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
++                event_reads([{**record, **mutation}], g.session)
++
++
++class ExactProductInputs(unittest.TestCase):
++    def setUp(self):
++        root = Path(os.environ["R14_PRODUCT_SOURCE"])
++        self.base = {name: (root / name).read_bytes() for name in BASE}
++        self.candidate = candidate_scripts(self.base)
++        self.session = "a" * 32
++
++    def test_stage_actual_source_and_preserve_non_repo_bytes(self):
++        self.assertEqual({n: git_blob(v) for n, v in self.base.items()}, BASE)
++        result = project(self.base, self.candidate, CANDIDATE_PINS, ENDPOINT, self.session)
++        stem = f"{ENDPOINT}/{self.session}/".encode()
++        self.assertEqual(result["settings.gradle.kts"].count(stem), 5)
++        self.assertEqual(result["settings.gradle.kts"].count(stem + b"blocked-portal"), 1)
++        self.assertEqual(result["build.gradle.kts"].count(stem), 2)
++        self.assertEqual(result["apps/watchface/build.gradle.kts"], self.candidate["apps/watchface/build.gradle.kts"])
++        self.assertEqual(result["gradle.properties"], self.base["gradle.properties"])
++        with TemporaryDirectory() as temp:
++            copy = Path(temp) / "stage"
++            write_copy(copy, result)
++            self.assertEqual((copy / "settings.gradle.kts").read_bytes(), result["settings.gradle.kts"])
++            with self.assertRaises(FileExistsError):
++                write_copy(copy, result)
++
++    def test_reject_source_drift_and_candidate_repository_injection(self):
++        for alt in ({**self.base, "settings.gradle.kts": b"unexpected"},
++                    {**self.base, "init.gradle.kts": b"unexpected"}):
++            with self.assertRaises(ValueError):
++                project(alt, self.candidate, CANDIDATE_PINS, ENDPOINT, self.session)
++        added = {**self.candidate, "build.gradle.kts": self.candidate["build.gradle.kts"] + b"mavenLocal()\n"}
++        for pins in (CANDIDATE_PINS, {k: sha(v) for k, v in added.items()}):
++            with self.assertRaises(ValueError):
++                project(self.base, added, pins, ENDPOINT, self.session)
++
++    def test_reject_other_loopback_host_spelling_and_unapproved_portal(self):
++        with self.assertRaises(ValueError):
++            project(self.base, self.candidate, CANDIDATE_PINS, "http://localhost:19801", self.session)
++        g = guard()
++        self.assertEqual(g.lookup("GET", "/" + g.session + "/blocked-portal/test"), (403, b""))
++        self.assertEqual(g.lookup("GET", "/" + g.session + GOOD), (409, b""))
++
++    def test_bind_actual_settings_to_live_guard_and_hold_exact_metadata(self):
++        held = "/central/test/a/1/a-1.module"
++        with TemporaryDirectory() as temp:
++            copy = Path(temp) / "stage"
++            with stage_entry(output=copy, base=self.base, candidate=self.candidate,
++                             candidate_pins=CANDIDATE_PINS, exact_files={},
++                             body_records=[(GOOD, sha(BODY), BODY), (held, sha(BODY), BODY)],
++                             misses=[("GET", MISS, 404, "synthetic evidence")], held={held}) as result:
++                prefix = result["endpoint"] + "/" + result["session"]
++                self.assertIn(f'uri("{prefix}/central")', (copy / "settings.gradle.kts").read_text())
++                self.assertIn(f'uri("{prefix}/central")', (copy / "build.gradle.kts").read_text())
++                self.assertEqual(result["product_execution"], "NOT_RUN")
++                self.assertFalse(result["production_ready"])
++                port = urlsplit(result["endpoint"]).port
++                http = HTTPConnection("127.0.0.1", port, timeout=2)
++                try:
++                    for path, status, body in ((GOOD, 200, BODY), (MISS, 404, b""), (held, 403, b""), (GOOD, 409, b"")):
++                        with self.subTest(path=path, status=status):
++                            http.request("GET", "/" + result["session"] + path)
++                            response = http.getresponse()
++                            self.assertEqual((response.status, response.read()), (status, body))
++                finally:
++                    http.close()
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/docs/evidence/GPT-12/R14-CODEX-F03/trace_guard.py b/docs/evidence/GPT-12/R14-CODEX-F03/trace_guard.py
+new file mode 100644
+index 0000000..31db38f
+--- /dev/null
++++ b/docs/evidence/GPT-12/R14-CODEX-F03/trace_guard.py
+@@ -0,0 +1,120 @@
++"""Validate the Gradle operation lifecycle and its sealed repository session."""
++
++from collections import Counter
++import re
++from urllib.parse import urlsplit
++
++from projection import load
++from sealed_guard import SealedGuard
++
++
++def checked(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++
++def natural(value):
++    return type(value) is int and value >= 0
++
++
++def lifecycle(raw):
++    starts, ends, progress = {}, {}, []
++    for line in raw.splitlines():
++        row = load(line)
++        checked(isinstance(row, dict) and natural(row.get("id")), "Invalid trace operation ID")
++        op = row["id"]
++        phase = {"startTime", "endTime", "time"} & row.keys()
++        checked(len(phase) == 1, "Invalid trace event phase")
++        event_time = phase.pop()
++        checked(natural(row[event_time]), "Invalid event timestamp")
++        if event_time == "time":
++            progress.append(row)
++        else:
++            target = starts if event_time == "startTime" else ends
++            checked(op not in target, "Duplicate trace lifecycle event")
++            target[op] = row
++    checked(starts and starts.keys() == ends.keys(), "Incomplete raw Gradle trace")
++    roots = set()
++    parents = {}
++    for op, start in starts.items():
++        parent = start.get("parentId")
++        parents[op] = parent
++        if parent is None:
++            roots.add(op)
++        else:
++            checked(natural(parent) and parent in starts and parent != op, "Unknown or self parent")
++        end = ends[op]
++        checked("parentId" not in end or end["parentId"] == parent, "Finish parent differs")
++        checked(start["startTime"] <= end["endTime"], "Reversed operation time")
++    checked(roots, "No trace root")
++    completed = set(roots)
++    for op in starts:
++        chain = set()
++        current = op
++        while current not in completed:
++            checked(current not in chain, "Trace parent cycle")
++            chain.add(current)
++            current = parents[current]
++        completed.update(chain)
++    for row in progress:
++        op = row["id"]
++        checked(op in starts and starts[op]["startTime"] <= row["time"] <= ends[op]["endTime"],
++                "Orphan or out-of-range progress event")
++        checked("parentId" not in row or row["parentId"] == parents[op], "Progress parent differs")
++    return starts, ends, progress
++
++
++def endpoint_prefix(endpoint, session):
++    checked(re.fullmatch(r"http://127\.0\.0\.1:[0-9]{1,5}", endpoint)
++            and 1 <= urlsplit(endpoint).port <= 65535, "Invalid loopback endpoint")
++    checked(re.fullmatch("[0-9a-f]{32}", session), "Invalid repository session")
++    return endpoint + "/" + session
++
++
++def session_reads(starts, ends, endpoint, session, admitted):
++    prefix = endpoint_prefix(endpoint, session)
++    reads = Counter()
++    for op, start in starts.items():
++        response = ends[op].get("result") or {}
++        details = start.get("details") or {}
++        size = response.get("bytesRead")
++        location = details.get("location")
++        if size is not None:
++            checked(natural(size) and isinstance(location, str), "Invalid traced resource result")
++        if not isinstance(location, str) or not location.startswith(("http:", "https:")):
++            checked(not size, "Resource read has no session URL")
++            continue
++        checked(location.startswith(prefix + "/"), "Trace reached an unbound repository session")
++        path = location.removeprefix(prefix)
++        checked(SealedGuard.valid(path), "Malformed traced repository route")
++        if size:
++            checked(admitted.get(path) == size, "Traced path or body length differs")
++            reads[path, size] += 1
++    return reads
++
++
++def event_reads(events, session, historical_fixture=False):
++    reads = Counter()
++    for index, event in enumerate(events, 1):
++        checked(event["seq"] == index and event["session"] == session, "HTTP event session or sequence differs")
++        if event["status"] == 200 and event["method"] == "GET":
++            reads[event["path"], event["bytes"]] += 1
++        else:
++            allowed = {
++                ("HEAD", 200, "EXACT_BODY"), ("GET", 404, "ENUMERATED_MISS")
++            }
++            if historical_fixture:
++                allowed.add(("HEAD", 404, "ENUMERATED_MISS"))
++            checked((event["method"], event["status"], event["reason"]) in allowed, "Unexpected HTTP event")
++    return reads
++
++
++class ProductGuard(SealedGuard):
++    """Extend the R13 check. Supply child exit, PID, and argv from the supervisor."""
++
++    def _trace(self, trace, endpoint):
++        starts, ends, _ = lifecycle(trace)
++        result = session_reads(starts, ends, endpoint, self.session,
++                               {path: len(raw) for path, raw in self._bodies.items()})
++        checked(result == event_reads(self._events, self.session), "HTTP and trace observations disagree")
++        return result

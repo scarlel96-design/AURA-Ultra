@@ -1,0 +1,79 @@
+test_bind_actual_settings_to_live_guard_and_hold_exact_metadata (test_r14.ExactProductInputs.test_bind_actual_settings_to_live_guard_and_hold_exact_metadata) ... 
+  test_bind_actual_settings_to_live_guard_and_hold_exact_metadata (test_r14.ExactProductInputs.test_bind_actual_settings_to_live_guard_and_hold_exact_metadata) (path='/google/test/a/1/a-1.pom', status=404) ... ERROR
+  test_bind_actual_settings_to_live_guard_and_hold_exact_metadata (test_r14.ExactProductInputs.test_bind_actual_settings_to_live_guard_and_hold_exact_metadata) (path='/central/test/a/1/a-1.module', status=403) ... ERROR
+  test_bind_actual_settings_to_live_guard_and_hold_exact_metadata (test_r14.ExactProductInputs.test_bind_actual_settings_to_live_guard_and_hold_exact_metadata) (path='/central/test/a/1/a-1.pom', status=409) ... ERROR
+test_reject_other_loopback_host_spelling_and_unapproved_portal (test_r14.ExactProductInputs.test_reject_other_loopback_host_spelling_and_unapproved_portal) ... ok
+test_reject_source_drift_and_candidate_repository_injection (test_r14.ExactProductInputs.test_reject_source_drift_and_candidate_repository_injection) ... ok
+test_stage_actual_source_and_preserve_non_repo_bytes (test_r14.ExactProductInputs.test_stage_actual_source_and_preserve_non_repo_bytes) ... ok
+test_nested_progress_and_exact_process_receipt (test_r14.TraceControls.test_nested_progress_and_exact_process_receipt) ... ok
+test_reject_duplicate_ids_keys_and_phases (test_r14.TraceControls.test_reject_duplicate_ids_keys_and_phases) ... ok
+test_reject_orphan_progress_and_out_of_bounds_time (test_r14.TraceControls.test_reject_orphan_progress_and_out_of_bounds_time) ... ok
+test_reject_other_http_host_and_unexpected_route (test_r14.TraceControls.test_reject_other_http_host_and_unexpected_route) ... ok
+test_reject_parent_cycle_and_unknown_parent (test_r14.TraceControls.test_reject_parent_cycle_and_unknown_parent) ... ok
+test_reject_transplanted_http_evidence_and_head_miss (test_r14.TraceControls.test_reject_transplanted_http_evidence_and_head_miss) ... ok
+test_reject_wrong_session_even_for_zero_bytes (test_r14.TraceControls.test_reject_wrong_session_even_for_zero_bytes) ... ok
+
+======================================================================
+ERROR: test_bind_actual_settings_to_live_guard_and_hold_exact_metadata (test_r14.ExactProductInputs.test_bind_actual_settings_to_live_guard_and_hold_exact_metadata) (path='/google/test/a/1/a-1.pom', status=404)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r14-f03\docs\evidence\GPT-12\R14-CODEX-F03\test_r14.py", line 163, in test_bind_actual_settings_to_live_guard_and_hold_exact_metadata
+    response = http.getresponse()
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+
+======================================================================
+ERROR: test_bind_actual_settings_to_live_guard_and_hold_exact_metadata (test_r14.ExactProductInputs.test_bind_actual_settings_to_live_guard_and_hold_exact_metadata) (path='/central/test/a/1/a-1.module', status=403)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r14-f03\docs\evidence\GPT-12\R14-CODEX-F03\test_r14.py", line 163, in test_bind_actual_settings_to_live_guard_and_hold_exact_metadata
+    response = http.getresponse()
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+
+======================================================================
+ERROR: test_bind_actual_settings_to_live_guard_and_hold_exact_metadata (test_r14.ExactProductInputs.test_bind_actual_settings_to_live_guard_and_hold_exact_metadata) (path='/central/test/a/1/a-1.pom', status=409)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r14-f03\docs\evidence\GPT-12\R14-CODEX-F03\test_r14.py", line 163, in test_bind_actual_settings_to_live_guard_and_hold_exact_metadata
+    response = http.getresponse()
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\scarl\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.626s
+
+FAILED (errors=3)

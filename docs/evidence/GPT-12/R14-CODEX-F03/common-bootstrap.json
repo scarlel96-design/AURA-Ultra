@@ -1,0 +1,66 @@
+[
+  {
+    "id": 141832349086,
+    "name": "build",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Verify Gradle wrapper",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-11-30T11:58:18Z",
+        "completed_at": "2026-11-30T11:58:18Z"
+      },
+      {
+        "name": "Official WFF validation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-11-30T11:59:21Z",
+        "completed_at": "2026-11-30T11:59:26Z"
+      },
+      {
+        "name": "Build debug APKs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-11-30T11:59:26Z",
+        "completed_at": "2026-11-30T12:00:26Z"
+      },
+      {
+        "name": "Check APK contents",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-11-30T12:00:26Z",
+        "completed_at": "2026-11-30T12:00:31Z"
+      },
+      {
+        "name": "Verify debug APK signatures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-11-30T12:00:35Z",
+        "completed_at": "2026-11-30T12:00:36Z"
+      },
+      {
+        "name": "Upload debug APKs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-11-30T12:02:02Z",
+        "completed_at": "2026-11-30T12:02:03Z"
+      },
+      {
+        "name": "Isolated Signature material APKs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26,
+        "started_at": "2026-11-30T12:02:03Z",
+        "completed_at": "2026-11-30T12:02:41Z"
+      }
+    ]
+  }
+]
