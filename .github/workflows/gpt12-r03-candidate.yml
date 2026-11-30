@@ -1,4 +1,4 @@
-name: GPT12 R11 metadata evidence
+name: GPT12 R11 archive review and bounded diagnostic
 on:
   push:
     branches: [codex/gpt12-r11-f03-hosted]
@@ -9,17 +9,16 @@ permissions:
   contents: read
   actions: read
 jobs:
-  metadata:
+  diagnostic:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       R11: docs/evidence/GPT-12/R11-CODEX-F03
-      R10: docs/evidence/GPT-12/R10-CODEX-F03
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          fetch-depth: 12
+          fetch-depth: 16
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
           distribution: temurin
@@ -27,58 +26,55 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Stage pinned R10 evidence
+      - name: Stage immutable inputs and original source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           umask 077
-          mkdir "$RUNNER_TEMP/r11-out"
-          printf '%s\n' "EVIDENCE=$RUNNER_TEMP/r11-out" "SIGNED_INPUT=$RUNNER_TEMP/r11-signed" "R07_WORKTREE=$RUNNER_TEMP/r11-original" >> "$GITHUB_ENV"
-          gh api "repos/${{ github.repository }}/actions/artifacts/15345161525/zip" > "$RUNNER_TEMP/r11-r10.zip"
+          mkdir "$RUNNER_TEMP/r11-bundle" "$RUNNER_TEMP/r11-diagnostic" "$RUNNER_TEMP/r11-review"
+          printf '%s\n' "EVIDENCE=$RUNNER_TEMP/r11-diagnostic" "SIGNED_INPUT=$RUNNER_TEMP/r11-signed" "FROZEN_INPUT=$RUNNER_TEMP/r11-bundle" "R07_WORKTREE=$RUNNER_TEMP/r11-original" "R11_EXPERIMENT=$RUNNER_TEMP/r11-review" >> "$GITHUB_ENV"
+          while read -r name id; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r11-bundle/$name.zip"
+          done <<'EOF'
+          experiment 15353133725
+          r05 15333169694
+          r07 15335605628
+          r08 15340799450
+          r08-signatures 15341482549
+          r09 15343945464
+          EOF
           git worktree add --detach "$RUNNER_TEMP/r11-original" fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
-          printf '%s  %s\n' b5767ee0bff3cfee62b25d06296d41e4c1402438ca32a1ab8be8dbdabf007576 "$R11/r10-routes.json" | sha256sum --check
-          cp "$R11/r10-routes.json" "$RUNNER_TEMP/r11-out/r10-routes.json"
-      - name: Collect original metadata and detached signature packets
+      - name: Verify saved fixture logs and original bytes without rerunning
         run: |
           set -euo pipefail
           umask 077
           test -z "${GH_TOKEN-}"
-          PYTHONPATH="$R10" python -B - <<'PY'
-          from pathlib import Path
-          import os
-          from readback_r10 import archive
-          root = Path(os.environ["RUNNER_TEMP"])
-          folder = root / "r11-r10-input"
-          folder.mkdir()
-          path = folder / "r10.zip"
-          (root / "r11-r10.zip").rename(path)
-          with archive(path) as bundle:
-              raw = bundle.read("verification-metadata.R10-CANDIDATE.xml")
-          (Path(os.environ["EVIDENCE"]) / "verification-metadata.359.xml").write_bytes(raw)
-          PY
-          PYTHONPATH="$R10" python -B "$R11/capture.py" "$EVIDENCE/r10-routes.json" "$EVIDENCE/verification-metadata.359.xml" "$EVIDENCE"
-      - name: Verify signed Gradle 9.9.3
-        if: ${{ !cancelled() }}
+          python -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
+          python -B -m unittest discover -s "$R11" -p test_r11.py -v
+          python -B "$R11/readback.py" "$FROZEN_INPUT/experiment.zip" "$FROZEN_INPUT/r08-signatures.zip" "$R11_EXPERIMENT"
+      - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
+      - name: Verify signed Gradle distribution for the isolated diagnostic
         run: |
           set -euo pipefail
           umask 077
           test -z "${GH_TOKEN-}"
           python -B "$R07_WORKTREE/docs/evidence/GPT-12/R03/tools/acquire.py"
-      - name: Run isolated metadata fixture
-        if: ${{ !cancelled() }}
+      - name: Execute one bounded Strict diagnostic with 359 existing hashes
         run: |
           set -euo pipefail
           umask 077
           test -z "${GH_TOKEN-}"
-          python -B "$R11/fixture.py"
-      - name: Preserve raw inputs and result
+          python -B "$R11/diagnostic.py"
+      - name: Preserve readback, lock bytes, graph, APK hashes and raw logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: gpt12-r11-metadata-evidence
+          name: gpt12-r11-diagnostic-evidence
           path: |
-            ${{ runner.temp }}/r11-out/
-            !${{ runner.temp }}/r11-out/**/.gradle/**
+            ${{ runner.temp }}/r11-diagnostic/
+            ${{ runner.temp }}/r11-review/
           if-no-files-found: error
           retention-days: 30
