@@ -1,0 +1,405 @@
+diff --git a/docs/evidence/GPT-12/R09-CODEX-F03/groovy_signer.py b/docs/evidence/GPT-12/R09-CODEX-F03/groovy_signer.py
+new file mode 100644
+index 0000000..b7bd5ad
+--- /dev/null
++++ b/docs/evidence/GPT-12/R09-CODEX-F03/groovy_signer.py
+@@ -0,0 +1,221 @@
++"""Produce fingerprint-scoped evidence for one archived POM without granting trust."""
++
++import hashlib
++import json
++import os
++import re
++import subprocess
++import tempfile
++import time
++import urllib.request
++import zipfile
++from pathlib import Path
++
++POM = "groovy-bom-4.0.29.pom"
++POM_SHA = "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9"
++SIG_SHA = "18cefff302dd9d0db04daeda26cf6c418168611f82ae690506c7d3ad10848edf"
++ARCHIVE = "99400e469daeef70154be2814ca6501a9cc58073e259c7acc63e44f85a9796bb"
++PRIMARY = "34441E504A937F43EB0DAEF96A65176A0FB1CD0B"
++SUBKEYS = ("297A57B020EF30EBB6DC93EFCA890A5FA09CFD80", "5697E2DF257752D9ED0CD127EA8543C570FAF804")
++SUBKEY_EXPIRY = 1729498131
++SOURCES = {
++    "asf-project": "https://downloads.apache.org/groovy/KEYS",
++    "asf-committer": "https://people.apache.org/keys/committer/paulk.asc",
++}
++DENIED = {"BADSIG", "ERRSIG", "EXPSIG", "EXPKEYSIG", "REVKEYSIG", "SIGEXPIRED",
++          "KEYREVOKED", "NO_PUBKEY", "NO_DATA", "NODATA", "FAILURE", "ERROR"}
++FPR = re.compile(r"[0-9A-F]{40}\Z")
++
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def checked(data, sha, size):
++    if len(data) != size or digest(data) != sha:
++        raise ValueError("Pinned input bytes differ")
++    return data
++
++
++def checked_archive(path, sha, size):
++    checked(path.read_bytes(), sha, size)
++    with zipfile.ZipFile(path) as z:
++        names = z.namelist()
++        if len(names) != len(set(names)) or z.testzip():
++            raise ValueError("Archive CRC or path uniqueness mismatch")
++    return zipfile.ZipFile(path)
++
++
++def key_records(text):
++    keys, uids = {}, []
++    pending = None
++    for line in text.splitlines():
++        f = line.split(":")
++        if f[0] in {"pub", "sub"}:
++            if pending or len(f) <= 11:
++                raise ValueError("Incomplete key record")
++            pending = {"type": f[0], "validity": f[1], "created": int(f[5]),
++                       "expires": int(f[6]) if f[6] else None, "capabilities": f[11]}
++        elif f[0] == "fpr":
++            if pending is None or len(f) <= 9 or not FPR.fullmatch(f[9]) or f[9] in keys:
++                raise ValueError("Unbound or repeated key fingerprint")
++            keys[f[9]], pending = pending, None
++        elif f[0] == "uid" and len(f) > 9:
++            uids.append({"status": f[1], "label": f[9]})
++    if pending is not None:
++        raise ValueError("Missing key fingerprint record")
++    return keys, uids
++
++
++def statuses(text):
++    return [l.split()[1:] for l in text.splitlines() if l.startswith("[GNUPG:] ") and len(l.split()) > 1]
++
++
++def diagnose(keys, uids, text, exit_code, now, expect_control=False):
++    rec = statuses(text)
++    codes = [r[0] for r in rec]
++    valid = [r for r in rec if r[0] == "VALIDSIG"]
++    warning_times = [int(r[1]) if len(r) == 2 and r[1].isdigit() else None
++                     for r in rec if r[0] == "KEYEXPIRED"]
++    p = keys.get(PRIMARY, {})
++    passed = (exit_code == 0 and not DENIED.intersection(codes) and codes.count("GOODSIG") == 1
++              and len(valid) == 1 and len(valid[0]) == 11)
++    if not passed:
++        raise ValueError("Signer status fails diagnostic")
++    v = valid[0]
++    if not (v[1] == v[10] == PRIMARY and v[8] == "10" and v[3].isdigit() and v[4].isdigit()):
++        raise ValueError("Signer or signature fields differ")
++    signed_at, sig_expires = int(v[3]), int(v[4])
++    if not (p.get("type") == "pub" and p.get("validity") in {"-", "q", "n", "m", "f", "u"}
++            and "s" in p.get("capabilities", "") and "D" not in p["capabilities"]
++            and p["created"] <= signed_at <= now and (p["expires"] is None or now < p["expires"])
++            and (sig_expires == 0 or now < sig_expires)
++            and any(u["status"] not in {"e", "r", "i", "d"}
++                    and "<paulk@apache.org>" in u["label"] for u in uids)):
++        raise ValueError("Primary signing scope, validity, or ASF UID is not established")
++    if expect_control:
++        if set(keys) != {PRIMARY} or warning_times:
++            raise ValueError("Diagnostic public-key copy must contain only the primary key and no expiry warning")
++    elif (set(keys) != {PRIMARY, *SUBKEYS}
++          or any(keys[s]["type"] != "sub" or keys[s]["validity"] != "e"
++                 or keys[s]["expires"] != SUBKEY_EXPIRY for s in SUBKEYS)
++          or sorted(warning_times) != [SUBKEY_EXPIRY, SUBKEY_EXPIRY]
++          or SUBKEY_EXPIRY >= now):
++        raise ValueError("Expiry warnings do not reconcile to the exact two unused subkeys")
++    return {"signed_at_epoch": signed_at, "signature_expiry_epoch": sig_expires, "hash_algorithm_id": v[8],
++            "signing_fingerprint": v[1], "primary_fingerprint": v[10],
++            "keyexpired_epochs": warning_times, "status_codes": codes,
++            "primary_revocation_observation": "NO_REVOCATION_STATUS_ON_PUBLISHED_KEY_SNAPSHOT",
++            "trust_approved": False}
++
++
++class RejectRedirect(urllib.request.HTTPRedirectHandler):
++    def redirect_request(self, *_args, **_kwargs):
++        return None
++
++
++def get_key(url, path):
++    client = urllib.request.build_opener(RejectRedirect())
++    req = urllib.request.Request(url, headers={"Accept-Encoding": "identity", "User-Agent": "AURA-evidence/1"})
++    with client.open(req, timeout=25) as response:
++        if response.geturl() != url or response.status != 200:
++            raise ValueError("Authoritative key response differs")
++        data = response.read(2_000_001)
++    if not 0 < len(data) <= 2_000_000:
++        raise ValueError("Invalid authoritative key size")
++    path.write_bytes(data)
++    return {"source": url, "http_status": 200, "bytes": len(data), "sha256": digest(data)}
++
++
++def perform(args, log, *, check=False):
++    result = subprocess.run(args, capture_output=True, timeout=40, check=False)
++    log.write_bytes(result.stdout + b"\n--- stderr ---\n" + result.stderr)
++    print("R09_COMMAND " + json.dumps({"argv": args, "exit": result.returncode, "log": log.name}), flush=True)
++    if check and result.returncode:
++        raise ValueError("Command rejected: " + log.name)
++    return result
++
++
++def gpg_home(path):
++    path.mkdir(mode=0o700)
++    return ["gpg", "--no-options", "--homedir", str(path), "--batch", "--no-auto-key-retrieve"]
++
++
++def verify(gpg, sig, pom, log):
++    return perform(gpg + ["--status-fd", "1", "--verify", str(sig), str(pom)], log)
++
++
++def listing(gpg, folder, label):
++    args = gpg + ["--with-colons", "--list-options", "show-unusable-subkeys",
++                  "--fingerprint", "--fingerprint", "--list-keys", PRIMARY]
++    return key_records(perform(args, folder / (label + "-key-list.log"),
++                               check=True).stdout.decode("utf-8"))
++
++
++def main():
++    out = Path(os.environ["EVIDENCE"])
++    out.mkdir()
++    with checked_archive(Path(os.environ["R08_TRACE_ARCHIVE"]), ARCHIVE, 884837) as z:
++        pom = out / POM
++        sig = out / (POM + ".asc")
++        pom.write_bytes(checked(z.read("bom-direct/" + pom.name), POM_SHA, 27277))
++        sig.write_bytes(checked(z.read("bom-direct/" + sig.name), SIG_SHA, 848))
++    now = int(time.time())
++    summary = {"observed_epoch": now, "pom_sha256": POM_SHA, "signature_sha256": SIG_SHA,
++               "policy_changed": False, "trust_approved": False, "gradle_executed": False,
++               "frozen_prior_hashes_changed": 0, "sources": {}}
++    perform(["gpg", "--version"], out / "gpg-version.log", check=True)
++    for label, url in SOURCES.items():
++        folder = out / label
++        folder.mkdir()
++        rec = {"status": "BLOCKED"}
++        summary["sources"][label] = rec
++        try:
++            published = folder / "key-source.asc"
++            rec["receipt"] = get_key(url, published)
++            with tempfile.TemporaryDirectory(prefix="r09-key-") as temp:
++                root = Path(temp)
++                gpg = gpg_home(root / "full")
++                perform(gpg + ["--import", str(published)], folder / "import.log", check=True)
++                keys, uids = listing(gpg, folder, "complete")
++                rec.update(keys=keys, uids=uids)
++                full = verify(gpg, sig, pom, folder / "published-key-verify.log")
++                rec["published_key_diagnostic"] = diagnose(keys, uids, full.stdout.decode(), full.returncode, now)
++                rec["status"] = "PUBLISHED_SCOPE_DIAGNOSTIC_CONSISTENT"
++                if label != "asf-project":
++                    continue
++                # This diagnostic copy is never published as a verification key.
++                reduced = root / "diagnostic-primary-only.gpg"
++                expression = " || ".join("fpr = " + fpr for fpr in SUBKEYS)
++                perform(gpg + ["--export-filter", "drop-subkey=" + expression,
++                               "--output", str(reduced), "--export", PRIMARY],
++                        folder / "diagnostic-export.log", check=True)
++                control = gpg_home(root / "diagnostic-only")
++                perform(control + ["--import", str(reduced)],
++                        folder / "diagnostic-import.log", check=True)
++                k, u = listing(control, folder, "diagnostic")
++                verify_control = verify(control, sig, pom, folder / "diagnostic-only-verify.log")
++                rec["diagnostic_without_unused_subkeys"] = diagnose(
++                    k, u, verify_control.stdout.decode(), verify_control.returncode, now, expect_control=True)
++                tampered = root / "inert-byte-change.pom"
++                tampered.write_bytes(pom.read_bytes() + b"\n")
++                reject = verify(gpg, sig, tampered, folder / "negative-byte-verify.log")
++                rejected_codes = [r[0] for r in statuses(reject.stdout.decode())]
++                if reject.returncode == 0 or "BADSIG" not in rejected_codes or "VALIDSIG" in rejected_codes:
++                    raise ValueError("Modified POM byte control was not rejected")
++                rec["modified_byte_negative"] = {"exit": reject.returncode, "codes": rejected_codes}
++        except (OSError, ValueError, subprocess.SubprocessError) as err:
++            rec["error"] = str(err)
++    ready = (all(r["status"] == "PUBLISHED_SCOPE_DIAGNOSTIC_CONSISTENT" and "error" not in r
++                 for r in summary["sources"].values())
++             and "diagnostic_without_unused_subkeys" in summary["sources"]["asf-project"]
++             and "modified_byte_negative" in summary["sources"]["asf-project"])
++    summary["evidence_status"] = "READY_FOR_FINGERPRINT_REVIEW" if ready else "PARTIAL_OR_BLOCKED"
++    (out / "groovy-signer-receipt.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
++    print("GPT12_R09_GROOVY " + json.dumps(summary, sort_keys=True), flush=True)
++    if not ready:
++        raise SystemExit(1)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/evidence/GPT-12/R09-CODEX-F03/license_scope.py b/docs/evidence/GPT-12/R09-CODEX-F03/license_scope.py
+new file mode 100644
+index 0000000..2c2a3d1
+--- /dev/null
++++ b/docs/evidence/GPT-12/R09-CODEX-F03/license_scope.py
+@@ -0,0 +1,87 @@
++"""Reconcile archived build inputs and identify incomplete NOTICE/SBOM coverage."""
++
++from collections import Counter
++import json
++import os
++import xml.etree.ElementTree as ET
++from pathlib import Path
++
++from groovy_signer import ARCHIVE, POM_SHA, checked_archive, digest
++
++R05_SHA = "4a55b7091ef98250a0d5cfc1fecb415e10221d81f840bbc4a582ac3ba3eb9598"
++R07_SHA = "78165d7eabbe2429b220bdeec46a889efe308fe9c46b452a2128e5f2a94df74a"
++FROZEN = "11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f"
++NS = {"g": "https://schema.gradle.org/dependency-verification"}
++MAVEN = {"m": "http://maven.apache.org/POM/4.0.0"}
++POMS = (
++    ("org.apache.groovy:groovy-bom:4.0.29", "groovy-bom-4.0.29.pom", POM_SHA,
++     "Apache-2.0", "d945b2c8c88b494703454b067c5ea8c2124d5143"),
++    ("org.junit:junit-bom:5.13.3", "junit-bom-5.13.3.pom",
++     "e3b93e9bb8871969cf11c0e8ff10f507841db1885ca10578e290846f660fd68e",
++     "EPL-2.0", "520713de1c3b9bcde051c7c5c707a94c3014572b"),
++)
++
++
++def archive_ledger(old, frozen, trace):
++    licenses = json.loads(old.read("licenses.UNREVIEWED.json"))
++    raw = frozen.read("verification-metadata.UNREVIEWED.xml")
++    if len(licenses) != 202 or digest(raw) != FROZEN:
++        raise ValueError("Pinned evidence scope differs")
++    tree = ET.fromstring(raw)
++    if tree.findtext("g:configuration/g:verify-metadata", namespaces=NS) != "true":
++        raise ValueError("Frozen metadata verification differs")
++    rows = []
++    for c in tree.findall("g:components/g:component", NS):
++        coordinate = ":".join(c.attrib[k] for k in ("group", "name", "version"))
++        for a in c.findall("g:artifact", NS):
++            sha, = [x.attrib["value"] for x in a.findall("g:sha256", NS)]
++            rows.append({"coordinate": coordinate, "file": a.attrib["name"], "sha256": sha,
++                         "legacy_license_status": licenses.get(coordinate, {}).get("status", "NO_R05_COORDINATE"),
++                         "trust": "UNREVIEWED"})
++    if len(rows) != 357 or len({(r["coordinate"], r["file"]) for r in rows}) != 357:
++        raise ValueError("Frozen identity count differs")
++    direct = []
++    for c, filename, sha, spdx, notice_blob in POMS:
++        if any(r["coordinate"] == c and r["file"] == filename for r in rows):
++            raise ValueError("POM was unexpectedly added to frozen verification metadata")
++        p = trace.read("bom-direct/" + filename)
++        if digest(p) != sha:
++            raise ValueError("Direct POM digest differs")
++        cached = trace.read("bom-gradle-cache/" + sha + "-" + filename)
++        if p != cached:
++            raise ValueError("Cached and direct POMs differ")
++        model = ET.fromstring(p)
++        coord = ":".join(model.findtext("m:" + f, "", MAVEN) for f in ("groupId", "artifactId", "version"))
++        if coord != c:
++            raise ValueError("Direct POM coordinate differs")
++        declarations = [{"name": n.findtext("m:name", namespaces=MAVEN),
++                         "url": n.findtext("m:url", namespaces=MAVEN)}
++                        for n in model.findall("m:licenses/m:license", MAVEN)]
++        direct.append({"coordinate": c, "file": filename, "sha256": sha, "declarations": declarations,
++                       "license_normalized": spdx, "upstream_notice_git_blob_r08": notice_blob,
++                       "trust": "UNREVIEWED", "verification_listed": False})
++    return {"frozen_xml_sha256": FROZEN, "frozen_artifacts": rows, "direct_bom_delta": direct,
++            "legacy_artifact_license_counts": dict(Counter(r["legacy_license_status"] for r in rows)),
++            "legacy_coordinate_license_counts": dict(Counter(x["status"] for x in licenses.values())),
++            "scope": "ARCHIVED_BUILD_INPUTS_ONLY",
++            "release_sbom": "NOT_RUN", "release_notice": "NOT_RUN"}
++
++
++def main():
++    p = Path(os.environ["RUNNER_TEMP"])
++    with checked_archive(p / "r09-r05.zip", R05_SHA, 294828) as old:
++        with checked_archive(p / "r09-r07.zip", R07_SHA, 140831) as frozen:
++            with checked_archive(Path(os.environ["R08_TRACE_ARCHIVE"]), ARCHIVE, 884837) as trace:
++                result = archive_ledger(old, frozen, trace)
++    out = Path(os.environ["EVIDENCE"])
++    out.mkdir(exist_ok=True)
++    ledger = out / "archived-input-license-ledger.json"
++    ledger.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++    summary = {k: v for k, v in result.items() if k != "frozen_artifacts"}
++    summary.update({"frozen_artifact_count": len(result["frozen_artifacts"]),
++                    "ledger_sha256": digest(ledger.read_bytes())})
++    print("GPT12_R09_LICENSE " + json.dumps(summary, sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/evidence/GPT-12/R09-CODEX-F03/test_groovy_signer.py b/docs/evidence/GPT-12/R09-CODEX-F03/test_groovy_signer.py
+new file mode 100644
+index 0000000..41142e4
+--- /dev/null
++++ b/docs/evidence/GPT-12/R09-CODEX-F03/test_groovy_signer.py
+@@ -0,0 +1,79 @@
++import copy
++import unittest
++
++import groovy_signer as g
++
++NOW = 1796000000
++KEYS = {
++    g.PRIMARY: {"type": "pub", "validity": "-", "created": 1400000000, "expires": None, "capabilities": "scSC"},
++    **{fp: {"type": "sub", "validity": "e", "created": 1400000000, "expires": g.SUBKEY_EXPIRY,
++           "capabilities": "e"} for fp in g.SUBKEYS},
++}
++UID = [{"status": "-", "label": "Paul King <paulk@apache.org>"}]
++
++
++def report(sign=g.PRIMARY, primary=g.PRIMARY, warnings=(g.SUBKEY_EXPIRY,) * 2, extra="", algo="10", expires="0"):
++    return ("\n".join(f"[GNUPG:] KEYEXPIRED {epoch}" for epoch in warnings) + "\n"
++            + "[GNUPG:] GOODSIG A65176A0FB1CD0B Paul King\n"
++            + f"[GNUPG:] VALIDSIG {sign} 2025-10-15 1760530000 {expires} 4 0 1 {algo} 00 {primary}\n" + extra)
++
++
++class SignerTest(unittest.TestCase):
++    def test_exact_primary_and_two_unused_subkey_warnings(self):
++        x = g.diagnose(KEYS, UID, report(), 0, NOW)
++        self.assertFalse(x["trust_approved"])
++        self.assertEqual(x["keyexpired_epochs"], [g.SUBKEY_EXPIRY] * 2)
++
++    def test_other_signer_or_wrong_primary_rejected(self):
++        for text in (report(sign=g.SUBKEYS[0]), report(primary=g.SUBKEYS[0])):
++            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "fields differ"):
++                g.diagnose(KEYS, UID, text, 0, NOW)
++
++    def test_actual_signer_revocation_expiry_and_bad_status_rejected(self):
++        for status in ("EXPKEYSIG", "REVKEYSIG", "KEYREVOKED", "BADSIG", "EXPSIG", "NO_PUBKEY"):
++            with self.subTest(status=status), self.assertRaisesRegex(ValueError, "status fails"):
++                g.diagnose(KEYS, UID, report(extra="[GNUPG:] " + status), 0, NOW)
++
++    def test_invalid_primary_or_capability_rejected(self):
++        for set_field in ({"validity": "r"}, {"validity": "e"}, {"expires": NOW},
++                          {"created": NOW}, {"capabilities": "eS"}, {"capabilities": "scD"}):
++            w = copy.deepcopy(KEYS)
++            w[g.PRIMARY].update(set_field)
++            with self.subTest(set_field=set_field), self.assertRaisesRegex(ValueError, "not established"):
++                g.diagnose(w, UID, report(), 0, NOW)
++
++    def test_signature_digest_or_expiry_or_exit_mismatch_rejected(self):
++        for text, code in ((report(algo="2"), 0), (report(expires=str(NOW)), 0), (report(), 1)):
++            with self.subTest(text=text, code=code), self.assertRaises(ValueError):
++                g.diagnose(KEYS, UID, text, code, NOW)
++
++    def test_wrong_warnings_or_subkey_in_control_rejected(self):
++        with self.assertRaisesRegex(ValueError, "do not reconcile"):
++            g.diagnose(KEYS, UID, report(warnings=(g.SUBKEY_EXPIRY,)), 0, NOW)
++        with self.assertRaisesRegex(ValueError, "only the primary"):
++            g.diagnose(KEYS, UID, report(warnings=()), 0, NOW, expect_control=True)
++        x = g.diagnose({g.PRIMARY: KEYS[g.PRIMARY]}, UID, report(warnings=()), 0, NOW, expect_control=True)
++        self.assertEqual(x["keyexpired_epochs"], [])
++
++    def test_wrong_uid_or_duplicate_validsig_rejected(self):
++        with self.assertRaisesRegex(ValueError, "not established"):
++            g.diagnose(KEYS, [], report(), 0, NOW)
++        with self.assertRaisesRegex(ValueError, "status fails"):
++            g.diagnose(KEYS, UID, report() + report(), 0, NOW)
++
++    def test_colon_listing_preserves_primary_subkey_and_missing_fingerprint(self):
++        def rec(kind, validity, expires, capability):
++            fields = [kind, validity, "", "", "", "1400000000", expires, "", "", "", "", capability]
++            return ":".join(fields)
++        pub = rec("pub", "-", "", "scSC")
++        sub = rec("sub", "e", str(g.SUBKEY_EXPIRY), "e")
++        data = f"{pub}\nfpr:::::::::{g.PRIMARY}:\n{sub}\nfpr:::::::::{g.SUBKEYS[0]}:"
++        rows, _ = g.key_records(data)
++        self.assertIsNone(rows[g.PRIMARY]["expires"])
++        self.assertEqual(rows[g.SUBKEYS[0]]["validity"], "e")
++        with self.assertRaisesRegex(ValueError, "Missing key fingerprint"):
++            g.key_records(pub)
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,67 @@
+test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) ... 
+  test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='EXPKEYSIG') ... FAIL
+  test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='REVKEYSIG') ... FAIL
+  test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='KEYREVOKED') ... FAIL
+  test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='BADSIG') ... FAIL
+  test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='EXPSIG') ... FAIL
+  test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='NO_PUBKEY') ... FAIL
+
+======================================================================
+FAIL: test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='EXPKEYSIG')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r09-f03-scratch\mutant\test_groovy_signer.py", line 34, in test_actual_signer_revocation_expiry_and_bad_status_rejected
+    with self.subTest(status=status), self.assertRaisesRegex(ValueError, "status fails"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='REVKEYSIG')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r09-f03-scratch\mutant\test_groovy_signer.py", line 34, in test_actual_signer_revocation_expiry_and_bad_status_rejected
+    with self.subTest(status=status), self.assertRaisesRegex(ValueError, "status fails"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='KEYREVOKED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r09-f03-scratch\mutant\test_groovy_signer.py", line 34, in test_actual_signer_revocation_expiry_and_bad_status_rejected
+    with self.subTest(status=status), self.assertRaisesRegex(ValueError, "status fails"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='BADSIG')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r09-f03-scratch\mutant\test_groovy_signer.py", line 34, in test_actual_signer_revocation_expiry_and_bad_status_rejected
+    with self.subTest(status=status), self.assertRaisesRegex(ValueError, "status fails"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='EXPSIG')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r09-f03-scratch\mutant\test_groovy_signer.py", line 34, in test_actual_signer_revocation_expiry_and_bad_status_rejected
+    with self.subTest(status=status), self.assertRaisesRegex(ValueError, "status fails"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_actual_signer_revocation_expiry_and_bad_status_rejected (test_groovy_signer.SignerTest.test_actual_signer_revocation_expiry_and_bad_status_rejected) (status='NO_PUBKEY')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r09-f03-scratch\mutant\test_groovy_signer.py", line 34, in test_actual_signer_revocation_expiry_and_bad_status_rejected
+    with self.subTest(status=status), self.assertRaisesRegex(ValueError, "status fails"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=6)
+MUTATION_EXIT=1

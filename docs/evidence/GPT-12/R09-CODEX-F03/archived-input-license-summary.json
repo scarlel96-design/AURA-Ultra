@@ -1,0 +1,51 @@
+{
+  "direct_bom_delta": [
+    {
+      "coordinate": "org.apache.groovy:groovy-bom:4.0.29",
+      "declarations": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "file": "groovy-bom-4.0.29.pom",
+      "license_normalized": "Apache-2.0",
+      "sha256": "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9",
+      "trust": "UNREVIEWED",
+      "upstream_notice_git_blob_r08": "d945b2c8c88b494703454b067c5ea8c2124d5143",
+      "verification_listed": false
+    },
+    {
+      "coordinate": "org.junit:junit-bom:5.13.3",
+      "declarations": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html"
+        }
+      ],
+      "file": "junit-bom-5.13.3.pom",
+      "license_normalized": "EPL-2.0",
+      "sha256": "e3b93e9bb8871969cf11c0e8ff10f507841db1885ca10578e290846f660fd68e",
+      "trust": "UNREVIEWED",
+      "upstream_notice_git_blob_r08": "520713de1c3b9bcde051c7c5c707a94c3014572b",
+      "verification_listed": false
+    }
+  ],
+  "frozen_artifact_count": 357,
+  "frozen_xml_sha256": "11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f",
+  "ledger_sha256": "ccbcdbc81333b678774a0e74f16394fe0529f381452af637a4543475501730ba",
+  "legacy_artifact_license_counts": {
+    "DECLARED": 236,
+    "NO_DIRECT_DECLARATION": 58,
+    "NO_EXACT_CACHED_POM": 61,
+    "NO_R05_COORDINATE": 2
+  },
+  "legacy_coordinate_license_counts": {
+    "DECLARED": 134,
+    "NO_DIRECT_DECLARATION": 36,
+    "NO_EXACT_CACHED_POM": 32
+  },
+  "release_notice": "NOT_RUN",
+  "release_sbom": "NOT_RUN",
+  "scope": "ARCHIVED_BUILD_INPUTS_ONLY"
+}

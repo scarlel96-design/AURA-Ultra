@@ -1,0 +1,170 @@
+{
+  "evidence_status": "READY_FOR_FINGERPRINT_REVIEW",
+  "frozen_prior_hashes_changed": 0,
+  "gradle_executed": false,
+  "observed_epoch": 1796007567,
+  "policy_changed": false,
+  "pom_sha256": "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9",
+  "signature_sha256": "18cefff302dd9d0db04daeda26cf6c418168611f82ae690506c7d3ad10848edf",
+  "sources": {
+    "asf-committer": {
+      "keys": {
+        "297A57B020EF30EBB6DC93EFCA890A5FA09CFD80": {
+          "capabilities": "e",
+          "created": 1477210131,
+          "expires": 1729498131,
+          "type": "sub",
+          "validity": "e"
+        },
+        "34441E504A937F43EB0DAEF96A65176A0FB1CD0B": {
+          "capabilities": "scSC",
+          "created": 1477210131,
+          "expires": null,
+          "type": "pub",
+          "validity": "-"
+        },
+        "5697E2DF257752D9ED0CD127EA8543C570FAF804": {
+          "capabilities": "sa",
+          "created": 1477210131,
+          "expires": 1729498131,
+          "type": "sub",
+          "validity": "e"
+        }
+      },
+      "published_key_diagnostic": {
+        "hash_algorithm_id": "10",
+        "keyexpired_epochs": [
+          1729498131,
+          1729498131
+        ],
+        "primary_fingerprint": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
+        "primary_revocation_observation": "NO_REVOCATION_STATUS_ON_PUBLISHED_KEY_SNAPSHOT",
+        "signature_expiry_epoch": 0,
+        "signed_at_epoch": 1760490364,
+        "signing_fingerprint": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
+        "status_codes": [
+          "NEWSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "TRUST_UNDEFINED"
+        ],
+        "trust_approved": false
+      },
+      "receipt": {
+        "bytes": 8714,
+        "http_status": 200,
+        "sha256": "843c4a2f83fdde21835bdba7ed55d0ee344e9e4ae536c056589816b7de73a718",
+        "source": "https://people.apache.org/keys/committer/paulk.asc"
+      },
+      "status": "PUBLISHED_SCOPE_DIAGNOSTIC_CONSISTENT",
+      "uids": [
+        {
+          "label": "Paul King <paulk@apache.org>",
+          "status": "-"
+        }
+      ]
+    },
+    "asf-project": {
+      "diagnostic_without_unused_subkeys": {
+        "hash_algorithm_id": "10",
+        "keyexpired_epochs": [],
+        "primary_fingerprint": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
+        "primary_revocation_observation": "NO_REVOCATION_STATUS_ON_PUBLISHED_KEY_SNAPSHOT",
+        "signature_expiry_epoch": 0,
+        "signed_at_epoch": 1760490364,
+        "signing_fingerprint": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
+        "status_codes": [
+          "NEWSIG",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "TRUST_UNDEFINED"
+        ],
+        "trust_approved": false
+      },
+      "keys": {
+        "297A57B020EF30EBB6DC93EFCA890A5FA09CFD80": {
+          "capabilities": "e",
+          "created": 1477210131,
+          "expires": 1729498131,
+          "type": "sub",
+          "validity": "e"
+        },
+        "34441E504A937F43EB0DAEF96A65176A0FB1CD0B": {
+          "capabilities": "scSC",
+          "created": 1477210131,
+          "expires": null,
+          "type": "pub",
+          "validity": "-"
+        },
+        "5697E2DF257752D9ED0CD127EA8543C570FAF804": {
+          "capabilities": "sa",
+          "created": 1477210131,
+          "expires": 1729498131,
+          "type": "sub",
+          "validity": "e"
+        }
+      },
+      "modified_byte_negative": {
+        "codes": [
+          "NEWSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "BADSIG",
+          "FAILURE"
+        ],
+        "exit": 1
+      },
+      "published_key_diagnostic": {
+        "hash_algorithm_id": "10",
+        "keyexpired_epochs": [
+          1729498131,
+          1729498131
+        ],
+        "primary_fingerprint": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
+        "primary_revocation_observation": "NO_REVOCATION_STATUS_ON_PUBLISHED_KEY_SNAPSHOT",
+        "signature_expiry_epoch": 0,
+        "signed_at_epoch": 1760490364,
+        "signing_fingerprint": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
+        "status_codes": [
+          "NEWSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "TRUST_UNDEFINED"
+        ],
+        "trust_approved": false
+      },
+      "receipt": {
+        "bytes": 34448,
+        "http_status": 200,
+        "sha256": "58c697eb441e32288b80b9ff4c175b07b6bd4879363e8b5499a75dbdf89662a8",
+        "source": "https://downloads.apache.org/groovy/KEYS"
+      },
+      "status": "PUBLISHED_SCOPE_DIAGNOSTIC_CONSISTENT",
+      "uids": [
+        {
+          "label": "Paul King <paulk@apache.org>",
+          "status": "-"
+        }
+      ]
+    }
+  },
+  "trust_approved": false,
+  "utc": {
+    "observed_utc": "2026-11-30T02:59:27.000Z",
+    "signed_utc": "2025-10-15T01:06:04.000Z",
+    "subkeys_expired_utc": "2024-10-21T08:08:51.000Z",
+    "primary_created_utc": "2016-10-23T08:08:51.000Z"
+  },
+  "project_uid_only": true
+}

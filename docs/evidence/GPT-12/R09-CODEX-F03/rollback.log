@@ -1,0 +1,5 @@
+      0 [main] sh (71840) C:\Program Files\Git\usr\bin\sh.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+ROLLBACK_SH_EXIT=-1073741502
+NATIVE_CHECK_EXIT=0
+NATIVE_REVERSE_EXIT=0
+RESTORED: three R09 diagnostic files absent from disposable copy; candidate unchanged

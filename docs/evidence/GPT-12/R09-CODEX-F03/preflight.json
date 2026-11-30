@@ -1,0 +1,44 @@
+{
+  "main": "33c172ff3dc651a3ad1437564e5849417f8d0343",
+  "main_tree": "f1c7656bf73d8047fda0d67dbdf464ec66049502",
+  "r08_submission": "c54e31109ddba08c4a0688f43d91f2235a57f1fe",
+  "independent_review_commit": "3aa3edfbf839cd8ac0de15ee1642c0e1c1e99272",
+  "independent_review_blob": "313058fc8e4d6b6b2948c8c9e85001a99546a944",
+  "host_commit": "85c82d1e856ea5b2e4594303b6faa49c5d86b5ef",
+  "host_run": 46344199547,
+  "host_job": 141602593249,
+  "artifact": {
+    "id": 15343945464,
+    "digest": "sha256:5083e577a0403e95a7ce082077f6cd272a4c519fc240240ab4b19d21c819f391",
+    "bytes": 62028
+  },
+  "pr_baseline": [
+    [
+      7,
+      "open",
+      "7501dcfe990c7f16123b8fdc44a90baf7354533b"
+    ],
+    [
+      6,
+      "open",
+      "68f52ebd1914c7045e34f093fd91516c73af116b"
+    ],
+    [
+      5,
+      "open",
+      "d847028dc914ebb0acfbf47ff6b83a179d9bf486"
+    ],
+    [
+      3,
+      "open",
+      "0c4890ea7f69c6145791d17d51b98c97fed45c1d"
+    ],
+    [
+      2,
+      "open",
+      "fc98c3ad5993e131f733a9444b5849e737a49086"
+    ]
+  ],
+  "r08_input_artifact": 15340799450,
+  "approval": false
+}

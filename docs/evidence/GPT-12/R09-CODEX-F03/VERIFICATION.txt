@@ -1,0 +1,67 @@
+CODEX-GPT12-R09-F03 | REVIEWABLE SIGNER EVIDENCE / INTEGRATION WAITING FOR APPROVAL
+MAIN=33c172ff3dc651a3ad1437564e5849417f8d0343
+MAIN_TREE=f1c7656bf73d8047fda0d67dbdf464ec66049502
+R08_SUBMISSION=c54e31109ddba08c4a0688f43d91f2235a57f1fe
+R08_GPT_REVIEW=3aa3edfbf839cd8ac0de15ee1642c0e1c1e99272
+BRANCH=codex/gpt12-r09-f03
+HOSTED_BRANCH=codex/gpt12-r09-f03-hosted
+ROOT=C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com
+EVIDENCE=ROOT\gpt12-r09-f03\docs\evidence\GPT-12\R09-CODEX-F03
+SCRATCH=ROOT\gpt12-r09-f03-scratch
+MODIFIED_FILE=EVIDENCE\groovy_signer.py
+DIFF_FILE=EVIDENCE\diagnostics.diff
+VERIFICATION_FILE=EVIDENCE\VERIFICATION.txt
+ROLLBACK_SCRIPT=EVIDENCE\ROLLBACK.sh
+CHANGED=detached-signature diagnostic and archived license evidence only
+7701d8ae68b6d3384b77aa04a9b99fdcf8bca5fe4b671142c78f01baf715ac08 groovy_signer.py
+574f47b7dcdecf1e86a3ac541349ea7bbb7433d1fd90cb8ae8fe828556cd98bb license_scope.py
+899b2be4e6a7ce9096d87285bade9ad366ea45c44e741b3cba81e37eca1a5baf test_groovy_signer.py
+d55c4a841617897362878ca24832bd0fb4991413fd3ba72beaa0da29cd38e2db diagnostics.diff
+44cd393a3955300fcabc93850ef92d4ca4b69d432124cf458e93efe9cf04cb54 ROLLBACK.sh
+
+BASELINE
+The pinned R08 developer and independent reviews record project write-locks exit 1.
+The previous published-key checks returned GOODSIG, SHA-512 VALIDSIG, KEYEXPIRED twice, and exit 0.
+R08's conservative trust rule still rejects this receipt. R09 does not edit it.
+Exact historical XML SHA-256: 11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f.
+Prior 357 hashes remain unchanged. No dependency verification metadata or lockfile is created in R09.
+
+MODIFIED
+python -B -m unittest discover -s EVIDENCE -p test_groovy_signer.py -v
+Input: fixture statuses, key records and signer digest.
+Result: Ran 8 tests in 0.001s / OK. Exit 0. Hosted Linux also ran 8 and passed.
+python -B -m unittest discover -s SCRATCH\mutant -p test_groovy_signer.py -k test_actual_signer_revocation_expiry_and_bad_status_rejected -v
+Input: diagnostic copy with the denied-status check removed; use the unchanged six adverse status cases.
+Result: Ran 1 test / FAILED (failures=6); ValueError not raised. Exit 1. The selected diagnostic stays intact.
+
+HOSTED REAL INPUTS
+Branch source 85c82d1e856ea5b2e4594303b6faa49c5d86b5ef; run 46344199547; job 141602593249.
+Artifact 15343945464, SHA-256 5083e577a0403e95a7ce082077f6cd272a4c519fc240240ab4b19d21c819f391.
+Archive input R08 15340799450, SHA-256 99400e469daeef70154be2814ca6501a9cc58073e259c7acc63e44f85a9796bb, CRC PASS.
+R08_TRACE_ARCHIVE="$RUNNER_TEMP/r09-r08.zip" EVIDENCE="$RUNNER_TEMP/r09-groovy" python -B docs/evidence/GPT-12/R09-CODEX-F03/groovy_signer.py
+Result: READY_FOR_FINGERPRINT_REVIEW, trust_approved=false, exit 0.
+Use the exact per-command argv and exits in hosted-job-command-excerpt.log and the raw job log.
+Fresh ASF KEYS and committer public-key HTTPS GET: both status 200; key output hashes in groovy-signer-receipt.json.
+gpg --no-options --homedir <private> --batch --no-auto-key-retrieve --status-fd 1 --verify <exact .asc> <exact .pom>
+Both full official key bundles: exit 0, GOODSIG, VALIDSIG, two KEYEXPIRED statuses; no EXPKEYSIG or REVKEYSIG.
+Run the same verification against a temporary diagnostic key export without the two exact expired subkeys.
+Result: exit 0, same VALIDSIG primary and signing fingerprints, no KEYEXPIRED. Never install or publish this reduced key.
+Run the full-key check after adding one newline to a separate POM copy. Result: exit 1, BADSIG, no VALIDSIG.
+R08_TRACE_ARCHIVE="$RUNNER_TEMP/r09-r08.zip" EVIDENCE="$RUNNER_TEMP/r09-groovy" python -B docs/evidence/GPT-12/R09-CODEX-F03/license_scope.py
+Result: exit 0; 357 existing rows reconciled. Two direct BOM rows stay outside the frozen XML.
+The full archived-input ledger is in the hosted artifact. Its SHA-256 is ccbcdbc81333b678774a0e74f16394fe0529f381452af637a4543475501730ba.
+No Gradle command ran in the dedicated signer-evidence job. Common CI is separate.
+
+ROLLBACK
+Input: separate marked disposable copy at SCRATCH\rollback with the three R09 diagnostic paths.
+"C:\Program Files\Git\usr\bin\sh.exe" EVIDENCE\ROLLBACK.sh SCRATCH\rollback
+Result: NtCreateDirectoryObject; exit -1073741502.
+git -C SCRATCH\rollback -c core.autocrlf=false apply --check --reverse EVIDENCE\diagnostics.diff
+git -C SCRATCH\rollback -c core.autocrlf=false apply --reverse EVIDENCE\diagnostics.diff
+Both exit 0. All three R09 diagnostic files absent from the disposable copy; submitted candidate unchanged.
+See rollback.log. The R08 policy, old verification metadata, original artifacts, and test suite were not edited.
+
+NOT RUN
+The two POMs have no lead approval. Do not add either checksum or trust entry.
+Do not run Strict lock/clean replay, full candidate assemble/lint, candidate isolated callers, full regression, or APK checks before approval.
+The archived license evidence is not a final NOTICE or release SBOM.
