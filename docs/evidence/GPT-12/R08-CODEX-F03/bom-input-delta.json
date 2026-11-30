@@ -1,0 +1,48 @@
+{
+  "scope": "two verified downloaded build-time POM inputs; not a full SBOM or release license/NOTICE validation",
+  "from_archive": "15340799450",
+  "archive_sha256": "99400e469daeef70154be2814ca6501a9cc58073e259c7acc63e44f85a9796bb",
+  "prior_verification_hashes_unchanged": 357,
+  "entries": [
+    {
+      "central_url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.29/groovy-bom-4.0.29.pom",
+      "coordinate": "org.apache.groovy:groovy-bom:4.0.29",
+      "license_declarations": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "matched_central_operation": 8505,
+      "pom_bytes": 27277,
+      "pom_sha256": "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9",
+      "signature_sha256": "18cefff302dd9d0db04daeda26cf6c418168611f82ae690506c7d3ad10848edf",
+      "license": "Apache-2.0",
+      "source": "https://github.com/apache/groovy/tree/GROOVY_4_0_29",
+      "lic_blob": "a515d411d42c55e1e1b3c9a1047dcda9b23cea94",
+      "notice_blob": "d945b2c8c88b494703454b067c5ea8c2124d5143",
+      "signature": "KEYEXPIRED; UNREVIEWED",
+      "trust": "UNREVIEWED"
+    },
+    {
+      "central_url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.3/junit-bom-5.13.3.pom",
+      "coordinate": "org.junit:junit-bom:5.13.3",
+      "license_declarations": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html"
+        }
+      ],
+      "matched_central_operation": 8654,
+      "pom_bytes": 5669,
+      "pom_sha256": "e3b93e9bb8871969cf11c0e8ff10f507841db1885ca10578e290846f660fd68e",
+      "signature_sha256": "69c397bd033242ef85c9723e94259ccdbbde1c8b1635be2a585d4798c1b5f726",
+      "license": "EPL-2.0",
+      "source": "https://github.com/junit-team/junit-framework/tree/9e8abddfcf3f0eb960658fca6f5b27b4d148ebe6",
+      "lic_blob": "a32decd83d5bc83f257063b4cefa81e900def75e",
+      "notice_blob": "520713de1c3b9bcde051c7c5c707a94c3014572b",
+      "signature": "VALID_PINNED_PROJECT_KEY; UNREVIEWED",
+      "trust": "UNREVIEWED"
+    }
+  ]
+}

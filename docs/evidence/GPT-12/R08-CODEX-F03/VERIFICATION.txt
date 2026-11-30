@@ -1,0 +1,73 @@
+CODEX-GPT12-R08-F03 | partial | one real Strict attempt failed closed
+MAIN=33c172ff3dc651a3ad1437564e5849417f8d0343
+MAIN_TREE=f1c7656bf73d8047fda0d67dbdf464ec66049502
+R07_SUBMISSION=9860137b07c4dbe0942e27917244066a871299a3
+R07_AUDIT=fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
+R07_REVIEW=479901378b0a5b8d86730e6e1a2deb611cb3e33e
+BRANCH=codex/gpt12-r08-f03
+HOST_BRANCH=codex/gpt12-r08-f03-hosted
+ROOT=C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com
+EVIDENCE=ROOT\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03
+SCRATCH=ROOT\gpt12-r08-f03-scratch
+MODIFIED_FILE=EVIDENCE\coverage_inventory.py
+DIFF_FILE=EVIDENCE\coverage-inventory.diff
+VERIFICATION_FILE=EVIDENCE\VERIFICATION.txt
+ROLLBACK_SCRIPT=EVIDENCE\ROLLBACK.sh
+
+BASELINE
+Input: exact R07 analyzer SHA-256 7b880f41fdd6cf43eedea3baf684265121b089a70d731edf57cbac17fe9acb0b.
+Existing test file SHA-256 715ca11cfe485b413189913689f82a06e213f8d01454ca677f2e1dbe1f55b533.
+python -B -m unittest discover -s EVIDENCE -p test_coverage_inventory.py -v
+Result: Ran 11 tests in 0.003s / OK / exit 0. See local-r07-baseline.log.
+python -B -m unittest discover -s EVIDENCE -p test_trace_integrity.py -v
+Input: unchanged R07 analyzer and the new R08 tests.
+Result: Ran 5 tests in 0.008s / FAILED (failures=5, errors=3) / exit 1. See inv-baseline.log.
+
+MODIFIED
+python -B -m unittest discover -s EVIDENCE -p 'test_*.py' -v
+Input: R08 analyzer, unchanged R07 tests and R08 trace-integrity tests.
+Result: Ran 16 tests in 0.003s / OK / exit 0. See unit-tests.log.
+The four independent probes now retain progress requests and orphan progress, flag reversed times and reject duplicate JSON keys.
+Nonfinite or non-integer event times are rejected. Observations do not approve inputs.
+
+ROLLBACK
+Input: disposable marked copy at SCRATCH\rollback with the modified analyzer and its new tests.
+"C:\Program Files\Git\usr\bin\sh.exe" EVIDENCE\ROLLBACK.sh SCRATCH\rollback
+Result: NtCreateDirectoryObject; Windows shell exit -1073741502.
+git -C SCRATCH\rollback -c core.autocrlf=false apply --check --reverse EVIDENCE\coverage-inventory.diff
+git -C SCRATCH\rollback -c core.autocrlf=false apply --reverse EVIDENCE\coverage-inventory.diff
+Both exit 0. Restored analyzer Git blob a823ec144a45c3331456086897675de1a2322d10. New test absent from the disposable copy.
+python -B -m unittest discover -s SCRATCH\rollback\docs\evidence\GPT-12\R08-CODEX-F03 -p test_coverage_inventory.py -v
+Result: Ran 11 tests in 0.002s / OK / exit 0. The submitted analyzer remains changed. See rollback.log.
+
+HOSTED TRACE
+Execution source: 72878aa456dff20d4f28f2ddb2cb373e104af1ca; GitHub run 46339600715; job 141587861264.
+Inputs: archived R05 and R07 evidence, pinned R07 audit source, JDK 17 and read-only SDK 37.0.
+Historical checks: 351 unchanged + 6 additions = 357. R07 verification XML SHA-256 11c3de04e8d215032434d3aaac2872c1870d37656f7023b67b4422c44f35968f.
+The signed Gradle binary was verified before extraction. Original verification policy stayed enabled. No new hash was added.
+python "$R07_WORKTREE/docs/evidence/GPT-12/R03/tools/acquire.py"
+Result: DISTRIBUTION_GATE VALID_PINNED_SIGNER / exit 0. Negative signature fixture rejected.
+python -B docs/evidence/GPT-12/R08-CODEX-F03/hosted_trace.py
+Result: wrapper exit 0; fixture generate/positive/tamper/restored/missing-lock exits 0/0/1/0/1; write-locks exit 1.
+Exact argv including paths is in r08-strict-command.json of artifact 15340799450. Key options:
+  gradle -Dorg.gradle.internal.operations.trace.dir=<private> -Dorg.gradle.internal.operations.trace.tree=false --no-daemon --console=plain --no-build-cache --no-configuration-cache -p <disposable-source> --dependency-verification=strict --no-parallel -I <original-lock-init> -I <original-graph-init> --write-locks <three original graph tasks> <sixteen original assemble/lint tasks>
+Literal failure: Dependency verification failed for configuration ':apps:watchface:androidApis'; both BOM POMs absent.
+No clean Strict replay, complete candidate build, candidate APK checks, release signing or device test ran.
+python -B docs/evidence/GPT-12/R08-CODEX-F03/publisher_evidence.py
+Result: Central POM and detached signatures HTTP 200 for both coordinates / exit 0. No trust approval.
+
+HOSTED ARCHIVE READBACK — no Gradle execution
+Execution source: f4a4ee7f08478eae0d16104d7b182afdd7bd83b1; run 46340030378; job 141589251571.
+R08_ARTIFACT="$RUNNER_TEMP/r08-readback.zip" python -B docs/evidence/GPT-12/R08-CODEX-F03/hosted_readback.py
+Input: archive 15340799450, SHA-256 99400e469daeef70154be2814ca6501a9cc58073e259c7acc63e44f85a9796bb.
+Result: exit 0; 44 members CRC pass, raw trace hash verified, both Central POMs equal isolated Gradle cache bytes.
+Raw trace SHA-256 589c2e5c8904fbc1a0e3a61cf22d8bcd0824ef0e46de02b30ba49c667915e652.
+See hosted-readback-job-excerpt.log. Final publisher evidence is recorded separately.
+
+HOSTED PUBLISHER SIGNATURE READBACK — no Gradle execution
+Execution source: c3580e376cf0fe961db74550ef3b3609e28e6531; run 46340338381; job 141590237838.
+R08_ARTIFACT="$RUNNER_TEMP/r08-readback.zip" EVIDENCE="$RUNNER_TEMP/r08-signatures" python -B docs/evidence/GPT-12/R08-CODEX-F03/publisher_readback.py
+Input: exact archived Central POM and .asc bytes plus official JUnit tag KEYS and two ASF key sources.
+Result: command exit 0. JUnit signature VALID_PINNED_PROJECT_KEY; Groovy KEYEXPIRED under both ASF sources.
+Groovy gpg --verify exit 0 and VALIDSIG do not override KEYEXPIRED; trust remains UNREVIEWED.
+Signature artifact 15341482549; sha256:b7e96dc71e41c4960501f7433b0c3f4515713a667cfb4d4bf234faecc7a9df22. See hosted-signature-job-excerpt.log.

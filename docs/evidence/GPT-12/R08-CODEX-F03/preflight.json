@@ -1,0 +1,123 @@
+{
+  "main": "33c172ff3dc651a3ad1437564e5849417f8d0343",
+  "main_tree": "f1c7656bf73d8047fda0d67dbdf464ec66049502",
+  "r07_submission": "9860137b07c4dbe0942e27917244066a871299a3",
+  "r07_independent_review": {
+    "source": "479901378b0a5b8d86730e6e1a2deb611cb3e33e",
+    "blob": "faaaabf3e1581070a251d5019a5eea9942c8c467"
+  },
+  "r07_audit": "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4",
+  "r05_audit": "f51612c55e6f94903eba5eded006b223c7e4d124",
+  "main_ci": [
+    [
+      46329469881,
+      "AURA Bootstrap",
+      "completed",
+      "cancelled"
+    ],
+    [
+      46329469836,
+      "Active documentation budget",
+      "completed",
+      "success"
+    ],
+    [
+      46329469762,
+      "Windows host reproducibility",
+      "completed",
+      "cancelled"
+    ],
+    [
+      46328006097,
+      "AURA Bootstrap",
+      "completed",
+      "cancelled"
+    ],
+    [
+      46328006098,
+      "Windows host reproducibility",
+      "completed",
+      "cancelled"
+    ],
+    [
+      46328006090,
+      "Active documentation budget",
+      "completed",
+      "success"
+    ],
+    [
+      46325849408,
+      "Active documentation budget",
+      "completed",
+      "success"
+    ],
+    [
+      46325849534,
+      "Windows host reproducibility",
+      "completed",
+      "success"
+    ],
+    [
+      46325849403,
+      "AURA Bootstrap",
+      "completed",
+      "success"
+    ]
+  ],
+  "prs": [
+    [
+      7,
+      "open",
+      "7501dcfe990c7f16123b8fdc44a90baf7354533b"
+    ],
+    [
+      6,
+      "open",
+      "68f52ebd1914c7045e34f093fd91516c73af116b"
+    ],
+    [
+      5,
+      "open",
+      "d847028dc914ebb0acfbf47ff6b83a179d9bf486"
+    ],
+    [
+      3,
+      "open",
+      "0c4890ea7f69c6145791d17d51b98c97fed45c1d"
+    ],
+    [
+      2,
+      "open",
+      "fc98c3ad5993e131f733a9444b5849e737a49086"
+    ]
+  ],
+  "host_trace": {
+    "source": "72878aa456dff20d4f28f2ddb2cb373e104af1ca",
+    "workflow_run": 46339600715,
+    "job": 141587861264,
+    "artifact": {
+      "id": 15340799450,
+      "name": "gpt12-r08-strict-trace",
+      "size_in_bytes": 884837,
+      "url": "https://api.github.com/repos/scarlel96-design/AURA-Ultra/actions/artifacts/15340799450",
+      "archive_download_url": "https://api.github.com/repos/scarlel96-design/AURA-Ultra/actions/artifacts/15340799450/zip",
+      "expired": false,
+      "created_at": "2026-11-30T02:15:57Z",
+      "expires_at": "2026-12-30T02:15:55Z",
+      "updated_at": "2026-11-30T02:15:57Z",
+      "digest": "sha256:99400e469daeef70154be2814ca6501a9cc58073e259c7acc63e44f85a9796bb",
+      "workflow_run": {
+        "id": 46339600715,
+        "repository_id": 1474384583,
+        "head_repository_id": 1474384583,
+        "head_branch": "codex/gpt12-r08-f03-hosted",
+        "head_sha": "72878aa456dff20d4f28f2ddb2cb373e104af1ca"
+      }
+    }
+  },
+  "host_readback": {
+    "source": "f4a4ee7f08478eae0d16104d7b182afdd7bd83b1",
+    "workflow_run": 46340030378
+  },
+  "dns": "Earlier local DNS failures reused; no repeated DNS probes."
+}

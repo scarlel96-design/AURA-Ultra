@@ -1,0 +1,51 @@
+name: GPT12 R08 archived publisher signatures
+on:
+  push:
+    branches: [codex/gpt12-r08-f03-hosted]
+    paths:
+      - '.github/workflows/gpt12-r03-candidate.yml'
+      - 'docs/evidence/GPT-12/R08-CODEX-F03/publisher_readback.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        if: ${{ false }}
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3 # v4.0.3
+        if: ${{ false }}
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
+      - name: Retrieve the archived trace by immutable artifact ID
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          gh api "repos/${{ github.repository }}/actions/artifacts/15340799450/zip" > "$RUNNER_TEMP/r08-readback.zip"
+      - name: Verify archived signatures without running Gradle
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m unittest discover -s tests/unit -p test_f03_r01.py -v
+          R08_ARTIFACT="$RUNNER_TEMP/r08-readback.zip" EVIDENCE="$RUNNER_TEMP/r08-signatures" python -B docs/evidence/GPT-12/R08-CODEX-F03/publisher_readback.py
+      - name: Preserve readback receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gpt12-r08-publisher-signatures
+          path: ${{ runner.temp }}/r08-signatures/
+          if-no-files-found: error
+          retention-days: 30

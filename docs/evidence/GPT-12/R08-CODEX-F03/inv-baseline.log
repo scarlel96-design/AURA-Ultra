@@ -1,0 +1,88 @@
+test_boolean_and_nonfinite_time_rejected (test_trace_integrity.TraceIntegrityTest.test_boolean_and_nonfinite_time_rejected) ... 
+  test_boolean_and_nonfinite_time_rejected (test_trace_integrity.TraceIntegrityTest.test_boolean_and_nonfinite_time_rejected) (time='true') ... FAIL
+  test_boolean_and_nonfinite_time_rejected (test_trace_integrity.TraceIntegrityTest.test_boolean_and_nonfinite_time_rejected) (time='1.5') ... FAIL
+  test_boolean_and_nonfinite_time_rejected (test_trace_integrity.TraceIntegrityTest.test_boolean_and_nonfinite_time_rejected) (time='NaN') ... FAIL
+test_inv01_progress_only_resource (test_trace_integrity.TraceIntegrityTest.test_inv01_progress_only_resource) ... ERROR
+test_inv02_orphan_progress_is_recoverable (test_trace_integrity.TraceIntegrityTest.test_inv02_orphan_progress_is_recoverable) ... ERROR
+test_inv03_reversed_time_and_late_progress (test_trace_integrity.TraceIntegrityTest.test_inv03_reversed_time_and_late_progress) ... ERROR
+test_inv04_duplicate_json_keys_both_levels (test_trace_integrity.TraceIntegrityTest.test_inv04_duplicate_json_keys_both_levels) ... 
+  test_inv04_duplicate_json_keys_both_levels (test_trace_integrity.TraceIntegrityTest.test_inv04_duplicate_json_keys_both_levels) (source='{"id":1,"id":2,"startTime":0,"displayName":"Other"}') ... FAIL
+  test_inv04_duplicate_json_keys_both_levels (test_trace_integrity.TraceIntegrityTest.test_inv04_duplicate_json_keys_both_levels) (source='{"id":1,"startTime":0,"displayName":"Other","details":{"uri":"a","uri":"b"}}') ... FAIL
+
+======================================================================
+ERROR: test_inv01_progress_only_resource (test_trace_integrity.TraceIntegrityTest.test_inv01_progress_only_resource)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03\test_trace_integrity.py", line 17, in test_inv01_progress_only_resource
+    row, = r["requests"]
+    ^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_inv02_orphan_progress_is_recoverable (test_trace_integrity.TraceIntegrityTest.test_inv02_orphan_progress_is_recoverable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03\test_trace_integrity.py", line 26, in test_inv02_orphan_progress_is_recoverable
+    self.assertEqual(r["orphan_progress"], [{"id": 999, "time": 3}])
+                     ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'orphan_progress'
+
+======================================================================
+ERROR: test_inv03_reversed_time_and_late_progress (test_trace_integrity.TraceIntegrityTest.test_inv03_reversed_time_and_late_progress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03\test_trace_integrity.py", line 35, in test_inv03_reversed_time_and_late_progress
+    self.assertEqual(r["invalid_operation_times"], [1])
+                     ~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'invalid_operation_times'
+
+======================================================================
+FAIL: test_boolean_and_nonfinite_time_rejected (test_trace_integrity.TraceIntegrityTest.test_boolean_and_nonfinite_time_rejected) (time='true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03\test_trace_integrity.py", line 50, in test_boolean_and_nonfinite_time_rejected
+    with self.subTest(time=time), self.assertRaises(ValueError):
+                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_boolean_and_nonfinite_time_rejected (test_trace_integrity.TraceIntegrityTest.test_boolean_and_nonfinite_time_rejected) (time='1.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03\test_trace_integrity.py", line 50, in test_boolean_and_nonfinite_time_rejected
+    with self.subTest(time=time), self.assertRaises(ValueError):
+                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_boolean_and_nonfinite_time_rejected (test_trace_integrity.TraceIntegrityTest.test_boolean_and_nonfinite_time_rejected) (time='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03\test_trace_integrity.py", line 50, in test_boolean_and_nonfinite_time_rejected
+    with self.subTest(time=time), self.assertRaises(ValueError):
+                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_inv04_duplicate_json_keys_both_levels (test_trace_integrity.TraceIntegrityTest.test_inv04_duplicate_json_keys_both_levels) (source='{"id":1,"id":2,"startTime":0,"displayName":"Other"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03\test_trace_integrity.py", line 45, in test_inv04_duplicate_json_keys_both_levels
+    with self.subTest(source=source), self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_inv04_duplicate_json_keys_both_levels (test_trace_integrity.TraceIntegrityTest.test_inv04_duplicate_json_keys_both_levels) (source='{"id":1,"startTime":0,"displayName":"Other","details":{"uri":"a","uri":"b"}}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r08-f03\docs\evidence\GPT-12\R08-CODEX-F03\test_trace_integrity.py", line 45, in test_inv04_duplicate_json_keys_both_levels
+    with self.subTest(source=source), self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+FAILED (failures=5, errors=3)
+BASELINE_EXIT=1

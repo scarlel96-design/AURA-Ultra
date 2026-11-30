@@ -1,0 +1,225 @@
+diff --git a/docs/evidence/GPT-12/R08-CODEX-F03/coverage_inventory.py b/docs/evidence/GPT-12/R08-CODEX-F03/coverage_inventory.py
+index a823ec1..61fbc92 100644
+--- a/docs/evidence/GPT-12/R08-CODEX-F03/coverage_inventory.py
++++ b/docs/evidence/GPT-12/R08-CODEX-F03/coverage_inventory.py
+@@ -92,32 +92,53 @@ def route(raw):
+     return (".".join(groups) + ":" + module + ":" + version, name), path, host, True
+ 
+ 
++def unique_json_object(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError("Duplicate JSON key")
++        result[key] = value
++    return result
++
++
++def reject_constant(_value):
++    raise ValueError("Nonfinite JSON number")
++
++
+ def trace_index(lines):
+-    starts, finishes = {}, {}
++    starts, finishes, progress = {}, {}, []
+     for number, line in enumerate(lines, 1):
+         if not line.strip():
+             continue
+-        event = json.loads(line)
++        try:
++            event = json.loads(line, object_pairs_hook=unique_json_object,
++                               parse_constant=reject_constant)
++        except ValueError as err:
++            # Do not echo input lines. A trace can contain sensitive URLs.
++            reason = "Duplicate JSON key" if str(err) == "Duplicate JSON key" else "Invalid JSON"
++            raise ValueError(f"{reason} at line {number}") from None
+         if not isinstance(event, dict) or type(event.get("id")) is not int:
+             raise ValueError(f"Invalid trace operation at line {number}")
+         key = event["id"]
+-        if "startTime" in event and "endTime" not in event:
++        fields = [f for f in ("startTime", "endTime", "time") if f in event]
++        if len(fields) != 1 or type(event[fields[0]]) is not int:
++            raise ValueError(f"Invalid trace time at line {number}")
++        if fields[0] == "startTime":
+             target = starts
+             if (not isinstance(event.get("displayName"), str)
+                     or event.get("parentId") is not None and type(event["parentId"]) is not int):
+                 raise ValueError(f"Invalid trace start at line {number}")
+-        elif "endTime" in event and "startTime" not in event:
++        elif fields[0] == "endTime":
+             target = finishes
+-        elif "time" in event and "startTime" not in event and "endTime" not in event:
+-            continue
+         else:
+-            raise ValueError(f"Unknown trace event at line {number}")
++            progress.append(event)
++            continue
+         if key in target:
+             raise ValueError(f"Duplicate trace operation at line {number}")
+         target[key] = event
+     if not starts:
+         raise ValueError("Trace has no start operations")
+-    return starts, finishes
++    return starts, finishes, progress
+ 
+ 
+ def ancestors(op, starts):
+@@ -159,41 +180,76 @@ def context(chain):
+ 
+ 
+ def analyze(lines, known):
+-    starts, finishes = trace_index(lines)
++    starts, finishes, progress = trace_index(lines)
+     rows = []
+     orphan = sorted(finishes.keys() - starts.keys())
+     missing_finish = sorted(starts.keys() - finishes.keys())
+-    for key, op in starts.items():
+-        parents, linked = ancestors(op, starts)
+-        kind = str(op.get("detailsClassName", ""))
+-        if not RESOURCE.search(kind + " " + op["displayName"]):
+-            continue
+-        details = op.get("details") or {}
+-        if not isinstance(details, dict):
+-            details = {}
+-        candidates = [details.get(name) for name in DETAIL_FIELDS]
+-        urls = sorted({m.group() for x in [op["displayName"], *candidates] if isinstance(x, str)
+-                       for m in URL.finditer(x)})
++    reversed_times = {id_ for id_ in starts.keys() & finishes.keys()
++                      if finishes[id_]["endTime"] < starts[id_]["startTime"]}
++    orphan_progress, invalid_progress = [], []
++    lineage = {key: ancestors(op, starts) for key, op in starts.items()}
++
++    def resource_rows(event, start, phase, result):
++        key = event["id"]
++        parents, linked = lineage.get(key, ([], False))
++        label = event.get("displayName", "")
++        kind = str(event.get("detailsClassName" if phase != "finish" else "resultClassName", "") or "")
++        details = event.get("result" if phase == "finish" else "details")
++        candidates = [details.get(name) for name in DETAIL_FIELDS] if isinstance(details, dict) else []
++        urls = sorted({m.group() for value in [label, *candidates] if isinstance(value, str)
++                       for m in URL.finditer(value)})
+         if not urls:
++            if phase != "start" or not RESOURCE.search(kind + " " + label):
++                return
+             urls = [None]
+-        finish = finishes.get(key)
++        elif phase == "start" and not RESOURCE.search(kind + " " + label):
++            return
++        stamp = event[{"start": "startTime", "finish": "endTime", "progress": "time"}[phase]]
+         for raw in urls:
+-            identity, path, host, mapped = route(raw) if raw else (None, None, None, False)
+-            sidecar = bool(path and SIDE.search(path))
++            try:
++                identity, path, host, mapped = route(raw) if raw else (None, None, None, False)
++            except ValueError:
++                identity, path, host, mapped = None, None, None, False
+             rows.append({
+                 "id": key, "callers": [p["id"] for p in parents], "ancestry_complete": linked,
+-                "context": context([op, *parents]), "route": path, "host": host,
+-                "registered_route": mapped, "operation_kind": kind,
++                "context": context([start, *parents]) if start else [],
++                "route": path, "host": host, "registered_route": mapped, "operation_kind": kind,
+                 "coordinate": identity[0] if identity else None,
+                 "artifact": identity[1] if identity else None,
+-                "sidecar_request": sidecar,
++                "sidecar_request": bool(path and SIDE.search(path)),
+                 "list_membership": ("UNMAPPED" if identity is None else
+                                     "KNOWN_IDENTITY" if identity in known else "UNLISTED_IDENTITY"),
+-                "operation_result": ("NOT_FINISHED" if finish is None else
+-                                     "FAILED" if finish.get("failure") else "FINISHED"),
++                "event_kind": phase, "event_time": stamp, "operation_result": result,
+             })
++
++    def operation_result(key):
++        finish = finishes.get(key)
++        if key in reversed_times:
++            return "INVALID_TIME_ORDER"
++        return ("NOT_FINISHED" if finish is None else
++                "FAILED" if finish.get("failure") else "FINISHED")
++
++    for key, op in starts.items():
++        resource_rows(op, op, "start", operation_result(key))
++        finish = finishes.get(key)
++        if finish is not None:
++            resource_rows(finish, op, "finish", operation_result(key))
++    for event in progress:
++        key, time = event["id"], event["time"]
++        start, finish = starts.get(key), finishes.get(key)
++        if start is None:
++            orphan_progress.append({"id": key, "time": time})
++            outcome = "ORPHAN_PROGRESS"
++        elif time < start["startTime"] or (finish is not None and time > finish["endTime"]):
++            invalid_progress.append({"id": key, "time": time})
++            outcome = "INVALID_TIME_ORDER"
++        else:
++            outcome = operation_result(key)
++        resource_rows(event, start, "progress", outcome)
+     return {"requests": rows, "operation_count": len(starts), "unmatched_finishes": orphan,
+-            "unfinished_operations": missing_finish, "coverage": "OBSERVED_ONLY",
++            "unfinished_operations": missing_finish, "progress_event_count": len(progress),
++            "orphan_progress": orphan_progress, "invalid_operation_times": sorted(reversed_times),
++            "invalid_progress_times": invalid_progress, "coverage": "OBSERVED_ONLY",
+             "trust": "UNREVIEWED", "byte_verification": "NOT_PERFORMED"}
+ 
+ 
+diff --git a/docs/evidence/GPT-12/R08-CODEX-F03/test_trace_integrity.py b/docs/evidence/GPT-12/R08-CODEX-F03/test_trace_integrity.py
+new file mode 100644
+index 0000000..6603a5f
+--- /dev/null
++++ b/docs/evidence/GPT-12/R08-CODEX-F03/test_trace_integrity.py
+@@ -0,0 +1,55 @@
++import json
++import unittest
++
++from test_coverage_inventory import JUNIT, JUNIT_URL, end, start, trace
++import coverage_inventory as inv
++
++
++def progress(i, at, url=JUNIT_URL):
++    return {"id": i, "time": at, "detailsClassName": "ResourceProgress",
++            "details": {"location": url}}
++
++
++class TraceIntegrityTest(unittest.TestCase):
++    def test_inv01_progress_only_resource(self):
++        r = trace(start(1, "Evaluate settings"), start(2, "Resolve plugin x", 1),
++                  progress(2, 3), end(2), end(1))
++        row, = r["requests"]
++        self.assertEqual((row["coordinate"], row["artifact"]), JUNIT)
++        self.assertEqual(row["context"], ["plugin", "settings"])
++        self.assertEqual(row["event_kind"], "progress")
++        self.assertEqual(row["event_time"], 3)
++        self.assertEqual(row["operation_result"], "FINISHED")
++
++    def test_inv02_orphan_progress_is_recoverable(self):
++        r = trace(start(1, "Other"), end(1), progress(999, 3))
++        self.assertEqual(r["orphan_progress"], [{"id": 999, "time": 3}])
++        row, = r["requests"]
++        self.assertEqual(row["operation_result"], "ORPHAN_PROGRESS")
++        self.assertFalse(row["ancestry_complete"])
++
++    def test_inv03_reversed_time_and_late_progress(self):
++        s = start(1, "Download " + JUNIT_URL)
++        s["startTime"] = 100
++        r = trace(s, end(1), start(2, "Other"), progress(2, 11), end(2))
++        self.assertEqual(r["invalid_operation_times"], [1])
++        self.assertEqual(r["invalid_progress_times"], [{"id": 2, "time": 11}])
++        self.assertEqual([x["operation_result"] for x in r["requests"]], ["INVALID_TIME_ORDER"] * 2)
++
++    def test_inv04_duplicate_json_keys_both_levels(self):
++        records = [
++            '{"id":1,"id":2,"startTime":0,"displayName":"Other"}',
++            '{"id":1,"startTime":0,"displayName":"Other","details":{"uri":"a","uri":"b"}}',
++        ]
++        for source in records:
++            with self.subTest(source=source), self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
++                inv.analyze([source, json.dumps(end(2))], {})
++
++    def test_boolean_and_nonfinite_time_rejected(self):
++        for time in ("true", "1.5", "NaN"):
++            with self.subTest(time=time), self.assertRaises(ValueError):
++                inv.analyze(['{"id":1,"startTime":' + time + ',"displayName":"Other"}'], {})
++
++
++if __name__ == "__main__":
++    unittest.main()
