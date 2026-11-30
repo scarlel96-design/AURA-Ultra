@@ -1,0 +1,131 @@
+{
+  "bom-missing-pin": {
+    "assertion": true,
+    "exit": 1,
+    "failure_lines": [
+      "One artifact failed verification: bom-1.pom (audit.r11:bom:1) from repository maven"
+    ],
+    "log_sha256": "37dbb10d89b5ba98a32a2a35d1d0c92b17a61f245f31abc99bf25bcb8a925f9f",
+    "original_summary_assertion": true,
+    "selected_or_rejected": [
+      "bom-1.pom"
+    ]
+  },
+  "marker-removed-pinned-pom": {
+    "assertion": true,
+    "exit": 0,
+    "failure_lines": [],
+    "log_sha256": "ea278f6aefe84e27ff5fb20c6b62134979c6743b18bb4d6ef82fb1f387990b0d",
+    "original_summary_assertion": true,
+    "selected_or_rejected": [
+      "audit.r11:pom-child:1",
+      "audit.r11:target:1"
+    ]
+  },
+  "marker-removed-pom-tamper": {
+    "assertion": true,
+    "exit": 1,
+    "failure_lines": [
+      "One artifact failed verification: target-1.pom (audit.r11:target:1) from repository maven"
+    ],
+    "log_sha256": "831b9dfcc21a26ec78daa446ebd3e358cb8570f0bfc288a72da96b610773adb8",
+    "original_summary_assertion": false,
+    "selected_or_rejected": [
+      "target-1.pom"
+    ]
+  },
+  "module-absent-missing-pom-pin": {
+    "assertion": true,
+    "exit": 1,
+    "failure_lines": [
+      "One artifact failed verification: target-1.pom (audit.r11:target:1) from repository maven"
+    ],
+    "log_sha256": "9061640d6452483ecb70bddaa0146b43fd017a8f9b1c30b30676d78086188461",
+    "original_summary_assertion": false,
+    "selected_or_rejected": [
+      "target-1.pom"
+    ]
+  },
+  "module-absent-pinned-pom": {
+    "assertion": true,
+    "exit": 0,
+    "failure_lines": [],
+    "log_sha256": "ea278f6aefe84e27ff5fb20c6b62134979c6743b18bb4d6ef82fb1f387990b0d",
+    "original_summary_assertion": true,
+    "selected_or_rejected": [
+      "audit.r11:pom-child:1",
+      "audit.r11:target:1"
+    ]
+  },
+  "module-tamper": {
+    "assertion": true,
+    "exit": 1,
+    "failure_lines": [
+      "One artifact failed verification: target-1.module (audit.r11:target:1) from repository maven"
+    ],
+    "log_sha256": "0f21ef8a14d6c2973387240f761de9aff180a7c9e93f050719e5529d7fe43c62",
+    "original_summary_assertion": false,
+    "selected_or_rejected": [
+      "target-1.module"
+    ]
+  },
+  "parent-bom-positive": {
+    "assertion": true,
+    "exit": 0,
+    "failure_lines": [],
+    "log_sha256": "b1a45e927dc583a69677bc6d0467934c10225afcb55f2b860d5225fa8716f300",
+    "original_summary_assertion": true,
+    "selected_or_rejected": [
+      "audit.r11:managed:7",
+      "audit.r11:target:1"
+    ]
+  },
+  "parent-missing-pin": {
+    "assertion": true,
+    "exit": 1,
+    "failure_lines": [
+      "One artifact failed verification: parent-1.pom (audit.r11:parent:1) from repository maven"
+    ],
+    "log_sha256": "a6c7ff90868cc237626c6e59fee09f625f2aa9bd2bab62a0ed982a52dd175634",
+    "original_summary_assertion": true,
+    "selected_or_rejected": [
+      "parent-1.pom"
+    ]
+  },
+  "redirect": {
+    "assertion": true,
+    "exit": 0,
+    "failure_lines": [],
+    "log_sha256": "84445746d9d237c8c6219c188cf66b7745d5c51a6c9ef759424dcc46cea156ef",
+    "original_summary_assertion": true,
+    "selected_or_rejected": [
+      "audit.r11:module-child:1",
+      "audit.r11:target:1"
+    ]
+  },
+  "redirect-with-parent-bom": {
+    "assertion": true,
+    "exit": 1,
+    "failure_lines": [
+      "- bom-1.pom (audit.r11:bom:1) from repository maven",
+      "- parent-1.pom (audit.r11:parent:1) from repository maven"
+    ],
+    "log_sha256": "901aad0e7b229e67fff75926e4db49b39e9d5447814e5a0d5f30b1ac9718ae16",
+    "original_summary_assertion": true,
+    "selected_or_rejected": [
+      "bom-1.pom",
+      "parent-1.pom"
+    ]
+  },
+  "retained-marker-pom-altered": {
+    "assertion": true,
+    "exit": 0,
+    "failure_lines": [],
+    "log_sha256": "db91bc796870d6d8e1f747320e1bc7fd6528e8008930efc0e0241ca1acc4e359",
+    "original_summary_assertion": true,
+    "selected_or_rejected": [
+      "audit.r11:module-child:1",
+      "audit.r11:target:1"
+    ]
+  }
+}

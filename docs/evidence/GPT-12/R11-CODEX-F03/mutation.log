@@ -1,0 +1,16 @@
+test_evidence_survives_missing_lock_and_keeps_command_success (test_r11.AuditTests.test_evidence_survives_missing_lock_and_keeps_command_success) ... FAIL
+
+======================================================================
+FAIL: test_evidence_survives_missing_lock_and_keeps_command_success (test_r11.AuditTests.test_evidence_survives_missing_lock_and_keeps_command_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r11-f03-scratch\mutant\test_r11.py", line 71, in test_evidence_survives_missing_lock_and_keeps_command_success
+    self.assertTrue((out / "project-locks/my.lockfile").is_file())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)
+exit=1

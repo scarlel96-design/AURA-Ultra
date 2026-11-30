@@ -1,0 +1,1276 @@
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/.gitattributes b/docs/evidence/GPT-12/R11-CODEX-F03/.gitattributes
+new file mode 100644
+index 0000000..f483786
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/.gitattributes
+@@ -0,0 +1,8 @@
++*.py text eol=lf
++*.sh text eol=lf
++*.md text eol=lf
++*.yml text eol=lf
++*.json -text
++*.log -text
++*.diff -text
++*.txt text eol=lf
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/capture.py b/docs/evidence/GPT-12/R11-CODEX-F03/capture.py
+new file mode 100644
+index 0000000..dfb3043
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/capture.py
+@@ -0,0 +1,173 @@
++"""Collect only the exact recorded Maven routes and their detached signatures."""
++
++import argparse
++from concurrent.futures import ThreadPoolExecutor
++import hashlib
++import json
++from pathlib import Path
++import re
++import subprocess
++from urllib.error import HTTPError
++from urllib.request import HTTPRedirectHandler, Request, build_opener
++from urllib.parse import urlsplit
++import xml.etree.ElementTree as ET
++
++
++BASES = ("https://dl.google.com/dl/android/maven2/", "https://repo.maven.apache.org/maven2/")
++MARKER = b"do_not_remove: published-with-gradle-metadata"
++
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def save(path, data):
++    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++
++
++def routes(document):
++    seen = set()
++    for x in document["identities"]:
++        coordinate = x["coordinate"]
++        group, name, version = coordinate.split(":")
++        for value in (group, name, version):
++            if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", value) or ".." in value:
++                raise ValueError("Invalid coordinate")
++        relative = "/".join([group.replace(".", "/"), name, version, f"{name}-{version}.pom"])
++        url = x["route"]
++        if url not in {base + relative for base in BASES} or x["artifact"] != relative.split("/")[-1]:
++            raise ValueError("Unexpected request route")
++        if coordinate in seen:
++            raise ValueError("Duplicate coordinate")
++        seen.add(coordinate)
++        yield x
++    if len(seen) != 30:
++        raise ValueError("Expected 30 exact coordinates")
++
++
++class NoRedirect(HTTPRedirectHandler):
++    def redirect_request(self, req, fp, code, msg, headers, newurl):
++        return None
++
++
++def fetch(url, dest, limit):
++    record = {"url": url}
++    try:
++        with build_opener(NoRedirect()).open(Request(url, headers={
++            "Accept-Encoding": "identity", "User-Agent": "AURA-F03-evidence/1",
++        }), timeout=12) as response:
++            record["http_status"] = response.status
++            if response.status != 200 or response.headers.get("Content-Encoding", "identity").lower() != "identity":
++                raise ValueError("Unexpected content encoding or status")
++            body = response.read(limit + 1)
++            if len(body) > limit:
++                raise ValueError("Size limit")
++            length = response.headers.get("Content-Length")
++            if length is not None and int(length) != len(body):
++                raise ValueError("Size mismatch")
++            dest.write_bytes(body)
++            record.update(bytes=len(body), sha256=digest(body), path=dest.name)
++    except HTTPError as error:
++        record["http_status"] = error.code
++        if 300 <= error.code < 400:
++            record["redirect_host"] = urlsplit(error.headers.get("Location", "")).hostname
++    except (OSError, ValueError) as error:
++        record["error"] = type(error).__name__
++    return record
++
++
++def children(root, xpath):
++    return [{c.tag.split("}")[-1]: (c.text or "").strip() for c in item} for item in root.findall(xpath)]
++
++
++def text_at(root, xpath):
++    return (root.findtext(xpath) or "").strip()
++
++
++def pom_facts(raw):
++    if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
++        raise ValueError("Unexpected XML declarations")
++    root = ET.fromstring(raw, parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
++    return {"redirect_marker_in_xml_comment": any(
++                node.tag is ET.Comment and MARKER in (node.text or "").encode() for node in root.iter()),
++            "licenses_declared": children(root, "./{*}licenses/{*}license"),
++            "parent": children(root, "./{*}parent"),
++            "bom_imports": [r for r in children(root, "./{*}dependencyManagement/{*}dependencies/{*}dependency")
++                            if r.get("scope") == "import" and r.get("type") == "pom"],
++            "organization_declared": children(root, "./{*}organization"),
++            "project_url_declared": text_at(root, "./{*}url"),
++            "scm_declared": children(root, "./{*}scm"),
++            "developers_declared": children(root, "./{*}developers/{*}developer")}
++
++
++def signer(path):
++    # Inspect the detached signature packet. A claimed issuer is not proof of trust.
++    result = subprocess.run(["gpg", "--no-options", "--batch", "--no-keyring", "--homedir",
++                             str(path.parent), "--list-packets", str(path)],
++                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15)
++    fp = sorted(set(re.findall(r"issuer fpr v[456] ([0-9A-F]{40,64})", result.stdout)))
++    ids = sorted(set(re.findall(r"(?:keyid|issuer key ID) ([0-9A-F]{16})", result.stdout)))
++    return {"packet_exit": result.returncode, "issuer_fingerprints_claimed": fp, "key_ids_claimed": ids,
++            "publisher_trust": "NOT_ESTABLISHED"}
++
++
++def collect(out, xml, document):
++    from approved_poms import index
++    listed = index(xml)
++    if len(listed) != 359 or digest(xml) != "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06":
++        raise ValueError("Candidate 359 XML differs")
++    targets = list(routes(document))
++    out.mkdir()
++
++    def one(row):
++        coordinate = row["coordinate"]
++        folder = out / coordinate.replace(":", "/")
++        folder.mkdir(parents=True)
++        stem = row["artifact"][:-4]
++        pom, mod = stem + ".pom", stem + ".module"
++        base = row["route"][:-4]
++        records = {}
++        for key, (suffix, limit) in {"pom": (".pom", 1048576), "module": (".module", 2097152),
++                                     "pom_signature": (".pom.asc", 65536),
++                                     "module_signature": (".module.asc", 65536)}.items():
++            dest = folder / (stem + suffix)
++            records[key] = fetch(base + suffix, dest, limit)
++            if key.endswith("signature") and dest.exists():
++                records[key].update(signer(dest))
++        pom_row, mod_row = records["pom"], records["module"]
++        expected = listed.get((coordinate, mod))
++        if not expected or (coordinate, pom) in listed:
++            raise ValueError("Expected frozen module pin and unlisted POM")
++        if (folder / pom).exists():
++            try:
++                pom_row.update(pom_facts((folder / pom).read_bytes()))
++            except (ValueError, ET.ParseError) as error:
++                pom_row["parse_error"] = type(error).__name__
++        mod_row["frozen_sha256"] = expected
++        mod_row["matches_frozen"] = mod_row.get("sha256") == expected
++        if (folder / mod).exists():
++            try:
++                component = json.loads((folder / mod).read_bytes())["component"]
++                mod_row["component_matches"] = ":".join(component[k] for k in ("group", "module", "version")) == coordinate
++            except (KeyError, TypeError, ValueError) as error:
++                mod_row["parse_error"] = type(error).__name__
++        return {"coordinate": coordinate, "r10_requests": row["requests"], **records,
++                "pom_trust": "UNREVIEWED", "selected_metadata_in_project": "NOT_ESTABLISHED"}
++
++    with ThreadPoolExecutor(max_workers=8) as pool:
++        return list(pool.map(one, targets))
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("routes", type=Path)
++    parser.add_argument("xml", type=Path)
++    parser.add_argument("out", type=Path)
++    args = parser.parse_args()
++    rows = collect(args.out / "official-bytes", args.xml.read_bytes(), json.loads(args.routes.read_bytes()))
++    save(args.out / "metadata-ledger.json", rows)
++    summary = {key: sum("sha256" in r[key] for r in rows)
++               for key in ("pom", "module", "pom_signature", "module_signature")}
++    summary.update(marker=sum(r["pom"].get("redirect_marker_in_xml_comment", False) for r in rows),
++                   matched_modules=sum(r["module"]["matches_frozen"] for r in rows))
++    print("GPT12_R11_ACQUISITION " + json.dumps(summary, sort_keys=True), flush=True)
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/diagnostic-workflow.yml b/docs/evidence/GPT-12/R11-CODEX-F03/diagnostic-workflow.yml
+new file mode 100644
+index 0000000..029361b
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/diagnostic-workflow.yml
+@@ -0,0 +1,80 @@
++name: GPT12 R11 archive review and bounded diagnostic
++on:
++  push:
++    branches: [codex/gpt12-r11-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R11-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  diagnostic:
++    runs-on: ubuntu-latest
++    timeout-minutes: 45
++    env:
++      R11: docs/evidence/GPT-12/R11-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++          fetch-depth: 16
++      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
++        with:
++          distribution: temurin
++          java-version: '17'
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
++        with:
++          python-version: '3.12'
++      - name: Stage immutable inputs and original source
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r11-bundle" "$RUNNER_TEMP/r11-diagnostic" "$RUNNER_TEMP/r11-review"
++          printf '%s\n' "EVIDENCE=$RUNNER_TEMP/r11-diagnostic" "SIGNED_INPUT=$RUNNER_TEMP/r11-signed" "FROZEN_INPUT=$RUNNER_TEMP/r11-bundle" "R07_WORKTREE=$RUNNER_TEMP/r11-original" "R11_EXPERIMENT=$RUNNER_TEMP/r11-review" >> "$GITHUB_ENV"
++          while read -r name id; do
++            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r11-bundle/$name.zip"
++          done <<'EOF'
++          experiment 15353133725
++          r05 15333169694
++          r07 15335605628
++          r08 15340799450
++          r08-signatures 15341482549
++          r09 15343945464
++          EOF
++          git worktree add --detach "$RUNNER_TEMP/r11-original" fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
++      - name: Verify saved fixture logs and original bytes without rerunning
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
++          python -B -m unittest discover -s "$R11" -p test_r11.py -v
++          python -B "$R11/readback.py" "$FROZEN_INPUT/experiment.zip" "$FROZEN_INPUT/r08-signatures.zip" "$R11_EXPERIMENT"
++      - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3
++        with:
++          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
++      - name: Verify signed Gradle distribution for the isolated diagnostic
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python -B "$R07_WORKTREE/docs/evidence/GPT-12/R03/tools/acquire.py"
++      - name: Execute one bounded Strict diagnostic with 359 existing hashes
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python -B "$R11/diagnostic.py"
++      - name: Preserve readback, lock bytes, graph, APK hashes and raw logs
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r11-diagnostic-evidence
++          path: |
++            ${{ runner.temp }}/r11-diagnostic/
++            ${{ runner.temp }}/r11-review/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/diagnostic.py b/docs/evidence/GPT-12/R11-CODEX-F03/diagnostic.py
+new file mode 100644
+index 0000000..a8bf0a0
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/diagnostic.py
+@@ -0,0 +1,172 @@
++"""Capture diagnostic output before the audit can stop the disposable build."""
++
++import json
++import os
++from pathlib import Path
++import shutil
++import sys
++
++from capture import digest, save
++
++
++PIN = "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06"
++GRAPH_NAMES = {":", ":apps", ":apps:watchface"}
++
++
++def file_record(path):
++    return {"bytes": path.stat().st_size, "sha256": digest(path.read_bytes())}
++
++
++def collect_cache(work, env, rows, out):
++    cache = Path(env["GRADLE_USER_HOME"]) / "caches/modules-2/files-2.1"
++    result = []
++    for row in rows:
++        coordinate = row["coordinate"]
++        group, artifact, version = coordinate.split(":")
++        base = cache / group / artifact / version
++        record = {"coordinate": coordinate}
++        for kind in ("pom", "module"):
++            lookup = f"{artifact}-{version}.{kind}"
++            matches = []
++            for path in sorted(base.glob("*/" + lookup)):
++                if not path.is_file() or path.is_symlink():
++                    continue
++                details = file_record(path)
++                dest = out / "gradle-cache-metadata" / group / artifact / version / details["sha256"] / lookup
++                dest.parent.mkdir(parents=True, exist_ok=True)
++                shutil.copyfile(path, dest)
++                details.update(path=dest.relative_to(out).as_posix(),
++                               matches_official=details["sha256"] == row[kind].get("sha256"))
++                matches.append(details)
++            record[kind] = matches
++        result.append(record)
++    save(out / "gradle-cache-pairs.json", result)
++    return result
++
++
++def capture_outputs(work, env, out, log, rows, rc, argv, tasks, driver, r10):
++    result = {"command_status": "PASS" if rc == 0 else "FAIL" if rc is not None else "UNCONFIRMED",
++              "exit_code": rc, "argv": argv, "evidence_capture_status": "IN_PROGRESS",
++              "audit_status": "PENDING", "promotion_status": "HOLD", "errors": []}
++    save(out / "diagnostic-status.json", result)
++    errors = result["errors"]
++    try:
++        if not log.is_file() or r10.SENSITIVE.search(log.read_bytes()):
++            raise ValueError("Raw log missing or outside publication conditions")
++        result["raw_log"] = file_record(log)
++        result["tasks_expected"] = tasks
++        result["tasks_executed"] = r10.check_tasks(log, tasks)
++        if set(result["tasks_executed"]) != set(tasks):
++            errors.append("TASK_RECEIPT_INCOMPLETE")
++    except (OSError, ValueError) as error:
++        errors.append(str(error))
++    try:
++        metadata = work / "gradle/verification-metadata.xml"
++        result["metadata"] = file_record(metadata)
++        if result["metadata"]["sha256"] != PIN:
++            errors.append("CANDIDATE_METADATA_DRIFT")
++        else:
++            shutil.copyfile(metadata, out / "diagnostic-verification-metadata.xml")
++    except OSError as error:
++        errors.append(type(error).__name__ + ": metadata")
++    locks = sorted(p for p in work.rglob("*.lockfile") if p.is_file() and not p.is_symlink())
++    result["locks"] = {}
++    for p in locks:
++        relative = p.relative_to(work)
++        target = out / "project-locks" / relative
++        try:
++            target.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(p, target)
++            result["locks"][relative.as_posix()] = file_record(target)
++        except OSError:
++            errors.append("LOCK_COPY_FAILED:" + relative.as_posix())
++    parts = Path(env["AURA_INVENTORY_GRAPH_DIR"])
++    result["graph_parts"] = {p.name: file_record(p) for p in sorted(parts.glob("*.json")) if p.is_file()}
++    try:
++        locked = driver.read_graph_parts(parts, tuple(sorted(GRAPH_NAMES)))
++        result["lock_graph_equal"] = bool(locks and driver.lock_index(work, locks) == driver.lock_graph_index(locked))
++    except (OSError, KeyError, TypeError, ValueError):
++        result["lock_graph_equal"] = False
++    if not result["lock_graph_equal"] or len(result["locks"]) != 4:
++        errors.append("PROJECT_LOCK_OR_GRAPH_INCOMPLETE")
++    apk_root = work / "apps/watchface/build/outputs/apk"
++    result["apk_hashes"] = {p.relative_to(work).as_posix(): file_record(p) for p in sorted(apk_root.glob("*/*/*.apk"))
++                            if p.is_file() and not p.is_symlink()}
++    if len(result["apk_hashes"]) != 8:
++        errors.append("EXPECTED_EIGHT_APK_HASHES")
++    try:
++        cache = collect_cache(work, env, rows, out)
++        result["cache_matching_pairs"] = sum(
++            all(any(x["matches_official"] for x in r[k]) for k in ("pom", "module")) for r in cache)
++    except OSError:
++        errors.append("CACHE_CAPTURE_ERROR")
++    result["evidence_capture_status"] = "PARTIAL" if errors else "PASS"
++    save(out / "diagnostic-status.json", result)
++    return result
++
++
++def main():
++    out = Path(os.environ["EVIDENCE"])
++    prior = Path(os.environ["R11_EXPERIMENT"])
++    rows = json.loads((prior / "metadata-ledger.json").read_bytes())
++    cases = json.loads((prior / "redirect-fixture.json").read_bytes())
++    required = {"redirect", "module-tamper", "module-absent-pinned-pom", "module-absent-missing-pom-pin",
++                "marker-removed-pinned-pom", "marker-removed-pom-tamper", "parent-bom-positive",
++                "parent-missing-pin", "bom-missing-pin", "redirect-with-parent-bom", "retained-marker-pom-altered"}
++    if len(rows) != 30 or not all(r["pom"].get("sha256") and r["module"].get("matches_frozen")
++                                    and (r["module"].get("component_matches") or
++                                         r["module"].get("exact_frozen_reciprocal_variant_link")) for r in rows):
++        raise ValueError("Incomplete new evidence for the exact candidate module bytes")
++    if set(cases) != required or not all(x["assertion"] for x in cases.values()):
++        raise ValueError("No complete causal fixture evidence")
++    root = Path(__file__).resolve().parents[1]
++    source = Path(os.environ["R07_WORKTREE"])
++    sys.path[:0] = [str(root / "R10-CODEX-F03"), str(source / "docs/evidence/GPT-12/R03/tools")]
++    import run_r10 as r10
++    import run_strict as driver
++    run_logged = driver.run_logged
++    trace_receipt = r10.trace_receipt
++    state = {}
++
++    def record_before_audit(argv, cwd, env, log):
++        if log.name != "write-locks.log":
++            return run_logged(argv, cwd, env, log)
++        if state or "--dependency-verification=strict" not in argv or "--write-locks" not in argv:
++            raise ValueError("Expected exactly one Strict lock command")
++        rc = None
++        try:
++            rc = run_logged(argv, cwd, env, log)
++            return rc
++        finally:
++            state.update(capture_outputs(Path(cwd), env, out, log, rows, rc, argv, driver.candidate_tasks(), driver, r10))
++
++    def audit_after_capture(folder, listed, log, dest, label, analyzer):
++        try:
++            trace_pass = trace_receipt(folder, listed, log, dest, label, analyzer)
++            receipt_path = dest / (label + "-trace-summary.json")
++            receipt = json.loads(receipt_path.read_bytes())
++            state["trace_integrity"] = (
++                "CAPTURED" if receipt["traces"] and all("parse_error" not in r and
++                    str(r.get("raw_artifact", "")).endswith(".gz") for r in receipt["traces"]) else "FAIL")
++            state["unlisted_positive_requests"] = receipt["observed_new_acquisitions"]
++            state["prior_pom_effective_source_review"] = "PENDING_INDEPENDENT_REVIEW"
++            state["trace_gate_of_r10"] = "PASS" if trace_pass else "BLOCKED"
++        except (OSError, ValueError, KeyError) as error:
++            state["trace_integrity"] = "FAIL"
++            state["trace_error"] = str(error)
++        finally:
++            # These 30 unpinned POMs lack effective-source and publisher review in this run.
++            # Preserve evidence and stop. Do not permit replay based on a known download URL.
++            state["audit_status"] = "BLOCKED_PENDING_EFFECTIVE_METADATA_AND_TRUST_REVIEW"
++            state["promotion_status"] = "HOLD"
++            save(out / "diagnostic-status.json", state)
++            print("GPT12_R11_DIAGNOSTIC " + json.dumps(state, sort_keys=True), flush=True)
++        return False
++
++    driver.run_logged = record_before_audit
++    r10.trace_receipt = audit_after_capture
++    r10.main()
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/fixture.py b/docs/evidence/GPT-12/R11-CODEX-F03/fixture.py
+new file mode 100644
+index 0000000..325da29
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/fixture.py
+@@ -0,0 +1,173 @@
++"""Measure selected metadata and Strict enforcement using inert Maven files."""
++
++import io
++import json
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import zipfile
++
++from capture import digest, save
++
++
++VERSION = "9.9.3"
++DIST = "4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
++GROUP = "audit.r11"
++MARKER = "<!-- do_not_remove: published-with-gradle-metadata -->"
++PA = "<parent><groupId>audit.r11</groupId><artifactId>parent</artifactId><version>1</version></parent>"
++CASES = {
++    "redirect": ("redirect", None, "module-child"),
++    "module-tamper": ("redirect", "module", "REJECT:target-1.module"),
++    "retained-marker-pom-altered": ("redirect", "marker-pom", "OBSERVE"),
++    "module-absent-pinned-pom": ("absent", None, "pom-child"),
++    "module-absent-missing-pom-pin": ("absent", "omit-pom", "REJECT:target-1.pom"),
++    "marker-removed-pinned-pom": ("no-marker", None, "pom-child"),
++    "marker-removed-pom-tamper": ("no-marker", "pom", "REJECT:target-1.pom"),
++    "parent-bom-positive": ("parent-bom", None, "managed:7"),
++    "parent-missing-pin": ("parent-bom", "omit-parent", "OBSERVE"),
++    "bom-missing-pin": ("parent-bom", "omit-bom", "OBSERVE"),
++    "redirect-with-parent-bom": ("redirect-parent-bom", "omit-parent-bom", "OBSERVE"),
++}
++
++
++def dep(name, version=None):
++    v = f"<version>{version}</version>" if version else ""
++    return f"<dependency><groupId>{GROUP}</groupId><artifactId>{name}</artifactId>{v}</dependency>"
++
++
++def pom(name, version="1", body="", marker=False, parent="", packaging="jar"):
++    return (f'<project xmlns="http://maven.apache.org/POM/4.0.0">'
++            f'<modelVersion>4.0.0</modelVersion>{MARKER if marker else ""}{parent}'
++            f'<groupId>{GROUP}</groupId><artifactId>{name}</artifactId><version>{version}</version>'
++            f'<packaging>{packaging}</packaging>{body}</project>').encode()
++
++
++def setup(root, style, fault):
++    repo = root / "repository"
++    items = {}
++
++    def put(name, suffix, data, v="1", pin=True):
++        folder = repo / "audit/r11" / name / v
++        folder.mkdir(parents=True, exist_ok=True)
++        file = folder / f"{name}-{v}.{suffix}"
++        file.write_bytes(data)
++        if pin:
++            items.setdefault((name, v), {})[file.name] = digest(data)
++        return file
++
++    jar = io.BytesIO()
++    with zipfile.ZipFile(jar, "w") as z:
++        z.writestr("fixture.txt", "Inert metadata selection fixture.")
++    jar = jar.getvalue()
++    parent_bom = style.endswith("parent-bom")
++    redirect = style in {"redirect", "absent", "redirect-parent-bom"}
++    for name, v in [("pom-child", "1"), ("module-child", "1"), ("managed", "7")]:
++        put(name, "jar", jar, v)
++        put(name, "pom", pom(name, v), v)
++    if parent_bom:
++        import_bom = dep("bom", "${bom.version}").replace("</dependency>", "<type>pom</type><scope>import</scope></dependency>")
++        put("parent", "pom", pom("parent", packaging="pom",
++                                body="<properties><bom.version>1</bom.version></properties>"),
++            pin=fault not in {"omit-parent", "omit-parent-bom"})
++        put("bom", "pom", pom("bom", packaging="pom",
++                             body=f"<dependencyManagement><dependencies>{dep('managed', '7')}</dependencies></dependencyManagement>"),
++            pin=fault not in {"omit-bom", "omit-parent-bom"})
++        body = f"<dependencyManagement><dependencies>{import_bom}</dependencies></dependencyManagement><dependencies>{dep('managed')}</dependencies>"
++    else:
++        body = f"<dependencies>{dep('pom-child', '1')}</dependencies>"
++    target = put("target", "pom", pom("target", body=body, marker=redirect, parent=PA if parent_bom else ""),
++                 pin=(not redirect or style == "absent") and fault != "omit-pom")
++    put("target", "jar", jar)
++    if style != "absent":
++        mod = put("target", "module", json.dumps({
++            "formatVersion": "1.1", "component": {"group": GROUP, "module": "target", "version": "1"},
++            "variants": [{"name": "runtimeFromModule", "attributes": {"org.gradle.usage": "java-runtime",
++                         "org.gradle.category": "library"}, "files": [{"name": "target-1.jar", "url": "target-1.jar"}],
++                         "dependencies": [{"group": GROUP, "module": "module-child", "version": {"requires": "1"}}]}],
++        }).encode())
++        if fault == "module":
++            mod.write_bytes(mod.read_bytes() + b"\n")
++    if fault in {"pom", "marker-pom"}:
++        target.write_bytes(target.read_bytes().replace(b"</project>", b"<description>Changed inert fixture</description></project>"))
++    config = root / "gradle"
++    config.mkdir()
++    t = ['<?xml version="1.0" encoding="UTF-8"?>',
++         '<verification-metadata xmlns="https://schema.gradle.org/dependency-verification">',
++         '<configuration><verify-metadata>true</verify-metadata><verify-signatures>false</verify-signatures></configuration>',
++         '<components>']
++    for (name, v), files in sorted(items.items()):
++        t.append(f'<component group="{GROUP}" name="{name}" version="{v}">')
++        for file, sha in sorted(files.items()):
++            t.append(f'<artifact name="{file}"><sha256 value="{sha}" origin="inert fixture"/></artifact>')
++        t.append("</component>")
++    (config / "verification-metadata.xml").write_text("\n".join(t + ["</components></verification-metadata>"]), encoding="utf-8")
++    (root / "settings.gradle").write_text("rootProject.name = 'r11-fixture'\n", encoding="utf-8")
++    (root / "build.gradle").write_text("""
++repositories { maven { url = uri("repository") } }
++configurations {
++    probe {
++        canBeResolved = true
++        canBeConsumed = false
++        attributes { attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME)) }
++    }
++}
++dependencies { probe "audit.r11:target:1" }
++tasks.register("probe") {
++    doLast {
++        configurations.probe.files.each { println("R11_FILE " + it.name) }
++        configurations.probe.incoming.resolutionResult.allComponents.each {
++            println("R11_COMPONENT " + it.id.displayName + " " + it.variants*.displayName)
++        }
++    }
++}
++""", encoding="utf-8")
++
++
++def run(out, signed):
++    dist = signed / f"gradle-{VERSION}-bin.zip"
++    receipt = json.loads((out / "result.json").read_bytes())
++    if digest(dist.read_bytes()) != DIST or receipt.get("distribution_signature") != "VALID_PINNED_SIGNER" or receipt.get("negative_signature") != "REJECTED":
++        raise ValueError("Signed Gradle receipt or bytes differ")
++    wanted = out / "redirect-fixture"
++    wanted.mkdir()
++    rows = {}
++    with tempfile.TemporaryDirectory(prefix="r11-fixture-") as tmp:
++        temp = Path(tmp)
++        subprocess.run(["unzip", "-q", str(dist), "-d", tmp], check=True, timeout=60)
++        exe = temp / f"gradle-{VERSION}/bin/gradle"
++        env = {k: os.environ[k] for k in ("PATH", "JAVA_HOME", "USER", "LANG") if k in os.environ}
++        (temp / "home").mkdir()
++        env.update(HOME=str(temp / "home"), GRADLE_USER_HOME=str(temp / "gradle-home"))
++        for name, (style, fault, expected) in CASES.items():
++            root = wanted / name
++            root.mkdir()
++            setup(root, style, fault)
++            argv = [str(exe), "--no-daemon", "--offline", "--console=plain", "--no-build-cache",
++                    "--no-configuration-cache", "--dependency-verification=strict", "-p", str(root), "probe"]
++            with (root / "gradle.log").open("wb") as log:
++                try:
++                    rc = subprocess.run(argv, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=180).returncode
++                except subprocess.TimeoutExpired:
++                    rc = 124
++            output = (root / "gradle.log").read_text(encoding="utf-8", errors="replace")
++            graph = [l for l in output.splitlines() if l.startswith("R11_COMPONENT ")]
++            errors = [l.strip() for l in output.splitlines() if "checksum" in l.lower() or "verification failed" in l.lower()]
++            if expected.startswith("REJECT:"):
++                ok = rc == 1 and "Dependency verification failed" in output and any(expected.split(":")[1] in l for l in errors)
++            elif expected == "OBSERVE":
++                ok = (rc == 0 and bool(graph)) or (rc == 1 and "Dependency verification failed" in output and bool(errors))
++            else:
++                selected = "audit.r11:" + (expected if ":" in expected else expected + ":1")
++                other = "audit.r11:" + ("pom-child" if expected == "module-child" else "module-child")
++                ok = rc == 0 and any(selected in l for l in graph) and not any(other in l for l in graph)
++            rows[name] = {"argv": argv, "exit": rc, "expected": expected, "assertion": ok,
++                          "graph": graph, "verification_lines": errors, "log_sha256": digest((root / "gradle.log").read_bytes())}
++            save(out / "redirect-fixture.json", rows)
++            print("GPT12_R11_FIXTURE " + json.dumps({name: rows[name]}, sort_keys=True), flush=True)
++    if not all(r["assertion"] for r in rows.values()):
++        raise SystemExit(1)
++
++
++if __name__ == "__main__":
++    run(Path(os.environ["EVIDENCE"]), Path(os.environ["SIGNED_INPUT"]))
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/hosted-workflow.yml b/docs/evidence/GPT-12/R11-CODEX-F03/hosted-workflow.yml
+new file mode 100644
+index 0000000..25ad377
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/hosted-workflow.yml
+@@ -0,0 +1,84 @@
++name: GPT12 R11 metadata evidence
++on:
++  push:
++    branches: [codex/gpt12-r11-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R11-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  metadata:
++    runs-on: ubuntu-latest
++    timeout-minutes: 35
++    env:
++      R11: docs/evidence/GPT-12/R11-CODEX-F03
++      R10: docs/evidence/GPT-12/R10-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++          fetch-depth: 12
++      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
++        with:
++          distribution: temurin
++          java-version: '17'
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
++        with:
++          python-version: '3.12'
++      - name: Stage pinned R10 evidence
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r11-out"
++          printf '%s\n' "EVIDENCE=$RUNNER_TEMP/r11-out" "SIGNED_INPUT=$RUNNER_TEMP/r11-signed" "R07_WORKTREE=$RUNNER_TEMP/r11-original" >> "$GITHUB_ENV"
++          gh api "repos/${{ github.repository }}/actions/artifacts/15345161525/zip" > "$RUNNER_TEMP/r11-r10.zip"
++          git worktree add --detach "$RUNNER_TEMP/r11-original" fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
++          printf '%s  %s\n' b5767ee0bff3cfee62b25d06296d41e4c1402438ca32a1ab8be8dbdabf007576 "$R11/r10-routes.json" | sha256sum --check
++          cp "$R11/r10-routes.json" "$RUNNER_TEMP/r11-out/r10-routes.json"
++      - name: Collect original metadata and detached signature packets
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          PYTHONPATH="$R10" python -B - <<'PY'
++          from pathlib import Path
++          import os
++          from readback_r10 import archive
++          root = Path(os.environ["RUNNER_TEMP"])
++          folder = root / "r11-r10-input"
++          folder.mkdir()
++          path = folder / "r10.zip"
++          (root / "r11-r10.zip").rename(path)
++          with archive(path) as bundle:
++              raw = bundle.read("verification-metadata.R10-CANDIDATE.xml")
++          (Path(os.environ["EVIDENCE"]) / "verification-metadata.359.xml").write_bytes(raw)
++          PY
++          PYTHONPATH="$R10" python -B "$R11/capture.py" "$EVIDENCE/r10-routes.json" "$EVIDENCE/verification-metadata.359.xml" "$EVIDENCE"
++      - name: Verify signed Gradle 9.9.3
++        if: ${{ !cancelled() }}
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python -B "$R07_WORKTREE/docs/evidence/GPT-12/R03/tools/acquire.py"
++      - name: Run isolated metadata fixture
++        if: ${{ !cancelled() }}
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python -B "$R11/fixture.py"
++      - name: Preserve raw inputs and result
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r11-metadata-evidence
++          path: |
++            ${{ runner.temp }}/r11-out/
++            !${{ runner.temp }}/r11-out/**/.gradle/**
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/readback.py b/docs/evidence/GPT-12/R11-CODEX-F03/readback.py
+new file mode 100644
+index 0000000..322156d
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/readback.py
+@@ -0,0 +1,155 @@
++"""Check the preserved fixture logs; do not rerun the fixture."""
++
++import argparse
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++from tempfile import TemporaryDirectory
++import zipfile
++
++from capture import digest, save
++from fixture import CASES
++
++
++FILE_NAMES = {
++    "module-tamper": {"target-1.module"},
++    "module-absent-missing-pom-pin": {"target-1.pom"},
++    "marker-removed-pom-tamper": {"target-1.pom"},
++    "parent-missing-pin": {"parent-1.pom"},
++    "bom-missing-pin": {"bom-1.pom"},
++    "redirect-with-parent-bom": {"parent-1.pom", "bom-1.pom"},
++}
++KEYS = [
++    ("junit-tag/published-keys.asc", "fcb938a928b643fb76985f9ce3634d9dad170dfe6c1b276e920844822538d5f7",
++     "FF6E2C001948C5F2F38B0CC385911F425EC61B51", ("org.junit.platform:",)),
++    ("groovy-current-project/published-keys.asc", "58c697eb441e32288b80b9ff4c175b07b6bd4879363e8b5499a75dbdf89662a8",
++     "34441E504A937F43EB0DAEF96A65176A0FB1CD0B", ("org.apache.groovy:",)),
++]
++
++
++def archive(path, size, sha):
++    if path.stat().st_size != size or digest(path.read_bytes()) != sha:
++        raise ValueError("Archive size or digest differs")
++    z = zipfile.ZipFile(path)
++    names = z.namelist()
++    if len(names) != len(set(names)) or z.testzip() or any(
++            Path(name).is_absolute() or ".." in Path(name).parts or "\\" in name for name in names):
++        z.close()
++        raise ValueError("Archive paths or CRC rejected")
++    return z
++
++
++def verify_fixture(rows, bundle):
++    if set(rows) != set(CASES):
++        raise ValueError("Incomplete fixture")
++    final = {}
++    for name, row in rows.items():
++        raw = bundle.read(f"redirect-fixture/{name}/gradle.log")
++        if digest(raw) != row["log_sha256"] or "--dependency-verification=strict" not in row["argv"]:
++            raise ValueError("Fixture log or mode differs")
++        text = raw.decode()
++        graph = [line for line in text.splitlines() if line.startswith("R11_COMPONENT ")]
++        if graph != row["graph"]:
++            raise ValueError("Fixture graph receipt differs")
++        if name in FILE_NAMES:
++            file_pattern = r"\b(?:target|parent|bom)-1\.(?:pom|module)\b"
++            failures = {" ".join(line.split()) for line in text.splitlines()
++                        if re.search(file_pattern, line) and re.search(
++                            r"artifact|checksum|expected|missing|repository|audit\.r11:", line, re.I)}
++            actual = {value for line in failures for value in re.findall(file_pattern, line)}
++            matches = (bool(actual) and actual <= FILE_NAMES[name] if name == "redirect-with-parent-bom"
++                       else actual == FILE_NAMES[name])
++            ok = row["exit"] == 1 and "Dependency verification failed" in text and matches
++        else:
++            failures = set()
++            wanted = ("audit.r11:module-child:1" if name in {"redirect", "retained-marker-pom-altered"} else
++                      "audit.r11:managed:7" if name == "parent-bom-positive" else "audit.r11:pom-child:1")
++            actual = {l.split()[1] for l in graph if l.split()[1].startswith("audit.r11:")}
++            ok = row["exit"] == 0 and actual == {"audit.r11:target:1", wanted}
++        final[name] = {**row, "original_summary_assertion": row["assertion"], "assertion": ok,
++                       "strict_failure_lines": sorted(failures), "selected_or_rejected": sorted(actual)}
++    return final
++
++
++def project_signatures(rows, experiment, signatures, output):
++    raw_out = output / "publisher-status"
++    raw_out.mkdir()
++    with TemporaryDirectory(prefix="r11-publisher-") as tmp:
++        home = Path(tmp)
++        gpg = ["gpg", "--no-options", "--batch", "--homedir", tmp, "--no-auto-key-retrieve"]
++        keys = {}
++        for filename, sha, fp, groups in KEYS:
++            raw = signatures.read(filename)
++            if digest(raw) != sha:
++                raise ValueError("Archived publisher keys differ")
++            key = home / (fp + ".asc")
++            key.write_bytes(raw)
++            subprocess.run(gpg + ["--import", str(key)], check=True, capture_output=True, timeout=20)
++            for group in groups:
++                keys[group] = fp
++        for row in rows:
++            coordinate = row["coordinate"]
++            fp = next((v for k, v in keys.items() if coordinate.startswith(k)), None)
++            if not fp:
++                continue
++            for k in ("pom", "module"):
++                body, sig = row[k], row[k + "_signature"]
++                if "sha256" not in body or "sha256" not in sig:
++                    continue
++                prefix = "official-bytes/" + coordinate.replace(":", "/") + "/"
++                body_path, sig_path = home / body["path"], home / sig["path"]
++                body_path.write_bytes(experiment.read(prefix + body["path"]))
++                sig_path.write_bytes(experiment.read(prefix + sig["path"]))
++                proc = subprocess.run(gpg + ["--status-fd", "1", "--verify", str(sig_path), str(body_path)],
++                                      capture_output=True, text=True, timeout=20)
++                status = proc.stdout.splitlines()
++                output_name = coordinate.replace(":", "_") + "." + k + ".log"
++                (raw_out / output_name).write_text(proc.stdout, encoding="utf-8")
++                codes = {x.split()[1] for x in status if x.startswith("[GNUPG:] ")}
++                valid = [x.split() for x in status if x.startswith("[GNUPG:] VALIDSIG ")]
++                reject = {"BADSIG", "REVKEYSIG", "EXPSIG", "EXPKEYSIG", "KEYREVOKED", "SIGEXPIRED", "ERRSIG"}
++                matched = (proc.returncode == 0 and not codes & reject and len(valid) == 1 and
++                           len(valid[0]) == 12 and valid[0][2] == valid[0][-1] == fp and valid[0][9] in {"8", "9", "10"})
++                sig["archive_project_key_check"] = {"expected_fingerprint": fp, "exit": proc.returncode,
++                    "matching_validsig": matched, "keyexpired_diagnostic": "KEYEXPIRED" in codes,
++                    "raw_status": output_name, "review": "UNAPPROVED_FOR_THIS_FILE"}
++
++
++def main():
++    p = argparse.ArgumentParser()
++    p.add_argument("fixture", type=Path)
++    p.add_argument("signatures", type=Path)
++    p.add_argument("out", type=Path)
++    a = p.parse_args()
++    a.out.mkdir(exist_ok=True)
++    with archive(a.fixture, 867195, "b49ea22c0e47130d1683fe659590683f4271a509e4ac7c958973c1bec0717cce") as z, \
++         archive(a.signatures, 50751, "b7e96dc71e41c4960501f7433b0c3f4515713a667cfb4d4bf234faecc7a9df22") as sigs:
++        values = verify_fixture(json.loads(z.read("redirect-fixture.json")), z)
++        rows = json.loads(z.read("metadata-ledger.json"))
++        for row in rows:
++            for k in ("pom", "module", "pom_signature", "module_signature"):
++                evidence = row[k]
++                if "sha256" in evidence:
++                    raw = z.read("official-bytes/" + row["coordinate"].replace(":", "/") + "/" + evidence["path"])
++                    if digest(raw) != evidence["sha256"] or len(raw) != evidence["bytes"]:
++                        raise ValueError("Original metadata intake receipt differs: " + row["coordinate"])
++        save(a.out / "redirect-fixture.json", values)
++        save(a.out / "metadata-ledger.json", rows)
++        print("GPT12_R11_ARCHIVE_FIXTURE " + json.dumps({k: {
++                "exit": v["exit"], "original_summary_assertion": v["original_summary_assertion"],
++                "assertion": v["assertion"], "selected_or_rejected": v["selected_or_rejected"],
++                "failure_lines": v["strict_failure_lines"], "log_sha256": v["log_sha256"]
++              } for k, v in values.items()}, sort_keys=True), flush=True)
++        # Verification with republished project keys does not enroll them in Gradle.
++        project_signatures(rows, z, sigs, a.out)
++        save(a.out / "metadata-ledger.json", rows)
++        for row in rows:
++            print("GPT12_R11_ROW " + json.dumps(row, sort_keys=True), flush=True)
++    if not all(v["assertion"] for v in values.values()):
++        raise SystemExit(1)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/redirect_links.py b/docs/evidence/GPT-12/R11-CODEX-F03/redirect_links.py
+new file mode 100644
+index 0000000..4d6b725
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/redirect_links.py
+@@ -0,0 +1,93 @@
++"""Validate the two frozen multiplatform links before the first Gradle diagnostic."""
++
++import argparse
++import json
++from pathlib import Path
++import sys
++from urllib.parse import urljoin
++
++from capture import digest, fetch, save
++from readback import archive
++
++
++EXPERIMENT = (867195, "b49ea22c0e47130d1683fe659590683f4271a509e4ac7c958973c1bec0717cce")
++REVIEW = (23720, "3a03191649748b16ae1450621b92377c4b8648b83f441465d030a6b3736c7cbe")
++G = "org.jetbrains.kotlinx"
++BASE = "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/"
++ROOT, JVM = "kotlinx-coroutines-core", "kotlinx-coroutines-core-jvm"
++VERSIONS = {"1.8.0", "1.9.0"}
++
++
++def gav(record):
++    return ":".join(record[k] for k in ("group", "module", "version"))
++
++
++def run(experiment, review, out, r10):
++    sys.path.insert(0, str(r10))
++    from approved_poms import index
++    with archive(experiment, *EXPERIMENT) as z, archive(review, *REVIEW) as old:
++        rows = json.loads(old.read("r11-review/metadata-ledger.json"))
++        cases = json.loads(old.read("r11-review/redirect-fixture.json"))
++        xml = z.read("verification-metadata.359.xml")
++        pinned = index(xml)
++        if len(pinned) != 359 or digest(xml) != "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06":
++            raise ValueError("359 candidate differs")
++        expected = {f"{G}:{JVM}:{v}" for v in VERSIONS}
++        if {r["coordinate"] for r in rows if not r["module"].get("component_matches")} != expected:
++            raise ValueError("Unexpected component differences")
++        result = []
++        for v in sorted(VERSIONS):
++            leaf = next(x for x in rows if x["coordinate"] == f"{G}:{JVM}:{v}")
++            jvm = leaf["module"]
++            path = "official-bytes/" + leaf["coordinate"].replace(":", "/") + "/" + jvm["path"]
++            raw = z.read(path)
++            if digest(raw) != jvm["frozen_sha256"]:
++                raise ValueError("Variant bytes differ")
++            leaf_meta = json.loads(raw)
++            root_name = f"{ROOT}-{v}.module"
++            root_gav = f"{G}:{ROOT}:{v}"
++            root_url = f"{BASE}{ROOT}/{v}/{root_name}"
++            root_path = out / root_name
++            root_row = next((x for x in rows if x["coordinate"] == root_gav), None)
++            if root_row is not None:
++                module = root_row["module"]
++                path = "official-bytes/" + root_gav.replace(":", "/") + "/" + module["path"]
++                root_raw = z.read(path)
++                root_path.write_bytes(root_raw)
++                acquisition = {k: module[k] for k in ("url", "sha256", "bytes")}
++            else:
++                acquisition = fetch(root_url, root_path, 2097152)
++                root_raw = root_path.read_bytes() if root_path.exists() else b""
++            root_sha = pinned.get((root_gav, root_name))
++            row = {"requested": leaf["coordinate"], "variant_url": jvm["url"],
++                   "variant_sha256": digest(raw), "component": leaf_meta.get("component"),
++                   "root_intake": acquisition, "root_expected_sha256": root_sha,
++                   "root_matches_frozen": bool(root_sha and digest(root_raw) == root_sha),
++                   "reciprocal_variants": []}
++            leaf_component = leaf_meta.get("component") or {}
++            if root_raw:
++                root_data = json.loads(root_raw)
++                if gav(root_data.get("component") or {}) == root_gav:
++                    for variant in root_data.get("variants", []):
++                        at = variant.get("available-at") or {}
++                        if at and gav(at) == leaf["coordinate"] and urljoin(root_url, at["url"]) == jvm["url"]:
++                            row["reciprocal_variants"].append(variant["name"])
++            row["exact_link_verified"] = (gav(leaf_component) == root_gav
++                and urljoin(jvm["url"], leaf_component.get("url", "")) == root_url
++                and row["root_matches_frozen"] and bool(row["reciprocal_variants"]))
++            leaf["module"]["exact_frozen_reciprocal_variant_link"] = row["exact_link_verified"]
++            result.append(row)
++        save(out / "variant-links.json", result)
++        save(out / "metadata-ledger.json", rows)
++        save(out / "redirect-fixture.json", cases)
++        print("GPT12_R11_VARIANT_LINKS " + json.dumps(result, sort_keys=True), flush=True)
++        if not all(r["exact_link_verified"] for r in result):
++            raise SystemExit(1)
++
++
++if __name__ == "__main__":
++    p = argparse.ArgumentParser()
++    for name in ("experiment", "review", "out", "r10"):
++        p.add_argument(name, type=Path)
++    a = p.parse_args()
++    run(a.experiment, a.review, a.out, a.r10)
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/test_r11.py b/docs/evidence/GPT-12/R11-CODEX-F03/test_r11.py
+new file mode 100644
+index 0000000..09b9786
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/test_r11.py
+@@ -0,0 +1,76 @@
++"""Check exact input restrictions and diagnostic retention failure behavior."""
++
++import json
++from pathlib import Path
++import re
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++import unittest
++
++import capture
++import diagnostic
++import fixture
++
++
++class AuditTests(unittest.TestCase):
++    def test_original_routes_and_wrong_host(self):
++        rows = json.loads(Path(__file__).with_name("r10-routes.json").read_bytes())
++        self.assertEqual(30, len(list(capture.routes(rows))))
++        rows["identities"][0]["route"] = rows["identities"][0]["route"].replace("dl.google.com", "dl.google.com.example")
++        with self.assertRaisesRegex(ValueError, "route"):
++            list(capture.routes(rows))
++
++    def test_only_xml_comments_are_markers(self):
++        pom = b"<project><description>do_not_remove: published-with-gradle-metadata</description></project>"
++        self.assertFalse(capture.pom_facts(pom)["redirect_marker_in_xml_comment"])
++        self.assertTrue(capture.pom_facts(pom.replace(b"</project>", fixture.MARKER.encode() + b"</project>"))
++                        ["redirect_marker_in_xml_comment"])
++        with self.assertRaises(ValueError):
++            capture.pom_facts(b'<!DOCTYPE project SYSTEM "fixture"><project/>')
++
++    def test_fixtures_change_only_intended_metadata(self):
++        with TemporaryDirectory() as directory:
++            root = Path(directory)
++            for name, (style, fault, _expected) in fixture.CASES.items():
++                case = root / name
++                case.mkdir()
++                fixture.setup(case, style, fault)
++                files = case / "repository/audit/r11/target/1"
++                xml = (case / "gradle/verification-metadata.xml").read_text()
++                self.assertIn("<verify-metadata>true</verify-metadata>", xml)
++                self.assertEqual(style != "absent", (files / "target-1.module").is_file())
++                self.assertEqual(style in {"redirect", "absent", "redirect-parent-bom"},
++                                 capture.pom_facts((files / "target-1.pom").read_bytes())["redirect_marker_in_xml_comment"])
++                if fault in {"module", "pom"}:
++                    path = files / f"target-1.{fault}"
++                    self.assertNotIn(capture.digest(path.read_bytes()), xml)
++                    self.assertIn(path.name, xml)
++
++    def test_evidence_survives_missing_lock_and_keeps_command_success(self):
++        with TemporaryDirectory() as directory:
++            root = Path(directory)
++            work, out = root / "work", root / "out"
++            work.mkdir()
++            out.mkdir()
++            parts = out / "lock-graph-parts"
++            parts.mkdir()
++            (parts / "root.json").write_text("{}")
++            (work / "my.lockfile").write_text("lock")
++            (out / "gradle.log").write_text("> Task :probe\n")
++            r10 = SimpleNamespace(SENSITIVE=re.compile(b"secret"), check_tasks=lambda _log, _tasks: [":probe"])
++            driver = SimpleNamespace(read_graph_parts=lambda *_: {},
++                                     lock_index=lambda *_: {"lock": 1}, lock_graph_index=lambda *_: {})
++            env = {"AURA_INVENTORY_GRAPH_DIR": str(parts), "GRADLE_USER_HOME": str(root / "gradle-home")}
++            result = diagnostic.capture_outputs(work, env, out, out / "gradle.log", [], 0, ["gradle"], [":probe"], driver, r10)
++            self.assertEqual("PASS", result["command_status"])
++            self.assertEqual(0, result["exit_code"])
++            self.assertEqual("PARTIAL", result["evidence_capture_status"])
++            self.assertEqual("PENDING", result["audit_status"])
++            self.assertEqual("HOLD", result["promotion_status"])
++            self.assertIn("PROJECT_LOCK_OR_GRAPH_INCOMPLETE", result["errors"])
++            self.assertTrue((out / "project-locks/my.lockfile").is_file())
++            self.assertEqual(result, json.loads((out / "diagnostic-status.json").read_bytes()))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/trace-workflow.yml b/docs/evidence/GPT-12/R11-CODEX-F03/trace-workflow.yml
+new file mode 100644
+index 0000000..ded239b
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/trace-workflow.yml
+@@ -0,0 +1,41 @@
++name: GPT12 R11 archived request reconciliation
++on:
++  push:
++    branches: [codex/gpt12-r11-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R11-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  archive-only:
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    env:
++      R11: docs/evidence/GPT-12/R11-CODEX-F03
++      R10: docs/evidence/GPT-12/R10-CODEX-F03
++      R08: docs/evidence/GPT-12/R08-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++      - name: Acquire original trace archive
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r11-trace-review" "$RUNNER_TEMP/r11-trace-input"
++          gh api "repos/${{ github.repository }}/actions/artifacts/15345161525/zip" > "$RUNNER_TEMP/r11-trace-input/r10.zip"
++          cp "$R11/r10-routes.json" "$RUNNER_TEMP/r11-trace-input/"
++      - name: Read archived operation and graph receipts
++        run: |
++          set -euo pipefail
++          PYTHONPATH="$R08:$R10" python3 -B "$R11/trace_scope.py" "$RUNNER_TEMP/r11-trace-input" "$RUNNER_TEMP/r11-trace-review"
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r11-archived-request-reconciliation
++          path: ${{ runner.temp }}/r11-trace-review/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/trace_scope.py b/docs/evidence/GPT-12/R11-CODEX-F03/trace_scope.py
+new file mode 100644
+index 0000000..3d0264c
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/trace_scope.py
+@@ -0,0 +1,67 @@
++"""Reconcile published metadata with R10 archive requests. Do not execute Gradle."""
++
++import gzip
++import json
++from pathlib import Path
++import re
++import sys
++
++
++def main():
++    from readback_r10 import archive, parse
++    from coverage_inventory import trace_index
++    from capture import digest, save
++    root, out = map(Path, sys.argv[1:3])
++    rows = json.loads((root / "r10-routes.json").read_bytes())["identities"]
++    focus = re.compile(r"kotlinx-coroutines-core(?:-jvm)?[-/:]1\.(?:8|9)\.0")
++    with archive(root / "r10.zip") as z:
++        summary = parse(z, "write-locks-trace-summary.json")
++        trace, = summary["traces"]
++        raw = gzip.decompress(z.read(trace["raw_artifact"]))
++        if digest(raw) != trace["sha256"] or len(raw) != trace["bytes"]:
++            raise ValueError("Original trace mismatch")
++        starts, finishes, progress = trace_index(raw.decode().splitlines())
++        positive, related, mapping = {}, [], []
++        for op, item in starts.items():
++            location = (item.get("details") or {}).get("location")
++            if not isinstance(location, str):
++                continue
++            result = finishes.get(op, {}).get("result") or {}
++            size = result.get("bytesRead") if isinstance(result, dict) else None
++            record = {"id": op, "parent": item.get("parentId"), "location": location, "bytes_read": size}
++            if focus.search(location) and not re.search(r"https?://[^/\s]*@|\?", location):
++                related.append(record)
++            if type(size) is int and size > 0:
++                positive.setdefault(location, []).append((op, item.get("parentId"), size))
++        for row in rows:
++            pom_url = row["route"]
++            mod_url = pom_url[:-4] + ".module"
++            pairs = [{"pom_operation": p, "module_operation": m, "parent": pp,
++                      "pom_bytes": ps, "module_bytes": ms}
++                     for p, pp, ps in positive.get(pom_url, []) for m, mp, ms in positive.get(mod_url, [])
++                     if pp is not None and pp == mp and finishes[p]["endTime"] <= starts[m]["startTime"]]
++            mapping.append({"coordinate": row["coordinate"], "pom_url": pom_url, "module_url": mod_url,
++                            "same_parent_after_pom_read": pairs})
++        if len(mapping) != 30 or not all(r["same_parent_after_pom_read"] for r in mapping):
++            raise ValueError("R10 paired requests differ")
++        graph_refs = []
++        root_name = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0"
++        for name in z.namelist():
++            if name.startswith("lock-graph-parts/") and name.endswith(".json"):
++                document = z.read(name)
++                if root_name.encode() in document:
++                    graph_refs.append(name)
++        extra = "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.8.0/kotlinx-coroutines-core-1.8.0.module"
++        result = {"trace_sha256": digest(raw), "archived_graph_parts_containing_root_coordinate": graph_refs,
++                  "root_1_8_positive_reads": positive.get(extra, []),
++                  "root_1_8_url": extra,
++                  "root_1_8_resource_attempts": [r for r in related if "/kotlinx-coroutines-core/1.8.0/" in r["location"]],
++                  "archive_graph_text_search_only": True, "selected_source": "NOT_ESTABLISHED",
++                  "paired_count": len(mapping), "pairs": mapping, "operations": len(starts),
++                  "scope": "R10_START_LOCATION_READ_BYTES_ONLY"}
++    save(out / "r10-request-reconciliation.json", result)
++    print("GPT12_R11_TRACE_RECONCILIATION " + json.dumps(result, sort_keys=True))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/evidence/GPT-12/R11-CODEX-F03/variant-workflow.yml b/docs/evidence/GPT-12/R11-CODEX-F03/variant-workflow.yml
+new file mode 100644
+index 0000000..65ca7fd
+--- /dev/null
++++ b/docs/evidence/GPT-12/R11-CODEX-F03/variant-workflow.yml
+@@ -0,0 +1,82 @@
++name: GPT12 R11 verified variants and bounded diagnostic
++on:
++  push:
++    branches: [codex/gpt12-r11-f03-hosted]
++    paths:
++      - '.github/workflows/gpt12-r03-candidate.yml'
++      - 'docs/evidence/GPT-12/R11-CODEX-F03/**'
++permissions:
++  contents: read
++  actions: read
++jobs:
++  diagnostic:
++    runs-on: ubuntu-latest
++    timeout-minutes: 45
++    env:
++      R11: docs/evidence/GPT-12/R11-CODEX-F03
++      R10: docs/evidence/GPT-12/R10-CODEX-F03
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++          fetch-depth: 16
++      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
++        with:
++          distribution: temurin
++          java-version: '17'
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
++        with:
++          python-version: '3.12'
++      - name: Stage immutable inputs and original source
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          umask 077
++          mkdir "$RUNNER_TEMP/r11-bundle" "$RUNNER_TEMP/r11-diagnostic" "$RUNNER_TEMP/r11-review"
++          printf '%s\n' "EVIDENCE=$RUNNER_TEMP/r11-diagnostic" "SIGNED_INPUT=$RUNNER_TEMP/r11-signed" "FROZEN_INPUT=$RUNNER_TEMP/r11-bundle" "R07_WORKTREE=$RUNNER_TEMP/r11-original" "R11_EXPERIMENT=$RUNNER_TEMP/r11-review" >> "$GITHUB_ENV"
++          while read -r name id; do
++            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r11-bundle/$name.zip"
++          done <<'EOF'
++          experiment 15353133725
++          verified-review 15353542573
++          r05 15333169694
++          r07 15335605628
++          r08 15340799450
++          r08-signatures 15341482549
++          r09 15343945464
++          EOF
++          git worktree add --detach "$RUNNER_TEMP/r11-original" fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
++      - name: Validate exact frozen reciprocal Kotlin variant metadata
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
++          python -B -m unittest discover -s "$R11" -p test_r11.py -v
++          python -B "$R11/redirect_links.py" "$FROZEN_INPUT/experiment.zip" "$FROZEN_INPUT/verified-review.zip" "$R11_EXPERIMENT" "$R10"
++      - uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3
++        with:
++          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
++      - name: Verify signed Gradle distribution for the isolated diagnostic
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python -B "$R07_WORKTREE/docs/evidence/GPT-12/R03/tools/acquire.py"
++      - name: Execute one bounded Strict diagnostic with 359 existing hashes
++        run: |
++          set -euo pipefail
++          umask 077
++          test -z "${GH_TOKEN-}"
++          python -B "$R11/diagnostic.py"
++      - name: Preserve readback, lock bytes, graph, APK hashes and raw logs
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gpt12-r11-variant-and-diagnostic-evidence
++          path: |
++            ${{ runner.temp }}/r11-diagnostic/
++            ${{ runner.temp }}/r11-review/
++          if-no-files-found: error
++          retention-days: 30

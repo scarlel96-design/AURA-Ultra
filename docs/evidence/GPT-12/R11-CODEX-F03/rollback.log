@@ -1,0 +1,4 @@
+git apply --check --reverse exit=0
+git apply --reverse exit=0
+R11 added diagnostic source absent in rollback copy.
+R11 diagnostic source present in candidate.

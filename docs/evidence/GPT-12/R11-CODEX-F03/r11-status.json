@@ -1,0 +1,16 @@
+{
+  "admitted_candidate_entries": 359,
+  "changed_or_new_pins": 0,
+  "command_status": "NOT_RUN",
+  "command_exit": null,
+  "evidence_capture_status": "NOT_RUN_PROJECT; FIXTURE_AND_METADATA_ARCHIVED",
+  "audit_status": "BLOCKED_UNPINNED_MULTIPLATFORM_ROOT",
+  "promotion_status": "HOLD",
+  "blocking_coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0",
+  "blocking_file": "kotlinx-coroutines-core-1.8.0.module",
+  "retrieved_sha256": "144eecd5365de3e30d7b46226c058051e39955b5c189e31fa4c7cffb99d620ba",
+  "r10_archived_request_count": 0,
+  "product": "NO-GO",
+  "audit": "AUD-R04-05 OPEN",
+  "other": "F04/C01 HOLD"
+}

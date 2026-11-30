@@ -1,0 +1,9 @@
+test_evidence_survives_missing_lock_and_keeps_command_success (test_r11.AuditTests.test_evidence_survives_missing_lock_and_keeps_command_success) ... ok
+test_fixtures_change_only_intended_metadata (test_r11.AuditTests.test_fixtures_change_only_intended_metadata) ... ok
+test_only_xml_comments_are_markers (test_r11.AuditTests.test_only_xml_comments_are_markers) ... ok
+test_original_routes_and_wrong_host (test_r11.AuditTests.test_original_routes_and_wrong_host) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.553s
+
+OK

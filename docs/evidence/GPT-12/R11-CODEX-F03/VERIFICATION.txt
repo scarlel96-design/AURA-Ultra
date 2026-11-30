@@ -1,0 +1,50 @@
+CODEX-GPT12-R11-F03 | Bounded metadata and retention evidence
+MAIN 33c172ff3dc651a3ad1437564e5849417f8d0343
+R10 01543821c61ff89113e769cf1fbe285c7e8e853c
+LEAD 3d47bb8811d6ecc2e80d1cd4b0e2c015ccb79371
+BRANCH codex/gpt12-r11-f03
+BASE_XML_SHA256 2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06
+MODIFIED_FILE diagnostic.py
+DIFF_FILE runner.diff
+VERIFICATION_FILE VERIFICATION.txt
+ROLLBACK_SCRIPT ROLLBACK.sh
+
+BASELINE
+R10 accepted Strict write-locks argv and output are in R10 artifact 15345161525.
+Input was the exact 359-entry XML. Exit 0. BUILD SUCCESSFUL in 54s. 16 tasks observed.
+R10 audit stopped on unlisted requests. Project lock files and APK hashes were not archived.
+R11 did not repeat the unchanged product command.
+
+MODIFIED / LOCAL
+python -B -m unittest discover -s docs/evidence/GPT-12/R11-CODEX-F03 -p test_r11.py -v
+Input: raw R10 routes, inert metadata project and disposable command-success/missing-output specimen.
+Output: Ran 4 tests / OK; exit 0. See unit-test.log.
+python -B -m unittest discover -s MUTANT -p test_r11.py -k test_evidence_survives_missing_lock_and_keeps_command_success -v
+Input: separate copy that omits project lock archival only.
+Output: AssertionError: False is not true; exit 1. See mutation.log.
+
+ROLLBACK
+git -C COPY -c core.autocrlf=false apply --check --reverse runner.diff
+git -C COPY -c core.autocrlf=false apply --reverse runner.diff
+Input: separate marked copy with the full R11 code-only diff pre-applied.
+Both commands exited 0. Diagnostic source absent in the copy and present in the submitted tree.
+ROLLBACK.sh uses these commands on a separate marked copy. See rollback.log.
+
+HOSTED / EXACT COMMAND ENTRIES
+See hosted-workflow.yml, diagnostic-workflow.yml, variant-workflow.yml and trace-workflow.yml.
+python -B capture.py R10_ROUTES VERIFICATION_XML EVIDENCE; exit 0: 30+30 body files, 56 signatures.
+python -B FIXED_R07_TOOLS/acquire.py; exit 0: DISTRIBUTION_GATE VALID_PINNED_SIGNER.
+python -B fixture.py; first summary exit 1. Original Gradle command exits are in fixture-results.json.
+Original summary missed three single-artifact Gradle messages. No Gradle fixture was rerun.
+python -B readback.py EXPERIMENT_ZIP R08_SIGNATURE_ZIP REVIEW; exit 0: 11 exact log decisions asserted.
+python -B diagnostic.py; first attempt exited 1 before Gradle: Incomplete new evidence for the exact candidate module bytes.
+python -B redirect_links.py EXPERIMENT_ZIP REVIEW_ZIP OUT R10; exit 1: missing frozen root 1.8.0. Product command skipped.
+python3 -B trace_scope.py R10_ORIGINAL_ARCHIVE_DIR OUT; exit 0. R10 had 30 same-parent request pairs.
+R10 trace contained no resource start location for the 1.8.0 root coordinate. Historical final selection was not exposed.
+
+HOSTED ORIGINAL ARCHIVE RECEIPTS
+46368984258/141681180591 15353133725 867195 b49ea22c0e47130d1683fe659590683f4271a509e4ac7c958973c1bec0717cce
+46369492617/141682772755 15353542573 23720 3a03191649748b16ae1450621b92377c4b8648b83f441465d030a6b3736c7cbe
+46369833726/141683857683 15354276207 18710 2eac53d14255f88b67b76be95619073213b1b138134485d4798c1e2fe638446b
+46370126506/141684791621 15354480780 2146 d371f807f4bd8f0d737a303372f683ac6e547e13653e334a82d9b8a712a8479d
+R10 raw trace de5165b616e8e5ae85daafea80b9352ac5c50b180bdf8c9181aefd973aca08e9

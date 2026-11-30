@@ -1,0 +1,3624 @@
+{
+  "candidate_base_sha256": "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06",
+  "notice": "OPEN",
+  "sbom": "OPEN",
+  "policy": "NO_NEW_PINS; manual effective-source and publisher review required.",
+  "missing_root_candidate": {
+    "component": {
+      "attributes": {
+        "org.gradle.status": "release"
+      },
+      "group": "org.jetbrains.kotlinx",
+      "module": "kotlinx-coroutines-core",
+      "url": "../../kotlinx-coroutines-core/1.8.0/kotlinx-coroutines-core-1.8.0.module",
+      "version": "1.8.0"
+    },
+    "exact_link_verified": false,
+    "reciprocal_variants": [
+      "jvmApiElements-published",
+      "jvmRuntimeElements-published",
+      "jvmSourcesElements-published"
+    ],
+    "requested": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+    "root_expected_sha256": null,
+    "root_intake": {
+      "bytes": 40513,
+      "http_status": 200,
+      "path": "kotlinx-coroutines-core-1.8.0.module",
+      "sha256": "144eecd5365de3e30d7b46226c058051e39955b5c189e31fa4c7cffb99d620ba",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.8.0/kotlinx-coroutines-core-1.8.0.module"
+    },
+    "root_matches_frozen": false,
+    "variant_sha256": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228",
+    "variant_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module"
+  },
+  "all_pom_review_rows": [
+    {
+      "coordinate": "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+      "module": {
+        "bytes": 3734,
+        "component_matches": true,
+        "frozen_sha256": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "jetifier-core-1.0.0-beta10.module",
+        "sha256": "f0917589a42d276163f10040ab5842e91883dcbdb1d48bfd1f1fcaa72c1ca7b7",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module"
+      },
+      "module_signature": {
+        "http_status": 404,
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 1943,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "jetifier-core-1.0.0-beta10.pom",
+        "project_url_declared": "https://developer.android.com/jetpack/androidx/releases/com-android-tools-build-jetifier#1.0.0-beta10",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://android.googlesource.com/platform/frameworks/support",
+            "url": "https://cs.android.com/androidx/platform/frameworks/support"
+          }
+        ],
+        "sha256": "5c9d42e6b7e35d4d8d02e0a322cf26693b3ec3642b107c8f0be5a721d45a0c6d",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom"
+      },
+      "pom_signature": {
+        "http_status": 404,
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 1943,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 257,
+          "parents": [
+            "Resolve com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "module": {
+        "bytes": 5041,
+        "component_matches": true,
+        "frozen_sha256": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "jetifier-processor-1.0.0-beta10.module",
+        "sha256": "36c25576b19993df360170528cc62b7246c37776d6158154a67cdf8fc2d58e13",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module"
+      },
+      "module_signature": {
+        "http_status": 404,
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2666,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "jetifier-processor-1.0.0-beta10.pom",
+        "project_url_declared": "https://developer.android.com/jetpack/androidx/releases/com-android-tools-build-jetifier#1.0.0-beta10",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://android.googlesource.com/platform/frameworks/support",
+            "url": "https://cs.android.com/androidx/platform/frameworks/support"
+          }
+        ],
+        "sha256": "33b17f396989404a49174748569bc8edf4e39a62a42a35ce93dca5c0e4ba0842",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom"
+      },
+      "pom_signature": {
+        "http_status": 404,
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2666,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 267,
+          "parents": [
+            "Resolve com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:aapt2-proto:9.5.3-16666295",
+      "module": {
+        "bytes": 3768,
+        "component_matches": true,
+        "frozen_sha256": "904aa734a65ef9218f6577afb355d7bae8df70b825d603c1aa06624d7b2173b7",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "aapt2-proto-9.5.3-16666295.module",
+        "sha256": "904aa734a65ef9218f6577afb355d7bae8df70b825d603c1aa06624d7b2173b7",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "aapt2-proto-9.5.3-16666295.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "5e70e740dc08bf7f8861ec7d3465ece0e8db711172289cd6db8470f4ed21db30",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 1685,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "aapt2-proto-9.5.3-16666295.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "d62cf7f2ab98c76b6339cab2cc5b558ba965dc7adb9cf79ea2a14ae79e3f62b8",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "aapt2-proto-9.5.3-16666295.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "842272d4a5f666ecb25467fbdc6435d81d2b427bccf607b044540b53a190e65c",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 1685,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 211,
+          "parents": [
+            "Resolve com.android.tools.build:aapt2-proto:9.5.3-16666295",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:aaptcompiler:9.5.3",
+      "module": {
+        "bytes": 4751,
+        "component_matches": true,
+        "frozen_sha256": "eb737effe604a0ee7a6c925a394b55ac365915947e18ca606d855d72cd2dcdf4",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "aaptcompiler-9.5.3.module",
+        "sha256": "eb737effe604a0ee7a6c925a394b55ac365915947e18ca606d855d72cd2dcdf4",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "aaptcompiler-9.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "8c7269efff690eb620bdf930d9b6c76ad7b26aaacfe7da906bd6a58367817aa2",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2610,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "aaptcompiler-9.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "29de953753043bedb5f762c9e1c85aca273e3384862bf5c0bd1f98b85bb7f084",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "aaptcompiler-9.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "66be4de9f0623c0056dd1178cbc99f2c12f8d70ac219ac5bc532511a78f5ba87",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2610,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 213,
+          "parents": [
+            "Resolve com.android.tools.build:aaptcompiler:9.5.3",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:builder-model:9.5.3",
+      "module": {
+        "bytes": 4083,
+        "component_matches": true,
+        "frozen_sha256": "5ea21e0dd11733943ac11970a36f169e52e48fe692201b214558c786087e9e74",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "builder-model-9.5.3.module",
+        "sha256": "5ea21e0dd11733943ac11970a36f169e52e48fe692201b214558c786087e9e74",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "builder-model-9.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "f9acf22ce10919e0209f12dfde91453a2fea6eabc1a47dec735dfad614145f34",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 1840,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "builder-model-9.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "7844c82bb42d091dba2926ca3952baa937379cbcdd598ce0c9392c366b29aaa3",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "builder-model-9.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "a8a1d7a3146547efc5597b5e5c00ed6ddcd3d8da1dca0393fe08335c88c7f977",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 1840,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 263,
+          "parents": [
+            "Resolve com.android.tools.build:builder-model:9.5.3",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:builder-test-api:9.5.3",
+      "module": {
+        "bytes": 4208,
+        "component_matches": true,
+        "frozen_sha256": "af53d9718f6b8b7e325d0bc29b6cb30700e022afb6285954417000dc7f4a69a2",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "builder-test-api-9.5.3.module",
+        "sha256": "af53d9718f6b8b7e325d0bc29b6cb30700e022afb6285954417000dc7f4a69a2",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "builder-test-api-9.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "5278742a8c97bc061827f5bccaf6bacc1fc9b0209a5f0e02585ffc257ebc44e4",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2223,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "builder-test-api-9.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "183462a95eba1bcb2270a216ffddb1af07e1b0fc3413ce939483aec9d6b2c88a",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "builder-test-api-9.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "080b4bc41aa9f5baa5b13f2ceae5312a96961a563cf7b327a0b19908c690b693",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2223,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 228,
+          "parents": [
+            "Resolve com.android.tools.build:builder-test-api:9.5.3",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:builder:9.5.3",
+      "module": {
+        "bytes": 8013,
+        "component_matches": true,
+        "frozen_sha256": "d43fa89635880e76ae945e21f7b7ced26739608fa1565d14242b1c79a7e2cdf7",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "builder-9.5.3.module",
+        "sha256": "d43fa89635880e76ae945e21f7b7ced26739608fa1565d14242b1c79a7e2cdf7",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "builder-9.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "23b66383079d1d057223e15432648c54d20d1aefd7896d2a91e45dab5afe6431",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 5310,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "builder-9.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "6bfe048504e8cc37b587c2162cab6285e3c30c5c823be0505af1e0083feeb214",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "builder-9.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "321026623eda7ecc00539e501abf3fa43d927e4b46b1677b54803f16c24665c5",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 5310,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 269,
+          "parents": [
+            "Resolve com.android.tools.build:builder:9.5.3",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-api:9.5.3",
+      "module": {
+        "bytes": 5424,
+        "component_matches": true,
+        "frozen_sha256": "775f584b72265711537f08747f8dafb6f65b291c2ecbb9980fafab05938a2f55",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "gradle-api-9.5.3.module",
+        "sha256": "775f584b72265711537f08747f8dafb6f65b291c2ecbb9980fafab05938a2f55",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-api-9.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "fb22395d818afa79da488971340648f079f4d420014d001ddbdc4633eb505260",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2770,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "gradle-api-9.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "94f986f4dbd21b9e54a2cf0531557fd1b5f9ce18767e7eb21091a1d92d56cc14",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-api-9.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "2c3f44ff77b2bd147176495a2cd546c4e94876a7413fc19a5d1e61cc45d3a40b",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2770,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 271,
+          "parents": [
+            "Resolve com.android.tools.build:gradle-api:9.5.3",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-common-api:9.5.3",
+      "module": {
+        "bytes": 4721,
+        "component_matches": true,
+        "frozen_sha256": "1a0e579dd67919d6e1841c920e5349a814a68fb9b5318279ab8efe84a7a8af12",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "gradle-common-api-9.5.3.module",
+        "sha256": "1a0e579dd67919d6e1841c920e5349a814a68fb9b5318279ab8efe84a7a8af12",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-common-api-9.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "81222b40011ca36afe8c043cca3b52cf454a0d4d53a4b513a5f2f7e52dd0c99b",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2106,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "gradle-common-api-9.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "cef6bcd66633738d0fbfeb57029c18921d1f2f9dbb53b20c78c8c02d8c0583c6",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-common-api-9.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "81fee290e8f8027970268377327f6cd868177bbd59ed524198eb68a5f8003a55",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2106,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 434,
+          "parents": [
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-settings-api:9.5.3",
+      "module": {
+        "bytes": 4348,
+        "component_matches": true,
+        "frozen_sha256": "b6e5b767e7a586b408230db821485d94296cdc516e33415eaca876b57c7e125c",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "gradle-settings-api-9.5.3.module",
+        "sha256": "b6e5b767e7a586b408230db821485d94296cdc516e33415eaca876b57c7e125c",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-settings-api-9.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "45e452b447451df3d3e8cc67b5652d506cdcecc1b2a9c954d35dc815aa7a4a66",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 1883,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "gradle-settings-api-9.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "19ac08d413f9eec08f07dac0f7aa091a2eae271b7e09acce60ad40266209b2ff",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-settings-api-9.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "1d17c2d13c1ef7da0c2e8337f0bcae3a3b415bc37db691d3d6c11412b6d47411",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 1883,
+          "context": [
+            "classpath",
+            "plugin",
+            "settings"
+          ],
+          "operation_id": 203,
+          "parents": [
+            "Resolve com.android.tools.build:gradle-settings-api:9.5.3",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle:9.5.3",
+      "module": {
+        "bytes": 11102,
+        "component_matches": true,
+        "frozen_sha256": "db3d5b05c656ec40396effe1293298e2b13104e316c4bcb6a19dbafad8c86d05",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "gradle-9.5.3.module",
+        "sha256": "db3d5b05c656ec40396effe1293298e2b13104e316c4bcb6a19dbafad8c86d05",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-9.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "8bf8385caf325d5931a31db87965c89485cd1ab84eafb6419566985ab7135f30",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 9034,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "gradle-9.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "dee29ade82bed203dd7f111adf611cf5f4748df1bf7d26738bb4ddc6a017770c",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-9.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "7ce2de9fd70a07bf55d012e3b987e596360b6363853f4bb4dbd961a6544afc97",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 9034,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 143,
+          "parents": [
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.build:manifest-merger:32.5.3",
+      "module": {
+        "bytes": 4587,
+        "component_matches": true,
+        "frozen_sha256": "ac4062cebf685202522c749440aa5df28dd56b5c7dc36d962095f9556250c16b",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "manifest-merger-32.5.3.module",
+        "sha256": "ac4062cebf685202522c749440aa5df28dd56b5c7dc36d962095f9556250c16b",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "manifest-merger-32.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "6ff3b700293878bc5d39476a47ef3ea672125b0c6845ce7eda3e455ef2b2f6ea",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2383,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "manifest-merger-32.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "8ad814ba34cf7ce4002f9ff7f28ff664ca3a41f53d6ddbb62622ab7d0e44be00",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "manifest-merger-32.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "9229bdccfcdb348572aca358297963fa81cd23d4b4525271fe066806a42e76d6",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2383,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 697,
+          "parents": [
+            "Resolve com.android.tools.build:manifest-merger:32.5.3",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.android.tools.utp:gradle-work-action-api:32.5.3",
+      "module": {
+        "bytes": 4201,
+        "component_matches": true,
+        "frozen_sha256": "0bedc2947dae72ebdf8c0efa5346a03e467b8e1c79c6798e1fdcba1c7feca98d",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "gradle-work-action-api-32.5.3.module",
+        "sha256": "0bedc2947dae72ebdf8c0efa5346a03e467b8e1c79c6798e1fdcba1c7feca98d",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.module"
+      },
+      "module_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-work-action-api-32.5.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "edf2b9b61c241eee025f82dfd9ac9f8778586fe48e911d3f7a07e139da152e78",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 1733,
+        "developers_declared": [
+          {
+            "name": "The Android Open Source Project"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "gradle-work-action-api-32.5.3.pom",
+        "project_url_declared": "https://developer.android.com/studio/build",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "git://android.googlesource.com/platform/tools/base.git",
+            "url": "https://android.googlesource.com/platform/tools/base"
+          }
+        ],
+        "sha256": "898821b5a06468e9f82a0b379623c6737e56fd07ab68bb8d6a3ef204bb521791",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.pom"
+      },
+      "pom_signature": {
+        "bytes": 833,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "0E225917414670F4442C250DFD533C07C264648F"
+        ],
+        "key_ids_claimed": [
+          "FD533C07C264648F"
+        ],
+        "packet_exit": 0,
+        "path": "gradle-work-action-api-32.5.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "cf12cc29d036c370a207ca2047d5ceb5dcbed0c736e3665dece926667d1261c1",
+        "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 1733,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 232,
+          "parents": [
+            "Resolve com.android.tools.utp:gradle-work-action-api:32.5.3",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Android Open Source Project / Google",
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "com.google.guava:guava:33.8.0-jre",
+      "module": {
+        "bytes": 7121,
+        "component_matches": true,
+        "frozen_sha256": "31d65d81581d214d074c3f09bb182a5b5293b1fbec275497972902288e9c638c",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "guava-33.8.0-jre.module",
+        "sha256": "31d65d81581d214d074c3f09bb182a5b5293b1fbec275497972902288e9c638c",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.module"
+      },
+      "module_signature": {
+        "bytes": 488,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+        ],
+        "key_ids_claimed": [
+          "F6D4A1D411E9D1AE"
+        ],
+        "packet_exit": 0,
+        "path": "guava-33.8.0-jre.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "11270930e306a052c69a4e130ce586171b17422170120936d5941351dd27c353",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 9761,
+        "developers_declared": [],
+        "http_status": 200,
+        "licenses_declared": [],
+        "organization_declared": [],
+        "parent": [
+          {
+            "artifactId": "guava-parent",
+            "groupId": "com.google.guava",
+            "version": "33.8.0-jre"
+          }
+        ],
+        "path": "guava-33.8.0-jre.pom",
+        "project_url_declared": "https://github.com/google/guava",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [],
+        "sha256": "92a296728dc8d3c32193fdeb7f0a1e744384f1234ab71d306523f97a9d0cd51b",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom"
+      },
+      "pom_signature": {
+        "bytes": 488,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE"
+        ],
+        "key_ids_claimed": [
+          "F6D4A1D411E9D1AE"
+        ],
+        "packet_exit": 0,
+        "path": "guava-33.8.0-jre.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "c6a9d34365520cdf8ee2e544247841dcee9901adb29dd17cead7d6ffb8cd778d",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 9761,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 488,
+          "parents": [
+            "Resolve com.google.guava:guava:33.8.0-jre",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Google Guava",
+        "url": "https://github.com/google/guava/tree/v33.8.0",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "UPSTREAM_TAG_PARENT_DECLARATION_ONLY",
+      "guava_parent_license_source": "https://raw.githubusercontent.com/google/guava/v33.8.0/pom.xml",
+      "r05_exact_pom_hash_match": true,
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.apache.groovy:groovy:4.0.29",
+      "module": {
+        "bytes": 13586,
+        "component_matches": true,
+        "frozen_sha256": "e7af04464263212199236dd8f136a2ef56662654ff9125fe3573f1968b147738",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "groovy-4.0.29.module",
+        "sha256": "e7af04464263212199236dd8f136a2ef56662654ff9125fe3573f1968b147738",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.module"
+      },
+      "module_signature": {
+        "archive_project_key_check": {
+          "exit": 0,
+          "expected_fingerprint": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
+          "keyexpired_diagnostic": true,
+          "matching_validsig": true,
+          "raw_status": "org.apache.groovy_groovy_4.0.29.module.log",
+          "review": "UNAPPROVED_FOR_THIS_FILE"
+        },
+        "bytes": 848,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "6A65176A0FB1CD0B"
+        ],
+        "packet_exit": 0,
+        "path": "groovy-4.0.29.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "9c2ecee39dba142f02763e7ae98e1066e6bc0030a447d43b08d0e0877909c63d",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "groovy-bom",
+            "groupId": "org.apache.groovy",
+            "scope": "import",
+            "type": "pom",
+            "version": "4.0.29"
+          }
+        ],
+        "bytes": 24114,
+        "developers_declared": [
+          {
+            "id": "glaforge",
+            "name": "Guillaume Laforge",
+            "organization": "Google",
+            "roles": ""
+          },
+          {
+            "email": "bob@werken.com",
+            "id": "bob",
+            "name": "bob mcwhirter",
+            "organization": "The Werken Company",
+            "roles": ""
+          },
+          {
+            "email": "james@coredevelopers.com",
+            "id": "jstrachan",
+            "name": "James Strachan",
+            "organization": "Core Developers Network",
+            "roles": ""
+          },
+          {
+            "id": "joe",
+            "name": "Joe Walnes",
+            "organization": "ThoughtWorks",
+            "roles": ""
+          },
+          {
+            "id": "skizz",
+            "name": "Chris Stevenson",
+            "organization": "ThoughtWorks",
+            "roles": ""
+          },
+          {
+            "id": "jamiemc",
+            "name": "Jamie McCrindle",
+            "organization": "Three",
+            "roles": ""
+          },
+          {
+            "id": "mattf",
+            "name": "Matt Foemmel",
+            "organization": "ThoughtWorks",
+            "roles": ""
+          },
+          {
+            "id": "alextkachman",
+            "name": "Alex Tkachman",
+            "roles": ""
+          },
+          {
+            "id": "roshandawrani",
+            "name": "Roshan Dawrani",
+            "roles": ""
+          },
+          {
+            "email": "sam@sampullara.com",
+            "id": "spullara",
+            "name": "Sam Pullara",
+            "roles": ""
+          },
+          {
+            "id": "kasper",
+            "name": "Kasper Nielsen",
+            "roles": ""
+          },
+          {
+            "id": "travis",
+            "name": "Travis Kay",
+            "roles": ""
+          },
+          {
+            "id": "zohar",
+            "name": "Zohar Melamed",
+            "roles": ""
+          },
+          {
+            "email": "tug@wilson.co.uk",
+            "id": "jwilson",
+            "name": "John Wilson",
+            "organization": "The Wilson Partnership",
+            "roles": ""
+          },
+          {
+            "email": "cpoirier@dreaming.org",
+            "id": "cpoirier",
+            "name": "Chris Poirier",
+            "roles": ""
+          },
+          {
+            "email": "ckl@dacelo.nl",
+            "id": "ckl",
+            "name": "Christiaan ten Klooster",
+            "organization": "Dacelo WebDevelopment",
+            "roles": ""
+          },
+          {
+            "email": "goetze@dovetail.com",
+            "id": "goetze",
+            "name": "Steve Goetze",
+            "organization": "Dovetailed Technologies, LLC",
+            "roles": ""
+          },
+          {
+            "email": "b55r@sina.com",
+            "id": "bran",
+            "name": "Bing Ran",
+            "organization": "Leadingcare",
+            "roles": ""
+          },
+          {
+            "email": "jeremy.rayner@gmail.com",
+            "id": "jez",
+            "name": "Jeremy Rayner",
+            "organization": "javanicus",
+            "roles": ""
+          },
+          {
+            "email": "johnstump2@yahoo.com",
+            "id": "jstump",
+            "name": "John Stump",
+            "roles": ""
+          },
+          {
+            "email": "blackdrag@gmx.org",
+            "id": "blackdrag",
+            "name": "Jochen Theodorou",
+            "roles": ""
+          },
+          {
+            "email": "russel@winder.org.uk",
+            "id": "russel",
+            "name": "Russel Winder",
+            "organization": "Concertant LLP & It'z Interactive Ltd",
+            "roles": ""
+          },
+          {
+            "email": "phkim@cluecom.co.kr",
+            "id": "phk",
+            "name": "Pilho Kim",
+            "roles": ""
+          },
+          {
+            "email": "sormuras@gmx.de",
+            "id": "cstein",
+            "name": "Christian Stein",
+            "organization": "CTSR.de",
+            "roles": ""
+          },
+          {
+            "id": "mittie",
+            "name": "Dierk Koenig",
+            "organization": "Karakun AG",
+            "roles": ""
+          },
+          {
+            "email": "paulk@asert.com.au",
+            "id": "paulk",
+            "name": "Paul King",
+            "organization": "OCI, Australia",
+            "roles": ""
+          },
+          {
+            "email": "guillaume.alleon@gmail.com",
+            "id": "galleon",
+            "name": "Guillaume Alleon",
+            "roles": ""
+          },
+          {
+            "email": "jason@planet57.com",
+            "id": "user57",
+            "name": "Jason Dillon",
+            "roles": ""
+          },
+          {
+            "id": "shemnon",
+            "name": "Danno Ferrin",
+            "roles": ""
+          },
+          {
+            "id": "jwill",
+            "name": "James Williams",
+            "roles": ""
+          },
+          {
+            "id": "timyates",
+            "name": "Tim Yates",
+            "roles": ""
+          },
+          {
+            "email": "aalmiray@users.sourceforge.net",
+            "id": "aalmiray",
+            "name": "Andres Almiray",
+            "roles": ""
+          },
+          {
+            "email": "mguillemot@yahoo.fr",
+            "id": "mguillem",
+            "name": "Marc Guillemot",
+            "roles": ""
+          },
+          {
+            "email": "jim@pagesmiths.com",
+            "id": "jimwhite",
+            "name": "Jim White",
+            "organization": "IFCX.org",
+            "roles": ""
+          },
+          {
+            "email": "pniederw@gmail.com",
+            "id": "pniederw",
+            "name": "Peter Niederwieser",
+            "roles": ""
+          },
+          {
+            "id": "andresteingress",
+            "name": "Andre Steingress",
+            "roles": ""
+          },
+          {
+            "email": "hamletdrc@gmail.com",
+            "id": "hamletdrc",
+            "name": "Hamlet D'Arcy",
+            "roles": ""
+          },
+          {
+            "email": "cedric.champeau@gmail.com",
+            "id": "melix",
+            "name": "Cedric Champeau",
+            "roles": ""
+          },
+          {
+            "id": "pascalschumacher",
+            "name": "Pascal Schumacher",
+            "roles": ""
+          },
+          {
+            "id": "sunlan",
+            "name": "Daniel Sun",
+            "roles": ""
+          },
+          {
+            "id": "rpopma",
+            "name": "Remko Popma",
+            "roles": ""
+          },
+          {
+            "id": "grocher",
+            "name": "Graeme Rocher",
+            "roles": ""
+          },
+          {
+            "id": "emilles",
+            "name": "Eric Milles",
+            "organization": "Thomson Reuters",
+            "roles": ""
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [
+          {
+            "name": "Apache Software Foundation",
+            "url": "https://apache.org"
+          }
+        ],
+        "parent": [],
+        "path": "groovy-4.0.29.pom",
+        "project_url_declared": "https://groovy-lang.org",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://github.com/apache/groovy.git",
+            "developerConnection": "scm:git:https://github.com/apache/groovy.git",
+            "url": "https://github.com/apache/groovy.git"
+          }
+        ],
+        "sha256": "0b8acbf9063b27e6cc7cda1654311d42cba3b4cf034e7ae1487e1ad962f92eb8",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.pom"
+      },
+      "pom_signature": {
+        "archive_project_key_check": {
+          "exit": 0,
+          "expected_fingerprint": "34441E504A937F43EB0DAEF96A65176A0FB1CD0B",
+          "keyexpired_diagnostic": true,
+          "matching_validsig": true,
+          "raw_status": "org.apache.groovy_groovy_4.0.29.pom.log",
+          "review": "UNAPPROVED_FOR_THIS_FILE"
+        },
+        "bytes": 848,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "6A65176A0FB1CD0B"
+        ],
+        "packet_exit": 0,
+        "path": "groovy-4.0.29.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "a93ae100494fde772052b73c065aa2bf2e762941945b857d12536bea834deb3c",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 24114,
+          "context": [
+            "task"
+          ],
+          "operation_id": 8501,
+          "parents": [
+            "Resolve org.apache.groovy:groovy:4.0.29",
+            "Resolve dependencies of :apps:watchface:androidLintTool",
+            "Execute doLast {} action for :apps:watchface:auraAuditDependencyGraph",
+            "Executing task ':apps:watchface:auraAuditDependencyGraph'",
+            "Task :apps:watchface:auraAuditDependencyGraph",
+            "Run tasks",
+            "Run main tasks",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "Apache Groovy",
+        "url": "https://groovy-lang.org/download.html",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21",
+      "module": {
+        "bytes": 63119,
+        "component_matches": true,
+        "frozen_sha256": "3090b4e873054cdc29991ae94c92fa45afb4c145d460441d803baf6ef165bbb8",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "fus-statistics-gradle-plugin-2.4.21.module",
+        "sha256": "3090b4e873054cdc29991ae94c92fa45afb4c145d460441d803baf6ef165bbb8",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.module"
+      },
+      "module_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "fus-statistics-gradle-plugin-2.4.21.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "80f255281954f68fb0878dccb8267977cd09412cc6c00172677f6d618f4fe7ca",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2650,
+        "developers_declared": [
+          {
+            "name": "Kotlin Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Apache-2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "fus-statistics-gradle-plugin-2.4.21.pom",
+        "project_url_declared": "https://kotlinlang.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "developerConnection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "url": "https://github.com/JetBrains/kotlin"
+          }
+        ],
+        "sha256": "6e131e024c5977503b7ff1f20ac433f3332a50342965dbaa251ff60fd038da56",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom"
+      },
+      "pom_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "fus-statistics-gradle-plugin-2.4.21.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "b409238a9b971b5109d7bc1cb5e78e900be49291162d5fe6d52dc5d367f574d0",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2650,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 130,
+          "parents": [
+            "Resolve org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains Kotlin",
+        "url": "https://kotlinlang.org/docs/contribute.html",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.21",
+      "module": {
+        "bytes": 142600,
+        "component_matches": true,
+        "frozen_sha256": "b8ae1c9ee5976145d4fd7925012e5699e2df5df7fe9613bac41d59404a58e815",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlin-gradle-plugin-api-2.4.21.module",
+        "sha256": "b8ae1c9ee5976145d4fd7925012e5699e2df5df7fe9613bac41d59404a58e815",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.module"
+      },
+      "module_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-gradle-plugin-api-2.4.21.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "a396377f3e95695c5510d3ec29dc632d88880692ac78ec4ee84e1f17815d7b24",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "kotlin-gradle-plugins-bom",
+            "groupId": "org.jetbrains.kotlin",
+            "scope": "import",
+            "type": "pom",
+            "version": "2.4.21"
+          }
+        ],
+        "bytes": 6411,
+        "developers_declared": [
+          {
+            "name": "Kotlin Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Apache-2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlin-gradle-plugin-api-2.4.21.pom",
+        "project_url_declared": "https://kotlinlang.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "developerConnection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "url": "https://github.com/JetBrains/kotlin"
+          }
+        ],
+        "sha256": "2a77ea45c21e6ce06ace9f25116d989e90908da44eb701ff7eda7dbcdba7b219",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.pom"
+      },
+      "pom_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-gradle-plugin-api-2.4.21.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "34eb830f586fac3041ff20c11c4c313d5c48fcd21ffbcb0e86ea88715cd137bc",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 6411,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 115,
+          "parents": [
+            "Resolve org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.21",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains Kotlin",
+        "url": "https://kotlinlang.org/docs/contribute.html",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.21",
+      "module": {
+        "bytes": 7553,
+        "component_matches": true,
+        "frozen_sha256": "ddd2bb8f319a7c468ba2fb5a404b795c69e066bd5ad2d565b47b86fa2a337606",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlin-gradle-plugin-idea-2.4.21.module",
+        "sha256": "ddd2bb8f319a7c468ba2fb5a404b795c69e066bd5ad2d565b47b86fa2a337606",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.module"
+      },
+      "module_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-gradle-plugin-idea-2.4.21.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "8244f728847578483113a0f16d97b12b51776c407118e6d897743b8c6b00830d",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2610,
+        "developers_declared": [
+          {
+            "name": "Kotlin Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Apache-2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlin-gradle-plugin-idea-2.4.21.pom",
+        "project_url_declared": "https://kotlinlang.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "developerConnection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "url": "https://github.com/JetBrains/kotlin"
+          }
+        ],
+        "sha256": "7cdd69b45d786ec097ba7b946cdbc7d5a736486f3f5a7a18f431ae86cc872230",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.pom"
+      },
+      "pom_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-gradle-plugin-idea-2.4.21.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "aa01477d789f7fff0f6cfa1fa4bf2563977df7f5b9effab0b381def62fcdcb6a",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2610,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 124,
+          "parents": [
+            "Resolve org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.21",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains Kotlin",
+        "url": "https://kotlinlang.org/docs/contribute.html",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21",
+      "module": {
+        "bytes": 160053,
+        "component_matches": true,
+        "frozen_sha256": "a412aecabbb40c7ed2fad5311d0114d4ca0e3a9690658ad3c4caed619e400d94",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlin-gradle-plugin-2.4.21.module",
+        "sha256": "a412aecabbb40c7ed2fad5311d0114d4ca0e3a9690658ad3c4caed619e400d94",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.module"
+      },
+      "module_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-gradle-plugin-2.4.21.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "8f9b7786c5645f95f3b321d3328aad98f6ab090f3255fe0eb0760b954c06412c",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "kotlin-gradle-plugins-bom",
+            "groupId": "org.jetbrains.kotlin",
+            "scope": "import",
+            "type": "pom",
+            "version": "2.4.21"
+          }
+        ],
+        "bytes": 10837,
+        "developers_declared": [
+          {
+            "name": "Kotlin Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Apache-2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlin-gradle-plugin-2.4.21.pom",
+        "project_url_declared": "https://kotlinlang.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "developerConnection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "url": "https://github.com/JetBrains/kotlin"
+          }
+        ],
+        "sha256": "21389e11c74edc552b0615bbcb96d2473dced92617eaab596d8d7557918f6e17",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom"
+      },
+      "pom_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-gradle-plugin-2.4.21.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "60a43911bef544f15f624e2de871ef69b83e1bcc842ddeb66101bdf9fe18b260",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 10837,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 87,
+          "parents": [
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains Kotlin",
+        "url": "https://kotlinlang.org/docs/contribute.html",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.2.10",
+      "module": {
+        "bytes": 12430,
+        "component_matches": true,
+        "frozen_sha256": "db78df08283591cb67c8b9d2796109eb52b6088d4dfe102b545f20118249713f",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlin-stdlib-2.2.10.module",
+        "sha256": "db78df08283591cb67c8b9d2796109eb52b6088d4dfe102b545f20118249713f",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.module"
+      },
+      "module_signature": {
+        "bytes": 689,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-stdlib-2.2.10.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "77a27a0873e2674eee23f0ec5afb1081974582ef72b8f67901c60dcede85e095",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2322,
+        "developers_declared": [
+          {
+            "name": "Kotlin Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "The Apache License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlin-stdlib-2.2.10.pom",
+        "project_url_declared": "https://kotlinlang.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "developerConnection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "url": "https://github.com/JetBrains/kotlin"
+          }
+        ],
+        "sha256": "454ba507a3d36b4ac253df6df96f8739bd26ea19df3f332b10b13f2c5715f787",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom"
+      },
+      "pom_signature": {
+        "bytes": 689,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-stdlib-2.2.10.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "ee70b3c49657c9d90a6e95c4fb439609d1696e6a0080ec8edbcc8c247539f937",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2322,
+          "context": [
+            "task"
+          ],
+          "operation_id": 8524,
+          "parents": [
+            "Resolve dependencies of :apps:watchface:androidLintTool",
+            "Execute doLast {} action for :apps:watchface:auraAuditDependencyGraph",
+            "Executing task ':apps:watchface:auraAuditDependencyGraph'",
+            "Task :apps:watchface:auraAuditDependencyGraph",
+            "Run tasks",
+            "Run main tasks",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains Kotlin",
+        "url": "https://kotlinlang.org/docs/contribute.html",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.0",
+      "module": {
+        "bytes": 12389,
+        "component_matches": true,
+        "frozen_sha256": "c24a47dcbd9295d776f443be41d77ac245309601ed053711dee2b0254be02db6",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlin-stdlib-2.4.0.module",
+        "sha256": "c24a47dcbd9295d776f443be41d77ac245309601ed053711dee2b0254be02db6",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.module"
+      },
+      "module_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-stdlib-2.4.0.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "bfc2cb63ba90224d6f398ffde58ac112f849cbd05086b357c09db317a9148409",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2299,
+        "developers_declared": [
+          {
+            "name": "Kotlin Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Apache-2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlin-stdlib-2.4.0.pom",
+        "project_url_declared": "https://kotlinlang.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "developerConnection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "url": "https://github.com/JetBrains/kotlin"
+          }
+        ],
+        "sha256": "8194ff79a9ee24a7fa3f74a6b179c04a1859de8b987a4f0983056e59451721de",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.pom"
+      },
+      "pom_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-stdlib-2.4.0.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "d1509679aa59c1540e579c7e1e3b7050be7c53c07a1d743ce27619880e1a1987",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2299,
+          "context": [
+            "classpath",
+            "task"
+          ],
+          "operation_id": 8565,
+          "parents": [
+            "Resolve org.jetbrains.kotlin:kotlin-stdlib:2.4.0",
+            "Resolve dependencies of :apps:watchface:kotlinAbiValidationCompatClasspath",
+            "Execute doLast {} action for :apps:watchface:auraAuditDependencyGraph",
+            "Executing task ':apps:watchface:auraAuditDependencyGraph'",
+            "Task :apps:watchface:auraAuditDependencyGraph",
+            "Run tasks",
+            "Run main tasks",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains Kotlin",
+        "url": "https://kotlinlang.org/docs/contribute.html",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+      "module": {
+        "bytes": 12431,
+        "component_matches": true,
+        "frozen_sha256": "03b0df67c0cd74a948a45c5b03c4bbcfb31ab9b9879fb380adf7c187b6594b7f",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlin-stdlib-2.4.21.module",
+        "sha256": "03b0df67c0cd74a948a45c5b03c4bbcfb31ab9b9879fb380adf7c187b6594b7f",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module"
+      },
+      "module_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-stdlib-2.4.21.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "046675c61e37e7e9281965d34625ca12e193a00dd1587ff0522322f1f49c9791",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2301,
+        "developers_declared": [
+          {
+            "name": "Kotlin Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Apache-2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlin-stdlib-2.4.21.pom",
+        "project_url_declared": "https://kotlinlang.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "developerConnection": "scm:git:https://github.com/JetBrains/kotlin.git",
+            "url": "https://github.com/JetBrains/kotlin"
+          }
+        ],
+        "sha256": "b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom"
+      },
+      "pom_signature": {
+        "bytes": 659,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "6F538074CCEBF35F28AF9B066A0975F8B1127B83"
+        ],
+        "key_ids_claimed": [
+          "6A0975F8B1127B83"
+        ],
+        "packet_exit": 0,
+        "path": "kotlin-stdlib-2.4.21.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "b61bddfd9024babd454f883d9c922aa44cc52f3b7141d81cc9126b07d077960f",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2301,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 422,
+          "parents": [
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains Kotlin",
+        "url": "https://kotlinlang.org/docs/contribute.html",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "module": {
+        "bytes": 4278,
+        "component_matches": false,
+        "frozen_sha256": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlinx-coroutines-core-jvm-1.8.0.module",
+        "sha256": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module"
+      },
+      "module_signature": {
+        "bytes": 650,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "3D5839A2262CBBFB"
+        ],
+        "packet_exit": 0,
+        "path": "kotlinx-coroutines-core-jvm-1.8.0.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "4f8a62884fb843e32cb9ad196d2ba6902c644d6c662d2575d4fdd7ed244c4f29",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "kotlinx-coroutines-bom",
+            "groupId": "org.jetbrains.kotlinx",
+            "scope": "import",
+            "type": "pom",
+            "version": "1.8.0"
+          }
+        ],
+        "bytes": 2196,
+        "developers_declared": [
+          {
+            "id": "JetBrains",
+            "name": "JetBrains Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlinx-coroutines-core-jvm-1.8.0.pom",
+        "project_url_declared": "https://github.com/Kotlin/kotlinx.coroutines",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "url": "https://github.com/Kotlin/kotlinx.coroutines"
+          }
+        ],
+        "sha256": "a5633abd53467ceb91622d81f2e982080877145e0b76e1b75788715434885d0b",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom"
+      },
+      "pom_signature": {
+        "bytes": 650,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "3D5839A2262CBBFB"
+        ],
+        "packet_exit": 0,
+        "path": "kotlinx-coroutines-core-jvm-1.8.0.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "2ee4bbb2dcfeb1bf2bfbe61750e872d1738098ea0312b5a351c84393fb18abed",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2196,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 190,
+          "parents": [
+            "Resolve org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains kotlinx.coroutines",
+        "url": "https://github.com/Kotlin/kotlinx.coroutines",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "module": {
+        "bytes": 4438,
+        "component_matches": false,
+        "frozen_sha256": "b321a899e40d3ce345707aa2cfda9983ad0dcc69fea74a9b8bf906a16c1cf8a9",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlinx-coroutines-core-jvm-1.9.0.module",
+        "sha256": "b321a899e40d3ce345707aa2cfda9983ad0dcc69fea74a9b8bf906a16c1cf8a9",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module"
+      },
+      "module_signature": {
+        "bytes": 650,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "3D5839A2262CBBFB"
+        ],
+        "packet_exit": 0,
+        "path": "kotlinx-coroutines-core-jvm-1.9.0.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "e8e4e08f00f15ec36fca8714978c1887f99338b7465715a387c7b1f2cf7a4810",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "kotlinx-coroutines-bom",
+            "groupId": "org.jetbrains.kotlinx",
+            "scope": "import",
+            "type": "pom",
+            "version": "1.9.0"
+          }
+        ],
+        "bytes": 2195,
+        "developers_declared": [
+          {
+            "id": "JetBrains",
+            "name": "JetBrains Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlinx-coroutines-core-jvm-1.9.0.pom",
+        "project_url_declared": "https://github.com/Kotlin/kotlinx.coroutines",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "url": "https://github.com/Kotlin/kotlinx.coroutines"
+          }
+        ],
+        "sha256": "19c4889941b3aa098bd57cc64f02f9adacc654d571a12a956de4b5bb148c6499",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom"
+      },
+      "pom_signature": {
+        "bytes": 650,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "3D5839A2262CBBFB"
+        ],
+        "packet_exit": 0,
+        "path": "kotlinx-coroutines-core-jvm-1.9.0.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "0ed1c5bdbb413168b0a4dd6a144a9b36ce6d684df6c766ff5a66c23e1b23d0f7",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2195,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 781,
+          "parents": [
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains kotlinx.coroutines",
+        "url": "https://github.com/Kotlin/kotlinx.coroutines",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "module": {
+        "bytes": 45570,
+        "component_matches": true,
+        "frozen_sha256": "ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "kotlinx-coroutines-core-1.9.0.module",
+        "sha256": "ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module"
+      },
+      "module_signature": {
+        "bytes": 650,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "3D5839A2262CBBFB"
+        ],
+        "packet_exit": 0,
+        "path": "kotlinx-coroutines-core-1.9.0.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "326588c269bd2df0a849a9ab689473937d72402dee336b9cab4773c6380fb8da",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "kotlinx-coroutines-bom",
+            "groupId": "org.jetbrains.kotlinx",
+            "scope": "import",
+            "type": "pom",
+            "version": "1.9.0"
+          }
+        ],
+        "bytes": 2057,
+        "developers_declared": [
+          {
+            "id": "JetBrains",
+            "name": "JetBrains Team",
+            "organization": "JetBrains",
+            "organizationUrl": "https://www.jetbrains.com"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "distribution": "repo",
+            "name": "The Apache Software License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "kotlinx-coroutines-core-1.9.0.pom",
+        "project_url_declared": "https://github.com/Kotlin/kotlinx.coroutines",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "url": "https://github.com/Kotlin/kotlinx.coroutines"
+          }
+        ],
+        "sha256": "770f2793d05e2b027b9c799938ec1d2d4ef141ce5819c780c32c3995cadb0a47",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom"
+      },
+      "pom_signature": {
+        "bytes": 650,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "3D5839A2262CBBFB"
+        ],
+        "packet_exit": 0,
+        "path": "kotlinx-coroutines-core-1.9.0.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "6a4086e60be2f02c786f2250b603f43af8febe9f51622afc6f30520bae307bf3",
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2057,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 526,
+          "parents": [
+            "Resolve org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JetBrains kotlinx.coroutines",
+        "url": "https://github.com/Kotlin/kotlinx.coroutines",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.jspecify:jspecify:1.0.1",
+      "module": {
+        "bytes": 2657,
+        "component_matches": true,
+        "frozen_sha256": "6835d6ac762a99c85e6c3ba6c942be2c6997aaec98f07dedfe9917dae22bda96",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "jspecify-1.0.1.module",
+        "sha256": "6835d6ac762a99c85e6c3ba6c942be2c6997aaec98f07dedfe9917dae22bda96",
+        "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module"
+      },
+      "module_signature": {
+        "bytes": 455,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "BAC30622339994C4"
+        ],
+        "packet_exit": 0,
+        "path": "jspecify-1.0.1.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "fa6181684dbf49a6ae35dfab6d2b1d2637d7b826dc7c638ebf670a96e5c428f2",
+        "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 1937,
+        "developers_declared": [
+          {
+            "email": "kevinb9n@gmail.com",
+            "id": "kevinb9n",
+            "name": "Kevin Bourrillion"
+          },
+          {
+            "email": "dpb@google.com",
+            "id": "netdpb",
+            "name": "David P. Baker",
+            "organization": "Google",
+            "timezone": "America/New_York"
+          },
+          {
+            "email": "cpovirk@google.com",
+            "id": "cpovirk",
+            "name": "Chris Povirk",
+            "organization": "Google",
+            "timezone": "America/New_York"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "The Apache License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "jspecify-1.0.1.pom",
+        "project_url_declared": "https://jspecify.dev/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:git@github.com:jspecify/jspecify.git",
+            "developerConnection": "scm:git:git@github.com:jspecify/jspecify.git",
+            "url": "https://github.com/jspecify/jspecify/"
+          }
+        ],
+        "sha256": "55b38bf1a7b1d8ea518cf2f4f3ae9aaa236e61bbf0b6bd31ffb49753a059dd5e",
+        "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom"
+      },
+      "pom_signature": {
+        "bytes": 455,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [],
+        "key_ids_claimed": [
+          "BAC30622339994C4"
+        ],
+        "packet_exit": 0,
+        "path": "jspecify-1.0.1.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "6cd35685a44eb51189de34a52f9ab2dd1f4eef04d2046851e6c71df3f3b6d051",
+        "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 1937,
+          "context": [
+            "classpath",
+            "plugin"
+          ],
+          "operation_id": 760,
+          "parents": [
+            "Resolve org.jspecify:jspecify:1.0.1",
+            "Resolve dependencies of classpath",
+            "Resolve buildscript classpath for configuration 'classpath'",
+            "Evaluate build file 'build.gradle.kts'",
+            "Apply build file 'build.gradle.kts' to root project 'AURA-Ultra'",
+            "Configure project :",
+            "Configure build",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JSpecify",
+        "url": "https://github.com/jspecify/jspecify",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
+      "module": {
+        "bytes": 4375,
+        "component_matches": true,
+        "frozen_sha256": "326272269a0ad533b3f6d52584c70f6bc1345d1676c60c643b522018e5cebdd3",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "junit-platform-commons-1.13.3.module",
+        "sha256": "326272269a0ad533b3f6d52584c70f6bc1345d1676c60c643b522018e5cebdd3",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.module"
+      },
+      "module_signature": {
+        "archive_project_key_check": {
+          "exit": 0,
+          "expected_fingerprint": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+          "keyexpired_diagnostic": false,
+          "matching_validsig": true,
+          "raw_status": "org.junit.platform_junit-platform-commons_1.13.3.module.log",
+          "review": "UNAPPROVED_FOR_THIS_FILE"
+        },
+        "bytes": 863,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+        ],
+        "key_ids_claimed": [
+          "85911F425EC61B51"
+        ],
+        "packet_exit": 0,
+        "path": "junit-platform-commons-1.13.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "ef2d8c28618fe9bce07a7ada424b628240a3836c01b87fbf0ec2d7f8bd6f7625",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "junit-bom",
+            "groupId": "org.junit",
+            "scope": "import",
+            "type": "pom",
+            "version": "5.13.3"
+          }
+        ],
+        "bytes": 2853,
+        "developers_declared": [
+          {
+            "email": "stefan.bechtold@me.com",
+            "id": "bechte",
+            "name": "Stefan Bechtold"
+          },
+          {
+            "email": "business@johanneslink.net",
+            "id": "jlink",
+            "name": "Johannes Link"
+          },
+          {
+            "email": "mail@marcphilipp.de",
+            "id": "marcphilipp",
+            "name": "Marc Philipp"
+          },
+          {
+            "email": "matthias.merdes@heidelpay.com",
+            "id": "mmerdes",
+            "name": "Matthias Merdes"
+          },
+          {
+            "email": "sam@sambrannen.com",
+            "id": "sbrannen",
+            "name": "Sam Brannen"
+          },
+          {
+            "email": "sormuras@gmail.com",
+            "id": "sormuras",
+            "name": "Christian Stein"
+          },
+          {
+            "email": "derancourt.juliette@gmail.com",
+            "id": "juliette-derancourt",
+            "name": "Juliette de Rancourt"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Eclipse Public License v2.0",
+            "url": "https://www.eclipse.org/legal/epl-v20.html"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "junit-platform-commons-1.13.3.pom",
+        "project_url_declared": "https://junit.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:git://github.com/junit-team/junit-framework.git",
+            "developerConnection": "scm:git:git://github.com/junit-team/junit-framework.git",
+            "url": "https://github.com/junit-team/junit-framework"
+          }
+        ],
+        "sha256": "f03cdd06bbd0521aa5c25236d2202ea7871a3a66a3c0570340534e444369c972",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.pom"
+      },
+      "pom_signature": {
+        "archive_project_key_check": {
+          "exit": 0,
+          "expected_fingerprint": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+          "keyexpired_diagnostic": false,
+          "matching_validsig": true,
+          "raw_status": "org.junit.platform_junit-platform-commons_1.13.3.pom.log",
+          "review": "UNAPPROVED_FOR_THIS_FILE"
+        },
+        "bytes": 863,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+        ],
+        "key_ids_claimed": [
+          "85911F425EC61B51"
+        ],
+        "packet_exit": 0,
+        "path": "junit-platform-commons-1.13.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "7562f482be45a4c56fd2cc92dde1a29d2617839c98a0e3c0856119ff3db5be73",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2853,
+          "context": [
+            "task"
+          ],
+          "operation_id": 8671,
+          "parents": [
+            "Resolve org.junit.platform:junit-platform-commons:1.13.3",
+            "Resolve dependencies of :apps:watchface:unified-test-platform-gradle-work-action",
+            "Execute doLast {} action for :apps:watchface:auraAuditDependencyGraph",
+            "Executing task ':apps:watchface:auraAuditDependencyGraph'",
+            "Task :apps:watchface:auraAuditDependencyGraph",
+            "Run tasks",
+            "Run main tasks",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JUnit Team",
+        "url": "https://github.com/junit-team/junit-framework",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
+      "module": {
+        "bytes": 5036,
+        "component_matches": true,
+        "frozen_sha256": "390b98b8ed53279938c7e4f82fbfac2e4b2790ab3b38f2a38d11bea23e86ac6e",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "junit-platform-engine-1.13.3.module",
+        "sha256": "390b98b8ed53279938c7e4f82fbfac2e4b2790ab3b38f2a38d11bea23e86ac6e",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.module"
+      },
+      "module_signature": {
+        "archive_project_key_check": {
+          "exit": 0,
+          "expected_fingerprint": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+          "keyexpired_diagnostic": false,
+          "matching_validsig": true,
+          "raw_status": "org.junit.platform_junit-platform-engine_1.13.3.module.log",
+          "review": "UNAPPROVED_FOR_THIS_FILE"
+        },
+        "bytes": 863,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+        ],
+        "key_ids_claimed": [
+          "85911F425EC61B51"
+        ],
+        "packet_exit": 0,
+        "path": "junit-platform-engine-1.13.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "c777b3903c6d378bae8673dc28527dc95a10465f893c9447165ec17e44861b1a",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "junit-bom",
+            "groupId": "org.junit",
+            "scope": "import",
+            "type": "pom",
+            "version": "5.13.3"
+          }
+        ],
+        "bytes": 3225,
+        "developers_declared": [
+          {
+            "email": "stefan.bechtold@me.com",
+            "id": "bechte",
+            "name": "Stefan Bechtold"
+          },
+          {
+            "email": "business@johanneslink.net",
+            "id": "jlink",
+            "name": "Johannes Link"
+          },
+          {
+            "email": "mail@marcphilipp.de",
+            "id": "marcphilipp",
+            "name": "Marc Philipp"
+          },
+          {
+            "email": "matthias.merdes@heidelpay.com",
+            "id": "mmerdes",
+            "name": "Matthias Merdes"
+          },
+          {
+            "email": "sam@sambrannen.com",
+            "id": "sbrannen",
+            "name": "Sam Brannen"
+          },
+          {
+            "email": "sormuras@gmail.com",
+            "id": "sormuras",
+            "name": "Christian Stein"
+          },
+          {
+            "email": "derancourt.juliette@gmail.com",
+            "id": "juliette-derancourt",
+            "name": "Juliette de Rancourt"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Eclipse Public License v2.0",
+            "url": "https://www.eclipse.org/legal/epl-v20.html"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "junit-platform-engine-1.13.3.pom",
+        "project_url_declared": "https://junit.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:git://github.com/junit-team/junit-framework.git",
+            "developerConnection": "scm:git:git://github.com/junit-team/junit-framework.git",
+            "url": "https://github.com/junit-team/junit-framework"
+          }
+        ],
+        "sha256": "cec4c6b6f113630c355bcf9893796d802a24978bf4001b785c528e59e16667cb",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.pom"
+      },
+      "pom_signature": {
+        "archive_project_key_check": {
+          "exit": 0,
+          "expected_fingerprint": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+          "keyexpired_diagnostic": false,
+          "matching_validsig": true,
+          "raw_status": "org.junit.platform_junit-platform-engine_1.13.3.pom.log",
+          "review": "UNAPPROVED_FOR_THIS_FILE"
+        },
+        "bytes": 863,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+        ],
+        "key_ids_claimed": [
+          "85911F425EC61B51"
+        ],
+        "packet_exit": 0,
+        "path": "junit-platform-engine-1.13.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "a4364c4e4d03313c09f2b120e9792700e07c287f66380c37502280615c6ebb6e",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 3225,
+          "context": [
+            "task"
+          ],
+          "operation_id": 8649,
+          "parents": [
+            "Resolve org.junit.platform:junit-platform-engine:1.13.3",
+            "Resolve dependencies of :apps:watchface:unified-test-platform-gradle-work-action",
+            "Execute doLast {} action for :apps:watchface:auraAuditDependencyGraph",
+            "Executing task ':apps:watchface:auraAuditDependencyGraph'",
+            "Task :apps:watchface:auraAuditDependencyGraph",
+            "Run tasks",
+            "Run main tasks",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JUnit Team",
+        "url": "https://github.com/junit-team/junit-framework",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
+      "module": {
+        "bytes": 4734,
+        "component_matches": true,
+        "frozen_sha256": "059ad95e6701dcf4e81a9f648b5ba10565394c3cb9af96c57c6daf72913e28dd",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "junit-platform-launcher-1.13.3.module",
+        "sha256": "059ad95e6701dcf4e81a9f648b5ba10565394c3cb9af96c57c6daf72913e28dd",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.module"
+      },
+      "module_signature": {
+        "archive_project_key_check": {
+          "exit": 0,
+          "expected_fingerprint": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+          "keyexpired_diagnostic": false,
+          "matching_validsig": true,
+          "raw_status": "org.junit.platform_junit-platform-launcher_1.13.3.module.log",
+          "review": "UNAPPROVED_FOR_THIS_FILE"
+        },
+        "bytes": 863,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+        ],
+        "key_ids_claimed": [
+          "85911F425EC61B51"
+        ],
+        "packet_exit": 0,
+        "path": "junit-platform-launcher-1.13.3.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "a98bfdcd70a7c8dd7e1a2f56353213d3cdc5a411fb1a8d2745da196470c60061",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.module.asc"
+      },
+      "pom": {
+        "bom_imports": [
+          {
+            "artifactId": "junit-bom",
+            "groupId": "org.junit",
+            "scope": "import",
+            "type": "pom",
+            "version": "5.13.3"
+          }
+        ],
+        "bytes": 3049,
+        "developers_declared": [
+          {
+            "email": "stefan.bechtold@me.com",
+            "id": "bechte",
+            "name": "Stefan Bechtold"
+          },
+          {
+            "email": "business@johanneslink.net",
+            "id": "jlink",
+            "name": "Johannes Link"
+          },
+          {
+            "email": "mail@marcphilipp.de",
+            "id": "marcphilipp",
+            "name": "Marc Philipp"
+          },
+          {
+            "email": "matthias.merdes@heidelpay.com",
+            "id": "mmerdes",
+            "name": "Matthias Merdes"
+          },
+          {
+            "email": "sam@sambrannen.com",
+            "id": "sbrannen",
+            "name": "Sam Brannen"
+          },
+          {
+            "email": "sormuras@gmail.com",
+            "id": "sormuras",
+            "name": "Christian Stein"
+          },
+          {
+            "email": "derancourt.juliette@gmail.com",
+            "id": "juliette-derancourt",
+            "name": "Juliette de Rancourt"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "Eclipse Public License v2.0",
+            "url": "https://www.eclipse.org/legal/epl-v20.html"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "junit-platform-launcher-1.13.3.pom",
+        "project_url_declared": "https://junit.org/",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:git://github.com/junit-team/junit-framework.git",
+            "developerConnection": "scm:git:git://github.com/junit-team/junit-framework.git",
+            "url": "https://github.com/junit-team/junit-framework"
+          }
+        ],
+        "sha256": "a3523b5e06878527e4463d19ed2dc9b47a38a42d5dedd4c27cb22ef25c5c3a6d",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.pom"
+      },
+      "pom_signature": {
+        "archive_project_key_check": {
+          "exit": 0,
+          "expected_fingerprint": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+          "keyexpired_diagnostic": false,
+          "matching_validsig": true,
+          "raw_status": "org.junit.platform_junit-platform-launcher_1.13.3.pom.log",
+          "review": "UNAPPROVED_FOR_THIS_FILE"
+        },
+        "bytes": 863,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+        ],
+        "key_ids_claimed": [
+          "85911F425EC61B51"
+        ],
+        "packet_exit": 0,
+        "path": "junit-platform-launcher-1.13.3.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "65e7f92e64f28c372ed28fad88e9fa4febbbe75c21acdba26955b79a6433f26f",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 3049,
+          "context": [
+            "task"
+          ],
+          "operation_id": 8648,
+          "parents": [
+            "Resolve org.junit.platform:junit-platform-launcher:1.13.3",
+            "Resolve dependencies of :apps:watchface:unified-test-platform-gradle-work-action",
+            "Execute doLast {} action for :apps:watchface:auraAuditDependencyGraph",
+            "Executing task ':apps:watchface:auraAuditDependencyGraph'",
+            "Task :apps:watchface:auraAuditDependencyGraph",
+            "Run tasks",
+            "Run main tasks",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "JUnit Team",
+        "url": "https://github.com/junit-team/junit-framework",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    },
+    {
+      "coordinate": "org.opentest4j:opentest4j:1.3.0",
+      "module": {
+        "bytes": 3461,
+        "component_matches": true,
+        "frozen_sha256": "48bf1d6c8b5dc94f74652bd17900f654deb714350248cf5e8fca27b9090c8e0d",
+        "http_status": 200,
+        "matches_frozen": true,
+        "path": "opentest4j-1.3.0.module",
+        "sha256": "48bf1d6c8b5dc94f74652bd17900f654deb714350248cf5e8fca27b9090c8e0d",
+        "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.module"
+      },
+      "module_signature": {
+        "bytes": 853,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+        ],
+        "key_ids_claimed": [
+          "85911F425EC61B51"
+        ],
+        "packet_exit": 0,
+        "path": "opentest4j-1.3.0.module.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "349f68053a81ac041ea405b773beec8527b3cf462e887aeedbbcf4403729b983",
+        "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.module.asc"
+      },
+      "pom": {
+        "bom_imports": [],
+        "bytes": 2035,
+        "developers_declared": [
+          {
+            "email": "stefan.bechtold@me.com",
+            "id": "bechte",
+            "name": "Stefan Bechtold"
+          },
+          {
+            "email": "business@johanneslink.net",
+            "id": "jlink",
+            "name": "Johannes Link"
+          },
+          {
+            "email": "mail@marcphilipp.de",
+            "id": "marcphilipp",
+            "name": "Marc Philipp"
+          },
+          {
+            "email": "matthias.merdes@heidelpay.com",
+            "id": "mmerdes",
+            "name": "Matthias Merdes"
+          },
+          {
+            "email": "sam@sambrannen.com",
+            "id": "sbrannen",
+            "name": "Sam Brannen"
+          }
+        ],
+        "http_status": 200,
+        "licenses_declared": [
+          {
+            "name": "The Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "organization_declared": [],
+        "parent": [],
+        "path": "opentest4j-1.3.0.pom",
+        "project_url_declared": "https://github.com/ota4j-team/opentest4j",
+        "redirect_marker_in_xml_comment": true,
+        "scm_declared": [
+          {
+            "connection": "scm:git:git://github.com/ota4j-team/opentest4j.git",
+            "developerConnection": "scm:git:git://github.com/ota4j-team/opentest4j.git",
+            "url": "https://github.com/ota4j-team/opentest4j"
+          }
+        ],
+        "sha256": "9bf7cffc410f3e8372c2522578df9ca56d9d43bd937e30948706c232a943b355",
+        "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom"
+      },
+      "pom_signature": {
+        "bytes": 853,
+        "http_status": 200,
+        "issuer_fingerprints_claimed": [
+          "FF6E2C001948C5F2F38B0CC385911F425EC61B51"
+        ],
+        "key_ids_claimed": [
+          "85911F425EC61B51"
+        ],
+        "packet_exit": 0,
+        "path": "opentest4j-1.3.0.pom.asc",
+        "publisher_trust": "NOT_ESTABLISHED",
+        "sha256": "4e8aa465d17188e41ae3c6a1d3d35a505277305e35cea00d3b8ab58e4a6275bb",
+        "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom.asc"
+      },
+      "pom_trust": "UNREVIEWED",
+      "r10_requests": [
+        {
+          "bytes_read": 2035,
+          "context": [
+            "task"
+          ],
+          "operation_id": 8670,
+          "parents": [
+            "Resolve org.opentest4j:opentest4j:1.3.0",
+            "Resolve dependencies of :apps:watchface:unified-test-platform-gradle-work-action",
+            "Execute doLast {} action for :apps:watchface:auraAuditDependencyGraph",
+            "Executing task ':apps:watchface:auraAuditDependencyGraph'",
+            "Task :apps:watchface:auraAuditDependencyGraph",
+            "Run tasks",
+            "Run main tasks",
+            "Run build"
+          ]
+        }
+      ],
+      "selected_metadata_in_project": "NOT_ESTABLISHED",
+      "upstream_project_corroboration": {
+        "project": "OpenTest4J",
+        "url": "https://github.com/ota4j-team/opentest4j",
+        "scope": "PROJECT_IDENTITY_ONLY"
+      },
+      "r10_pom_byte_count_matches": true,
+      "pom_license_status": "DECLARED_IN_ORIGINAL_POM",
+      "candidate_verification_status": "NOT_ENROLLED",
+      "project_cache_byte_comparison": "NOT_RUN"
+    }
+  ]
+}

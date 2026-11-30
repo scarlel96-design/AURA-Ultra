@@ -1,0 +1,41 @@
+name: GPT12 R11 archived request reconciliation
+on:
+  push:
+    branches: [codex/gpt12-r11-f03-hosted]
+    paths:
+      - '.github/workflows/gpt12-r03-candidate.yml'
+      - 'docs/evidence/GPT-12/R11-CODEX-F03/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      R11: docs/evidence/GPT-12/R11-CODEX-F03
+      R10: docs/evidence/GPT-12/R10-CODEX-F03
+      R08: docs/evidence/GPT-12/R08-CODEX-F03
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Acquire original trace archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/r11-trace-review" "$RUNNER_TEMP/r11-trace-input"
+          gh api "repos/${{ github.repository }}/actions/artifacts/15345161525/zip" > "$RUNNER_TEMP/r11-trace-input/r10.zip"
+          cp "$R11/r10-routes.json" "$RUNNER_TEMP/r11-trace-input/"
+      - name: Read archived operation and graph receipts
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$R08:$R10" python3 -B "$R11/trace_scope.py" "$RUNNER_TEMP/r11-trace-input" "$RUNNER_TEMP/r11-trace-review"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gpt12-r11-archived-request-reconciliation
+          path: ${{ runner.temp }}/r11-trace-review/
+          if-no-files-found: error
+          retention-days: 30

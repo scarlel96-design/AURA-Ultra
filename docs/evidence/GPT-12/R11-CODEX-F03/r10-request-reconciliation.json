@@ -1,0 +1,434 @@
+{
+  "archive_graph_text_search_only": true,
+  "archived_graph_parts_containing_root_coordinate": [],
+  "operations": 11581,
+  "paired_count": 30,
+  "pairs": [
+    {
+      "coordinate": "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 3734,
+          "module_operation": 312,
+          "parent": 251,
+          "pom_bytes": 1943,
+          "pom_operation": 257
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 5041,
+          "module_operation": 329,
+          "parent": 266,
+          "pom_bytes": 2666,
+          "pom_operation": 267
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:aapt2-proto:9.5.3-16666295",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.5.3-16666295/aapt2-proto-9.5.3-16666295.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 3768,
+          "module_operation": 283,
+          "parent": 210,
+          "pom_bytes": 1685,
+          "pom_operation": 211
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:aaptcompiler:9.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.5.3/aaptcompiler-9.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4751,
+          "module_operation": 294,
+          "parent": 212,
+          "pom_bytes": 2610,
+          "pom_operation": 213
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:builder-model:9.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-model/9.5.3/builder-model-9.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4083,
+          "module_operation": 324,
+          "parent": 262,
+          "pom_bytes": 1840,
+          "pom_operation": 263
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:builder-test-api:9.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.5.3/builder-test-api-9.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4208,
+          "module_operation": 316,
+          "parent": 227,
+          "pom_bytes": 2223,
+          "pom_operation": 228
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:builder:9.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder/9.5.3/builder-9.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 8013,
+          "module_operation": 321,
+          "parent": 268,
+          "pom_bytes": 5310,
+          "pom_operation": 269
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-api:9.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-api/9.5.3/gradle-api-9.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 5424,
+          "module_operation": 314,
+          "parent": 270,
+          "pom_bytes": 2770,
+          "pom_operation": 271
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-common-api:9.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-common-api/9.5.3/gradle-common-api-9.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4721,
+          "module_operation": 436,
+          "parent": 84,
+          "pom_bytes": 2106,
+          "pom_operation": 434
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle-settings-api:9.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.5.3/gradle-settings-api-9.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4348,
+          "module_operation": 282,
+          "parent": 200,
+          "pom_bytes": 1883,
+          "pom_operation": 203
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle:9.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 11102,
+          "module_operation": 145,
+          "parent": 84,
+          "pom_bytes": 9034,
+          "pom_operation": 143
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.build:manifest-merger:32.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/manifest-merger/32.5.3/manifest-merger-32.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4587,
+          "module_operation": 704,
+          "parent": 686,
+          "pom_bytes": 2383,
+          "pom_operation": 697
+        }
+      ]
+    },
+    {
+      "coordinate": "com.android.tools.utp:gradle-work-action-api:32.5.3",
+      "module_url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.module",
+      "pom_url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.5.3/gradle-work-action-api-32.5.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4201,
+          "module_operation": 304,
+          "parent": 230,
+          "pom_bytes": 1733,
+          "pom_operation": 232
+        }
+      ]
+    },
+    {
+      "coordinate": "com.google.guava:guava:33.8.0-jre",
+      "module_url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 7121,
+          "module_operation": 498,
+          "parent": 474,
+          "pom_bytes": 9761,
+          "pom_operation": 488
+        }
+      ]
+    },
+    {
+      "coordinate": "org.apache.groovy:groovy:4.0.29",
+      "module_url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.29/groovy-4.0.29.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 13586,
+          "module_operation": 8509,
+          "parent": 8495,
+          "pom_bytes": 24114,
+          "pom_operation": 8501
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 63119,
+          "module_operation": 140,
+          "parent": 97,
+          "pom_bytes": 2650,
+          "pom_operation": 130
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.21",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 142600,
+          "module_operation": 123,
+          "parent": 98,
+          "pom_bytes": 6411,
+          "pom_operation": 115
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.21",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 7553,
+          "module_operation": 136,
+          "parent": 100,
+          "pom_bytes": 2610,
+          "pom_operation": 124
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 160053,
+          "module_operation": 95,
+          "parent": 84,
+          "pom_bytes": 10837,
+          "pom_operation": 87
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.2.10",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 12430,
+          "module_operation": 8526,
+          "parent": 8486,
+          "pom_bytes": 2322,
+          "pom_operation": 8524
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.0",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.0/kotlin-stdlib-2.4.0.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 12389,
+          "module_operation": 8573,
+          "parent": 8552,
+          "pom_bytes": 2299,
+          "pom_operation": 8565
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 12431,
+          "module_operation": 424,
+          "parent": 84,
+          "pom_bytes": 2301,
+          "pom_operation": 422
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4278,
+          "module_operation": 198,
+          "parent": 185,
+          "pom_bytes": 2196,
+          "pom_operation": 190
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4438,
+          "module_operation": 783,
+          "parent": 84,
+          "pom_bytes": 2195,
+          "pom_operation": 781
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 45570,
+          "module_operation": 538,
+          "parent": 521,
+          "pom_bytes": 2057,
+          "pom_operation": 526
+        }
+      ]
+    },
+    {
+      "coordinate": "org.jspecify:jspecify:1.0.1",
+      "module_url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 2657,
+          "module_operation": 765,
+          "parent": 752,
+          "pom_bytes": 1937,
+          "pom_operation": 760
+        }
+      ]
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-commons:1.13.3",
+      "module_url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.13.3/junit-platform-commons-1.13.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4375,
+          "module_operation": 8676,
+          "parent": 8665,
+          "pom_bytes": 2853,
+          "pom_operation": 8671
+        }
+      ]
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-engine:1.13.3",
+      "module_url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.13.3/junit-platform-engine-1.13.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 5036,
+          "module_operation": 8659,
+          "parent": 8639,
+          "pom_bytes": 3225,
+          "pom_operation": 8649
+        }
+      ]
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-launcher:1.13.3",
+      "module_url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.13.3/junit-platform-launcher-1.13.3.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 4734,
+          "module_operation": 8658,
+          "parent": 8640,
+          "pom_bytes": 3049,
+          "pom_operation": 8648
+        }
+      ]
+    },
+    {
+      "coordinate": "org.opentest4j:opentest4j:1.3.0",
+      "module_url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.module",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom",
+      "same_parent_after_pom_read": [
+        {
+          "module_bytes": 3461,
+          "module_operation": 8673,
+          "parent": 8664,
+          "pom_bytes": 2035,
+          "pom_operation": 8670
+        }
+      ]
+    }
+  ],
+  "root_1_8_positive_reads": [],
+  "root_1_8_resource_attempts": [],
+  "root_1_8_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.8.0/kotlinx-coroutines-core-1.8.0.module",
+  "scope": "R10_START_LOCATION_READ_BYTES_ONLY",
+  "selected_source": "NOT_ESTABLISHED",
+  "trace_sha256": "de5165b616e8e5ae85daafea80b9352ac5c50b180bdf8c9181aefd973aca08e9"
+}
