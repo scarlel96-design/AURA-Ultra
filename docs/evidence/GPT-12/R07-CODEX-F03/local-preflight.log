@@ -1,0 +1,108 @@
+Distribution and BOM network / default Java and WSL
+
+openjdk version "21.0.5" 2024-10-15 LTS
+OpenJDK Runtime Environment Temurin-21.0.5+11 (build 21.0.5+11-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.5+11 (build 21.0.5+11-LTS, mixed mode, sharing)
+Java exit: 0
+a�8���� p�����ŵ�Ȳ�. 
+$�X� T�ܴ: Wsl/E_ACCESSDENIED
+WSL exit: -1
+gradle-9.2.1-bin
+gradle-9.3.1-bin
+gradle-9.4.1-bin
+gradle-9.7.1-bin
+gradle-home
+inputs
+source-input.json
+verify_candidate_inputs.first.py
+curl: (6) Could not resolve host: repo.maven.apache.org
+https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.29/groovy-bom-4.0.29.pom exit=6
+curl: (6) Could not resolve host: repo.maven.apache.org
+https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.3/junit-bom-5.13.3.pom exit=6
+curl: (6) Could not resolve host: services.gradle.org
+https://services.gradle.org/distributions/gradle-9.9.3-bin.zip exit=6
+
+
+Cached executions and connector handoff DNS
+
+C:\Users\scarl/.jdks
+temurin-17
+C:\Program Files/Eclipse Adoptium
+jdk-21.0.5.11-hotspot
+C:\Users\scarl/.gradle/wrapper/dists
+gradle-9.2.1-bin
+gradle-9.3.1-bin
+gradle-9.4.1-bin
+gradle-9.7.1-bin
+CACHEDIR.TAG
+Configured SDK: C:\Users\scarl\AppData\Local\Android\Sdk
+Local artifact route:
+curl: (6) Could not resolve host: sdmntpraustraliaeast.oaiusercontent.com
+Artifact host exit: 6
+rv02-validation\rollback\gradle\wrapper\gradle-wrapper.jar
+rv02-domain-fence\gradle\wrapper\gradle-wrapper.jar
+rv02-entry-repair-r04\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r03-rollback-expected\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r02-baseline\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r03-compile\gradle\wrapper\gradle-wrapper.jar
+rv02-entry-repair\gradle\wrapper\gradle-wrapper.jar
+rv02-entry-repair-r03\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r02-rollback\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r02-mutants\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r03-rollback\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r04-green\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r03-rollback-exact\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r03-mutants-a\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r03-mutants-b\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r04-final\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r04-rollback-expected\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r04-final-mutants-a\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r04-final-mutants-b\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r04-rollback\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r04-mutants-b\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r03-green\gradle\wrapper\gradle-wrapper.jar
+rv02-validation\r04-mutants-a\gradle\wrapper\gradle-wrapper.jar
+
+
+Exact JDK17 / SDK37 / Python / Node / existing worktree status
+
+openjdk version "17.0.20.1" 2026-08-18
+OpenJDK Runtime Environment Temurin-17.0.20.1+1 (build 17.0.20.1+1)
+OpenJDK 64-Bit Server VM Temurin-17.0.20.1+1 (build 17.0.20.1+1, mixed mode, sharing)
+JDK17 exit: 0
+C:\Users\scarl\AppData\Local\Android\Sdk/platforms/android-37 android.jar: True
+C:\Users\scarl\AppData\Local\Android\Sdk/platforms/android-37.0 android.jar: True
+Python 3.14.7
+v24.16.0
+## codex/rv02-entry-repair-r04
+worktree C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-entry-repair
+HEAD 2801ce569ee9b0acc9f2055517d1610512cb04ae
+branch refs/heads/codex/rv02-entry-repair
+
+worktree C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-domain-fence
+HEAD 3c842354b197a5f074c419c262d0f1140b28fd67
+branch refs/heads/codex/rv02-domain-fence
+
+worktree C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-entry-repair-r03
+HEAD 8e7e6b93897679d2a2a4ae2f1f3faa8d931717d6
+branch refs/heads/codex/rv02-entry-repair-r03
+
+worktree C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-entry-repair-r04
+HEAD eed62edf03ea7814f319e9613bcd4e972ceeec20
+branch refs/heads/codex/rv02-entry-repair-r04
+
+worktree C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r02-baseline
+HEAD 558e18804d08ebd4d79be620962c256e0af07f96
+detached
+
+worktree C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r02-mutants
+HEAD ca37da5072e288bbc738bc8fecf07b6193949afc
+detached
+
+worktree C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/r02-rollback
+HEAD ca37da5072e288bbc738bc8fecf07b6193949afc
+detached
+
+worktree C:/Users/scarl/Documents/Codex/2026-11-28/codex-f03-1-https-github-com/rv02-validation/rollback
+HEAD 2801ce569ee9b0acc9f2055517d1610512cb04ae
+detached

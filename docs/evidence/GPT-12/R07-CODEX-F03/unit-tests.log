@@ -1,0 +1,17 @@
+test_ambiguous_artifact_path_stays_unmapped (test_coverage_inventory.CoverageTest.test_ambiguous_artifact_path_stays_unmapped) ... ok
+test_cycle_and_empty_trace_rejected (test_coverage_inventory.CoverageTest.test_cycle_and_empty_trace_rejected) ... ok
+test_failed_or_unfinished_request_stays_visible (test_coverage_inventory.CoverageTest.test_failed_or_unfinished_request_stays_visible) ... ok
+test_frozen_metadata_rejects_changed_bytes_or_count (test_coverage_inventory.CoverageTest.test_frozen_metadata_rejects_changed_bytes_or_count) ... ok
+test_invalid_json_and_duplicate_starts_rejected (test_coverage_inventory.CoverageTest.test_invalid_json_and_duplicate_starts_rejected) ... ok
+test_marker_and_google_route_do_not_collapse (test_coverage_inventory.CoverageTest.test_marker_and_google_route_do_not_collapse) ... ok
+test_metadata_policy_and_duplicate_records_rejected (test_coverage_inventory.CoverageTest.test_metadata_policy_and_duplicate_records_rejected) ... ok
+test_settings_plugin_and_detached_ancestry (test_coverage_inventory.CoverageTest.test_settings_plugin_and_detached_ancestry) ... ok
+test_sidecar_does_not_establish_bytes_or_trust (test_coverage_inventory.CoverageTest.test_sidecar_does_not_establish_bytes_or_trust) ... ok
+test_task_empty_graph_can_still_request_both_poms (test_coverage_inventory.CoverageTest.test_task_empty_graph_can_still_request_both_poms) ... ok
+test_unmapped_and_credential_routes_are_retained_without_secrets (test_coverage_inventory.CoverageTest.test_unmapped_and_credential_routes_are_retained_without_secrets) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+OK
+UNIT_EXIT=0

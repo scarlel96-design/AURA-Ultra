@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "problems": [],
+  "failedCommands": [
+    "write-locks"
+  ]
+}
+RECEIPT_EXIT=1

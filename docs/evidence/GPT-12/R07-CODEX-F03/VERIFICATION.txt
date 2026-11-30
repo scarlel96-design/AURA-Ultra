@@ -1,0 +1,73 @@
+CODEX-GPT12-R07-F03 | PARTIAL | BUILD BLOCKED
+MAIN=33c172ff3dc651a3ad1437564e5849417f8d0343
+MAIN_TREE=f1c7656bf73d8047fda0d67dbdf464ec66049502
+BRANCH=codex/gpt12-r07-f03-coverage
+R07=fa74ed550565fef3d8d3aa11457d8cea0fdedfa4
+R05=f51612c55e6f94903eba5eded006b223c7e4d124
+ROOT=C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com
+EVIDENCE=ROOT\gpt12-r07-f03\docs\evidence\GPT-12\R07-CODEX-F03
+SCRATCH=ROOT\gpt12-r07-f03-scratch
+CHANGED=standalone Gradle trace inventory and tests; no dependency or policy changes
+MODIFIED_FILE=EVIDENCE\coverage_inventory.py
+DIFF_FILE=EVIDENCE\coverage-inventory.diff
+VERIFICATION_FILE=EVIDENCE\VERIFICATION.txt
+ROLLBACK_SCRIPT=EVIDENCE\ROLLBACK.sh
+
+BASELINE
+Store the source and CI identifiers in preflight.json. Store actual local output in local-preflight.log.
+git ls-remote https://github.com/scarlel96-design/AURA-Ultra.git refs/heads/main refs/heads/codex/gpt12-r07-f03-coverage
+Exit 128: Could not resolve host: github.com. The GitHub connector independently read exact refs.
+git -C rv02-entry-repair-r04 cat-file -t 33c172ff3dc651a3ad1437564e5849417f8d0343
+Exit 128: fatal: git cat-file: could not get object info.
+curl.exe --disable --head --silent --show-error --connect-timeout 4 --max-time 8 --proto '=https' <each URL below>
+https://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.29/groovy-bom-4.0.29.pom
+https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.3/junit-bom-5.13.3.pom
+Each exit 6: Could not resolve host. No HTTP status or bytes received.
+Artifact connector returned a file reference for 15335605628. Local handoff host HEAD exited 6.
+JDK17 actual command: C:\Users\scarl\.jdks\temurin-17\bin\java.exe -version
+Exit 0: OpenJDK Temurin 17.0.20.1+1. Python 3.14.7 and Node 24.16.0.
+SDK 37/37.0 android.jar paths exist. No Gradle 9.9.3 ZIP located in checked paths.
+R07 actual CI: see r07-job-141540638649-excerpt.log and GitHub job 141540638649.
+node SCRATCH\receipt-review.mjs SCRATCH\r07-marker.json EVIDENCE\r07-job-141540638649-excerpt.log SCRATCH\expected.json
+Input: actual marker and command receipts from the same transcript, with independent fixed pins from the order.
+Output: status=BLOCKED; problems=[]; failedCommands=["write-locks"]. Exit 1.
+This check does not authenticate the original ZIP or replace the previous GPT ZIP and HTML check.
+
+MODIFIED
+python -B -m unittest discover -s EVIDENCE -p test_coverage_inventory.py -v
+Initial isolated input code SHA-256 74998d293634fabcac12e96f99f7a8e1d760f86b96dc7404764145ce21330193, same fixtures.
+First result: Ran 11 tests; FAILED (failures=1); exit 1. A spaced external-resource name was missed.
+Final result: Ran 11 tests in 0.002s; OK; exit 0. The pattern now also accepts a spaced name.
+python -B -m unittest discover -s SCRATCH\mutant -p test_coverage_inventory.py -k test_task_empty_graph_can_still_request_both_poms -v
+Input: separate copy with the membership condition inverted. Fixture bytes and assertions unchanged.
+Evidence: AssertionError: 'KNOWN_IDENTITY' != 'UNLISTED_IDENTITY'; exit 1.
+Literal outputs: first-unit-tests.log, unit-tests.log, mutation.log.
+7b880f41fdd6cf43eedea3baf684265121b089a70d731edf57cbac17fe9acb0b coverage_inventory.py
+715ca11cfe485b413189913689f82a06e213f8d01454ca677f2e1dbe1f55b533 test_coverage_inventory.py
+b1121121507795f9f1f27dd694572191cf156d9b116151af57ba85f80160dc53 coverage-inventory.diff
+7433bbd95beb8138ef7ff5c4d86f7557cbd0c4238e03180f8f136324c0ce5d6f ROLLBACK.sh
+
+ROLLBACK
+Input: separate copy with marker .r07-disposable-rollback and the two collector paths.
+"C:\Program Files\Git\usr\bin\sh.exe" EVIDENCE\ROLLBACK.sh SCRATCH\rollback
+Result: NtCreateDirectoryObject access error; exit -1073741502.
+git -C SCRATCH\rollback -c core.autocrlf=false apply --check --reverse EVIDENCE\coverage-inventory.diff
+git -C SCRATCH\rollback -c core.autocrlf=false apply --reverse EVIDENCE\coverage-inventory.diff
+Both native commands exit 0. Result: disposable collector and tests absent, candidate remains. See rollback.log.
+
+GRADLE PLAN — NOT RUN
+Run from the disposable exact R07 build tree after the input and network prerequisites in REPORT.md.
+Pin the worktree, six prior scratch changes, isolated Gradle home, frozen R07 XML and immutable Gradle 9.9.3 distribution.
+Use distinct absolute trace prefixes. Restrict capture to the isolated environment. Keep unredacted logs private.
+Reuse the audited graph and lock init scripts from R07. Use the same named graph tasks and all 16 tasks from candidate_tasks().
+One diagnostic invocation:
+  gradle -Dorg.gradle.internal.operations.trace=<absolute-trace-prefix> -Dorg.gradle.internal.operations.trace.tree=false --dependency-verification=strict --no-parallel --console=plain -I <R07-lock-init> -I <R07-graph-init> --write-locks <R07-graph-tasks> <R07-16-tasks>
+Set AURA_INVENTORY_GRAPH_DIR to a new evidence directory. Preserve command exit, <absolute-trace-prefix>-log.txt, original Gradle log, graph parts and verification HTML.
+  python -B coverage_inventory.py <exact-R07-XML> <absolute-trace-prefix>-log.txt [isolated-caller-traces ...]
+Compare request operation IDs, parents, repository routes and exact artifact filenames. Keep unresolved routes open.
+If Strict stops before later tasks, mark them NOT RUN. Do not infer complete coverage from a partial trace.
+After independently reviewed additions and successful lock generation, run clean Strict replay without --write-locks.
+Compare full lock bytes and graphs, then run the existing actual Gradle fixture and required isolated caller checks.
+Run the existing WFF, APK, memory and develop-signature tools on the new Strict outputs only.
+No Gradle rerun, official APK check, device operation or trust approval occurred on this branch.

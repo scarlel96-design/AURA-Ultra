@@ -1,0 +1,19 @@
+test_task_empty_graph_can_still_request_both_poms (test_coverage_inventory.CoverageTest.test_task_empty_graph_can_still_request_both_poms) ... FAIL
+
+======================================================================
+FAIL: test_task_empty_graph_can_still_request_both_poms (test_coverage_inventory.CoverageTest.test_task_empty_graph_can_still_request_both_poms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\scarl\Documents\Codex\2026-11-28\codex-f03-1-https-github-com\gpt12-r07-f03-scratch\mutant\test_coverage_inventory.py", line 52, in test_task_empty_graph_can_still_request_both_poms
+    self.assertEqual(row["list_membership"], "UNLISTED_IDENTITY")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'KNOWN_IDENTITY' != 'UNLISTED_IDENTITY'
+- KNOWN_IDENTITY
++ UNLISTED_IDENTITY
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+MUTATION_EXIT=1
