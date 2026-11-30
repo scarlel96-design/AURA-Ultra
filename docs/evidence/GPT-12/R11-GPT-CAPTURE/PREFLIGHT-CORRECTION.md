@@ -1,0 +1,2 @@
+# Preflight correction
+2026-11-30 KST. Run46358595766/job141648366733 at 85332e2fab7426ac0f89b79422948c975516e03b: inherited policy10 and input6 tests passed. git worktree add failed exit128 invalid reference fa74ed550565fef3d8d3aa11457d8cea0fdedfa4 because shallow depth8 no longer reaches the historical source. No Gradle, network intake or candidate execution. Correct checkout depth only to 0, retain exact source SHA check, same permissions and tests, preserve first failure. No unchanged Gradle retry.
