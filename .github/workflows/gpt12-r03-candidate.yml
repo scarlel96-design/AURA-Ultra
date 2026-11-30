@@ -1,23 +1,22 @@
-name: GPT12 R11 independent metadata intake
+name: GPT12 R11 independent Gradle redirection fixture
 on:
   push:
-    branches: [audit/gpt12-r11-metadata-hosted]
+    branches: [audit/gpt12-r11-redirect-fixture]
     paths:
       - '.github/workflows/gpt12-r03-candidate.yml'
-      - 'docs/evidence/GPT-12/R11-GPT-INTAKE/**'
+      - 'docs/evidence/GPT-12/R11-GPT-REDIRECT/**'
 permissions:
   contents: read
   actions: read
 jobs:
   evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
-        if: ${{ false }}
         with:
           distribution: temurin
           java-version: '17'
@@ -28,29 +27,32 @@ jobs:
         if: ${{ false }}
         with:
           packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
-      - name: Validate audit policy
+      - name: Validate inherited audit policy
         run: python -B -m unittest discover -s tests/unit -p test_f03_r01.py -v
-      - name: Stage exact R10 archive
+      - name: Acquire signed Gradle
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          umask 077
-          gh api "repos/${{ github.repository }}/actions/artifacts/15345161525/zip" > "$RUNNER_TEMP/r11-r10.zip"
-      - name: Collect exact public inputs
-        env:
-          R10_ARCHIVE: ${{ runner.temp }}/r11-r10.zip
-          EVIDENCE: ${{ runner.temp }}/r11-evidence
+          EVIDENCE: ${{ runner.temp }}/r11-redirect-evidence
+          SIGNED_INPUT: ${{ runner.temp }}/r11-redirect-signed
         run: |
           set -euo pipefail
           umask 077
           test -z "${GH_TOKEN-}"
-          python -B docs/evidence/GPT-12/R11-GPT-INTAKE/collect.py
-      - name: Preserve evidence
+          mkdir -p "$EVIDENCE"
+          python -B docs/evidence/GPT-12/R03/tools/acquire.py
+      - name: Run local redirection fixture
+        env:
+          EVIDENCE: ${{ runner.temp }}/r11-redirect-evidence
+          SIGNED_INPUT: ${{ runner.temp }}/r11-redirect-signed
+        run: |
+          set -euo pipefail
+          umask 077
+          test -z "${GH_TOKEN-}"
+          python -B docs/evidence/GPT-12/R11-GPT-REDIRECT/fixture.py
+      - name: Preserve actual evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: gpt12-r11-independent-metadata
-          path: ${{ runner.temp }}/r11-evidence/
+          name: gpt12-r11-redirect-fixture
+          path: ${{ runner.temp }}/r11-redirect-evidence/
           if-no-files-found: error
           retention-days: 30
