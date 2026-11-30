@@ -177,6 +177,9 @@ def main():
         temp.chmod(0o711)
         work, private = temp / "project", temp / "consumer"
         work.mkdir(mode=0o755)
+        # Gradle 9.9.3 needs a writable project directory. The sticky bit protects root-owned inputs.
+        os.chown(work, 0, gid)
+        work.chmod(0o1775)
         private.mkdir(mode=0o700)
         os.chown(private, uid, gid)
         guard, bodies, artifacts = prepare(temp, gradle)

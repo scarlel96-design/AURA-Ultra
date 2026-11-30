@@ -1,4 +1,4 @@
-name: GPT12 R13 actual isolated Gradle consumer and exact publisher asset
+name: GPT12 R13 actual isolated Gradle consumer with protected writable project directory
 on:
   push:
     branches: [codex/gpt12-r13-f03-hosted]
@@ -37,10 +37,6 @@ jobs:
           printf '%s\n' "R13_OUTPUT=$RUNNER_TEMP/r13-lab-out" "SIGNED_INPUT=$RUNNER_TEMP/r13-signed" "GRADLE_EXTRACTED=$RUNNER_TEMP/r13-runtime/gradle-9.9.3" >> "$GITHUB_ENV"
           EVIDENCE="$RUNNER_TEMP/r13-lab-out" SIGNED_INPUT="$RUNNER_TEMP/r13-signed" python3 -B "$RUNNER_TEMP/r13-original/docs/evidence/GPT-12/R03/tools/acquire.py"
           unzip -q "$RUNNER_TEMP/r13-signed/gradle-9.9.3-bin.zip" -d "$RUNNER_TEMP/r13-runtime"
-      - name: Acquire the final exact publisher asset before isolation
-        run: |
-          set -euo pipefail
-          python3 -B "$R13/compiler_exact.py"
       - name: Test fail-closed input and evidence contracts
         run: |
           set -euo pipefail
@@ -55,7 +51,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: gpt12-r13-confirmed-probe-and-gap
+          name: gpt12-r13-final-neutral-gradle-evidence
           path: ${{ runner.temp }}/r13-lab-out/
           if-no-files-found: error
           retention-days: 30
