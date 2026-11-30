@@ -1,4 +1,4 @@
-name: GPT12 R12 archived bytes and publisher review
+name: GPT12 R12 scoped byte guard and archived retention
 on:
   push:
     branches: [codex/gpt12-r12-f03-hosted]
@@ -9,16 +9,16 @@ permissions:
   contents: read
   actions: read
 jobs:
-  archives:
+  guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     env:
       R12: docs/evidence/GPT-12/R12-CODEX-F03
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Retrieve exact existing archives
+      - name: Retrieve already captured originals
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -26,26 +26,26 @@ jobs:
           umask 077
           mkdir "$RUNNER_TEMP/r12-input" "$RUNNER_TEMP/r12-output"
           printf '%s\n' "R12_INPUT=$RUNNER_TEMP/r12-input" "R12_OUTPUT=$RUNNER_TEMP/r12-output" >> "$GITHUB_ENV"
-          while read -r name id; do
-            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/r12-input/$name.zip"
-          done <<'EOF'
-          candidate 15349222080
-          codex 15353133725
-          gpt-intake 15347996102
-          r08-signatures 15341482549
-          root-link 15354276207
-          EOF
-      - name: Verify exact published and cached bytes, compare outputs, inspect signatures
+          gh api "repos/${{ github.repository }}/actions/artifacts/15349222080/zip" > "$RUNNER_TEMP/r12-input/candidate.zip"
+          gh api "repos/${{ github.repository }}/actions/artifacts/15353133725/zip" > "$RUNNER_TEMP/r12-input/codex.zip"
+      - name: Execute guard controls and archive test without Gradle
         run: |
           set -euo pipefail
           umask 077
           test -z "${GH_TOKEN-}"
-          python3 -B "$R12/audit_inputs.py"
-      - name: Preserve raw status and archive receipts
+          python3 -B -m unittest discover -s "$R12" -p test_r12.py -v 2>&1 | tee "$R12_OUTPUT/guard-tests.log"
+          python3 -B "$R12/archived_acceptance.py"
+      - name: Recheck only JSpecify with the alternate exact key source
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B "$R12/jspecify_readback.py"
+      - name: Preserve guarded result and original pre-audit archive
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: gpt12-r12-archives-and-publisher-status
+          name: gpt12-r12-guard-and-original-retention
           path: ${{ runner.temp }}/r12-output/
           if-no-files-found: error
           retention-days: 30
