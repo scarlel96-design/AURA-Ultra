@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_NOT_EXECUTED",
+  "base_main": "aaa3bbc9ff523f05d900bef79a6e1988eca4e01a",
+  "source_inventory": "docs/evidence/GPT-12/R01/CANDIDATE-INVENTORY.json",
+  "authorization": "NONE; F03, F04, C01 and owner approval required",
+  "sources": {
+    "authority": {
+      "path": "modules/domain/src/main/kotlin/io/github/scarlel96/aura/domain/Authority.kt",
+      "ref": "6964bd7d0111180242447addba378f480b2049eb",
+      "blob": "61df20ff389d67d02cd29a02b1b942ceadc8b311",
+      "anchors": [
+        {
+          "anchor": "fun issueCheck(",
+          "line": 132
+        },
+        {
+          "anchor": "fun complete(",
+          "line": 151
+        },
+        {
+          "anchor": "fun acquire(",
+          "line": 210
+        },
+        {
+          "anchor": "fun permits(",
+          "line": 237
+        },
+        {
+          "anchor": "fun invalidate(",
+          "line": 188
+        },
+        {
+          "anchor": "fun snapshotAcquisitionFence(",
+          "line": 256
+        },
+        {
+          "anchor": "fun wasAcquiredAfter(",
+          "line": 273
+        }
+      ]
+    },
+    "boundary": {
+      "path": "modules/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt",
+      "ref": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "blob": "0b7da435fa9bf8bbb7456f1da29bd02d9c0747cf",
+      "anchors": [
+        {
+          "anchor": "fun begin(",
+          "line": 48
+        },
+        {
+          "anchor": "fun accept(",
+          "line": 92
+        },
+        {
+          "anchor": "fun commit(",
+          "line": 148
+        },
+        {
+          "anchor": "fun read(",
+          "line": 175
+        },
+        {
+          "anchor": "return commit(pending, scope, request, referenceTime)",
+          "line": 185
+        },
+        {
+          "anchor": "fun invalidate(",
+          "line": 198
+        },
+        {
+          "anchor": "fun captureStreamFaultContext(",
+          "line": 226
+        },
+        {
+          "anchor": "fun noteStreamFault(",
+          "line": 239
+        },
+        {
+          "anchor": "override fun payload(): Observation<*> = observation",
+          "line": 570
+        },
+        {
+          "anchor": "MAX_ACCEPT_ATTEMPTS = 6",
+          "line": 574
+        },
+        {
+          "anchor": "provenance != ResultProvenance.CURRENT",
+          "line": 115
+        }
+      ]
+    },
+    "delivery": {
+      "path": "modules/intelligence/docs/PROTECTION_DELIVERY_CONTRACT.md",
+      "ref": "35df27efe26540cd9b81a65fa6bde2962fe5ceac",
+      "blob": "21ca944de0f7a3b74bb6d63fc6cb0ce1b9fe44dd",
+      "anchors": [
+        {
+          "anchor": "deliverySequence",
+          "line": 5
+        },
+        {
+          "anchor": "deliveryEpoch",
+          "line": 5
+        },
+        {
+          "anchor": "LimitReached",
+          "line": 14
+        },
+        {
+          "anchor": "PolicyRejected",
+          "line": 17
+        },
+        {
+          "anchor": "ProtectionConsumer",
+          "line": 3
+        },
+        {
+          "anchor": "ProtectedBoundary",
+          "line": 22
+        }
+      ]
+    },
+    "cache": {
+      "path": "modules/cache/src/main/kotlin/io/github/scarlel96/aura/cache/OfflineFallback.kt",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "blob": "04669afc2cf35acc4f85da2153a77048b3b16f12",
+      "anchors": [
+        {
+          "anchor": "fun chooseOfflineFallback(",
+          "line": 17
+        },
+        {
+          "anchor": "scope != CacheScope.UNPROTECTED",
+          "line": 24
+        },
+        {
+          "anchor": "FRESH_CANDIDATE",
+          "line": 6
+        },
+        {
+          "anchor": "STALE_CANDIDATE",
+          "line": 6
+        }
+      ]
+    },
+    "weather": {
+      "path": "modules/weather/src/main/kotlin/io/github/scarlel96/aura/weather/WeatherRecovery.kt",
+      "ref": "2815254a60c1cb1cf5e27298fc4bce55b4552365",
+      "blob": "59a53f0df79ef08f42228f2cbb102564b69ec75a",
+      "anchors": [
+        {
+          "anchor": "fun poll(",
+          "line": 54
+        },
+        {
+          "anchor": "fun complete(",
+          "line": 66
+        },
+        {
+          "anchor": "scope != CacheScope.UNPROTECTED",
+          "line": 55
+        },
+        {
+          "anchor": "active !== attempt",
+          "line": 68
+        },
+        {
+          "anchor": "cache?.key == attempt.key",
+          "line": 77
+        },
+        {
+          "anchor": "provider = WeatherProvider.OPEN_METEO",
+          "line": 83
+        }
+      ]
+    },
+    "health": {
+      "path": "modules/health/src/main/kotlin/io/github/scarlel96/aura/health/HealthInput.kt",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "blob": "e8e699bacd63f96e5b439cb416999c12a7f9df1e",
+      "anchors": [
+        {
+          "anchor": "fun inspectHealthInput(",
+          "line": 36
+        },
+        {
+          "anchor": "Do not infer authority",
+          "line": 34
+        }
+      ]
+    },
+    "sleep": {
+      "path": "modules/health/src/main/kotlin/io/github/scarlel96/aura/health/SleepHistory.kt",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "blob": "267d6df2aa3705f6d905d1e1ecd543934835568d",
+      "anchors": [
+        {
+          "anchor": "fun inspectSleepHistory(",
+          "line": 29
+        },
+        {
+          "anchor": "HISTORY_RESTRICTED",
+          "line": 6
+        },
+        {
+          "anchor": "AMBIGUOUS",
+          "line": 6
+        }
+      ]
+    },
+    "battery": {
+      "path": "modules/sensors/src/main/kotlin/io/github/scarlel96/aura/sensors/BatteryInput.kt",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "blob": "705e875784fba7fd52a1231db268a642d3dbabfa",
+      "anchors": [
+        {
+          "anchor": "fun inspectPhoneReply(",
+          "line": 35
+        },
+        {
+          "anchor": "PhoneReject.CORRELATION",
+          "line": 41
+        },
+        {
+          "anchor": "PhoneReject.STALE",
+          "line": 44
+        },
+        {
+          "anchor": "fun estimateDischarge(",
+          "line": 62
+        }
+      ]
+    },
+    "projection": {
+      "path": "modules/complications/src/main/kotlin/io/github/scarlel96/aura/complications/ComplicationProjection.kt",
+      "ref": "4f4e7d31e6233fa8c3cb2150e22f9a8bd6377d11",
+      "blob": "7ba529f30c227313fd74a935b23ce5dfa7714aba",
+      "anchors": [
+        {
+          "anchor": "fun projectFixture(",
+          "line": 30
+        },
+        {
+          "anchor": "input.scope != FixtureScope.PUBLIC_SYNTHETIC",
+          "line": 33
+        },
+        {
+          "anchor": "expected != FixtureMetric.WATCH_BATTERY && expected != FixtureMetric.RAIN_PROBABILITY",
+          "line": 34
+        },
+        {
+          "anchor": "ClearReason.SCOPE",
+          "line": 33
+        },
+        {
+          "anchor": "now >= input.expiresAt",
+          "line": 46
+        }
+      ]
+    },
+    "prefs": {
+      "path": "modules/configuration/src/main/kotlin/io/github/scarlel96/aura/configuration/PreferenceSync.kt",
+      "ref": "b906790f976af242460b7239735ee94dc2dc14cb",
+      "blob": "6f94568ee11b6c281315edef961f9279e3a82d31",
+      "anchors": [
+        {
+          "anchor": "fun connect(",
+          "line": 23
+        },
+        {
+          "anchor": "fun applyRemote(",
+          "line": 35
+        },
+        {
+          "anchor": "active !== session",
+          "line": 26
+        },
+        {
+          "anchor": "baseRevision < current.revision",
+          "line": 42
+        }
+      ]
+    },
+    "prefui": {
+      "path": "modules/configuration/src/main/kotlin/io/github/scarlel96/aura/configuration/PreferencePresentation.kt",
+      "ref": "b906790f976af242460b7239735ee94dc2dc14cb",
+      "blob": "fb6eda308e73ce2acad9e849ae826a4da7c8e562",
+      "anchors": [
+        {
+          "anchor": "fun describe(",
+          "line": 13
+        },
+        {
+          "anchor": "PreferenceSync.Outcome.STALE",
+          "line": 48
+        },
+        {
+          "anchor": "PreferenceSync.Outcome.EXHAUSTED",
+          "line": 57
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "AUTH-01",
+      "sources": [
+        "authority",
+        "boundary"
+      ],
+      "events": [
+        "start new process/session",
+        "request protected acquisition before authoritative check",
+        "deliver verified grant for current ticket",
+        "acquire fresh capability"
+      ],
+      "expected": "UNKNOWN and pre-grant acquisition denied; verified current ticket alone permits new acquisition; no stored grant accepted",
+      "receipts": "authority decisions, process/session identity, acquisition result",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AUTH-02",
+      "sources": [
+        "authority",
+        "boundary"
+      ],
+      "events": [
+        "issue check ticket",
+        "observe revocation; invalidate scope",
+        "deliver earlier GRANTED callback"
+      ],
+      "expected": "Old ticket rejected; affected scope cannot resume; require fresh authoritative check",
+      "receipts": "ordered callback/ticket/generation receipts, no provider read",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AUTH-03",
+      "sources": [
+        "authority",
+        "boundary"
+      ],
+      "events": [
+        "issue and complete current check",
+        "acquire capability for stream A",
+        "attempt use for stream B or foreign issuer"
+      ],
+      "expected": "Wrong scope/request or issuer rejected; no payload or visible update",
+      "receipts": "capability identity, mapping and rejection; unaffected stream control",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AUTH-04",
+      "sources": [
+        "authority",
+        "boundary",
+        "health"
+      ],
+      "events": [
+        "acquire and begin protected request",
+        "invalidate before async completion",
+        "return old successful health result with greater dataRevision"
+      ],
+      "expected": "No publication; old capability cannot regain permission via revision; affected cached and derived values cleared",
+      "receipts": "actual provider callback, generation, decision, UI/cache clear trace",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AUTH-05",
+      "sources": [
+        "boundary"
+      ],
+      "events": [
+        "begin and accept current valid observation",
+        "invalidate before final commit/read",
+        "attempt commit of retained receipt"
+      ],
+      "expected": "No PUBLISHED result; stale/withdrawn decision; no cached or presented data",
+      "receipts": "pending receipt, revocation order, commit/read decisions, consumer state",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AUTH-06",
+      "sources": [
+        "boundary"
+      ],
+      "events": [
+        "accept current observation but do not commit",
+        "call read from adapter",
+        "attempt access by unauthorized observer"
+      ],
+      "expected": "read may publish pending value; invoke under trusted serialized commit boundary only; unauthorized caller never obtains payload",
+      "receipts": "read/commit transitions, caller ownership, actual publication receipt",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AUTH-07",
+      "sources": [
+        "boundary",
+        "projection"
+      ],
+      "events": [
+        "publish valid record",
+        "hold record in queued UI work",
+        "invalidate scope",
+        "execute queued payload access"
+      ],
+      "expected": "Adapter suppresses queued access or revalidates under same authority; record.payload alone is not a permission check; no stale display restoration",
+      "receipts": "retained record test, queue ordering, current boundary decision and renderer clear",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "AUTH-08",
+      "sources": [
+        "authority",
+        "boundary"
+      ],
+      "events": [
+        "publish streams A and B in one scope, C in distinct scope",
+        "invalidate scope of A and B"
+      ],
+      "expected": "Withdraw all affected streams and derived views; C remains valid; invalidate return alone is not a consumer clear receipt",
+      "receipts": "per-binding clear/ack, independent C positive control",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "FAULT-01",
+      "sources": [
+        "authority",
+        "boundary"
+      ],
+      "events": [
+        "capture fault context at observation",
+        "acquire and publish new value after capture",
+        "deliver captured ERROR"
+      ],
+      "expected": "STALE_FAULT; newer value and unrelated stream unchanged; no capture of replacement context at delivery",
+      "receipts": "fault fence and acquisition IDs, publication/withdrawal decisions",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "FAULT-02",
+      "sources": [
+        "boundary"
+      ],
+      "events": [
+        "capture stream fault",
+        "begin newer acquisition",
+        "consume one or more allowed accept attempts",
+        "deliver old UNAVAILABLE before new commit"
+      ],
+      "expected": "Withdraw only old data; newer receipt, deadline and consumed retry count retained; no reset",
+      "receipts": "receipt order, deadline evidence, accept attempts, final outcome",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "CLOCK-01",
+      "sources": [
+        "boundary"
+      ],
+      "events": [
+        "begin receipt",
+        "advance monotonic clock to deadline while wall TTL fresh",
+        "try accept/commit",
+        "repeat with observation TTL expired and receipt still live"
+      ],
+      "expected": "Receipt expiry and observation expiry separate; equality boundary denies; no stale publication",
+      "receipts": "two independently controlled clocks, decision and no-data trace",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "CLOCK-02",
+      "sources": [
+        "boundary"
+      ],
+      "events": [
+        "begin and repeatedly supply invalid screened observation",
+        "try sixth failed acceptance and subsequent acceptance",
+        "inject monotonic rollback in separate control"
+      ],
+      "expected": "Retry budget six closes receipt; subsequent attempts cannot reuse it; rollback fails closed",
+      "receipts": "attempt count, final decision, no published record",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "CACHE-01",
+      "sources": [
+        "cache",
+        "weather"
+      ],
+      "events": [
+        "classify protected or unknown stream",
+        "simulate transient outage with fresh cache metadata",
+        "attempt recovery/poll and completion"
+      ],
+      "expected": "Scope blocked; no cache payload read and no provider switch; caller cannot relabel protected data UNPROTECTED",
+      "receipts": "classification source, storage access trace, provider calls",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "CACHE-02",
+      "sources": [
+        "cache",
+        "weather"
+      ],
+      "events": [
+        "unprotected approved stream, transient timeout",
+        "return metadata for other provider/stream",
+        "then exact matching permitted metadata"
+      ],
+      "expected": "Wrong key ignored; exact metadata may qualify; adapter rechecks identity and freshness before actual read; preserve failure and TTL",
+      "receipts": "key mismatch and positive control, original TTL and failure",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "HEALTH-01",
+      "sources": [
+        "health",
+        "sleep",
+        "authority",
+        "boundary"
+      ],
+      "events": [
+        "inspect syntactically valid decoded data without current grant",
+        "simulate HISTORY_RESTRICTED/AMBIGUOUS sleep read",
+        "attempt publication"
+      ],
+      "expected": "Decoder candidate not authorization; no unauthorized value; preserve no-value reasons; do not map historical results to CURRENT",
+      "receipts": "decoder outcome, provenance, permission decisions, no-value UI",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHONE-01",
+      "sources": [
+        "battery",
+        "prefs"
+      ],
+      "events": [
+        "start phone request and preference session",
+        "disconnect/reconnect with new peer/session",
+        "deliver old battery reply and old preference mutation"
+      ],
+      "expected": "Reject old reply/session; no stale settings or phone data; authenticated current connection is separate prerequisite",
+      "receipts": "actual peer binding, request/reply correlation, PreferenceSync decision",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DISPLAY-01",
+      "sources": [
+        "projection",
+        "boundary"
+      ],
+      "events": [
+        "request synthetic health/location/phone or protected fixture",
+        "request supported public watch battery fixture",
+        "expire valid fixture"
+      ],
+      "expected": "Unsupported metrics and protected scope clear; valid synthetic control only; expiry clear means explicit no-data, not retained value",
+      "receipts": "fixture outcome and actual adapter clear/no-data receipt; never directly publish fixture",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DISPLAY-02",
+      "sources": [
+        "delivery",
+        "boundary"
+      ],
+      "events": [
+        "deliver newer AOD/motion-reduction/graphics protection",
+        "deliver old release, duplicate, LimitReached, PolicyRejected",
+        "deliver trusted new session and explicit release"
+      ],
+      "expected": "Preserve protections on stale/duplicate/null or fail-safe; accept only contract-authorized release; distinguish data revocation from presentation ordering",
+      "receipts": "delivery epoch/sequence/revision, fail-safe, independent protection axes",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DISPLAY-03",
+      "sources": [
+        "delivery",
+        "boundary",
+        "prefui"
+      ],
+      "events": [
+        "show protected value and derived labels",
+        "revoke while revision/order at ceiling or consumer offline",
+        "reconnect and request current data"
+      ],
+      "expected": "No authority bypass at ceiling; clear affected derived values; keep time/date and independent protections; measure actual consumer clearing latency without asserting instantaneous OS clear",
+      "receipts": "per-surface request and acknowledgment, reconnect/refresh, timestamped device evidence",
+      "status": "NOT_RUN"
+    }
+  ]
+}
