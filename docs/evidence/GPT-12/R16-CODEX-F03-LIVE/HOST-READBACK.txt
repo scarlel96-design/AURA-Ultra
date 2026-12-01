@@ -1,0 +1,20 @@
+CODEX-GPT12-R16-F03 Linux runner readback
+Source: local Windows execution and authenticated GitHub readback.
+Native command: docker version --format '{{.Server.Os}}/{{.Server.Arch}} {{.Server.Version}}'
+Native command: Resolve-DnsName api.github.com -ErrorAction Continue | Select-Object Name,Type
+The shell completed 0 after printing tool-level results. Docker exit was 1.
+
+error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.47/version": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+DOCKER_EXIT=1
+Resolve-DnsName: 
+Line |
+  16 |  … TEXITCODE"; Resolve-DnsName api.github.com -ErrorAction Continue | Se …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | api.github.com : 액세스가 거부되었습니다.
+git version 2.49.0.windows.1
+
+GitHub hosted historical job: 141710600815; runner GitHub Actions 1000003036; label ubuntu-latest; conclusion success.
+Historical job URL: https://github.com/scarlel96-design/AURA-Ultra/actions/runs/46378180690/job/141710600815
+R13 branch head reviewed: 7cd958ea6ea177a709b7d6bcff67d6b468621cdf.
+Current R13 workflow trigger: push only, dedicated path absent from main.
+R16 inert probe: NOT RUN. Product Gradle: NOT RUN.
