@@ -1,0 +1,68 @@
+{
+  "date_kst": "2026-12-01",
+  "user_decision": "APPROVED_CONDITIONAL_SINGLE_ISOLATED_DIAGNOSTIC_EXCEPTION",
+  "user_statement": "승인 할 게",
+  "context": "R15 lead offered exact six-file one-time isolated diagnostic exception, not production trust or release approval",
+  "prior_lead": "2d2efe23c0eaa971a0f7285e97dd440464fc283e",
+  "owner_submission": "a1e3c513301094ee6f724ea82e7d24cc1e2b2111",
+  "historical_source": "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4",
+  "candidate_xml_sha256": "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06",
+  "corpus_index_sha256": "87987100d10afb477555ff3c3b10474f8e873b54f191883e90e7890fd0925130",
+  "approved_exact_metadata": 54,
+  "publisher_holds": 6,
+  "maximum_product_attempts": 1,
+  "execution_grant": "NOT_ISSUED",
+  "conditions": [
+    "Actual inert Linux probe accepted by lead",
+    "Exact platform and executable digests accepted by lead",
+    "Complete immutable stage and reviewed one-shot launcher grant",
+    "No new input or network fallback",
+    "No --write-locks; retain four original locks and unchanged 359 XML entries",
+    "Stop on unexpected route, bytes, privilege, process or evidence drift"
+  ],
+  "scope_exclusions": [
+    "No production publisher trust",
+    "No key wildcard or new pins",
+    "No root kotlinx-coroutines-core:1.8.0",
+    "No main or PR merge",
+    "No F04/C01 or release approval"
+  ],
+  "files": [
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "file": "kotlinx-coroutines-core-jvm-1.8.0.pom",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
+      "sha256": "a5633abd53467ceb91622d81f2e982080877145e0b76e1b75788715434885d0b"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "file": "kotlinx-coroutines-core-jvm-1.8.0.module",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module",
+      "sha256": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "file": "kotlinx-coroutines-core-jvm-1.9.0.pom",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom",
+      "sha256": "19c4889941b3aa098bd57cc64f02f9adacc654d571a12a956de4b5bb148c6499"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "file": "kotlinx-coroutines-core-jvm-1.9.0.module",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module",
+      "sha256": "b321a899e40d3ce345707aa2cfda9983ad0dcc69fea74a9b8bf906a16c1cf8a9"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "file": "kotlinx-coroutines-core-1.9.0.pom",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom",
+      "sha256": "770f2793d05e2b027b9c799938ec1d2d4ef141ce5819c780c32c3995cadb0a47"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "file": "kotlinx-coroutines-core-1.9.0.module",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module",
+      "sha256": "ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca"
+    }
+  ]
+}
