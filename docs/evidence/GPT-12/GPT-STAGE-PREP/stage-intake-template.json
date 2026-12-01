@@ -1,0 +1,111 @@
+{
+  "status": "TEMPLATE_ONLY_NOT_AN_EXECUTION_GRANT",
+  "source": "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4",
+  "source_inventory_sha256": "30eb7af9903fe2439c67ece8c1e1c2f0dfbdf63725ad786a0dd3d5751798aaf2",
+  "owner_launcher": "a1e3c513301094ee6f724ea82e7d24cc1e2b2111",
+  "user_decision": "6ee9646ec558e1bf7ed6b884a583901a03b7427e",
+  "lead_linux_acceptance": "812008c8ab9df17940fa04f58939f95430738195",
+  "candidate_xml_sha256": "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06",
+  "xml_entries": 359,
+  "corpus_index_sha256": "87987100d10afb477555ff3c3b10474f8e873b54f191883e90e7890fd0925130",
+  "corpus_count": 389,
+  "observed_routes": 363,
+  "quarantined_availability_only": 26,
+  "exact_get_404": 155,
+  "approved_metadata": 54,
+  "held_files": [
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "file": "kotlinx-coroutines-core-jvm-1.8.0.pom",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
+      "sha256": "a5633abd53467ceb91622d81f2e982080877145e0b76e1b75788715434885d0b"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0",
+      "file": "kotlinx-coroutines-core-jvm-1.8.0.module",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module",
+      "sha256": "ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "file": "kotlinx-coroutines-core-jvm-1.9.0.pom",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom",
+      "sha256": "19c4889941b3aa098bd57cc64f02f9adacc654d571a12a956de4b5bb148c6499"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "file": "kotlinx-coroutines-core-jvm-1.9.0.module",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module",
+      "sha256": "b321a899e40d3ce345707aa2cfda9983ad0dcc69fea74a9b8bf906a16c1cf8a9"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "file": "kotlinx-coroutines-core-1.9.0.pom",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom",
+      "sha256": "770f2793d05e2b027b9c799938ec1d2d4ef141ce5819c780c32c3995cadb0a47"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "file": "kotlinx-coroutines-core-1.9.0.module",
+      "route": "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module",
+      "sha256": "ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca"
+    }
+  ],
+  "retained_lock_and_xml": {
+    "apps/buildscript-gradle.lockfile": "e4a6c3491a87c07fba697ac1da0e01cc29dde400f5d3a08031a0c7b46961f9f9",
+    "apps/watchface/buildscript-gradle.lockfile": "e4a6c3491a87c07fba697ac1da0e01cc29dde400f5d3a08031a0c7b46961f9f9",
+    "apps/watchface/gradle.lockfile": "f5d96650ca353023efd3c177221e53bd0b3f9ddd512868eba8f0dc65d91db66c",
+    "buildscript-gradle.lockfile": "30bca244cb0958ac903d3acb8e8ec110268daf6ff88e820c477a00cf72684886",
+    "gradle/verification-metadata.xml": "2a4961934ebb93fa9060fb11f438f5a62681a0c08b393f3e728aaa3c7f8bde06"
+  },
+  "gradle_distribution_sha256": "4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b",
+  "wrapper": {
+    "gradle/wrapper/gradle-wrapper.jar": "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+    "gradle/wrapper/gradle-wrapper.properties": "e0e1ce118e9872fe4222e76770a810bddb951a3eb40631ba09e78c4a3dc95447",
+    "gradlew": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59",
+    "gradlew.bat": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16"
+  },
+  "init": {
+    "gradle_lock_pilot.init.gradle": "9f09ddffd822c7fb776d66191752e2a7a4ee0e8e752cff9db90f4c08addf1c84",
+    "gradle_inventory.init.gradle": "ddc75f692bb5e70ee9362a2c4c3b70d089652612305b795d1f178029543815ef",
+    "sandbox_entry.py": "43e4c1ef6ed5745ab5f3875d36a30e605f872caca406508f612fa9fbf1060f2a"
+  },
+  "mount_targets": [
+    "/proc",
+    "/dev",
+    "/tmp",
+    "/opt/gradle",
+    "/project",
+    "/init",
+    "/state",
+    "/gate"
+  ],
+  "required_versions": {
+    "jdk_major": 17,
+    "android_api": 37,
+    "build_tools": "36.0.0",
+    "gradle": "9.9.3"
+  },
+  "launcher_sdk_path": "/opt/android/platforms/android-37/android.jar",
+  "historical_ci_sdk_path": "/opt/android/platforms/android-37.0/android.jar",
+  "measured": {
+    "product_rootfs_sha256": null,
+    "product_rootfs_archive_bytes": null,
+    "rootfs_archive_check_receipt_sha256": null,
+    "actual_platform_receipt_sha256": null,
+    "tool_receipts_sha256": null,
+    "staged_inputs_receipt_sha256": null,
+    "actual_mount_and_compatibility_receipt_sha256": null,
+    "immutable_stage_receipt_sha256": null,
+    "private_runner_repository": null,
+    "private_runner_commit": null,
+    "workflow_sha256": null,
+    "gh_sha256": null,
+    "persistent_claim_design_receipt_sha256": null,
+    "proposed_grant_sha256": null
+  },
+  "maximum_product_attempts": 1,
+  "execution_grant": "NOT_ISSUED",
+  "exception_consumption": "UNUSED_AS_LAST_VERIFIED",
+  "product_gradle": "NOT_RUN"
+}
