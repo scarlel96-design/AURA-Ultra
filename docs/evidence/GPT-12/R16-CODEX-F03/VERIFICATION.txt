@@ -1,0 +1,40 @@
+CODEX-GPT12-R16-F03
+Work branch: codex/gpt12-r16-f03. Base owner commit: 39bb5680d3c429fe99d8e9aab8b92712f320e513.
+Main: 33c172ff3dc651a3ad1437564e5849417f8d0343. Lead: 2d2efe23c0eaa971a0f7285e97dd440464fc283e.
+Host: Windows, PowerShell, Python 3.14.7, native Git.
+Changed fields: live process ancestry and privilege proof; read-only gate; cache SHA-1 path; failure evidence paths.
+MODIFIED_FILE: replay.py, process_proof.py, evidence.py, sandbox_entry.py, linux_probe.py, inert_child.py.
+DIFF_FILE: runner.diff. VERIFICATION_FILE: VERIFICATION.txt. ROLLBACK_FILE: ROLLBACK.sh (Git mode 100755).
+
+BASELINE
+Command: python -I -B gpt12-r15-f03/docs/evidence/GPT-12/R15-CODEX-F03/replay.py status
+Input: immutable R15 unapproved launcher. Exit 0. Raw: baseline.log.
+Literal result includes "authorization": "HOLD", "product_gradle": "NOT_RUN".
+
+MODIFIED
+Command: python -B -m unittest discover -s gpt12-r16-f03/docs/evidence/GPT-12/R16-CODEX-F03 -p test_r16.py -v
+Input: synthetic proc/cache records, plus one actual Windows Python child exit 23.
+Exit 0. Literal output: Ran 10 tests in 0.358s; OK. Raw: modified.log.
+Command: python -I -B gpt12-r16-f03/docs/evidence/GPT-12/R16-CODEX-F03/replay.py execute
+Input: no lead grant and no archive paths. Exit 3. Literal output: R16 HOLD: No reviewed product replay grant.
+Raw: approval-denied.log. No build or archive intake started.
+An additional actual Windows child terminated with os._exit(23), after emitting an inert trace and stdout.
+The supervisor exited 0. Evidence: abnormal.log, inert-process.json, inert-trace.jsonl, inert-child.log, inert-retention.json.
+Archive capture reported missing synthetic outputs as errors and retained the original log and trace.
+
+PLATFORM
+Command: docker context show. Exit 0; desktop-linux. Raw: docker-context.log.
+Command: docker version --format '{{.Server.Os}}/{{.Server.Arch}} {{.Server.Version}}'
+Exit 1; dockerDesktopLinuxEngine pipe not found. Raw: docker-server.log.
+Command: wsl --status. Exit -1; Wsl/E_ACCESSDENIED.
+Command: python -I -B gpt12-r16-f03/docs/evidence/GPT-12/R16-CODEX-F03/linux_probe.py --rootfs not-a-validated-rootfs.tar --sha256 0000000000000000000000000000000000000000000000000000000000000000 --output gpt12-r16-f03-scratch/should-not-be-created
+Input: Windows host and inert, deliberately absent rootfs. Exit 3.
+Literal output: R16 HOLD: Require the approved Linux supervisor. No output directory. Raw: linux-host-check.log.
+Linux runtime, platform SHA-256, IPv4/IPv6, actual mount, Linux timeout and product: NOT RUN / NOT MEASURED.
+
+ROLLBACK
+Input: a marked copy of the seven new code/test files and an unchanged copy of the R15 launcher.
+Command: git -C <copy> apply --check --reverse <R16>/runner.diff
+Command: git -C <copy> apply --reverse <R16>/runner.diff
+Both exits 0. See rollback.log. Restored original R15 replay status exit 0. See restored.log.
+The native Git reversal ran on the copy only. The shell wrapper was not started on Windows.

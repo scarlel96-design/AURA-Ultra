@@ -1,0 +1,15 @@
+test_real_host_child_exit_23_preserves_log_trace_and_process (test_r16.NewEvidence.test_real_host_child_exit_23_preserves_log_trace_and_process) ... ok
+test_sha1_label_full_and_old_leading_zero_format (test_r16.NewEvidence.test_sha1_label_full_and_old_leading_zero_format) ... ok
+test_snapshot_error_cannot_prevent_independent_cache_and_receipt (test_r16.NewEvidence.test_snapshot_error_cannot_prevent_independent_cache_and_receipt) ... ok
+test_unjoined_child_does_not_expose_writable_paths (test_r16.NewEvidence.test_unjoined_child_does_not_expose_writable_paths) ... ok
+test_wrong_sha1_path_preserves_original_and_prevents_admission (test_r16.NewEvidence.test_wrong_sha1_path_preserves_original_and_prevents_admission) ... ok
+test_lifetime_ancestry_identity_and_command_are_recorded (test_r16.ProcessProof.test_lifetime_ancestry_identity_and_command_are_recorded) ... ok
+test_mount_plan_has_protected_parent_and_only_explicit_writable_children (test_r16.ProcessProof.test_mount_plan_has_protected_parent_and_only_explicit_writable_children) ... ok
+test_reject_forged_privilege_or_namespace_mapping (test_r16.ProcessProof.test_reject_forged_privilege_or_namespace_mapping) ... ok
+test_reject_unrelated_dead_or_reparented_process (test_r16.ProcessProof.test_reject_unrelated_dead_or_reparented_process) ... ok
+test_reject_wrong_command_and_shared_namespace (test_r16.ProcessProof.test_reject_wrong_command_and_shared_namespace) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.358s
+
+OK

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "C:\\Users\\scarl\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "-I",
+    "-B",
+    "-c",
+    "import os,sys; from pathlib import Path; Path(sys.argv[1]).write_bytes(b'R16 abrupt child trace'); print('R16 abrupt child', flush=True); os._exit(23)",
+    "C:\\Users\\scarl\\Documents\\Codex\\2026-11-28\\codex-f03-1-https-github-com\\gpt12-r16-f03-scratch\\abnormal\\state\\trace\\inert.jsonl"
+  ],
+  "exit": 23,
+  "joined": true,
+  "pid": 55352,
+  "platform": "win32",
+  "product_gradle": "NOT_RUN"
+}
