@@ -1,0 +1,11 @@
+('/opt/jdk/bin/java', '-version') 0 openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+
+('/opt/jdk/bin/javac', '-version') 0 javac 17.0.21.1
+
+('/opt/android/build-tools/36.0.0/aapt2', 'version') 0 Android Asset Packaging Tool (aapt) 2.20-13193326
+
+('/opt/android/build-tools/36.0.0/apksigner', 'version') 0 0.9
+
+RUNTIME_PREP_PASS PRODUCT_GRADLE_NOT_RUN

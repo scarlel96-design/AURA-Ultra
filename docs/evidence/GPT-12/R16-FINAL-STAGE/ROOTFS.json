@@ -1,0 +1,62 @@
+{
+  "archive_sha256": "0f4d21a22c402b8c03427265df96f1192f4e76e251ea567d06155ed816a0a8f3",
+  "archive_bytes": 848670720,
+  "members": 23280,
+  "files": {
+    "usr/bin/python3": {
+      "bytes": 8019136,
+      "sha256": "359ca926ba4596147d7d558c1e0cbf6a5784f5475d7e8bf0a55d9d7c4fa7106c"
+    },
+    "opt/jdk/release": {
+      "bytes": 1638,
+      "sha256": "3dcf7fa88c1e234112c5427e63525986748ca1b4d5b91bd335eef7b47a40397b"
+    },
+    "opt/jdk/bin/java": {
+      "bytes": 16320,
+      "sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f"
+    },
+    "opt/jdk/bin/javac": {
+      "bytes": 16368,
+      "sha256": "2822f40b3921f1e6b3ef873e62c1ed6137077e9c934b2bfd1bed165064424441"
+    },
+    "opt/jdk/lib/server/libjvm.so": {
+      "bytes": 24062032,
+      "sha256": "94e3812c6ae400244c2333d6a7e2d45c56dfde010a102d2316a53146df269e07"
+    },
+    "opt/android/platforms/android-37/android.jar": {
+      "bytes": 43044472,
+      "sha256": "bf1b4387cc7ca94fc6ef684f040d9d16fbf16248e181819f020736ea2053f177"
+    },
+    "opt/android/platforms/android-37.0/package.xml": {
+      "bytes": 18686,
+      "sha256": "cf8d623db9b8fb3112f2a15c6e1d246a85f300e04742c86f51819b998b77a499"
+    },
+    "opt/android/build-tools/36.0.0/aapt2": {
+      "bytes": 5735384,
+      "sha256": "1a6a396b9cd071f7040071fdd108718cb98c3c9f4960044f373b288993d19eb7"
+    },
+    "opt/android/build-tools/36.0.0/zipalign": {
+      "bytes": 227696,
+      "sha256": "c5f559e946de5a9e7d58792181db20383b228877812136bc469d97ae00a43b0a"
+    },
+    "opt/android/build-tools/36.0.0/apksigner": {
+      "bytes": 2959,
+      "sha256": "b47549e373b895ce6ca620d0c7887e674d9615ffa837a86ac601dcfd04adb0f0"
+    },
+    "opt/android/platform-tools/adb": {
+      "bytes": 11114880,
+      "sha256": "7c8042370cb04ad0f6ead179174d8cc52f119ffbcafdefe6db9a4db49b731f95"
+    }
+  },
+  "mount_targets": [
+    "dev",
+    "proc",
+    "tmp",
+    "project",
+    "init",
+    "state",
+    "gate",
+    "opt/gradle"
+  ],
+  "product_gradle": "NOT_RUN"
+}

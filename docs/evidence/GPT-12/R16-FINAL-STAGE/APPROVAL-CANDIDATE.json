@@ -1,0 +1,78 @@
+{
+  "allowed_held_route_count": 6,
+  "aura_source_sha": "fa74ed550565fef3d8d3aa11457d8cea0fdedfa4",
+  "candidate_lab_workflow_sha": "06b597c057b4f8809908e6f05519a44296d4d749",
+  "execution_grant": "NOT_ISSUED",
+  "hold": "Original R16 AUTHORIZATION stays None. No product job or real claim has been created.",
+  "host_platform_sha256": {
+    "/boot/vmlinuz-7.0.0-1020-azure": "3d8ba4b1c3db27ba6cc078e00c9e05884cc1133f6ddead9908b9c2b8dd75d580",
+    "/etc/apparmor.d/bwrap-userns-restrict": "d61facde27707b9c47ffe47921b7273e788784484cb5530eb819e6daac1f1990",
+    "/proc/version": "952fffcccbcad23057b741b3f62df923ec07c4729e03efe265557c37a447b7bc",
+    "/sys/kernel/notes": "e450e3e9b5bb90fe8ee6c16e50d20062e103ea01c2cc90c8a82869897d0fc21c",
+    "/usr/bin/bwrap": "a85b0ff8664c52ab923e0daf7e20cbc394272cd3831cc492ab144105d8091361",
+    "/usr/bin/ip": "adb31e532301a786b696787319e996da3d731724dc79e636b4c115300d66d1b8",
+    "/usr/bin/python3.14": "be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd",
+    "/usr/bin/unshare": "ee6c2a2518a428ed491fa116154a14202dd2e4b61ff94960312aa420f1d11182"
+  },
+  "launcher_grant_candidate": {
+    "allowed_held": [
+      "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.module",
+      "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom",
+      "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.module",
+      "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.pom",
+      "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.module",
+      "/central/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.9.0/kotlinx-coroutines-core-1.9.0.pom"
+    ],
+    "bwrap_sha256": "a85b0ff8664c52ab923e0daf7e20cbc394272cd3831cc492ab144105d8091361",
+    "ip_sha256": "adb31e532301a786b696787319e996da3d731724dc79e636b4c115300d66d1b8",
+    "lead": null,
+    "rootfs_sha256": "0f4d21a22c402b8c03427265df96f1192f4e76e251ea567d06155ed816a0a8f3",
+    "user": "6ee9646ec558e1bf7ed6b884a583901a03b7427e"
+  },
+  "no_build_preparation_approval": "812008c8ab9df17940fa04f58939f95430738195",
+  "one_shot": {
+    "approved_provider_run_id": null,
+    "claim_before_any_product_process": true,
+    "duplicates_conflicts_missing_claim_ambiguous_writes_and_drift": "DENY",
+    "failure_or_timeout_consumes_claim": true,
+    "key_scope": "Fixed AURA AUD-R04-05 R16 exact-six authorization family and stage manifest",
+    "live_claim": null,
+    "maximum_product_attempts": 1,
+    "production_replay_workflow_sha": null,
+    "required_keeper": "Separate trusted controller providing a durable verified create-only claim",
+    "required_provider_run_attempt": 1,
+    "strict_clean_replay_only": true,
+    "verified_fixture": {
+      "duplicate_http": 422,
+      "first": "CREATED",
+      "ref": "refs/heads/codex/test-ledger-claim-only",
+      "ref_is_not_immutable": true,
+      "repository_rulesets_http": 403,
+      "same_ref_readback": true
+    },
+    "write_locks": false
+  },
+  "product_gradle": "NOT_RUN",
+  "r16_launcher_blob": "7162e76712ae2c51481df158923c6868276dafef",
+  "r16_launcher_sha": "a1e3c513301094ee6f724ea82e7d24cc1e2b2111",
+  "r16_launcher_sha256": "b59abc3220fb4f02affa809411336eceb5abfdf1f2b388c85d405063dd63c7cf",
+  "rootfs_archive_bytes": 848670720,
+  "rootfs_archive_sha256": "0f4d21a22c402b8c03427265df96f1192f4e76e251ea567d06155ed816a0a8f3",
+  "rootfs_receipt_sha256": "c89bbaf742d859f6a7359efdea2ca088ef6ef69f60f37ee70f7f403d11b61aa5",
+  "stage_manifest_sha256": "49523633652ac336bc7848cc60c4bac550a1d35444b9a71526db81fdc7bdbdc2",
+  "status": "CANDIDATE_ONLY_BLOCK_PRODUCT_PENDING_NEW_LEAD_AND_DURABLE_CLAIM",
+  "verified_private_preparation_artifacts": {
+    "rootfs": {
+      "artifact": 15488258003,
+      "run": 46649094297,
+      "zip_sha256": "d8a0b4ab5382d112729ec4c645b8c56620299d360632ab81c22654ca83054b68"
+    },
+    "source_and_distribution": {
+      "artifact": 15489791225,
+      "historical_git_tree": "efaa97f322f5d901139b101b599c8d59674f2d6378d53d6951334f7815e17c3e",
+      "historical_source_zip": "3c7943f8df351ec0143fcf1fc619ef1988b95528374f37bbf88f16914b467cc0",
+      "run": 46649159910,
+      "zip_sha256": "9a2108d842bde047f4482876b16fcf37b614f14a6faf3be7dba40bcb85bb0b48"
+    }
+  }
+}
