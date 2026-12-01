@@ -1,0 +1,46 @@
+{
+  "schema": "AURA-R16-EXTERNAL-CLAIM-CANDIDATE-v1",
+  "status": "HOLD_CANDIDATE_ONLY",
+  "product_gradle": "NOT_RUN",
+  "authorization": null,
+  "preparation_decision": "7ef5ecc64bf79c108a47048002506437504b53dc",
+  "inputs": {
+    "launcher_commit": "a1e3c513301094ee6f724ea82e7d24cc1e2b2111",
+    "immutable_bodies": 389,
+    "lock_files": 4,
+    "verification_hashes": 359,
+    "exception_files": 6,
+    "exception_consumed": false
+  },
+  "product": {
+    "scope": "aura-f03:6ee9646ec558e1bf7ed6b884a583901a03b7427e",
+    "run_id": null,
+    "run_attempt": 1,
+    "workflow_commit": null,
+    "workflow_file_sha256": null,
+    "environment_sha256": null,
+    "keeper_id": null,
+    "keeper_public_key_sha256": null,
+    "lead_public_key_sha256": null,
+    "execution_decision_commit": null,
+    "signed_grant": null,
+    "signed_receipt": null,
+    "ledger_provisioning": "BLOCKED_PROTECTED_ACL_NOT_VERIFIED",
+    "maximum_attempts": 1,
+    "strict_clean_replay_only": true,
+    "write_locks": false,
+    "keep_existing_r16_local_ledger": true
+  },
+  "synthetic": {
+    "local_tests_passed": 14,
+    "hosted_verification": "PASS",
+    "negative_controls_rejected": 6,
+    "valid_for_product": false
+  },
+  "gates": {
+    "aud_r04_05": "OPEN",
+    "f04_c01": "HOLD",
+    "existing_prs": "HOLD",
+    "product": "NO-GO"
+  }
+}
