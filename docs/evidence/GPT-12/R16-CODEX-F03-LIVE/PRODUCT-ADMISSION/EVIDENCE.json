@@ -1,0 +1,31 @@
+{
+  "actual_product_mount_measurement": "NOT_RUN",
+  "actual_r2_product_claim": "NOT_RUN",
+  "authorization": null,
+  "independent_review": "d54a71ebe7ba06fb7c4da58bbdcd7355b6c01e24",
+  "private_commit": "1382d8f2df8c324652a007b95407061c3b222ff2",
+  "private_manifest_sha256": "7603f2c42bf764db435b29594abcc51a7dc6c15bb06ff59821bd5613d7f548d1",
+  "private_path": "evidence/R16-PRODUCT-ADMISSION/",
+  "product": "NO-GO",
+  "product_gradle": "NOT_RUN",
+  "real_key_generation": "NOT_RUN",
+  "run_attempt": null,
+  "run_id": null,
+  "schema": "AURA-R16-PRODUCT-ADMISSION-EVIDENCE-v1",
+  "sha256": {
+    "LINUX-CONTROLLER.log": "9440b92bab3608af067be9d76c3839b21b0ade1b68ae2a6d5e99d1f171346c7b",
+    "LINUX-SUPERVISOR.log": "06aa985e9db157e6652b9c64797fd4df5a6968ac80011fb8e4eb0a3ad1ece00e",
+    "PRODUCT-ADMISSION.diff": "5c66cbf3f7f19bae2f7a0f663597b7ea0bf0ae7ddd55c733034517cd8fed8177",
+    "UNSIGNED-ADMISSION-CANDIDATE.json": "4ec2423f13d41c40a50b05d0a22ad8ece077ecf7cc64b5cf575ba24ed0ee8e58",
+    "replay.py": "0e31e2b3467b899d22460d6935dda280ffca3458ee82f854c05fe2f2b9887ef4",
+    "runner_admission.py": "245e04110dd1ec3c9521c0c68698820ecccb37c36afcea5296b3c44ea150430b"
+  },
+  "tests": {
+    "exit_codes": [
+      0,
+      0
+    ],
+    "linux_controller_pass": 8,
+    "modeled_supervisor_pass": 3
+  }
+}
