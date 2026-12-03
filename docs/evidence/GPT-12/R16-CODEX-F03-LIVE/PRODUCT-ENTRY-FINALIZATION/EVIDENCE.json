@@ -1,0 +1,19 @@
+{
+  "authorization": null,
+  "local_checks_exit": 0,
+  "local_checks_passed": 7,
+  "local_log_sha256": "1cf1d241829349e426b726619d24931f156ecdefc7c43aee4953d54042fdf0e6",
+  "mounted_environment_sha256": null,
+  "private_commit": "0ff8839ac0ee3a7177370510cd9a2692b232ee20",
+  "private_manifest_sha256": "d7b27b34da13a295d19f77c569f8498f0b767a8f1ef6a2b6165955fff6e95775",
+  "private_path": "evidence/R16-PRODUCT-ENTRY-FINALIZATION/",
+  "product": "NO-GO",
+  "product_claim": "NOT_RUN",
+  "product_execution": "HOLD",
+  "product_gradle": "NOT_RUN",
+  "product_run_id": null,
+  "review": "00404421296260a15f15486bab337b73a56d2804",
+  "schema": "AURA-R16-PRODUCT-ENTRY-EVIDENCE-v1",
+  "source_result": "LOCAL_NEGATIVE_CONTROLS_PASS",
+  "unsigned_candidate_sha256": "b3f78ce5dadd0873e4f5de79b7b270b67488901f7176cda8af4fa620709b26f8"
+}
