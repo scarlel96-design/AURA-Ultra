@@ -1,0 +1,8 @@
+# Paths are relative to the private evidence root identified in EVIDENCE.json.
+75a6e58e91558fe6246241e8d9b90b5bbf7b5e14c877cdba2cafd3df8fdefaed  gpt12-r16-non-admin-keeper/R2-PROVIDER-STDOUT.log
+65f4efac22dab2b44bef7dc5660cd47e6669ff542fde651408e749e26183250a  gpt12-r16-non-admin-keeper/final-gate/readback.yml
+06409427aab9111d3f57ab16c1512e24c9cee9c04c1e14f655701afc043d2e7a  gpt12-r16-non-admin-keeper/final-gate/evidence/environment.json
+c2d3e1fced6715c17eb8afac419a2a4461681fe6d314046ab47d3dc47b72bfdc  gpt12-r16-non-admin-keeper/final-gate/evidence/artifact.zip
+f40316f2e619ed06e135008105f144599b7e72b734f5f2af0a4430ab256a88e0  gpt12-r16-non-admin-keeper/final-gate/evidence/github-job.log
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  gpt12-r16-non-admin-keeper/final-gate/evidence/exit-code.txt
+1a7ee87398b06befe0468a06ad5338979ad55cfde2a7c5d8e151593fd9624638  gpt12-r16-non-admin-keeper/final-gate/FINAL-UNSIGNED-APPROVAL-CANDIDATE.json

@@ -1,0 +1,29 @@
+{
+  "schema": "AURA-R16-R2-FINAL-EVIDENCE-INDEX-v1",
+  "product_main": "aaa3bbc9ff523f05d900bef79a6e1988eca4e01a",
+  "product_disabled_run": {
+    "id": 47073641598,
+    "attempt": 1,
+    "job_id": 144139127318,
+    "artifact_id": 15702237715,
+    "workflow_commit": "95fc4069e094abb69a86daab5dbc66d78fd79526",
+    "workflow_sha256": "65f4efac22dab2b44bef7dc5660cd47e6669ff542fde651408e749e26183250a",
+    "runner_host_sha256": "06409427aab9111d3f57ab16c1512e24c9cee9c04c1e14f655701afc043d2e7a",
+    "probe_exit": 0,
+    "product_rootfs_mounted": false,
+    "valid_for_product_execution": false
+  },
+  "private_evidence": {
+    "repository": "scarlel96-design/aura-r16-product-staging",
+    "commit": "74ef3aa2db834a2a266d81180ae23246883f3259",
+    "path": "evidence/R16-R2-FINAL-EXECUTION/",
+    "manifest_sha256": "a54896e4002b8756ad0b92b5d3675eb0d7e5875c1ce551d9abb09fa45167134f",
+    "full_candidate_sha256": "1a7ee87398b06befe0468a06ad5338979ad55cfde2a7c5d8e151593fd9624638"
+  },
+  "r2_provider_fixture": { "passes": 18, "exit": 0, "review": "GPT_INDEPENDENT_ACCEPTED" },
+  "new_run_review": "PENDING_GPT_INDEPENDENT_REVIEW",
+  "authorization": null,
+  "product_gradle": "NOT_RUN",
+  "product_execution": "HOLD",
+  "product": "NO-GO"
+}
