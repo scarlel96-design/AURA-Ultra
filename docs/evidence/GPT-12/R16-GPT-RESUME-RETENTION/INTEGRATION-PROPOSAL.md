@@ -24,11 +24,12 @@ Proposed step, immediately before the existing always upload step (not a new wor
             set -o noclobber
             sudo -n /usr/bin/cat "$locked/product-evidence.tar" > "$out/product-evidence.tar"
             read -r observed _ < <(sha256sum "$out/product-evidence.tar")
-            grep -Fxq "RETAINED_EVIDENCE_SHA256=$observed; ENTRIES=$(sed -n 's/.*ENTRIES=\([0-9]*\); BYTES=.*/\1/p' "$out/retained-evidence.txt"); BYTES=$(sed -n 's/.*BYTES=\([0-9]*\)$/\1/p' "$out/retained-evidence.txt")" "$out/retained-evidence.txt"
+            IFS=';' read -r digest_field _ < "$out/retained-evidence.txt"
+            test "$digest_field" = "RETAINED_EVIDENCE_SHA256=$observed"
           fi
 ```
 
-For integration, simplify the digest check to compare the first semicolon-delimited field exactly (the archive digest must match the collector's output). Add product-evidence.tar and retained-evidence.txt to the existing private upload paths. Keep the small failure logs. Check runner capacity and artifact retention before the irreversible claim. Do not upload keys, tokens, custody directories, or host environment. Do not publish raw dependency or APK payloads to the public repository. Preserve the result privately before expiry. Test failure preservation and archive readability with a synthetic fixture on the real runner; actual product evidence capture remains NOT RUN.
+The digest check compares the first semicolon-delimited field exactly. A local shell fixture confirmed the matching file is accepted and changed bytes are rejected (TRANSFER_DIGEST_MATCH; TRANSFER_DIGEST_DRIFT_DENIED). Add product-evidence.tar and retained-evidence.txt to the existing private upload paths. Keep the small failure logs. Check runner capacity and artifact retention before the irreversible claim. Do not upload keys, tokens, custody directories, or host environment. Do not publish raw dependency or APK payloads to the public repository. Preserve the result privately before expiry. Test failure preservation and archive readability with a synthetic fixture on the real runner; actual product evidence capture remains NOT RUN.
 
 ## Resolve actual prerequisites before claiming scope
 
