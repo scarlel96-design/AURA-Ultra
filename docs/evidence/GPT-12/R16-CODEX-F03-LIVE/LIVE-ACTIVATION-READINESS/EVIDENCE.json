@@ -1,0 +1,10 @@
+{
+  "private_commit": "d457c46056645ca11ab51ad0f07f7d3ab7a56c9d",
+  "private_path": "evidence/R16-LIVE-ACTIVATION-READINESS/",
+  "private_manifest_sha256": "f0d6c924fa9dd855a3426583f6bb254044f76b411c039d11c608e1099e52a68a",
+  "private_files_verified": 28,
+  "workflow_commit": "3fcd16ca7ee30f6990d372139a9e5696a0a936c5",
+  "workflow_dispatch": "NOT_RUN",
+  "authorization": null,
+  "product": "NO-GO"
+}
