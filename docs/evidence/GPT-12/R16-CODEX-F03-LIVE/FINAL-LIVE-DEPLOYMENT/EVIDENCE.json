@@ -1,0 +1,13 @@
+{
+  "private_commit": "569a025b445c4388334589c6017f81f6e5de7e2e",
+  "private_path": "evidence/R16-FINAL-LIVE-DEPLOYMENT/",
+  "private_manifest_sha256": "8c525b84a8ec45ea091dee87655d80b05bab519304588b6b75ed2cb84539477e",
+  "private_files_verified": 23,
+  "unsigned_candidate_sha256": "2392b3aaf4d5995babaf5970002d4f7e66cb25b6a0fb997db7847de9acfe1fee",
+  "production": {
+    "authorization": null,
+    "product": "NO-GO",
+    "run_id": null,
+    "mounted_environment_sha256": null
+  }
+}
