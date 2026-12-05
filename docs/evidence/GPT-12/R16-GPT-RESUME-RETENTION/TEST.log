@@ -1,0 +1,12 @@
+test_exact_nested_evidence (__main__.Retention.test_exact_nested_evidence) ... ok
+test_existing_archive_preserved (__main__.Retention.test_existing_archive_preserved) ... ok
+test_hardlink_denied (__main__.Retention.test_hardlink_denied) ... ok
+test_partial_failure_evidence (__main__.Retention.test_partial_failure_evidence) ... ok
+test_size_limit_denied (__main__.Retention.test_size_limit_denied) ... ok
+test_symlink_denied (__main__.Retention.test_symlink_denied) ... ok
+test_writable_entry_denied (__main__.Retention.test_writable_entry_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.029s
+
+OK
