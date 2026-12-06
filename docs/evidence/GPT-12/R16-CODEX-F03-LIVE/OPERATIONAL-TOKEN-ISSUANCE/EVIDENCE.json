@@ -1,0 +1,22 @@
+{
+  "status": "PARTIAL",
+  "private_commit": "c095048ef9496cd0ead1cd57ff82b670ec2b543f",
+  "private_path": "evidence/R16-OPERATIONAL-TOKEN-ISSUANCE/",
+  "private_files": [
+    {
+      "path": "custodian_session.py",
+      "sha256": "0d26f814f433fefef2b220f236f02d756fd579d643e6dfa150a7529a2eafc463"
+    },
+    {
+      "path": "VERIFICATION.txt",
+      "sha256": "5c2b8caf760f3f17474c178da7705818b1de1ab83b5d262fa82297ed3839cd71"
+    }
+  ],
+  "report_sha256": "21866e8c281af2b8ae13aeb04ab74fd7faf0c159b2a22937e949fe2165cef5b4",
+  "execution_workflow_sha": "3fcd16ca7ee30f6990d372139a9e5696a0a936c5",
+  "authorization": null,
+  "product": "NO-GO",
+  "run_id": null,
+  "run_attempt": null,
+  "environment_plan_sha256": null
+}
