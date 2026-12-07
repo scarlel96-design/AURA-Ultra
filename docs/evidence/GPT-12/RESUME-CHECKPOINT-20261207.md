@@ -1,0 +1,15 @@
+# GPT12 current resume checkpoint — 2026-12-07 KST
+
+This evidence-only checkpoint reconciles current refs with the stale central STATUS (R07). No central or product source changes; not a GO or authorization. Main aaa3bbc9ff523f05d900bef79a6e1988eca4e01a; public owner d938dbfaef4f2c4af469904c2c966bbaa7c48493; private owner fdf6f6ff585d57e4dbfa5f4cc15bcb2aa2dae8a6; active workflow 760cf488b08289dac7f4045835a40cb48055e801; private GPT review 9e1f5b3d60ce28ea80d8d2a5ffa04568ab98c1cf; PR #8 768efed9de27a58140b2724238ba0658829363b6. All six PRs open/HOLD; actual activation runs 0.
+
+## R16 critical path
+
+Existing verified private archive retrieval (9/9), Linux verifier measurement, rotated key pins, and evidence collector remain accepted within their verified scope. Latest owner reports six local hashes and two readiness signatures reverified, existing anchor and scoped registrar metadata checked, historic anchor writer ID unavailable. No new report, no final ready.json and no approved exact active workflow change since previous review. Historical writer UNKNOWN and policy PUT NOT_RUN. Preserve the existing anchor and scope. Reuse prior reviews and expected mount plan; do not repeat unchanged archive/fixture checks.
+
+Exact next decision: explicit owner acceptance of prospective credential-bound readback in private commit 9e1f5b3d60ce28ea80d8d2a5ffa04568ab98c1cf. Then Codex performs authenticated non-mutating exact anchor/claim readback with reviewed active credential, verifies scope/expiry, enforces matching access ID digest on same R2 object before journal reserve and consumption, integrates previously reviewed exact-packet alternative only after its prerequisites, submits full actual config verification and final unsigned readiness. No credential reentry merely to reconstruct history. No new keys/anchor/infra. No product run or exception consumption until separate applicable authorization. Actual local evidence and permissions cannot be independently obtained from this chat. No GPT duplication of assigned local controller implementation.
+
+## Parallel preparation
+
+PR #8 R02 owner green 20/20; independent manifest 21/21 and patch parity 5/5. See GB-03-R02-INDEPENDENT-REVIEW.md. Two residual source-based seam cases, no actual product integration; preserve scope and owner paths. Grok or later authorized C01 executor addresses the bounded correction, not both. Prior F04/G01/RV02 candidates, console module wiring and consumer preflight are already prepared; no further unapproved design expansion. After F03 close, prioritize actual F04/C01 integration and early Signature device review, then eight themes, Wear Services/Mobile Studio, device optimization and final separate audit.
+
+Independent safe preparation is exhausted for the currently frozen R16 inputs. Remaining evidence reconciliation, actual execution, protected SDK integration and physical device validation require approved live environment. No arbitrary additional verifier layers or CI. AUTHORIZATION=None; F03 OPEN/F04 C01 HOLD/PR HOLD/product NO-GO. 
