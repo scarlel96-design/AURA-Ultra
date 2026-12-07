@@ -35,27 +35,27 @@ JAVA_HOME=<jdk17>
 gradlew -p modules/product-seam test --no-daemon
 ```
 
-기대: ProductSeamTest 11건, failures 0, errors 0. 이 회차의 원본은 verification/jvm-seam-test.log다. apps:watchface assemble은 실행하지 않는다. WFF 패키지에 kt를 넣지 않는다.
+기대: ProductSeamTest 20건, failures 0, errors 0. 그중 11건은 회차 01 시험이다. 수정 후 원본은 verification/jvm-seam-test-r02.log 다. 수정 전 재현은 21건 중 10건 실패, exit 1, verification/jvm-seam-test-r02-red.log 다. Gradle 9.3.1 통과는 이 검토 모듈의 실행 기록이지 F03이나 제품 도구 체계의 승인이 아니다. apps:watchface assemble은 실행하지 않는다. WFF 패키지에 kt를 넣지 않는다.
 
 ## 호출 순서
 한 스레드에서 ProductSeam 메서드를 순서대로 호출한다. 판정 함수를 새로 쓰지 않는다.
 
 1. openTrusted 또는 open. 세션과 스트림 토큰은 기존 parse를 통과해야 한다.
-2. 플랫폼 권한 결과는 TrustedCheckResult로만 onTrustedPlatformCheck에 전달한다. Boolean이나 DTO를 권한으로 쓰지 않는다.
-3. 현재 관측은 submitCurrent(..., ResultProvenance.CURRENT).
-4. DENIED는 invalidate다. ERROR와 UNAVAILABLE은 noteStreamFault다. 이력과 예측은 accept로 들어가지 않는다.
-5. 공개 숫자는 publishedPayload가 null이 아닐 때만 IntelligenceSample에 넣는다.
-6. stepPublic의 batteryPercent와 precipitationPercent만 화면에 쓴다. result.deliveredIntent()가 null이면 기존 모션 제한을 풀지 않는다.
-7. 프로세스 복구는 restart다. 이전 ProtectionDecision이나 Observation을 넘기지 않는다.
-8. 단절 후 재연결은 새 submitCurrent다. 예전 capability를 저장해 재사용하지 않는다.
+2. 권한 확인을 요청할 때 beginCheck를 호출하고, 그 CheckTicket만 결과가 도착했을 때 completeCheck에 넘긴다. 지연된 콜백에서 beginCheck나 onTrustedPlatformCheck를 호출하지 않는다. onTrustedPlatformCheck는 요청과 신뢰 결과가 같은 호출에 있을 때만 쓴다. Boolean이나 DTO를 권한으로 쓰지 않는다.
+3. 수집을 시작할 때 beginAcquisition을 호출한다. 관측이 도착하면 그 SeamSubmit.Started만 completeAcquisition에 넘긴다. 지연된 콜백에서 submitCurrent나 beginAcquisition을 다시 호출하지 않는다. submitCurrent는 관측이 이미 손에 있는 동기 호출만 담당한다.
+4. DENIED는 invalidate다. 지연된 ERROR와 UNAVAILABLE은 시작 시점의 faultContext로 noteStreamFault를 호출한다. 개별 오류를 먼저 본 경우에는 observeStreamFault로 시점을 고정하고, 나중에 reportStreamFault를 호출한다. onDisconnected와 onMissing은 지금 일어난 연결 사건이다. 이력과 예측은 accept로 들어가지 않는다.
+5. publishedPayload(decision, referenceTime)가 null이 아닐 때만 그 숫자를 화면에 쓴다. null이면 숫자를 만들지 않는다. 예전에 복사해 둔 값을 이 호출이 지우지는 않는다. 이전 결정, 다른 세션의 결정, 만료된 결정, 이전 revision은 null이다.
+6. 공개 표시는 stepPublic(referenceTime, motionReduction, ambientDisplay)만 쓴다. 보호 숫자는 stepProtected에 현재 결정을 넘긴다. 화면은 DisplayRelease의 batteryPercent와 precipitationPercent만 읽는다. result는 다음 step의 previous로만 쓴다. ProtectionDecision, ProtectedRecord, 원본 Observation을 UI에 넘기지 않는다. result.deliveredIntent()가 null이면 기존 모션 제한을 풀지 않는다.
+7. 프로세스 복구는 restart다. 이전 ProtectionDecision, CheckTicket, receipt를 넘기지 않는다.
+8. 단절 후 재연결은 새 beginAcquisition이다. 예전 capability와 receipt를 저장해 재사용하지 않는다.
 
 ## Codex만 하는 Android 작업
 별도 모듈에서 한다. product-seam에 android 또는 androidx import를 추가하지 않는다.
 
 | 작업 | 기존 API | 제약 |
 |---|---|---|
-| Wear Services 권한 어댑터 | onTrustedPlatformCheck | 공식 권한 결과를 TrustedCheckResult로 매핑. 거부 시 onRevoked |
-| 건강, 배터리, 연결 공급자 | submitCurrent | 누락은 UNAVAILABLE, 통신 실패는 ERROR, 값은 null. 0을 만들지 않음 |
+| Wear Services 권한 어댑터 | beginCheck, completeCheck | 요청 시점에 티켓을 받고, 공식 권한 결과를 TrustedCheckResult로 매핑해 그 티켓만 완료. 거부 시 onRevoked. 늦은 GRANTED로 티켓을 새로 만들지 않음 |
+| 건강, 배터리, 연결 공급자 | beginAcquisition, completeAcquisition | 읽기 전에 시작한다. 누락은 UNAVAILABLE, 통신 실패는 ERROR, 값은 null. 0을 만들지 않음. 늦은 관측으로 capability를 새로 만들지 않음 |
 | 폰과 워치 Data Layer | UserPreferences.apply, PreferenceSync, 그리고 seam | 바이트 디코드는 어댑터. 보호 건강 값을 preference map에 넣지 않음 |
 | 공식 Complication | projectFixture | FixtureScope.PUBLIC_SYNTHETIC만. PROTECTED와 UNKNOWN은 Clear |
 | 오프라인 | chooseOfflineFallback | CacheScope.UNPROTECTED만. PROTECTED와 UNKNOWN은 저장하지 않음 |

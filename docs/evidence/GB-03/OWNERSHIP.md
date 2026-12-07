@@ -37,17 +37,23 @@
 ## 제품에 연결할 기존 타입
 | 소비자 상황 | 호출 | 구현 위치 |
 |---|---|---|
-| 플랫폼이 권한을 확인했다 | ProductSeam.onTrustedPlatformCheck(scope, TrustedCheckResult) | AuthorityCoordinator.issueCheck, complete |
+| 플랫폼이 권한 확인을 시작했다 | ProductSeam.beginCheck | AuthorityCoordinator.issueCheck. 지연 콜백은 이 메서드를 다시 부르지 않음 |
+| 플랫폼 권한 결과가 도착했다 | ProductSeam.completeCheck(ticket, TrustedCheckResult) | AuthorityCoordinator.complete. 요청 시점의 CheckTicket만 |
+| 요청과 결과가 같은 호출이다 | ProductSeam.onTrustedPlatformCheck | beginCheck 직후 completeCheck. 비동기 경로가 아님 |
 | 권한 철회 | submitCurrent status DENIED 또는 onRevoked | ProtectedBoundary.invalidate |
-| 데이터 결측 | onMissing | captureStreamFaultContext + noteStreamFault(UNAVAILABLE) |
-| 단절 | onDisconnected | noteStreamFault(ERROR) |
-| 재연결 후 새 값 | 새 acquire가 되도록 submitCurrent. 이전 capability를 저장하지 않음 | begin, accept, read |
+| 데이터 수집을 시작했다 | beginAcquisition | acquire와 begin은 이 시점. faultContext도 이 시점 |
+| 수집 결과가 도착했다 | completeAcquisition(started, ...) | 시작 시점의 receipt와 faultContext만. 다시 acquire하지 않음 |
+| 데이터 결측 | onMissing, 또는 시작 시점 컨텍스트의 UNAVAILABLE | captureStreamFaultContext + noteStreamFault(UNAVAILABLE) |
+| 현재 단절 | onDisconnected | 지금 캡처한 뒤 noteStreamFault(ERROR) |
+| 이전 개별 요청의 오류 | observeStreamFault 뒤 reportStreamFault | 관측 시점의 StreamFaultContext. 더 새로운 공개 값은 유지 |
+| 재연결 후 새 값 | 새 beginAcquisition. 이전 receipt를 저장하지 않음 | begin, accept, read |
 | 오래된 값, 중복, 역전 revision | submitCurrent가 accept 결과를 그대로 반환 | 경계 내부 applyRevision. SUPERSEDED면 이전 공개 값 유지 |
 | 만료 | 경계가 TTL_SEPARATE 또는 이후 read의 EXPIRED | deriveStatus를 seam이 다시 부르지 않음 |
 | 이력, 예측, 추정 | RefuseReason. 경계 accept를 부르지 않음 | ResultProvenance.CURRENT와 ObservationKind.OBSERVED만 전달 |
 | 프로세스 재시작 | ProductSeam.restart. 인자로 이전 값이 없다 | 새 AuthorityCoordinator |
 | 오프라인 캐시 | seam에 캐시 쓰기 메서드가 없다 | 승인 후 chooseOfflineFallback은 CacheScope.UNPROTECTED만 |
-| 표시 공개 | stepPublic | step과 deliveredIntent. null이면 숫자를 공개하지 않음 |
+| 공개 표시 | stepPublic | referenceTime, motionReduction, ambientDisplay만. 보호 관측 인자가 없음 |
+| 보호 숫자의 표시 | stepProtected | publishedPayload가 현재 기록일 때만 스칼라를 복사. UI에는 Double만 |
 | 플랫폼 시계 | DisplayRelease.suppressPlatformClock는 false로 고정 | WFF 시계를 이 모듈이 끄지 않음 |
 | 사용자 설정 | seam 밖 | UserPreferences.apply, PreferenceSync. 승인 후 모션 감소와 ambient만 IntelligenceSample로 전달 |
 | Complication | seam 밖 | projectFixture는 FixtureScope.PUBLIC_SYNTHETIC만 |

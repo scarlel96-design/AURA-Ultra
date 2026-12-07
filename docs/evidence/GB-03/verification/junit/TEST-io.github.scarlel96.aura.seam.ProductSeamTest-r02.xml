@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.seam.ProductSeamTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-07T13:43:01.080Z" hostname="서브컴퓨터" time="0.346">
+  <properties/>
+  <testcase name="expiredInputIsNotPublishedAsANumber()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.129"/>
+  <testcase name="historicalForecastAndUngrantedInputsDoNotPublish()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.011"/>
+  <testcase name="protectedStepReleasesOnlyTheCurrentScalar()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.052"/>
+  <testcase name="currentDisconnectDiffersFromAnOldRequestFault()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.01"/>
+  <testcase name="restartDropsProtectedValues()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003"/>
+  <testcase name="delayedFaultDoesNotClearANewerPublication()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.002"/>
+  <testcase name="revocationClearsTheScopeAndLeavesTheSibling()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003"/>
+  <testcase name="trustedGrantUsesTheCheckTicketApi()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.001"/>
+  <testcase name="paddedSessionTokenIsRejectedByTheExistingParser()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.002"/>
+  <testcase name="duplicateAndOlderRevisionDoNotReplaceThePublishedValue()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.002"/>
+  <testcase name="heldHandleAfterExpiryKeepsTheAlreadyCopiedValue()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.001"/>
+  <testcase name="missingAndDisconnectWithdrawOneStreamWithoutAZero()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.001"/>
+  <testcase name="staleGrantAfterRevokeRegrantAndRestart()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.001"/>
+  <testcase name="heldHandleAfterNewerRevisionRestartAndForeignSeam()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.004"/>
+  <testcase name="publicStepDoesNotIngressProtectedNumbers()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.004"/>
+  <testcase name="currentReadingPublishesOnlyThroughTheBoundary()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.001"/>
+  <testcase name="sourceScanRejectsPlatformAndReimplementedProtection()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.035"/>
+  <testcase name="rejectedDeliveryDoesNotReleaseNumbersOrThePlatformClock()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003"/>
+  <testcase name="heldHandleAfterRevokeDisconnectAndSibling()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.002"/>
+  <testcase name="lateObservationAfterRegrantAndRestart()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

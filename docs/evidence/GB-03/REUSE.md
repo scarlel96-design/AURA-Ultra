@@ -5,7 +5,7 @@
 | 자산 | 식별자 | 이 회차의 사용 |
 |---|---|---|
 | Domain fence | 6964bd7d0111180242447addba378f480b2049eb | 컴파일 입력. 소스 수정 없음. 기존 113 PASS는 재실행하지 않음 |
-| Intelligence R04 | 35df27efe26540cd9b81a65fa6bde2962fe5ceac | 컴파일 입력. ProtectedBoundary 4인자 생성자와 captureStreamFaultContext를 호출. 시험용 2인자 브리지는 복사하지 않음 |
+| Intelligence R04 | 35df27efe26540cd9b81a65fa6bde2962fe5ceac | 컴파일 입력. ProtectedBoundary 4인자 생성자와 captureStreamFaultContext를 호출. 시험용 2인자 브리지는 복사하지 않음. 기존 시험 164건은 재실행하지 않음 |
 | PR #3 GB-02 | 0c4890ea7f69c6145791d17d51b98c97fed45c1d HOLD | 상태만 확인. 브랜치 수정 없음 |
 | PR #5 D01 | d847028dc914ebb0acfbf47ff6b83a179d9bf486 HOLD | 인벤토리와 동일. 병합하지 않음. fence 핀을 대체하지 않음 |
 | PR #6 RV01 | 68f52ebd1914c7045e34f093fd91516c73af116b HOLD | 상태만 확인 |
@@ -19,6 +19,6 @@
 | Kotlin 2.4.21, JDK 17, Gradle wrapper 9.3.1 | 기존 모듈과 wrapper | 새 버전과 새 의존성을 제안하지 않음 |
 | apps/watchface hasCode=false | 현재 manifest | 유지 |
 
-다시 고치지 않은 결함: D01 불변 페이로드, RV01 권한 계약, RV02 R04에서 이미 green이 된 순수 복합 실패. seam 시험은 그 시험을 복제하지 않고 호출 순서만 본다.
+다시 고치지 않은 결함: D01 불변 페이로드, RV01 권한 계약, RV02 R04에서 이미 green이 된 순수 복합 실패. seam 시험은 그 시험을 복제하지 않고 호출 순서만 본다. R04 합계 277은 Domain 113과 Intelligence 164를 더한 값이다. Intelligence만 277이라고 적지 않는다. 이 회차는 그 277건을 다시 실행하지 않았다.
 
 R16 공급망, provenance, reservation, publisher, lock, rootfs는 읽지 않고 수정하지 않았다. 최신 HEAD가 R16 커밋이라는 사실만 STATUS 차이에 적었다.

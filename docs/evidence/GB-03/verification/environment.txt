@@ -11,3 +11,5 @@ compile directory: %TEMP%\gb03-seam-verify
 product Android build: NOT RUN
 device: NOT RUN
 root settings.gradle.kts: unchanged
+gradle 9.3.1 result: historical execution of this review module. It is not approval of the F03 or product toolchain.
+r04 combined count: Domain 113 + Intelligence 164 = 277. Intelligence alone is not 277. Those tests were not rerun.
