@@ -1,0 +1,53 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :intelligence:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :intelligence:processResources NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :domain:compileKotlin UP-TO-DATE
+> Task :domain:compileJava NO-SOURCE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar UP-TO-DATE
+> Task :intelligence:compileKotlin UP-TO-DATE
+> Task :intelligence:compileJava NO-SOURCE
+> Task :intelligence:classes UP-TO-DATE
+> Task :intelligence:jar UP-TO-DATE
+> Task :compileKotlin
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+> Task :compileTestKotlin
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test
+TEST_JVM version=17 vendor=Eclipse Temurin path=C:\Users\scarl\.jdks\temurin-17
+
+ProductSeamTest > expiredInputIsNotPublishedAsANumber() PASSED
+
+ProductSeamTest > historicalForecastAndUngrantedInputsDoNotPublish() PASSED
+
+ProductSeamTest > restartDropsProtectedValues() PASSED
+
+ProductSeamTest > revocationClearsTheScopeAndLeavesTheSibling() PASSED
+
+ProductSeamTest > trustedGrantUsesTheCheckTicketApi() PASSED
+
+ProductSeamTest > paddedSessionTokenIsRejectedByTheExistingParser() PASSED
+
+ProductSeamTest > duplicateAndOlderRevisionDoNotReplaceThePublishedValue() PASSED
+
+ProductSeamTest > missingAndDisconnectWithdrawOneStreamWithoutAZero() PASSED
+
+ProductSeamTest > currentReadingPublishesOnlyThroughTheBoundary() PASSED
+
+ProductSeamTest > sourceScanRejectsPlatformAndReimplementedProtection() PASSED
+
+ProductSeamTest > rejectedDeliveryDoesNotReleaseNumbersOrThePlatformClock() PASSED
+
+BUILD SUCCESSFUL in 1m 3s
+8 actionable tasks: 4 executed, 4 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html

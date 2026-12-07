@@ -1,0 +1,5 @@
+command: git apply --check docs/evidence/GB-03/patches/product-seam.patch
+working directory: repository root on agent/grok/GB-03-integration-prep
+exit: 0
+reconstructed files: modules/product-seam build.gradle.kts, gradle.properties, settings.gradle.kts, ProductSeam.kt, ProductSeamTest.kt
+sha256 mismatches against LF bytes of docs/evidence/GB-03/review-module: 0

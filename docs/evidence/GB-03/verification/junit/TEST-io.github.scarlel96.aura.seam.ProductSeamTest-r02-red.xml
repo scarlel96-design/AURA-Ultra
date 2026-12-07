@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.scarlel96.aura.seam.ProductSeamTest" tests="21" skipped="0" failures="10" errors="0" timestamp="2026-12-07T13:38:17.876Z" hostname="서브컴퓨터" time="0.415">
+  <properties/>
+  <testcase name="expiredInputIsNotPublishedAsANumber()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.119"/>
+  <testcase name="historicalForecastAndUngrantedInputsDoNotPublish()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.011"/>
+  <testcase name="faultCapturedAtDeliveryClearsANewerPublication()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.018">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;2.0&gt; but was: &lt;null&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;2.0&gt; but was: &lt;null&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+	at kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.faultCapturedAtDeliveryClearsANewerPublication(ProductSeamTest.kt:317)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="restartDropsProtectedValues()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.002"/>
+  <testcase name="revocationClearsTheScopeAndLeavesTheSibling()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.002"/>
+  <testcase name="trustedGrantUsesTheCheckTicketApi()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.001"/>
+  <testcase name="paddedSessionTokenIsRejectedByTheExistingParser()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.004"/>
+  <testcase name="delayedGrantAfterRevokeMintsAuthority()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;REJECTED&gt; but was: &lt;ACCEPTED&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;REJECTED&gt; but was: &lt;ACCEPTED&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+	at kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.delayedGrantAfterRevokeMintsAuthority(ProductSeamTest.kt:275)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="heldDecisionFromAnotherSeamStillReleasesPayload()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.026">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.heldDecisionFromAnotherSeamStillReleasesPayload(ProductSeamTest.kt:251)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="duplicateAndOlderRevisionDoNotReplaceThePublishedValue()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003"/>
+  <testcase name="heldDecisionAfterExpiryStillReleasesPayload()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.heldDecisionAfterExpiryStillReleasesPayload(ProductSeamTest.kt:241)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="heldDecisionAfterDisconnectStillReleasesPayload()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.heldDecisionAfterDisconnectStillReleasesPayload(ProductSeamTest.kt:221)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="missingAndDisconnectWithdrawOneStreamWithoutAZero()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.005"/>
+  <testcase name="stepPublicReleasesProtectedBatteryWithoutABoundaryRead()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.051">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;80.0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;80.0&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.stepPublicReleasesProtectedBatteryWithoutABoundaryRead(ProductSeamTest.kt:337)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="heldDecisionAfterRevokeStillReleasesPayload()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.004">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.heldDecisionAfterRevokeStillReleasesPayload(ProductSeamTest.kt:212)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="heldDecisionAfterRestartStillReleasesPayload()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=12.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.heldDecisionAfterRestartStillReleasesPayload(ProductSeamTest.kt:266)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="heldDecisionAfterNewerRevisionStillReleasesTheOldPayload()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.004">
+    <failure message="org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=4.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: actual value is not null ==&gt; expected: &lt;null&gt; but was: &lt;Observation(value=4.0, unit=1, source=SourceId(value=synthetic-source), observedAt=2026-11-28T00:00:00Z, receivedAt=2026-11-28T00:00:01Z, expiresAt=2026-11-28T02:00:00Z, status=VALID, kind=OBSERVED)&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:287)
+	at kotlin.test.junit5.JUnit5Asserter.assertNull(JUnitSupport.kt:52)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull(Assertions.kt:310)
+	at kotlin.test.AssertionsKt.assertNull(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertNull$default(Assertions.kt:308)
+	at kotlin.test.AssertionsKt.assertNull$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.heldDecisionAfterNewerRevisionStillReleasesTheOldPayload(ProductSeamTest.kt:230)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="observationAcquiredWhenItArrivesPublishesAfterRegrant()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;REJECTED&gt; but was: &lt;PUBLISHED&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;REJECTED&gt; but was: &lt;PUBLISHED&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at kotlin.test.junit5.JUnit5Asserter.assertEquals(JUnitSupport.kt:32)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)
+	at kotlin.test.AssertionsKt.assertEquals(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)
+	at kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)
+	at io.github.scarlel96.aura.seam.ProductSeamTest.observationAcquiredWhenItArrivesPublishesAfterRegrant(ProductSeamTest.kt:297)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <testcase name="currentReadingPublishesOnlyThroughTheBoundary()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.002"/>
+  <testcase name="sourceScanRejectsPlatformAndReimplementedProtection()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.07"/>
+  <testcase name="rejectedDeliveryDoesNotReleaseNumbersOrThePlatformClock()" classname="io.github.scarlel96.aura.seam.ProductSeamTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

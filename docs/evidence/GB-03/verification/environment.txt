@@ -1,0 +1,15 @@
+host: Windows
+shell: pwsh
+java: openjdk 17.0.20.1 Temurin-17.0.20.1+1
+JAVA_HOME: C:\Users\scarl\.jdks\temurin-17
+gradle: 9.3.1 from the repository wrapper gradle/wrapper/gradle-wrapper.properties
+kotlin: 2.4.21 declared by the review module and by the pinned Domain and Intelligence builds
+baseline: 49c37be203ebf9ef79135b44a6a5c8beb7924918 audit/gpt12-integration-preflight
+domain pin: 6964bd7d0111180242447addba378f480b2049eb
+intelligence pin: 35df27efe26540cd9b81a65fa6bde2962fe5ceac
+compile directory: %TEMP%\gb03-seam-verify
+product Android build: NOT RUN
+device: NOT RUN
+root settings.gradle.kts: unchanged
+gradle 9.3.1 result: historical execution of this review module. It is not approval of the F03 or product toolchain.
+r04 combined count: Domain 113 + Intelligence 164 = 277. Intelligence alone is not 277. Those tests were not rerun.

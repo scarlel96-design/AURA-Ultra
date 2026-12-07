@@ -1,0 +1,41 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :intelligence:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources NO-SOURCE
+> Task :intelligence:processResources NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:compileKotlin
+> Task :domain:compileJava NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar
+
+> Task :intelligence:compileKotlin
+w: file:///C:/Users/scarl/AppData/Local/Temp/gb03-seam-verify/intelligence/src/main/kotlin/io/github/scarlel96/aura/intelligence/ProtectedBoundary.kt:479:22 Condition is always 'true'.
+
+> Task :intelligence:compileJava NO-SOURCE
+> Task :intelligence:classes UP-TO-DATE
+> Task :intelligence:jar
+
+> Task :compileKotlin FAILED
+e: file:///C:/Users/scarl/AppData/Local/Temp/gb03-seam-verify/product-seam/src/main/kotlin/io/github/scarlel96/aura/seam/ProductSeam.kt:107:13 Smart cast to 'ProtectedReceipt' is impossible, because 'receipt' is a public API property declared in different module.
+
+[Incubating] Problems report is available at: file:///C:/Users/scarl/AppData/Local/Temp/gb03-seam-verify/product-seam/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 12s
+5 actionable tasks: 5 executed
