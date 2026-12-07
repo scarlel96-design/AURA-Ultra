@@ -1,0 +1,5 @@
+command: git apply --check docs/evidence/GB-03/patches/product-seam.patch
+cwd: repository root at 49c37be203ebf9ef79135b44a6a5c8beb7924918
+result: exit 0
+meaning: the patch adds modules/product-seam and does not modify an existing product file
+not applied: git apply was not run

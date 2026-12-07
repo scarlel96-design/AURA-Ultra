@@ -1,0 +1,727 @@
+diff --git a/modules/product-seam/build.gradle.kts b/modules/product-seam/build.gradle.kts
+new file mode 100644
+--- /dev/null
++++ b/modules/product-seam/build.gradle.kts
+@@ -0,0 +1,40 @@
++plugins {
++    kotlin("jvm") version "2.4.21"
++}
++
++kotlin {
++    jvmToolchain(17)
++    compilerOptions {
++        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++    }
++}
++
++java {
++    toolchain {
++        languageVersion.set(JavaLanguageVersion.of(17))
++    }
++}
++
++dependencies {
++    implementation("io.github.scarlel96.aura:aura-domain")
++    implementation("io.github.scarlel96.aura:aura-intelligence")
++    testImplementation(kotlin("test-junit5"))
++}
++
++val seamSources = layout.projectDirectory.dir("src/main/kotlin").asFile.absolutePath
++
++tasks.withType<Test>().configureEach {
++    useJUnitPlatform()
++    val launcher = javaLauncher
++    doFirst {
++        val metadata = launcher.get().metadata
++        logger.lifecycle(
++            "TEST_JVM version=${metadata.languageVersion} vendor=${metadata.vendor} path=${metadata.installationPath}",
++        )
++    }
++    systemProperty("aura.seam.sources", seamSources)
++    testLogging {
++        events("passed", "failed", "skipped")
++        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
++    }
++}
+
+diff --git a/modules/product-seam/gradle.properties b/modules/product-seam/gradle.properties
+new file mode 100644
+--- /dev/null
++++ b/modules/product-seam/gradle.properties
+@@ -0,0 +1,3 @@
++org.gradle.jvmargs=-Dfile.encoding=UTF-8
++org.gradle.parallel=false
++org.gradle.caching=true
+
+diff --git a/modules/product-seam/settings.gradle.kts b/modules/product-seam/settings.gradle.kts
+new file mode 100644
+--- /dev/null
++++ b/modules/product-seam/settings.gradle.kts
+@@ -0,0 +1,32 @@
++pluginManagement {
++    repositories {
++        gradlePluginPortal()
++        mavenCentral()
++    }
++}
++
++plugins {
++    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
++}
++
++dependencyResolutionManagement {
++    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
++    repositories {
++        mavenCentral()
++    }
++}
++
++rootProject.name = "aura-product-seam"
++
++// Sibling checkouts of the pinned modules. This file is not the product root settings.
++includeBuild("../domain") {
++    dependencySubstitution {
++        substitute(module("io.github.scarlel96.aura:aura-domain")).using(project(":"))
++    }
++}
++
++includeBuild("../intelligence") {
++    dependencySubstitution {
++        substitute(module("io.github.scarlel96.aura:aura-intelligence")).using(project(":"))
++    }
++}
+
+diff --git a/modules/product-seam/src/main/kotlin/io/github/scarlel96/aura/seam/ProductSeam.kt b/modules/product-seam/src/main/kotlin/io/github/scarlel96/aura/seam/ProductSeam.kt
+new file mode 100644
+--- /dev/null
++++ b/modules/product-seam/src/main/kotlin/io/github/scarlel96/aura/seam/ProductSeam.kt
+@@ -0,0 +1,276 @@
++package io.github.scarlel96.aura.seam
++
++import io.github.scarlel96.aura.domain.AuthorityCoordinator
++import io.github.scarlel96.aura.domain.AuthorityDecision
++import io.github.scarlel96.aura.domain.AuthorityRequest
++import io.github.scarlel96.aura.domain.AuthorityScope
++import io.github.scarlel96.aura.domain.AuthoritySession
++import io.github.scarlel96.aura.domain.DomainParse
++import io.github.scarlel96.aura.domain.Observation
++import io.github.scarlel96.aura.domain.ObservationKind
++import io.github.scarlel96.aura.domain.ObservationStatus
++import io.github.scarlel96.aura.domain.TrustedCheckResult
++import io.github.scarlel96.aura.intelligence.IntelligenceSample
++import io.github.scarlel96.aura.intelligence.MachineState
++import io.github.scarlel96.aura.intelligence.PolicyCandidates
++import io.github.scarlel96.aura.intelligence.ProtectionDecision
++import io.github.scarlel96.aura.intelligence.ProtectionOutcome
++import io.github.scarlel96.aura.intelligence.ProtectedBoundary
++import io.github.scarlel96.aura.intelligence.ResultProvenance
++import io.github.scarlel96.aura.intelligence.StepResult
++import io.github.scarlel96.aura.intelligence.deliveredIntent
++import io.github.scarlel96.aura.intelligence.step
++import java.time.Instant
++
++/**
++ * 제품 어댑터가 Domain 권한 계약과 Intelligence 보호 경계를 호출하는 직렬 입구다.
++ * 신선도, revision, 권한, 철회는 기존 구현이 판정한다. 이 클래스는 그 판정을 다시 계산하지 않는다.
++ * 프로세스 밖 저장, Data Layer, Android SDK, WFF 패키지에 값을 넣지 않는다.
++ * 호출자는 이 객체의 메서드를 한 스레드에서 순서대로 호출한다.
++ */
++class ProductSeam private constructor(
++    private val coordinator: AuthorityCoordinator,
++    private val boundary: ProtectedBoundary,
++    private val bindings: Set<Pair<AuthorityScope, AuthorityRequest>>,
++    val policy: PolicyCandidates,
++) {
++    fun onTrustedPlatformCheck(
++        scope: AuthorityScope,
++        result: TrustedCheckResult,
++    ): AuthorityDecision<*> {
++        val issued = coordinator.issueCheck(scope)
++        val ticket = issued.value ?: return issued
++        return coordinator.complete(ticket, result)
++    }
++
++    fun onRevoked(scope: AuthorityScope): AuthorityDecision<*> = boundary.invalidate(scope)
++
++    fun onDisconnected(scope: AuthorityScope, request: AuthorityRequest): SeamSubmit {
++        return fault(scope, request, ObservationStatus.ERROR)
++    }
++
++    fun onMissing(scope: AuthorityScope, request: AuthorityRequest): SeamSubmit {
++        return fault(scope, request, ObservationStatus.UNAVAILABLE)
++    }
++
++    fun refresh(
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++        referenceTime: Instant,
++    ): SeamSubmit {
++        if (!bindings.contains(scope to request)) {
++            return SeamSubmit.Refused(RefuseReason.UNBOUND_STREAM)
++        }
++        return SeamSubmit.Boundary(boundary.read(scope, request, referenceTime))
++    }
++
++    /**
++     * 현재 관측만 보호 경계에 전달한다.
++     * DENIED는 범위 철회, ERROR와 UNAVAILABLE은 해당 스트림 결함이다.
++     * 이력, 예측, 추정, 시스템 값과 이미 STALE인 입력은 accept로 보내지 않는다.
++     */
++    fun submitCurrent(
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++        observation: Observation<*>,
++        dataRevision: Long,
++        referenceTime: Instant,
++        provenance: ResultProvenance,
++    ): SeamSubmit {
++        if (!bindings.contains(scope to request)) {
++            return SeamSubmit.Refused(RefuseReason.UNBOUND_STREAM)
++        }
++        if (provenance != ResultProvenance.CURRENT) {
++            return SeamSubmit.Refused(RefuseReason.NON_CURRENT_PROVENANCE)
++        }
++        when (observation.status) {
++            ObservationStatus.DENIED -> {
++                boundary.invalidate(scope)
++                return SeamSubmit.Boundary(boundary.read(scope, request, referenceTime))
++            }
++            ObservationStatus.ERROR -> return fault(scope, request, ObservationStatus.ERROR)
++            ObservationStatus.UNAVAILABLE -> return fault(scope, request, ObservationStatus.UNAVAILABLE)
++            ObservationStatus.VALID -> {
++                if (observation.kind != ObservationKind.OBSERVED) {
++                    return SeamSubmit.Refused(RefuseReason.STATUS_NOT_ACCEPTABLE)
++                }
++            }
++            ObservationStatus.STALE -> return SeamSubmit.Refused(RefuseReason.STATUS_NOT_ACCEPTABLE)
++        }
++        val capability = coordinator.acquire(scope, request).value
++            ?: return SeamSubmit.Refused(RefuseReason.MISSING_CAPABILITY)
++        val started = boundary.begin(capability, scope, request)
++        val receipt = started.receipt
++        if (started.outcome != ProtectionOutcome.ACCEPTED || receipt == null) {
++            return SeamSubmit.Boundary(started)
++        }
++        val accepted = boundary.accept(
++            receipt,
++            observation,
++            dataRevision,
++            referenceTime,
++            ResultProvenance.CURRENT,
++        )
++        if (accepted.outcome != ProtectionOutcome.ACCEPTED) {
++            return SeamSubmit.Boundary(accepted)
++        }
++        return SeamSubmit.Boundary(boundary.read(scope, request, referenceTime))
++    }
++
++    /** PUBLISHED 기록의 값만 반환한다. 철회, 거절, 부재는 null이며 0으로 바꾸지 않는다. */
++    fun publishedPayload(decision: ProtectionDecision): Observation<*>? {
++        if (decision.outcome != ProtectionOutcome.PUBLISHED) {
++            return null
++        }
++        return decision.record?.payload()
++    }
++
++    /**
++     * 기존 step 결과에 표시 공개를 씌운다.
++     * deliveredIntent가 null이면 숫자와 모션 완화를 공개하지 않는다.
++     * 플랫폼 시계는 이 모듈이 끄지 않는다.
++     */
++    fun stepPublic(
++        previous: MachineState?,
++        sample: IntelligenceSample,
++        lastDeliverySequence: Long = 0L,
++        lastDeliveryEpoch: Long = 0L,
++        openDeliverySession: Boolean = false,
++    ): DisplayRelease {
++        val result = step(
++            previous,
++            sample,
++            policy,
++            lastDeliverySequence,
++            lastDeliveryEpoch,
++            openDeliverySession,
++        )
++        val intent = result.deliveredIntent()
++        return if (intent == null) {
++            DisplayRelease(
++                result = result,
++                batteryPercent = null,
++                precipitationPercent = null,
++                motionAllowed = null,
++                graphicsPowerLimited = null,
++                suppressPlatformClock = false,
++            )
++        } else {
++            DisplayRelease(
++                result = result,
++                batteryPercent = intent.publishedBatteryPercent,
++                precipitationPercent = intent.publishedPrecipitation,
++                motionAllowed = intent.motionAllowed,
++                graphicsPowerLimited = intent.graphicsPowerLimited,
++                suppressPlatformClock = false,
++            )
++        }
++    }
++
++    private fun fault(
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++        status: ObservationStatus,
++    ): SeamSubmit {
++        if (!bindings.contains(scope to request)) {
++            return SeamSubmit.Refused(RefuseReason.UNBOUND_STREAM)
++        }
++        val context = boundary.captureStreamFaultContext(scope, request)
++        return SeamSubmit.Boundary(boundary.noteStreamFault(context, status))
++    }
++
++    companion object {
++        fun open(
++            session: AuthoritySession,
++            bindings: List<SeamBinding>,
++            monotonicMillis: () -> Long,
++            receiptLifetimeMs: Long,
++            policy: PolicyCandidates,
++        ): ProductSeam {
++            require(bindings.isNotEmpty())
++            require(receiptLifetimeMs > 0L)
++            val pairs = bindings.map { it.scope to it.request }
++            require(pairs.size == pairs.toSet().size)
++            val coordinator = AuthorityCoordinator.open(session)
++            val boundary = ProtectedBoundary(
++                coordinator,
++                pairs,
++                monotonicMillis,
++                receiptLifetimeMs,
++            )
++            return ProductSeam(coordinator, boundary, pairs.toSet(), policy)
++        }
++
++        /** 이전 공개 값을 받지 않는다. 재시작 후 보호 스트림은 비어 있다. */
++        fun restart(
++            session: AuthoritySession,
++            bindings: List<SeamBinding>,
++            monotonicMillis: () -> Long,
++            receiptLifetimeMs: Long,
++            policy: PolicyCandidates,
++        ): ProductSeam = open(session, bindings, monotonicMillis, receiptLifetimeMs, policy)
++
++        fun openTrusted(
++            sessionToken: String,
++            bindings: List<BindingTokens>,
++            monotonicMillis: () -> Long,
++            receiptLifetimeMs: Long,
++            policy: PolicyCandidates,
++        ): DomainParse<ProductSeam> {
++            val session = when (val parsed = AuthoritySession.parse(sessionToken)) {
++                is DomainParse.Rejected -> return parsed
++                is DomainParse.Accepted -> parsed.value
++            }
++            val resolved = ArrayList<SeamBinding>(bindings.size)
++            for (token in bindings) {
++                val scope = when (
++                    val parsed = AuthorityScope.parse(token.authority, token.principal, token.category)
++                ) {
++                    is DomainParse.Rejected -> return parsed
++                    is DomainParse.Accepted -> parsed.value
++                }
++                val request = when (val parsed = AuthorityRequest.parse(token.stream)) {
++                    is DomainParse.Rejected -> return parsed
++                    is DomainParse.Accepted -> parsed.value
++                }
++                resolved += SeamBinding(scope, request)
++            }
++            return DomainParse.Accepted(
++                open(session, resolved, monotonicMillis, receiptLifetimeMs, policy),
++            )
++        }
++    }
++}
++
++data class SeamBinding(
++    val scope: AuthorityScope,
++    val request: AuthorityRequest,
++)
++
++data class BindingTokens(
++    val authority: String,
++    val principal: String,
++    val category: String,
++    val stream: String,
++)
++
++sealed class SeamSubmit {
++    data class Boundary(val decision: ProtectionDecision) : SeamSubmit()
++    data class Refused(val reason: RefuseReason) : SeamSubmit()
++}
++
++enum class RefuseReason {
++    UNBOUND_STREAM,
++    NON_CURRENT_PROVENANCE,
++    STATUS_NOT_ACCEPTABLE,
++    MISSING_CAPABILITY,
++}
++
++data class DisplayRelease(
++    val result: StepResult,
++    val batteryPercent: Double?,
++    val precipitationPercent: Double?,
++    val motionAllowed: Boolean?,
++    val graphicsPowerLimited: Boolean?,
++    val suppressPlatformClock: Boolean,
++)
+
+diff --git a/modules/product-seam/src/test/kotlin/io/github/scarlel96/aura/seam/ProductSeamTest.kt b/modules/product-seam/src/test/kotlin/io/github/scarlel96/aura/seam/ProductSeamTest.kt
+new file mode 100644
+--- /dev/null
++++ b/modules/product-seam/src/test/kotlin/io/github/scarlel96/aura/seam/ProductSeamTest.kt
+@@ -0,0 +1,347 @@
++package io.github.scarlel96.aura.seam
++
++import io.github.scarlel96.aura.domain.AuthorityOutcome
++import io.github.scarlel96.aura.domain.AuthorityRequest
++import io.github.scarlel96.aura.domain.AuthorityScope
++import io.github.scarlel96.aura.domain.AuthoritySession
++import io.github.scarlel96.aura.domain.DomainParse
++import io.github.scarlel96.aura.domain.Observation
++import io.github.scarlel96.aura.domain.ObservationKind
++import io.github.scarlel96.aura.domain.ObservationStatus
++import io.github.scarlel96.aura.domain.SourceId
++import io.github.scarlel96.aura.domain.TrustedCheckResult
++import io.github.scarlel96.aura.intelligence.IntelligenceSample
++import io.github.scarlel96.aura.intelligence.PolicyCandidates
++import io.github.scarlel96.aura.intelligence.ProtectionIssue
++import io.github.scarlel96.aura.intelligence.ProtectionOutcome
++import io.github.scarlel96.aura.intelligence.ResultProvenance
++import io.github.scarlel96.aura.intelligence.StepResult
++import io.github.scarlel96.aura.intelligence.WithdrawalReason
++import java.nio.file.Files
++import java.nio.file.Path
++import java.time.Instant
++import kotlin.io.path.isRegularFile
++import kotlin.io.path.readText
++import kotlin.streams.asSequence
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertFalse
++import kotlin.test.assertIs
++import kotlin.test.assertNull
++import kotlin.test.assertTrue
++
++class ProductSeamTest {
++    private val clock = ManualClock()
++    private val policy = PolicyCandidates.documented()
++
++    @Test
++    fun currentReadingPublishesOnlyThroughTheBoundary() {
++        val seam = seam()
++        grant(seam)
++        val published = submit(seam, observed(12.0), 1L)
++        assertEquals(ProtectionOutcome.PUBLISHED, published.outcome)
++        assertEquals(12.0, seam.publishedPayload(published)?.value)
++        assertEquals(12.0, refresh(seam).record?.payload()?.value)
++    }
++
++    @Test
++    fun revocationClearsTheScopeAndLeavesTheSibling() {
++        val seam = seam(health to pulse, steps to gait)
++        grant(seam, health)
++        grant(seam, steps)
++        submit(seam, observed(4.0), 1L, health, pulse)
++        submit(seam, observed(9.0), 1L, steps, gait)
++        val denied = seam.submitCurrent(
++            health,
++            pulse,
++            observed(null, ObservationStatus.DENIED),
++            2L,
++            reference(),
++            ResultProvenance.CURRENT,
++        )
++        val decision = boundary(denied)
++        assertEquals(ProtectionOutcome.WITHDRAWN, decision.outcome)
++        assertEquals(WithdrawalReason.AUTHORITY_INVALIDATED, decision.withdrawal?.reason)
++        assertNull(seam.publishedPayload(decision))
++        assertNull(refresh(seam, health, pulse).record)
++        assertEquals(9.0, refresh(seam, steps, gait).record?.payload()?.value)
++    }
++
++    @Test
++    fun missingAndDisconnectWithdrawOneStreamWithoutAZero() {
++        val seam = seam(health to pulse, health to gait)
++        grant(seam, health)
++        submit(seam, observed(1.0), 1L, health, pulse)
++        submit(seam, observed(2.0), 1L, health, gait)
++        val missing = boundary(seam.onMissing(health, pulse))
++        assertEquals(WithdrawalReason.STREAM_UNAVAILABLE, missing.withdrawal?.reason)
++        assertNull(missing.record?.payload()?.value)
++        assertEquals(2.0, refresh(seam, health, gait).record?.payload()?.value)
++        val disconnected = boundary(seam.onDisconnected(health, gait))
++        assertEquals(WithdrawalReason.STREAM_ERROR, disconnected.withdrawal?.reason)
++        assertNull(seam.publishedPayload(disconnected))
++        assertNull(refresh(seam, health, gait).record)
++    }
++
++    @Test
++    fun duplicateAndOlderRevisionDoNotReplaceThePublishedValue() {
++        val seam = seam()
++        grant(seam)
++        submit(seam, observed(4.0), 2L)
++        val duplicate = boundary(submitRaw(seam, observed(4.0), 2L))
++        assertEquals(ProtectionIssue.SUPERSEDED, duplicate.issue)
++        assertEquals(4.0, refresh(seam).record?.payload()?.value)
++        val older = boundary(submitRaw(seam, observed(1.0), 1L))
++        assertEquals(ProtectionIssue.SUPERSEDED, older.issue)
++        assertEquals(4.0, refresh(seam).record?.payload()?.value)
++        assertNull(seam.publishedPayload(older))
++    }
++
++    @Test
++    fun expiredInputIsNotPublishedAsANumber() {
++        val seam = seam()
++        grant(seam)
++        val expired = boundary(
++            submitRaw(seam, observed(3.0), 1L, Instant.parse("2026-11-28T02:00:00Z")),
++        )
++        assertEquals(ProtectionIssue.TTL_SEPARATE, expired.issue)
++        assertEquals(ProtectionIssue.ABSENT, refresh(seam).issue)
++        assertNull(seam.publishedPayload(expired))
++    }
++
++    @Test
++    fun historicalForecastAndUngrantedInputsDoNotPublish() {
++        val seam = seam()
++        val ungranted = seam.submitCurrent(
++            health,
++            pulse,
++            observed(5.0),
++            1L,
++            reference(),
++            ResultProvenance.CURRENT,
++        )
++        assertEquals(RefuseReason.MISSING_CAPABILITY, assertIs<SeamSubmit.Refused>(ungranted).reason)
++        grant(seam)
++        submit(seam, observed(5.0), 1L)
++        val historical = seam.submitCurrent(
++            health,
++            pulse,
++            observed(8.0),
++            2L,
++            reference(),
++            ResultProvenance.HISTORICAL,
++        )
++        assertEquals(RefuseReason.NON_CURRENT_PROVENANCE, assertIs<SeamSubmit.Refused>(historical).reason)
++        val forecast = seam.submitCurrent(
++            health,
++            pulse,
++            observed(8.0, kind = ObservationKind.FORECAST),
++            2L,
++            reference(),
++            ResultProvenance.CURRENT,
++        )
++        assertEquals(RefuseReason.STATUS_NOT_ACCEPTABLE, assertIs<SeamSubmit.Refused>(forecast).reason)
++        assertEquals(5.0, refresh(seam).record?.payload()?.value)
++    }
++
++    @Test
++    fun restartDropsProtectedValues() {
++        val seam = seam()
++        grant(seam)
++        submit(seam, observed(6.0), 1L)
++        val restarted = ProductSeam.restart(
++            session(),
++            listOf(SeamBinding(health, pulse)),
++            clock,
++            RECEIPT_LIFETIME_MS,
++            policy,
++        )
++        grant(restarted)
++        assertEquals(ProtectionIssue.ABSENT, refresh(restarted).issue)
++        assertNull(restarted.publishedPayload(refresh(restarted)))
++    }
++
++    @Test
++    fun rejectedDeliveryDoesNotReleaseNumbersOrThePlatformClock() {
++        val seam = seam()
++        val broken = policy.copy(powerEnterPercent = 20.0, powerExitPercent = 15.0)
++        val release = ProductSeam.open(
++            session(),
++            listOf(SeamBinding(health, pulse)),
++            clock,
++            RECEIPT_LIFETIME_MS,
++            broken,
++        ).stepPublic(
++            previous = null,
++            sample = IntelligenceSample(referenceTime = reference(), batteryPercent = observed(80.0)),
++        )
++        assertIs<StepResult.PolicyRejected>(release.result)
++        assertNull(release.batteryPercent)
++        assertNull(release.precipitationPercent)
++        assertNull(release.motionAllowed)
++        assertFalse(release.suppressPlatformClock)
++    }
++
++    @Test
++    fun paddedSessionTokenIsRejectedByTheExistingParser() {
++        val parsed = ProductSeam.openTrusted(
++            sessionToken = " padded",
++            bindings = listOf(BindingTokens("synthetic-authority", "synthetic-principal", "health", "pulse")),
++            monotonicMillis = clock,
++            receiptLifetimeMs = RECEIPT_LIFETIME_MS,
++            policy = policy,
++        )
++        assertIs<DomainParse.Rejected>(parsed)
++    }
++
++    @Test
++    fun trustedGrantUsesTheCheckTicketApi() {
++        val seam = seam()
++        val decision = seam.onTrustedPlatformCheck(health, TrustedCheckResult.GRANTED)
++        assertEquals(AuthorityOutcome.ACCEPTED, decision.outcome)
++    }
++
++    @Test
++    fun sourceScanRejectsPlatformAndReimplementedProtection() {
++        val sources = Path.of(System.getProperty("aura.seam.sources"))
++        val text = Files.walk(sources).asSequence()
++            .filter { it.isRegularFile() && it.toString().endsWith(".kt") }
++            .sorted()
++            .joinToString("\n") { it.readText() }
++        assertEquals(emptyList(), seamViolations(text))
++        assertTrue(seamViolations("import android.app.Activity").isNotEmpty())
++        assertTrue(seamViolations("deriveStatus(observation, referenceTime)").isNotEmpty())
++        assertTrue(seamViolations("chooseOfflineFallback(").isNotEmpty())
++        assertTrue(seamViolations("projectFixture(").isNotEmpty())
++    }
++
++    private fun seam(vararg binding: Pair<AuthorityScope, AuthorityRequest>): ProductSeam {
++        val selected = if (binding.isEmpty()) arrayOf(health to pulse) else binding
++        return ProductSeam.open(
++            session(),
++            selected.map { SeamBinding(it.first, it.second) },
++            clock,
++            RECEIPT_LIFETIME_MS,
++            policy,
++        )
++    }
++
++    private fun grant(seam: ProductSeam) = grant(seam, health)
++
++    private fun grant(seam: ProductSeam, scope: AuthorityScope) {
++        assertEquals(AuthorityOutcome.ACCEPTED, seam.onTrustedPlatformCheck(scope, TrustedCheckResult.GRANTED).outcome)
++    }
++
++    private fun submit(
++        seam: ProductSeam,
++        observation: Observation<Double>,
++        revision: Long,
++    ) = submit(seam, observation, revision, health, pulse)
++
++    private fun submit(
++        seam: ProductSeam,
++        observation: Observation<Double>,
++        revision: Long,
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++    ) = boundary(submitRaw(seam, observation, revision, scope, request, reference()))
++
++    private fun submitRaw(
++        seam: ProductSeam,
++        observation: Observation<Double>,
++        revision: Long,
++    ) = submitRaw(seam, observation, revision, health, pulse, reference())
++
++    private fun submitRaw(
++        seam: ProductSeam,
++        observation: Observation<Double>,
++        revision: Long,
++        referenceTime: Instant,
++    ) = submitRaw(seam, observation, revision, health, pulse, referenceTime)
++
++    private fun submitRaw(
++        seam: ProductSeam,
++        observation: Observation<Double>,
++        revision: Long,
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++        referenceTime: Instant,
++    ): SeamSubmit {
++        return seam.submitCurrent(
++            scope,
++            request,
++            observation,
++            revision,
++            referenceTime,
++            ResultProvenance.CURRENT,
++        )
++    }
++
++    private fun refresh(seam: ProductSeam) = refresh(seam, health, pulse)
++
++    private fun refresh(
++        seam: ProductSeam,
++        scope: AuthorityScope,
++        request: AuthorityRequest,
++    ) = boundary(seam.refresh(scope, request, reference()))
++
++    private fun boundary(submit: SeamSubmit) = assertIs<SeamSubmit.Boundary>(submit).decision
++
++    private fun session(): AuthoritySession {
++        return (AuthoritySession.parse("gb03-session") as DomainParse.Accepted).value
++    }
++
++    private fun observed(
++        value: Double?,
++        status: ObservationStatus = ObservationStatus.VALID,
++        kind: ObservationKind = ObservationKind.OBSERVED,
++    ): Observation<Double> {
++        return Observation(
++            value = value,
++            unit = "1",
++            source = (SourceId.parse("synthetic-source") as DomainParse.Accepted).value,
++            observedAt = Instant.parse("2026-11-28T00:00:00Z"),
++            receivedAt = Instant.parse("2026-11-28T00:00:01Z"),
++            expiresAt = Instant.parse("2026-11-28T02:00:00Z"),
++            status = status,
++            kind = kind,
++        )
++    }
++
++    private fun reference(): Instant = Instant.parse("2026-11-28T00:10:00Z")
++
++    private val health = scope("health")
++    private val steps = scope("steps")
++    private val pulse = request("pulse")
++    private val gait = request("gait")
++
++    private fun scope(category: String): AuthorityScope {
++        return (AuthorityScope.parse("synthetic-authority", "synthetic-principal", category) as DomainParse.Accepted).value
++    }
++
++    private fun request(stream: String): AuthorityRequest {
++        return (AuthorityRequest.parse(stream) as DomainParse.Accepted).value
++    }
++}
++
++internal fun seamViolations(source: String): List<String> {
++    val forbidden = listOf(
++        "import android.",
++        "import androidx.",
++        "deriveStatus(",
++        "applyRevision(",
++        "validateObservation(",
++        "chooseOfflineFallback(",
++        "projectFixture(",
++        "inspectHealthInput(",
++        "System.currentTimeMillis",
++        "System.nanoTime",
++    )
++    return forbidden.filter { source.contains(it) }
++}
++
++private class ManualClock(var value: Long = 0L) : () -> Long {
++    override fun invoke(): Long = value++
++}
++
++private const val RECEIPT_LIFETIME_MS = 10_000L
