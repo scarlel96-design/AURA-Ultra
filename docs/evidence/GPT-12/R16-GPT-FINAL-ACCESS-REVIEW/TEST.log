@@ -1,0 +1,16 @@
+test_epoch_change_rejected (__main__.PredicateTests.test_epoch_change_rejected) ... ok
+test_exact_reviewed_fixture (__main__.PredicateTests.test_exact_reviewed_fixture) ... ok
+test_extra_policy_field_rejected (__main__.PredicateTests.test_extra_policy_field_rejected) ... ok
+test_original_denial_wrong_identity_rejected (__main__.PredicateTests.test_original_denial_wrong_identity_rejected) ... ok
+test_original_live_denial_still_accepted (__main__.PredicateTests.test_original_live_denial_still_accepted) ... ok
+test_original_rejects_not_run (__main__.PredicateTests.test_original_rejects_not_run) ... ok
+test_policy_bytes_tampered (__main__.PredicateTests.test_policy_bytes_tampered) ... ok
+test_ready_bytes_tampered (__main__.PredicateTests.test_ready_bytes_tampered) ... ok
+test_rehashed_policy_not_approved (__main__.PredicateTests.test_rehashed_policy_not_approved) ... ok
+test_unknown_mutation_state_rejected (__main__.PredicateTests.test_unknown_mutation_state_rejected) ... ok
+test_unreviewed_not_run (__main__.PredicateTests.test_unreviewed_not_run) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.003s
+
+OK

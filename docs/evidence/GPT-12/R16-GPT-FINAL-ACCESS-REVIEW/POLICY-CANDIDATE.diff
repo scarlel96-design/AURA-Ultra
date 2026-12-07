@@ -1,0 +1,14 @@
+--- a/runtime/R16-CODEX-F03/activate.py
++++ b/runtime/R16-CODEX-F03/activate.py
+@@ -48,3 +48,8 @@
+-    gate.require(evidence == {k: value["ledger"][k] for k in ("account", "bucket", "rule", "epoch", "anchor_sha256")}
+-                 | {"policy_api": "VERIFIED_INDEFINITE", "registrar_policy_mutation": "DENIED",
+-                    "anchor_readback": "VERIFIED"}, "authenticated ledger prerequisites incomplete")
++    policy_identity = {k: value["ledger"][k] for k in ("account", "bucket", "rule", "epoch", "anchor_sha256")}
++    common_policy = policy_identity | {"policy_api": "VERIFIED_INDEFINITE", "anchor_readback": "VERIFIED"}
++    direct_denial = evidence == common_policy | {"registrar_policy_mutation": "DENIED"}
++    # This alternative is an exact reviewed scope-evidence exception, not an observed PUT denial.
++    reviewed_scope = (pin == "6d0c890fd032deb8f1c798a13ce936acaf0ae1ce47ca3cd2fd33cee46a255e27"
++                      and value["policy_evidence_sha256"] == "7d32008fdccaa340150ccdb26c98edfe04f3fbcad76690b2c8f485fb3d4055fb"
++                      and evidence == common_policy | {"registrar_policy_mutation": "NOT_RUN"})
++    gate.require(direct_denial or reviewed_scope, "authenticated ledger prerequisites incomplete")
